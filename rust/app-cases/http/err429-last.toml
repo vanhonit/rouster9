@@ -1,0 +1,16 @@
+[request]
+method = "POST"
+path = "/v1/chat/completions"
+body = '{"model":"mock/mock-model-err429","messages":[{"role":"user","content":"hi"}]}'
+
+[request.headers]
+content-type = "application/json"
+
+[response]
+status = 503
+optional_headers = []
+
+[response.headers]
+content-type = "application/json"
+retry-after = "2"
+vary = "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"

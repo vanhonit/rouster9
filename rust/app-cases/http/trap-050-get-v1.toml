@@ -1,0 +1,14 @@
+[request]
+method = "GET"
+path = "/v1/"
+
+[request.headers]
+Authorization = "Bearer your-api-key"
+
+[response]
+status = 308
+optional_headers = []
+
+[response.headers]
+location = "/v1"
+refresh = "0;url=/v1"

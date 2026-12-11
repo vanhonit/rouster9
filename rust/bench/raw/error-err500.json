@@ -1,0 +1,1 @@
+{"mode":"error","suffix":"err500","status":503,"latencyMs":20.280291999999996,"body":"{\"error\":{\"message\":\"[openai-compatible-chat-863d29dd-51d7-40ff-a708-d274fe69845a/mock-model-err500] [500]: {\\\"error\\\":{\\\"message\\\":\\\"mock forced error\\\",\\\"type\\\":\\\"mock_error\\\"}} (reset after 30s)\"}}"}

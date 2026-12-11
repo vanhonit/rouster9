@@ -1,0 +1,17 @@
+[request]
+method = "POST"
+path = "/api/auth/login"
+body = '{"password":"TEST-PASSWORD-ONLY"}'
+
+[request.headers]
+content-type = "application/json"
+
+[response]
+status = 200
+optional_headers = []
+
+[response.headers]
+cache-control = "no-store"
+content-type = "application/json"
+set-cookie = "auth_token=[..]; Path=/; Expires=[..] [..] GMT; Max-Age=86400; HttpOnly; SameSite=lax"
+vary = "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"

@@ -1,0 +1,21 @@
+{
+ "mode": "idle",
+ "label": "after-load",
+ "pid": 4748,
+ "durationSeconds": 5,
+ "rssAt5sMB": 988.2,
+ "rssAt30sMB": null,
+ "rssAt120sMB": null,
+ "rssMedianMB": 988.2,
+ "rssPeakMB": 988.2,
+ "cpuMedianPercent": 0,
+ "cpuPeakPercent": 0,
+ "physicalFootprintMB": [
+  {
+   "t": 0,
+   "footprintMB": 671.6
+  }
+ ],
+ "children": [],
+ "outboundAudits": []
+}

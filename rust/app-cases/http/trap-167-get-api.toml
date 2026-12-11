@@ -1,0 +1,11 @@
+[request]
+method = "GET"
+path = "/api/auth/stra%C3%9Fe"
+
+[response]
+status = 401
+optional_headers = []
+
+[response.headers]
+content-type = "application/json"
+vary = "Accept-Encoding"

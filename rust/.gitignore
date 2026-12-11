@@ -1,0 +1,5 @@
+# Build output of the Rust crates (one target directory per crate).
+target/
+
+# PID file of a helper process: runtime state, not evidence.
+*.pid

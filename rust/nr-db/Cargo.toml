@@ -1,0 +1,28 @@
+[package]
+name = "nr-db"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Unit A3 of the 9router port: the SQLite layer (ADR-013, ADR-025)"
+
+[dependencies]
+sqlx = { version = "0.9", default-features = false, features = ["sqlite", "runtime-tokio"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+pollster = "0.4"
+sqlx-core = { version = "0.9.1", default-features = false }
+getrandom = "0.3"
+uuid = { version = "1", features = ["v4"] }
+tracing = "0.1"
+nr-paths = { path = "../nr-paths" }
+# Local wall-clock time for the usage day buckets and chart labels, as the original reads it
+# from the operating system (`new Date()` fields, `setHours`). The crate forbids `unsafe`, so
+# not libc's `localtime_r`.
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+[dev-dependencies]
+sqlx = { version = "0.9", default-features = false, features = ["sqlite", "runtime-tokio"] }
+serde = { version = "1", features = ["derive"] }
+tempfile = "3"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "registry"] }
+
+[workspace]

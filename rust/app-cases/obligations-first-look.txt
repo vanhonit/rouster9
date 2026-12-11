@@ -1,0 +1,160 @@
+Recorded cases for the obligations (0 CLI, 242 HTTP, 0 unit crates)
+
+export      0 matched / 0 declared / 3761 uncovered of 3761
+env         1 matched / 0 declared / 135 uncovered of 136
+error-path  0 matched / 0 declared / 902 uncovered of 902
+
+Without a recorded case:
+  export:cli/hooks/sqliteRuntime.js#buildEnvWithRuntime
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"buildEnvWithRuntime","args":["<arg>"]}
+  export:cli/hooks/sqliteRuntime.js#ensureSqliteRuntime
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"ensureSqliteRuntime","args":["<arg>"]}
+  export:cli/hooks/sqliteRuntime.js#getRuntimeDir
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"getRuntimeDir","args":["<arg>"]}
+  export:cli/hooks/sqliteRuntime.js#getRuntimeNodeModules
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"getRuntimeNodeModules","args":["<arg>"]}
+  export:cli/hooks/sqliteRuntime.js#runNpmInstall
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"runNpmInstall","args":["<arg>"]}
+  export:cli/hooks/sqliteRuntime.js#summarizeNpmError
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"summarizeNpmError","args":["<arg>"]}
+  export:cli/hooks/trayRuntime.js#ensureArm64TrayBin
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"ensureArm64TrayBin","args":["<arg>"]}
+  export:cli/hooks/trayRuntime.js#ensureTrayRuntime
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"ensureTrayRuntime","args":["<arg>"]}
+  export:cli/scripts/build-cli.js#assertDeepSeekPowFiles
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"assertDeepSeekPowFiles","args":["<arg>"]}
+  export:cli/scripts/build-cli.js#assertRequiredApiArtifacts
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"assertRequiredApiArtifacts","args":["<arg>"]}
+  export:cli/scripts/build-cli.js#copyDeepSeekPowFiles
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"copyDeepSeekPowFiles","args":["<arg>"]}
+  export:cli/scripts/build-cli.js#copyStandaloneBuild
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"copyStandaloneBuild","args":["<arg>"]}
+  export:cli/scripts/build-cli.js#mergeServerArtifacts
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"mergeServerArtifacts","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#applyCliToolSettings
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"applyCliToolSettings","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#configure
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"configure","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#createApiKey
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"createApiKey","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#createApiKeyProvider
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"createApiKeyProvider","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#createCombo
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"createCombo","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#createProviderNode
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"createProviderNode","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#deleteApiKey
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"deleteApiKey","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#deleteCombo
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"deleteCombo","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#deleteConnection
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"deleteConnection","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#deleteProvider
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"deleteProvider","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#deleteProviderNode
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"deleteProviderNode","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#disableTunnel
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"disableTunnel","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#enableTunnel
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"enableTunnel","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#exchangeOAuthCode
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"exchangeOAuthCode","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#getApiKeys
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"getApiKeys","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#getAvailableModels
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"getAvailableModels","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#getCliToolSettings
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"getCliToolSettings","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#getComboById
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"getComboById","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#getCombos
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"getCombos","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#getModels
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"getModels","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#getOAuthAuthUrl
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"getOAuthAuthUrl","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#getOAuthDeviceCode
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"getOAuthDeviceCode","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#getProviderById
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"getProviderById","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#getProviderModels
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"getProviderModels","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#getProviderNodes
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"getProviderNodes","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#getProviders
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"getProviders","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#getSettings
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"getSettings","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#getTunnelStatus
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"getTunnelStatus","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#listHermesProfiles
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"listHermesProfiles","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#pollOAuthToken
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"pollOAuthToken","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#resetCliToolSettings
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"resetCliToolSettings","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#resetPassword
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"resetPassword","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#testConnection
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"testConnection","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#testProvider
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"testProvider","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#updateCombo
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"updateCombo","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#updateConnection
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"updateConnection","args":["<arg>"]}
+  export:cli/src/cli/api/client.js#updateProviderNode
+    no unit crate under rust/ lists it: bridge the unit and record its cases
+    candidate: {"fn":"updateProviderNode","args":["<arg>"]}
+  ... and 4748 more (see --json)
+
+4798 of 4799 obligations have no recorded case

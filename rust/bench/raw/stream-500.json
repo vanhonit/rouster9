@@ -1,0 +1,1 @@
+{"mode":"stream","concurrency":500,"expectedChunks":500,"valid":"500/500 valid","eventsMin":500,"eventsMax":500,"readEventsMedian":1010,"firstChunkP50Ms":1679.0935,"firstChunkP99Ms":1687.66525,"meanChunkGapMs":28.412,"totalP50Ms":15802.540125,"totalP99Ms":15873.061291999999,"errors":0}

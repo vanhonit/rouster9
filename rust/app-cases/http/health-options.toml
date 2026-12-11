@@ -1,0 +1,13 @@
+[request]
+method = "OPTIONS"
+path = "/api/health"
+
+[response]
+status = 204
+optional_headers = []
+
+[response.headers]
+access-control-allow-headers = "*"
+access-control-allow-methods = "GET, OPTIONS"
+access-control-allow-origin = "*"
+vary = "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch"

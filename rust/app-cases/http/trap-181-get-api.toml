@@ -1,0 +1,11 @@
+[request]
+method = "GET"
+path = "/api/auth/%C4%B1l%C4%B1k%20%C4%B1rmak"
+
+[response]
+status = 401
+optional_headers = []
+
+[response.headers]
+content-type = "application/json"
+vary = "Accept-Encoding"

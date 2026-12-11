@@ -1,0 +1,1 @@
+{"id":"chatcmpl_mock","type":"message","role":"assistant","model":"unknown","content":[{"type":"text","text":"mock"}],"stop_reason":"end_turn","stop_sequence":null,"usage":{"input_tokens":2001,"output_tokens":1}}

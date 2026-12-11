@@ -1,0 +1,19 @@
+db
+{
+  "files": {},
+  "requests": [],
+  "tables": [
+    {
+      "rows": [],
+      "table": "usageHistory"
+    },
+    {
+      "rows": [],
+      "table": "usageDaily"
+    },
+    {
+      "rows": [],
+      "table": "requestDetails"
+    }
+  ]
+}

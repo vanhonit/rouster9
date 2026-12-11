@@ -1,0 +1,1 @@
+{"mode":"error","suffix":"err429","status":503,"latencyMs":19.735667,"body":"{\"error\":{\"message\":\"[openai-compatible-chat-863d29dd-51d7-40ff-a708-d274fe69845a/mock-model-err429] [429]: {\\\"error\\\":{\\\"message\\\":\\\"mock forced error\\\",\\\"type\\\":\\\"mock_error\\\"}} (reset after 2s)\"}}"}

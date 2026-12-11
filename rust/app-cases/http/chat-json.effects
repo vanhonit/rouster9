@@ -1,0 +1,56 @@
+db
+{
+  "files": {},
+  "requests": [
+    {
+      "body": "{\"model\":\"mock-model\",\"stream\":false,\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}]}",
+      "headers": {
+        "accept": "*/*",
+        "accept-encoding": "gzip, deflate",
+        "accept-language": "*",
+        "authorization": "REDACTED",
+        "connection": "keep-alive",
+        "content-length": "81",
+        "content-type": "application/json",
+        "host": "127.0.0.1:20240",
+        "sec-fetch-mode": "cors",
+        "user-agent": "undici"
+      },
+      "method": "POST",
+      "path": "/v1/chat/completions"
+    }
+  ],
+  "tables": [
+    {
+      "rows": [
+        {
+          "apiKey": "REDACTED",
+          "completionTokens": "REDACTED",
+          "connectionId": "[..]",
+          "cost": 0,
+          "endpoint": "/v1/chat/completions",
+          "id": 1,
+          "meta": "{}",
+          "model": "mock-model",
+          "promptTokens": "REDACTED",
+          "provider": "openai-compatible-chat-[..]",
+          "status": "ok",
+          "tokens": "REDACTED"
+        }
+      ],
+      "table": "usageHistory"
+    },
+    {
+      "rows": [
+        {
+          "data": "{\"requests\":1,\"promptTokens\":1,\"completionTokens\":1,\"cost\":0,\"byProvider\":{\"openai-compatible-chat-[..]\":{\"requests\":1,\"promptTokens\":1,\"completionTokens\":1,\"cachedTokens\":0,\"cost\":0}},\"byModel\":{\"mock-model|openai-compatible-chat-[..]\":{\"requests\":1,\"promptTokens\":1,\"completionTokens\":1,\"cachedTokens\":0,\"cost\":0,\"rawModel\":\"mock-model\",\"provider\":\"openai-compatible-chat-[..]\"}},\"byAccount\":{\"[..]\":{\"requests\":1,\"promptTokens\":1,\"completionTokens\":1,\"cachedTokens\":0,\"cost\":0,\"rawModel\":\"mock-model\",\"provider\":\"openai-compatible-chat-[..]\"}},\"byApiKey\":{\"local-no-key|mock-model|openai-compatible-chat-[..]\":{\"requests\":1,\"promptTokens\":1,\"completionTokens\":1,\"cachedTokens\":0,\"cost\":0,\"rawModel\":\"mock-model\",\"provider\":\"openai-compatible-chat-[..]\",\"apiKey\":null}},\"byEndpoint\":{\"/v1/chat/completions|mock-model|openai-compatible-chat-[..]\":{\"requests\":1,\"promptTokens\":1,\"completionTokens\":1,\"cachedTokens\":0,\"cost\":0,\"endpoint\":\"/v1/chat/completions\",\"rawModel\":\"mock-model\",\"provider\":\"openai-compatible-chat-[..]\"}},\"cachedTokens\":0}"
+        }
+      ],
+      "table": "usageDaily"
+    },
+    {
+      "rows": [],
+      "table": "requestDetails"
+    }
+  ]
+}

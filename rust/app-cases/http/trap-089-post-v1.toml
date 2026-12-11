@@ -1,0 +1,15 @@
+[request]
+method = "POST"
+path = "/v1/"
+body = '{"model":"mock/mock-model","input":"hi","stream":true}'
+
+[request.headers]
+content-type = "application/json"
+
+[response]
+status = 308
+optional_headers = []
+
+[response.headers]
+location = "/v1"
+refresh = "0;url=/v1"

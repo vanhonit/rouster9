@@ -1,0 +1,15 @@
+[request]
+method = "POST"
+path = "/v1//count_tokens"
+body = '{"model":"mock/mock-model","messages":[{"role":"user","content":"hello"}]}'
+
+[request.headers]
+content-type = "application/json"
+
+[response]
+status = 308
+optional_headers = []
+
+[response.headers]
+location = "/v1/count_tokens"
+refresh = "0;url=/v1/count_tokens"

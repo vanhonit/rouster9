@@ -1,0 +1,13 @@
+[request]
+method = "POST"
+path = "/api/auth/logout"
+
+[response]
+status = 200
+optional_headers = []
+
+[response.headers]
+cache-control = "no-store"
+content-type = "application/json"
+set-cookie = "auth_token=; Path=/; Expires=[..] [..] GMT, oidc_state=; Path=/; Expires=[..] [..] GMT, oidc_nonce=; Path=/; Expires=[..] [..] GMT, oidc_code_verifier=; Path=/; Expires=[..] [..] GMT"
+vary = "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"

@@ -1,0 +1,17 @@
+[package]
+name = "nr-paths"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Unit A2 of the 9router port: data dir, DB paths, machine id (ADR-024)"
+
+[dependencies]
+sha2 = "0.10"
+hex = "0.4"
+getrandom = "0.3"
+uuid = { version = "1", features = ["v4"] }
+tracing = "0.1"
+
+[dev-dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt"] }

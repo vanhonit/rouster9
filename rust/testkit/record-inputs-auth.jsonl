@@ -1,0 +1,16 @@
+{"name":"zz-auth-a01-login-empty-body","method":"POST","path":"/api/auth/login","headers":{"content-type":"application/json"}}
+{"name":"zz-auth-a02-login-truncated-json","method":"POST","path":"/api/auth/login","headers":{"content-type":"application/json"},"body":"{\"password\":"}
+{"name":"zz-auth-a03-login-null-body","method":"POST","path":"/api/auth/login","headers":{"content-type":"application/json"},"body":"null"}
+{"name":"zz-auth-a04-login-number-body","method":"POST","path":"/api/auth/login","headers":{"content-type":"application/json"},"body":"42"}
+{"name":"zz-auth-a05-login-array-body","method":"POST","path":"/api/auth/login","headers":{"content-type":"application/json"},"body":"[1]"}
+{"name":"zz-auth-a06-login-missing-password","method":"POST","path":"/api/auth/login","headers":{"content-type":"application/json"},"body":"{}"}
+{"name":"zz-auth-a07-login-numeric-password","method":"POST","path":"/api/auth/login","headers":{"content-type":"application/json"},"body":"{\"password\":42}"}
+{"name":"zz-auth-a08-login-success","method":"POST","path":"/api/auth/login","headers":{"content-type":"application/json"},"body":"{\"password\":\"TEST-PASSWORD-ONLY\"}"}
+{"name":"zz-auth-b01-login-wrong-1","method":"POST","path":"/api/auth/login","headers":{"content-type":"application/json"},"body":"{\"password\":\"***\"}"}
+{"name":"zz-auth-b02-login-wrong-2","method":"POST","path":"/api/auth/login","headers":{"content-type":"application/json"},"body":"{\"password\":\"***\"}"}
+{"name":"zz-auth-b03-login-wrong-3","method":"POST","path":"/api/auth/login","headers":{"content-type":"application/json"},"body":"{\"password\":\"***\"}"}
+{"name":"zz-auth-b04-login-wrong-4","method":"POST","path":"/api/auth/login","headers":{"content-type":"application/json"},"body":"{\"password\":\"***\"}"}
+{"name":"zz-auth-b05-login-fifth-wrong-lock","method":"POST","path":"/api/auth/login","headers":{"content-type":"application/json"},"body":"{\"password\":\"***\"}"}
+{"name":"zz-auth-b06-login-locked","method":"POST","path":"/api/auth/login","headers":{"content-type":"application/json"},"body":"{\"password\":\"***\"}"}
+{"name":"zz-auth-c01-logout","method":"POST","path":"/api/auth/logout"}
+{"name":"zz-auth-c02-require-login","method":"GET","path":"/api/settings/require-login"}

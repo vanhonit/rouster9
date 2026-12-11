@@ -1,0 +1,27 @@
+// Probe of node:sqlite behaviour the A3 port must match (adapter semantics + error shapes).
+import { DatabaseSync } from "node:sqlite";
+const db = new DatabaseSync(":memory:");
+db.exec("PRAGMA foreign_keys = ON;");
+db.exec("CREATE TABLE t(a INTEGER PRIMARY KEY, b TEXT NOT NULL, c REAL)");
+const show = (label, fn) => { try { console.log(label, "=>", JSON.stringify(fn(), (_, v) => typeof v === "bigint" ? `bigint:${v}` : v)); } catch (e) { const { code, errcode, errstr, message, name } = e; console.log(label, "THROWS", JSON.stringify({ code, errcode, errstr, message, name })); } };
+show("insert", () => db.prepare("INSERT INTO t(b, c) VALUES(?, ?)").run("x", 1.5));
+show("undefined param -> NULL on NOT NULL", () => db.prepare("INSERT INTO t(b) VALUES(?)").run(undefined));
+show("null param on NOT NULL", () => db.prepare("INSERT INTO t(b) VALUES(?)").run(null));
+show("nul in string", () => db.prepare("INSERT INTO t(b) VALUES(?)").run("a\0b"));
+show("nul stored", () => db.prepare("SELECT b, length(b) AS l, hex(b) AS h FROM t WHERE rowid = 3").get());
+show("dup pk", () => db.prepare("INSERT INTO t(a, b) VALUES(1, 'z')").run());
+show("no such table", () => db.prepare("SELECT * FROM nope").all());
+show("syntax", () => db.prepare("SELEC 1").all());
+show("too many params", () => db.prepare("SELECT 1").all(1, 2));
+show("bool param", () => { db.prepare("INSERT INTO t(b, c) VALUES(?, ?)").run("bool", true); return db.prepare("SELECT c, typeof(c) AS ty FROM t WHERE rowid = 4").get(); });
+show("big ints", () => db.prepare("SELECT 9007199254740993 AS big, 9223372036854775807 AS max, -9223372036854775808 AS min, 1e21 AS f").get());
+show("delete changes", () => db.prepare("DELETE FROM t WHERE a = 1").run());
+show("update changes", () => db.prepare("UPDATE t SET c = 9 WHERE b = 'x'").run());
+show("exec returns", () => db.exec("CREATE TABLE u(x); INSERT INTO u VALUES(1);"));
+show("multi in prepare", () => db.prepare("SELECT 1; SELECT 2").all());
+show("pragma via all", () => db.prepare("PRAGMA table_info(t)").all().map((r) => ({ ...r })));
+show("null proto row", () => Object.getPrototypeOf(db.prepare("SELECT 1 AS a").get()));
+show("float int binding", () => { db.prepare("INSERT INTO t(b, c) VALUES('fl', ?)").run(2.0); return db.prepare("SELECT c, typeof(c) AS ty FROM t WHERE b = 'fl'").get(); });
+show("savepoint release outside", () => db.exec("RELEASE nope"));
+show("attach memory", () => { db.exec("ATTACH DATABASE ':memory:' AS bak"); db.exec("CREATE TABLE bak.u AS SELECT * FROM main.t"); db.exec("DETACH DATABASE bak"); return db.prepare("PRAGMA database_list").all().map((r) => ({ ...r })); });
+show("wal on memory", () => db.prepare("PRAGMA journal_mode = WAL").get());

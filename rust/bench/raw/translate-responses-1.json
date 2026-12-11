@@ -1,0 +1,1 @@
+{"mode":"translate-responses","concurrency":1,"expectedEvent":"response.output_text.delta","valid":"1/1 valid","eventsMin":499,"eventsMax":499,"readEventsMedian":516,"firstChunkP50Ms":20.241791,"firstChunkP99Ms":20.241791,"meanChunkGapMs":2.89,"totalP50Ms":1459.2558330000002,"totalP99Ms":1459.2558330000002,"errors":0}

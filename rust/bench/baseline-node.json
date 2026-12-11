@@ -1,0 +1,396 @@
+{
+  "environment": {
+    "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "chip": "arm64",
+    "cores": 10,
+    "ramBytes": 68719476736,
+    "nodeVersion": "v24.19.0",
+    "commit": "4dc4d3d2",
+    "date": "2026-12-10T12:48:29.050425",
+    "acPower": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=8650851)\t80%; AC attached; not charging present: true\n",
+    "sqliteDriver": "node:sqlite (src/lib/db/driver.js:23-27 skips better-sqlite3 on Node >= 24)"
+  },
+  "productionEntry": ".next/standalone/custom-server.js",
+  "startupMs": {
+    "runs": [
+      476.585,
+      218.351,
+      245.348,
+      199.504,
+      206.851
+    ],
+    "median": 218.351,
+    "max": 476.585
+  },
+  "idle": {
+    "mode": "idle",
+    "label": "idle",
+    "pid": 4748,
+    "durationSeconds": 120,
+    "rssAt5sMB": 163,
+    "rssAt30sMB": 132.4,
+    "rssAt120sMB": 183.5,
+    "rssMedianMB": 183.5,
+    "rssPeakMB": 231.4,
+    "cpuMedianPercent": 0,
+    "cpuPeakPercent": 77,
+    "physicalFootprintMB": [
+      {
+        "t": 0,
+        "footprintMB": 124.7
+      },
+      {
+        "t": 30,
+        "footprintMB": 87
+      },
+      {
+        "t": 60,
+        "footprintMB": 182.4
+      },
+      {
+        "t": 90,
+        "footprintMB": 122
+      },
+      {
+        "t": 120,
+        "footprintMB": 122
+      }
+    ],
+    "children": [],
+    "outboundAudits": [
+      {
+        "t": 10,
+        "established": [],
+        "listening": [
+          "127.0.0.1:20231"
+        ]
+      },
+      {
+        "t": 15,
+        "established": [],
+        "listening": [
+          "127.0.0.1:20231"
+        ]
+      },
+      {
+        "t": 20,
+        "established": [],
+        "listening": [
+          "127.0.0.1:20231"
+        ]
+      }
+    ]
+  },
+  "afterLoad": {
+    "mode": "idle",
+    "label": "after-load",
+    "pid": 4748,
+    "durationSeconds": 5,
+    "rssAt5sMB": 988.2,
+    "rssAt30sMB": null,
+    "rssAt120sMB": null,
+    "rssMedianMB": 988.2,
+    "rssPeakMB": 988.2,
+    "cpuMedianPercent": 0,
+    "cpuPeakPercent": 0,
+    "physicalFootprintMB": [
+      {
+        "t": 0,
+        "footprintMB": 671.6
+      }
+    ],
+    "children": [],
+    "outboundAudits": []
+  },
+  "warmup": {
+    "mode": "json",
+    "concurrency": 1,
+    "count": 50,
+    "valid": "50/50 valid",
+    "wallSeconds": 0.526,
+    "requestsPerSecond": 95.1,
+    "impliedByLatencyPerSecond": 129.1,
+    "p50Ms": 7.747875000000022,
+    "p95Ms": 10.834332999999987,
+    "p99Ms": 131.26891700000002,
+    "errors": 0
+  },
+  "nonStreaming": {
+    "1": {
+      "mode": "json",
+      "concurrency": 1,
+      "count": 500,
+      "valid": "500/500 valid",
+      "wallSeconds": 3.831,
+      "requestsPerSecond": 130.5,
+      "impliedByLatencyPerSecond": 137.2,
+      "p50Ms": 7.288415999999984,
+      "p95Ms": 9.254415999999992,
+      "p99Ms": 13.402041999999938,
+      "errors": 0
+    },
+    "16": {
+      "mode": "json",
+      "concurrency": 16,
+      "count": 2000,
+      "valid": "2000/2000 valid",
+      "wallSeconds": 4.86,
+      "requestsPerSecond": 411.5,
+      "impliedByLatencyPerSecond": 426.4,
+      "p50Ms": 37.52520799999999,
+      "p95Ms": 51.15320900000006,
+      "p99Ms": 59.125583,
+      "errors": 0
+    },
+    "64": {
+      "mode": "json",
+      "concurrency": 64,
+      "count": 2000,
+      "valid": "2000/2000 valid",
+      "wallSeconds": 4.483,
+      "requestsPerSecond": 446.1,
+      "impliedByLatencyPerSecond": 467.9,
+      "p50Ms": 136.7703749999996,
+      "p95Ms": 182.512417,
+      "p99Ms": 239.81916700000002,
+      "errors": 0
+    }
+  },
+  "streaming": {
+    "1": {
+      "mode": "stream",
+      "concurrency": 1,
+      "expectedChunks": 500,
+      "valid": "1/1 valid",
+      "eventsMin": 500,
+      "eventsMax": 500,
+      "readEventsMedian": 1010,
+      "firstChunkP50Ms": 19.354667,
+      "firstChunkP99Ms": 19.354667,
+      "meanChunkGapMs": 2.902,
+      "totalP50Ms": 1467.2542919999999,
+      "totalP99Ms": 1467.2542919999999,
+      "errors": 0
+    },
+    "100": {
+      "mode": "stream",
+      "concurrency": 100,
+      "expectedChunks": 500,
+      "valid": "100/100 valid",
+      "eventsMin": 500,
+      "eventsMax": 500,
+      "readEventsMedian": 1010,
+      "firstChunkP50Ms": 245.87454199999996,
+      "firstChunkP99Ms": 285.060541,
+      "meanChunkGapMs": 7.452,
+      "totalP50Ms": 3967.6797500000002,
+      "totalP99Ms": 3976.7505,
+      "errors": 0
+    },
+    "500": {
+      "mode": "stream",
+      "concurrency": 500,
+      "expectedChunks": 500,
+      "valid": "500/500 valid",
+      "eventsMin": 500,
+      "eventsMax": 500,
+      "readEventsMedian": 1010,
+      "firstChunkP50Ms": 1679.0935,
+      "firstChunkP99Ms": 1687.66525,
+      "meanChunkGapMs": 28.412,
+      "totalP50Ms": 15802.540125,
+      "totalP99Ms": 15873.061291999999,
+      "errors": 0
+    }
+  },
+  "translation": {
+    "translate-anthropic": {
+      "1": {
+        "mode": "translate-anthropic",
+        "concurrency": 1,
+        "expectedEvent": "content_block_delta",
+        "valid": "1/1 valid",
+        "eventsMin": 499,
+        "eventsMax": 499,
+        "readEventsMedian": 507,
+        "firstChunkP50Ms": 26.407708,
+        "firstChunkP99Ms": 26.407708,
+        "meanChunkGapMs": 2.753,
+        "totalP50Ms": 1397.158875,
+        "totalP99Ms": 1397.158875,
+        "errors": 0
+      },
+      "50": {
+        "mode": "translate-anthropic",
+        "concurrency": 50,
+        "expectedEvent": "content_block_delta",
+        "valid": "50/50 valid",
+        "eventsMin": 499,
+        "eventsMax": 499,
+        "readEventsMedian": 507,
+        "firstChunkP50Ms": 147.213208,
+        "firstChunkP99Ms": 148.7605,
+        "meanChunkGapMs": 2.552,
+        "totalP50Ms": 1418.361667,
+        "totalP99Ms": 1423.792208,
+        "errors": 0
+      }
+    },
+    "translate-responses": {
+      "1": {
+        "mode": "translate-responses",
+        "concurrency": 1,
+        "expectedEvent": "response.output_text.delta",
+        "valid": "1/1 valid",
+        "eventsMin": 499,
+        "eventsMax": 499,
+        "readEventsMedian": 516,
+        "firstChunkP50Ms": 20.241791,
+        "firstChunkP99Ms": 20.241791,
+        "meanChunkGapMs": 2.89,
+        "totalP50Ms": 1459.2558330000002,
+        "totalP99Ms": 1459.2558330000002,
+        "errors": 0
+      },
+      "50": {
+        "mode": "translate-responses",
+        "concurrency": 50,
+        "expectedEvent": "response.output_text.delta",
+        "valid": "50/50 valid",
+        "eventsMin": 499,
+        "eventsMax": 499,
+        "readEventsMedian": 516,
+        "firstChunkP50Ms": 120.91833399999999,
+        "firstChunkP99Ms": 122.747791,
+        "meanChunkGapMs": 2.53,
+        "totalP50Ms": 1380.849166,
+        "totalP99Ms": 1387.195917,
+        "errors": 0
+      }
+    }
+  },
+  "dashboard": {
+    "mode": "dashboard",
+    "unauthenticated": {
+      "status": 307,
+      "bytes": 6,
+      "timeMs": 14.032624999999996
+    },
+    "login": {
+      "status": 200,
+      "bytes": 43,
+      "timeMs": 10.299542000000002
+    },
+    "cold": {
+      "status": 200,
+      "bytes": 27383,
+      "timeMs": 17.182708000000005
+    },
+    "warm": {
+      "status": 200,
+      "bytes": 27383,
+      "timeMs": 5.211957999999996
+    },
+    "asset": {
+      "path": "/_next/static/chunks/4bd1b696-592e908d1f592e43.js",
+      "scriptSources": [
+        "/_next/static/chunks/4bd1b696-592e908d1f592e43.js",
+        "/_next/static/chunks/3794-5e6f11cbd71c30a3.js",
+        "/_next/static/chunks/main-app-198f41752ab73ccf.js",
+        "/_next/static/chunks/817-79bb619cbea2a53d.js",
+        "/_next/static/chunks/1610-b9267a4fee721abd.js"
+      ],
+      "coldStatus": 200,
+      "coldMs": 11.662458,
+      "warmStatus": 200,
+      "warmMs": 11.594042000000002
+    }
+  },
+  "backpressure": {
+    "mode": "backpressure",
+    "payloadMB": 62.5,
+    "pauseMs": 5000,
+    "appRssBeforeMb": 914.8,
+    "appRssMaxDuringPauseMb": 915,
+    "appRssAfterMb": 988,
+    "clientReceivedMB": 62.78,
+    "totalMs": 5554,
+    "drainAfterResumeMs": 553,
+    "samples": [
+      {
+        "pauseMs": 0,
+        "appRssMb": 914.9,
+        "mockBytesWrittenMB": 0.16,
+        "mockWritableLengthMB": 0
+      },
+      {
+        "pauseMs": 500,
+        "appRssMb": 914.9,
+        "mockBytesWrittenMB": 10.58,
+        "mockWritableLengthMB": 8.01
+      },
+      {
+        "pauseMs": 1000,
+        "appRssMb": 914.9,
+        "mockBytesWrittenMB": 18.46,
+        "mockWritableLengthMB": 15.89
+      },
+      {
+        "pauseMs": 2000,
+        "appRssMb": 914.9,
+        "mockBytesWrittenMB": 32.64,
+        "mockWritableLengthMB": 30.08
+      },
+      {
+        "pauseMs": 3000,
+        "appRssMb": 914.9,
+        "mockBytesWrittenMB": 49.22,
+        "mockWritableLengthMB": 46.65
+      },
+      {
+        "pauseMs": 4900,
+        "appRssMb": 915,
+        "mockBytesWrittenMB": 62.74,
+        "mockWritableLengthMB": 60.22
+      }
+    ]
+  },
+  "disconnect": {
+    "mode": "disconnect",
+    "chunksReadBeforeClose": 10,
+    "upstreamClosedAfterMs": 3,
+    "event": {
+      "type": "client-disconnect",
+      "at": "2026-12-10T05:47:10.832Z",
+      "chunksSent": 5
+    }
+  },
+  "errors": {
+    "err429": {
+      "mode": "error",
+      "suffix": "err429",
+      "status": 503,
+      "latencyMs": 19.735667,
+      "body": "{\"error\":{\"message\":\"[openai-compatible-chat-863d29dd-51d7-40ff-a708-d274fe69845a/mock-model-err429] [429]: {\\\"error\\\":{\\\"message\\\":\\\"mock forced error\\\",\\\"type\\\":\\\"mock_error\\\"}} (reset after 2s)\"}}"
+    },
+    "err401": {
+      "mode": "error",
+      "suffix": "err401",
+      "status": 503,
+      "latencyMs": 3090.6799579999997,
+      "body": "{\"error\":{\"message\":\"[openai-compatible-chat-863d29dd-51d7-40ff-a708-d274fe69845a/mock-model-err401] [401]: {\\\"error\\\":{\\\"message\\\":\\\"mock forced error\\\",\\\"type\\\":\\\"mock_error\\\"}} (reset after 2m)\"}}"
+    },
+    "err500": {
+      "mode": "error",
+      "suffix": "err500",
+      "status": 503,
+      "latencyMs": 20.280291999999996,
+      "body": "{\"error\":{\"message\":\"[openai-compatible-chat-863d29dd-51d7-40ff-a708-d274fe69845a/mock-model-err500] [500]: {\\\"error\\\":{\\\"message\\\":\\\"mock forced error\\\",\\\"type\\\":\\\"mock_error\\\"}} (reset after 30s)\"}}"
+    }
+  },
+  "disk": {
+    "standaloneBytes": 84664320,
+    "nodeModulesBytes": 52264960,
+    "nodeBinaryBytes": 121306800
+  }
+}

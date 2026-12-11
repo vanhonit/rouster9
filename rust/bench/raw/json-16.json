@@ -1,0 +1,1 @@
+{"mode":"json","concurrency":16,"count":2000,"valid":"2000/2000 valid","wallSeconds":4.86,"requestsPerSecond":411.5,"impliedByLatencyPerSecond":426.4,"p50Ms":37.52520799999999,"p95Ms":51.15320900000006,"p99Ms":59.125583,"errors":0}

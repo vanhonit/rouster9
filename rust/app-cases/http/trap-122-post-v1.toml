@@ -1,0 +1,15 @@
+[request]
+method = "POST"
+path = "/v1/chat/"
+body = '{"model":"mock/mock-model","stream":true,"messages":[{"role":"user","content":"hi"}]}'
+
+[request.headers]
+content-type = "application/json"
+
+[response]
+status = 308
+optional_headers = []
+
+[response.headers]
+location = "/v1/chat"
+refresh = "0;url=/v1/chat"

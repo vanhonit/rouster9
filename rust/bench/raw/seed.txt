@@ -1,0 +1,10 @@
+{
+  "baseUrl": "http://127.0.0.1:20231",
+  "openaiNodeId": "openai-compatible-chat-863d29dd-51d7-40ff-a708-d274fe69845a",
+  "openaiConnectionId": "3821636f-e4c6-48ed-9657-44d50d7caa1b",
+  "anthropicProviderId": "anthropic-compatible-fa6f214b-de03-4487-ab34-71a8d82d5918",
+  "modelId": "mock-model",
+  "modelName": "mock/mock-model",
+  "gatewayKey": "REDACTED",
+  "fakeProviderKey": "sk-test-FAKE-000000000000"
+}

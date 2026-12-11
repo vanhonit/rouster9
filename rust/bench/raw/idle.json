@@ -1,0 +1,59 @@
+{
+ "mode": "idle",
+ "label": "idle",
+ "pid": 4748,
+ "durationSeconds": 120,
+ "rssAt5sMB": 163,
+ "rssAt30sMB": 132.4,
+ "rssAt120sMB": 183.5,
+ "rssMedianMB": 183.5,
+ "rssPeakMB": 231.4,
+ "cpuMedianPercent": 0,
+ "cpuPeakPercent": 77,
+ "physicalFootprintMB": [
+  {
+   "t": 0,
+   "footprintMB": 124.7
+  },
+  {
+   "t": 30,
+   "footprintMB": 87
+  },
+  {
+   "t": 60,
+   "footprintMB": 182.4
+  },
+  {
+   "t": 90,
+   "footprintMB": 122
+  },
+  {
+   "t": 120,
+   "footprintMB": 122
+  }
+ ],
+ "children": [],
+ "outboundAudits": [
+  {
+   "t": 10,
+   "established": [],
+   "listening": [
+    "127.0.0.1:20231"
+   ]
+  },
+  {
+   "t": 15,
+   "established": [],
+   "listening": [
+    "127.0.0.1:20231"
+   ]
+  },
+  {
+   "t": 20,
+   "established": [],
+   "listening": [
+    "127.0.0.1:20231"
+   ]
+  }
+ ]
+}

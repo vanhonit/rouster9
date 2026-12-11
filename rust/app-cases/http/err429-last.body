@@ -1,0 +1,1 @@
+{"error":{"message":"[openai-compatible-chat-[..]/mock-model-err429] [429]: {\"error\":{\"message\":\"mock forced error\",\"type\":\"mock_error\"}} (reset after 2s)"}}

@@ -1,0 +1,11 @@
+[request]
+method = "GET"
+path = "/api/a%C2%A0b/status"
+
+[response]
+status = 401
+optional_headers = []
+
+[response.headers]
+content-type = "application/json"
+vary = "Accept-Encoding"
