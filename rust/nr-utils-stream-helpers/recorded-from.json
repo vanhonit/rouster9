@@ -1,0 +1,57 @@
+{
+  "unit": "open-sse/utils/streamHelpers.js",
+  "files": 7,
+  "fingerprint": "ed84da8bff04bd05",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 1519,
+  "cases_hash": "cb6c249ff9752ea8",
+  "coverage": {
+    "lines": 603,
+    "reached": 385,
+    "files": [
+      {
+        "file": "open-sse/config/errorConfig.js",
+        "lines": 99,
+        "reached": 99,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/concerns/toolCall.js",
+        "lines": 153,
+        "reached": 35,
+        "missed": "15-17, 20-24, 28, 30-48, 50-54, 56-71, 73-74, 78, 80, 82-87, 89-96, 98-99, 103, 105-108, 110-117, 119-120, 124, 126, 128-130, 132, 134-136, 138-150, 152-154, 166-168, 176-181"
+      },
+      {
+        "file": "open-sse/translator/formats.js",
+        "lines": 31,
+        "reached": 21,
+        "missed": "23-24, 26-27, 29-32, 34-35"
+      },
+      {
+        "file": "open-sse/utils/error.js",
+        "lines": 138,
+        "reached": 66,
+        "missed": "12, 31-39, 48-51, 60-65, 67-76, 78-84, 86-87, 89-90, 100-107, 118-132, 143-150"
+      },
+      {
+        "file": "open-sse/utils/sseConstants.js",
+        "lines": 20,
+        "reached": 20,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/utils/streamHelpers.js",
+        "lines": 162,
+        "reached": 144,
+        "missed": "19-20, 22-23, 34-38, 61-62, 134-135, 137-139, 145-146"
+      }
+    ]
+  },
+  "generated": 1519,
+  "dropped": 0,
+  "inapplicable": 0
+}

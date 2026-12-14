@@ -1,0 +1,2 @@
+size
+ADR-039: behavior exact at 1384/1384; 1345 lines of Rust for 339 of source against the 1067 limit, carried by decision.

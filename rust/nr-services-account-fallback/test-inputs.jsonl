@@ -1,0 +1,95 @@
+{"fn":"buildClearModelLocksUpdate","args":[{"id":"conn_1","provider":"codex","authType":"access_token","accessToken":"token","providerSpecificData":{},"testStatus":"unavailable","errorCode":429,"modelLock_gpt_6_2_sol":"2026-11-30T15:55:21.000Z"}]}
+{"fn":"buildClearModelLocksUpdate","args":[{"id":"codex-1","provider":"codex","authType":"oauth","accessToken":"token","isActive":true,"testStatus":"unavailable","errorCode":429,"lastError":"[429]: The usage limit has been reached","lastErrorAt":"2026-11-30T12:07:11.717Z","providerSpecificData":{},"modelLock_gpt-6.2-sol":"2099-01-01T00:00:00.000Z"}]}
+{"fn":"buildModelLockUpdate","args":["test-model",8000]}
+{"fn":"buildModelLockUpdate","args":[null,2349000000]}
+{"fn":"buildModelLockUpdate","args":["claude-fable-5",120000]}
+{"fn":"checkFallbackError","args":[400,"You have insufficient credits to make this request.",0,"commandcode"]}
+{"fn":"checkFallbackError","args":[400,"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.",0,"commandcode"]}
+{"fn":"checkFallbackError","args":[400,"Bad request",0,"commandcode"]}
+{"fn":"checkFallbackError","args":[400,"DEGRADED function cannot be invoked",0,"nvidia"]}
+{"fn":"checkFallbackError","args":[500,"upstream error",0,"openai"]}
+{"fn":"checkFallbackError","args":[400,"Antigravity rejected this request (upstream 429 RESOURCE_EXHAUSTED with no quota details, so this is not your quota). Antigravity refuses system prompts that carry certain third-party agent text. 9router rewrites the known strings (ANTIGRAVITY_PROMPT_REWRITES) and retries a refused prompt once with the system text moved into the first user turn, but this request was still refused.",0,"antigravity"]}
+{"fn":"checkFallbackError","args":[400,"Unsupported format for tavily. Supported: markdown, text",0,"tavily"]}
+{"fn":"checkFallbackError","args":[503,"Service Unavailable",0,"deepseek"]}
+{"fn":"checkFallbackError","args":[400,"Request validation failed"]}
+{"fn":"checkFallbackError","args":[400,"Request validation failed",0,"provider-a"]}
+{"fn":"checkFallbackError","args":[400,"Unsupported parameter: response_format",0,"provider-b"]}
+{"fn":"checkFallbackError","args":[503,"service unavailable",0,"provider-b"]}
+{"fn":"checkFallbackError","args":[503,"Service temporarily unavailable. Please try again shortly.",0,"commandcode"]}
+{"fn":"checkFallbackError","args":[400,{"code":11128,"msg":"11128:request illegal"},0,"codebuddy-intl"]}
+{"fn":"checkFallbackError","args":[400,{"code":11128,"msg":"conversation id missing"},0,"codebuddy-intl"]}
+{"fn":"checkFallbackError","args":[400,"request illegal",0,"codebuddy-intl"]}
+{"fn":"checkFallbackError","args":[400,"request illegal",1,"codebuddy-intl"]}
+{"fn":"checkFallbackError","args":[400,"request illegal",2,"codebuddy-intl"]}
+{"fn":"checkFallbackError","args":[400,"request illegal",15,"codebuddy-intl"]}
+{"fn":"checkFallbackError","args":[400,"request illegal",0,"openai"]}
+{"fn":"checkFallbackError","args":[400,"request illegal",0,"codebuddy-cn"]}
+{"fn":"checkFallbackError","args":[400,"request illegal",0,null]}
+{"fn":"checkFallbackError","args":[400,{"code":11128,"msg":"first message is not system prompt"},0,"codebuddy-intl"]}
+{"fn":"checkFallbackError","args":[400,"11128:request illegal",0,"codebuddy-intl"]}
+{"fn":"checkFallbackError","args":[400,"first message is not system prompt",0,"codebuddy-intl"]}
+{"fn":"checkFallbackError","args":[400,"first message is not system prompt",0,"openai"]}
+{"fn":"checkFallbackError","args":[402,"Payment required",4,"github"]}
+{"fn":"checkFallbackError","args":[400,"{\"error\":{\"message\":\"This model's maximum context length is 1048576 tokens. However, you requested 1186139 tokens\",\"type\":\"invalid_request_error\"}}"]}
+{"fn":"checkFallbackError","args":[401,"nope"]}
+{"fn":"checkFallbackError","args":[402,"nope"]}
+{"fn":"checkFallbackError","args":[403,"nope"]}
+{"fn":"checkFallbackError","args":[404,"nope"]}
+{"fn":"checkFallbackError","args":[429,"nope"]}
+{"fn":"checkFallbackError","args":[400,"rate limit reached"]}
+{"fn":"checkFallbackError","args":[422,"quota exceeded"]}
+{"fn":"checkFallbackError","args":[400,"You have insufficient credits to make this request. Please purchase more credits to continue using the service."]}
+{"fn":"checkFallbackError","args":[400,"You have insufficient credits to make this request. Please purchase more credits to continue using the service.",1]}
+{"fn":"checkFallbackError","args":[400,"INSUFFICIENT CREDITS"]}
+{"fn":"checkFallbackError","args":[400,"INSUFFICIENT CREDITS",1]}
+{"fn":"checkFallbackError","args":[400,"Insufficient credit balance"]}
+{"fn":"checkFallbackError","args":[400,"Insufficient credit balance",1]}
+{"fn":"checkFallbackError","args":[400,"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."]}
+{"fn":"checkFallbackError","args":[400,"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.",1]}
+{"fn":"checkFallbackError","args":[400,"CREDIT BALANCE IS TOO LOW"]}
+{"fn":"checkFallbackError","args":[400,"CREDIT BALANCE IS TOO LOW",1]}
+{"fn":"checkFallbackError","args":[400,"Bad request"]}
+{"fn":"checkFallbackError","args":[503,"upstream exploded"]}
+{"fn":"checkFallbackError","args":[413,"[413]: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_xyz` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 21039, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"]}
+{"fn":"checkFallbackError","args":[413,"[413]: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_xyz` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 21039, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}",1]}
+{"fn":"checkFallbackError","args":[503,"[gemini/gemini-3.1-pro-preview] [429]: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google (reset after 3m 42s)\"}"]}
+{"fn":"checkFallbackError","args":[503,"[gemini/gemini-3.1-pro-preview] [429]: { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google (reset after 3m 42s)\"}",1]}
+{"fn":"checkFallbackError","args":[413,"{\"error\":{\"message\":\"limit hit\",\"code\":\"rate_limit_exceeded\"}}"]}
+{"fn":"checkFallbackError","args":[413,"Request too large on tokens per minute (TPM): Limit 8000"]}
+{"fn":"checkFallbackError","args":[429,"exceeded requests per minute (RPM) limit"]}
+{"fn":"checkFallbackError","args":[413,"Payload too large for the endpoint"]}
+{"fn":"checkFallbackError","args":[400,"This model's maximum context length is 1048576 tokens"]}
+{"fn":"formatRetryAfter","args":["2099-01-01T00:00:00.000Z"]}
+{"fn":"formatRetryAfter","args":["2026-09-01T00:00:00.000Z"]}
+{"fn":"getEarliestModelLockUntil","args":[{"id":"pool-b","provider":"azure","isActive":true,"apiKey":"pool-b","providerSpecificData":{"azureEndpoint":"https://example.openai.azure.com/","deployment":"fixed-b","deploymentMode":"pool","enabledModels":["assistant-b"]}}]}
+{"fn":"getEarliestModelLockUntil","args":[{"id":"codex-1","provider":"codex","authType":"oauth","accessToken":"token","isActive":true,"testStatus":"unavailable","errorCode":429,"lastError":"[429]: The usage limit has been reached","lastErrorAt":"2026-11-30T12:07:11.717Z","providerSpecificData":{},"modelLock_gpt-6.2-sol":"2099-01-01T00:00:00.000Z"}]}
+{"fn":"getModelLockKey","args":["assistant-b"]}
+{"fn":"getModelLockKey","args":["unlisted-model"]}
+{"fn":"getModelLockKey","args":["gpt-6.2-sol"]}
+{"fn":"getModelLockKey","args":["test-model"]}
+{"fn":"getModelLockKey","args":["claude-opus-4-6-thinking"]}
+{"fn":"getModelLockKey","args":["claude-sonnet-5-5"]}
+{"fn":"getModelLockKey","args":["gemini-4-argon-high"]}
+{"fn":"getModelLockKey","args":["gemini-3.8-flash-high"]}
+{"fn":"getModelLockKey","args":[null]}
+{"fn":"getModelLockKey","args":["claude-fable-5"]}
+{"fn":"getQuotaCooldown","args":[1]}
+{"fn":"getQuotaCooldown","args":[2]}
+{"fn":"getQuotaCooldown","args":[3]}
+{"fn":"getQuotaCooldown","args":[15]}
+{"fn":"isModelLockActive","args":[{"id":"legacy","provider":"azure","isActive":true,"apiKey":"legacy","providerSpecificData":{"azureEndpoint":"https://example.openai.azure.com/","deployment":"fixed-deployment"}},"assistant-b"]}
+{"fn":"isModelLockActive","args":[{"id":"pool-a","provider":"azure","isActive":true,"apiKey":"pool-a","providerSpecificData":{"azureEndpoint":"https://example.openai.azure.com/","deployment":"fixed-a","deploymentMode":"pool","enabledModels":["assistant-a"]}},"assistant-b"]}
+{"fn":"isModelLockActive","args":[{"id":"pool-b","provider":"azure","isActive":true,"apiKey":"pool-b","providerSpecificData":{"azureEndpoint":"https://example.openai.azure.com/","deployment":"fixed-b","deploymentMode":"pool","enabledModels":["assistant-b"]}},"assistant-b"]}
+{"fn":"isModelLockActive","args":[{"id":"legacy","provider":"azure","isActive":true,"apiKey":"legacy","providerSpecificData":{"azureEndpoint":"https://example.openai.azure.com/","deployment":"fixed-deployment"}},"unlisted-model"]}
+{"fn":"isModelLockActive","args":[{"id":"pool-a","provider":"azure","isActive":true,"apiKey":"pool-a","providerSpecificData":{"azureEndpoint":"https://example.openai.azure.com/","deployment":"fixed-a","deploymentMode":"pool","enabledModels":["assistant-a"]}},"unlisted-model"]}
+{"fn":"isModelLockActive","args":[{"id":"pool-b","provider":"azure","isActive":true,"apiKey":"pool-b","providerSpecificData":{"azureEndpoint":"https://example.openai.azure.com/","deployment":"fixed-b","deploymentMode":"pool","enabledModels":["assistant-b"]}},"unlisted-model"]}
+{"fn":"isModelLockActive","args":[{"id":"codex-1","provider":"codex","authType":"oauth","accessToken":"token","isActive":true,"testStatus":"unavailable","errorCode":429,"lastError":"[429]: The usage limit has been reached","lastErrorAt":"2026-11-30T12:07:11.717Z","providerSpecificData":{},"modelLock_gpt-6.2-sol":"2099-01-01T00:00:00.000Z"},"gpt-6.2-sol"]}
+{"fn":"isModelLockActive","args":[{"id":"codex-1","provider":"codex","authType":"oauth","accessToken":"token","isActive":true,"testStatus":"active","errorCode":null,"lastError":null,"lastErrorAt":"2026-11-30T12:07:11.717Z","providerSpecificData":{},"modelLock_gpt-6.2-sol":null},"gpt-6.2-sol"]}
+{"fn":"isModelLockActive","args":[{"id":"ag-a","email":"a@example.com","isActive":true},"claude-opus-4-6-thinking"]}
+{"fn":"isModelLockActive","args":[{"id":"ag-b","email":"b@example.com","isActive":true},"claude-opus-4-6-thinking"]}
+{"fn":"isModelLockActive","args":[{"id":"ag-family","email":"family@example.com","isActive":true},"claude-sonnet-5-5"]}
+{"fn":"isModelLockActive","args":[{"id":"ag-other","email":"other@example.com","isActive":true},"claude-sonnet-5-5"]}
+{"fn":"isModelLockActive","args":[{"id":"ag-argon","email":"argon@example.com","isActive":true},"gemini-4-argon-high"]}
+{"fn":"isModelLockActive","args":[{"id":"ag-other","email":"other@example.com","isActive":true},"gemini-4-argon-high"]}
+{"fn":"isModelLockActive","args":[{"id":"ag-argon","email":"argon@example.com","isActive":true},"gemini-3.8-flash-high"]}
+{"fn":"isModelLockActive","args":[{"id":"ag-other","email":"other@example.com","isActive":true},"gemini-3.8-flash-high"]}

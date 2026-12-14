@@ -1,0 +1,62 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/translator/concerns/image.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-concerns-image",
+  "exports": [
+    {
+      "name": "encodeDataUri",
+      "file": "open-sse/translator/concerns/image.js",
+      "line": 2,
+      "params": [
+        {
+          "name": "mimeType",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "base64",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseDataUri",
+      "file": "open-sse/translator/concerns/image.js",
+      "line": 9,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "fetchImageAsBase64",
+      "file": "open-sse/translator/concerns/image.js",
+      "line": 76,
+      "reason": "network-fetch-of-the-HTTP-transport-unit-wave-E"
+    }
+  ],
+  "end_state": "scaffold"
+}

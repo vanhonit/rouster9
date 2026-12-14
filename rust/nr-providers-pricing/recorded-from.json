@@ -1,0 +1,27 @@
+{
+  "unit": "open-sse/providers/pricing.js",
+  "files": 1,
+  "fingerprint": "cc4291696831f525",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 1575,
+  "cases_hash": "a628e6d70009272e",
+  "coverage": {
+    "lines": 484,
+    "reached": 482,
+    "files": [
+      {
+        "file": "open-sse/providers/pricing.js",
+        "lines": 484,
+        "reached": 482,
+        "missed": "442-443"
+      }
+    ]
+  },
+  "generated": 1575,
+  "dropped": 0,
+  "inapplicable": 0
+}

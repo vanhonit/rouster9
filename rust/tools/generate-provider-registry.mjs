@@ -15,6 +15,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import REGISTRY from "../../open-sse/providers/registry/index.js";
+import { PROVIDERS } from "../../open-sse/providers/index.js";
 import { normalizeModel, modelKind } from "../../open-sse/providers/models/schema.js";
 import {
   DEFAULT_CAPABILITIES,
@@ -29,8 +30,8 @@ import { getProviderModels } from "../../open-sse/config/providerModels.js";
 import { AI_PROVIDERS } from "@/shared/constants/providers.js";
 
 const GENERATOR_VERSION = "4";
-const FROZEN_COMMIT = "4dc4d3d2";
-const DEFAULT_OUTPUT = new URL("../nr-config/data/provider_registry.normalized.json", import.meta.url);
+const FROZEN_COMMIT = "efdbd216";
+const DEFAULT_OUTPUT = new URL("../nr-catalog/data/provider_registry.normalized.json", import.meta.url);
 const SOURCE_FILES = [
   "open-sse/providers/registry/index.js",
   "open-sse/providers/index.js",
@@ -91,12 +92,20 @@ function safeModel(raw, providerId, providerEntryId) {
   return result;
 }
 
+function safeTransport(transport) {
+  const result = {};
+  if (typeof transport.id === "string") result.id = transport.id;
+  if (typeof transport.format === "string") result.format = transport.format;
+  if (typeof transport.thinkingFormat === "string") result.thinkingFormat = transport.thinkingFormat;
+  return result;
+}
+
 function safeProvider(entry) {
   const kinds = entry.serviceKinds || entry.media?.serviceKinds || [];
   const models = Array.isArray(entry.models)
     ? entry.models.map((model) => safeModel(model, entry.alias || entry.id, entry.id))
     : [];
-  return {
+  const result = {
     id: entry.id,
     aliases: safeAliases(entry),
     category: entry.category ?? null,
@@ -104,6 +113,10 @@ function safeProvider(entry) {
     noAuth: entry.noAuth === true,
     models,
   };
+  const provider = PROVIDERS[entry.id];
+  if (typeof provider?.thinkingFormat === "string") result.thinkingFormat = provider.thinkingFormat;
+  if (Array.isArray(provider?.transports)) result.transports = provider.transports.map(safeTransport);
+  return result;
 }
 
 // uiProviders mirrors `Object.entries(AI_PROVIDERS)` (src/shared/constants/providers.js:104)
@@ -467,7 +480,7 @@ function validate(value) {
       // thinkingLevels keys are registry provider ids; ids like "tokenrouter" are legitimate
       // identifiers covered by the same exemption as $.aliases keys.
       const idKey = path === "$.thinkingLevels";
-      if (!aliasKey && !idKey && key !== "noAuth" && FORBIDDEN.test(key)) {
+      if (!aliasKey && !idKey && key !== "noAuth" && key !== "transports" && FORBIDDEN.test(key)) {
         throw new Error(`forbidden key at ${path}.${key}`);
       }
       walk(child, `${path}.${key}`);

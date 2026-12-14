@@ -8,7 +8,7 @@
 use std::collections::HashMap;
 use std::fs::File;
 use std::io::Write as _;
-use std::sync::atomic::{AtomicI64, Ordering};
+use std::sync::atomic::{AtomicI64, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 
 use nr_db::clock::FakeClock;
@@ -24,6 +24,82 @@ struct Config {
     ops: Vec<Value>,
     trace: String,
     results: String,
+    runtime: Option<String>,
+}
+
+// ---------------------------------------------------------------- production timer driver
+struct ManualTimer {
+    due: i64,
+    order: u64,
+    callback: Option<Box<dyn FnOnce() + Send + 'static>>,
+}
+
+struct ManualTimers {
+    clock: Arc<FakeClock>,
+    next_id: AtomicU64,
+    timers: Mutex<HashMap<u64, ManualTimer>>,
+}
+
+impl ManualTimers {
+    fn new(clock: Arc<FakeClock>) -> Self {
+        Self {
+            clock,
+            next_id: AtomicU64::new(1),
+            timers: Mutex::new(HashMap::new()),
+        }
+    }
+
+    fn fire_until(&self, target: i64) {
+        loop {
+            let next = {
+                let mut timers = self.timers.lock().unwrap_or_else(|p| p.into_inner());
+                let id = timers
+                    .iter()
+                    .filter(|(_, timer)| timer.due <= target && timer.callback.is_some())
+                    .min_by_key(|(_, timer)| (timer.due, timer.order))
+                    .map(|(id, _)| *id);
+                id.and_then(|id| timers.remove(&id))
+            };
+            let Some(mut timer) = next else { break };
+            self.clock.set_now(self.clock.raw_now().max(timer.due));
+            if let Some(callback) = timer.callback.take() {
+                callback();
+            }
+            if nr_db::runtime::exited() {
+                break;
+            }
+        }
+    }
+}
+
+impl nr_db::runtime::TimerDriver for ManualTimers {
+    fn schedule(&self, delay_ms: i64, callback: Box<dyn FnOnce() + Send + 'static>) -> u64 {
+        let id = self.next_id.fetch_add(1, Ordering::SeqCst);
+        let due = self.clock.raw_now() + delay_ms.max(0);
+        self.timers
+            .lock()
+            .unwrap_or_else(|p| p.into_inner())
+            .insert(
+                id,
+                ManualTimer {
+                    due,
+                    order: id,
+                    callback: Some(callback),
+                },
+            );
+        id
+    }
+
+    fn cancel(&self, id: u64) {
+        if let Some(timer) = self
+            .timers
+            .lock()
+            .unwrap_or_else(|p| p.into_inner())
+            .get_mut(&id)
+        {
+            timer.callback = None;
+        }
+    }
 }
 
 // ---------------------------------------------------------------- deterministic clock
@@ -350,6 +426,29 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
         .unwrap_or(1_796_915_000_000)
         - 1;
     let clock = Arc::new(FakeClock::new(start, 1));
+    let production = config.runtime.as_deref() == Some("production");
+    let manual_timers = if production {
+        let timers = Arc::new(ManualTimers::new(clock.clone()));
+        let exit_code = Arc::new(Mutex::new(None::<i32>));
+        let random_counter = Arc::new(AtomicU64::new(0));
+        let exit_state = exit_code.clone();
+        let random_state = random_counter.clone();
+        nr_db::runtime::install_production(nr_db::runtime::Production {
+            timers: timers.clone(),
+            exit: Arc::new(move |code| {
+                *exit_state.lock().unwrap_or_else(|p| p.into_inner()) = Some(code);
+            }),
+            random: Arc::new(move || {
+                let n = random_state.fetch_add(1, Ordering::SeqCst);
+                (n % 35 + 1) as f64 / 36.0
+            }),
+        })
+        .map_err(|_| "production runtime already installed")?;
+        eprintln!("A3_PROBE runtime=production");
+        Some(timers)
+    } else {
+        None
+    };
 
     let trace: TraceFile = Arc::new(Mutex::new(File::create(&config.trace)?));
     tracing_subscriber::registry()
@@ -420,7 +519,17 @@ fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
             }
             "advance" => {
                 let ms = args.first().and_then(Value::as_i64).unwrap_or(0);
-                nr_db::runtime::advance(&clock, ms);
+                if let Some(timers) = manual_timers.as_ref() {
+                    let target = clock.raw_now() + ms;
+                    let was_exited = nr_db::runtime::exited();
+                    timers.fire_until(target);
+                    // `runtime::advance` returns where an exit happens: the clock is not moved on.
+                    if was_exited || !nr_db::runtime::exited() {
+                        clock.set_now(clock.raw_now().max(target));
+                    }
+                } else {
+                    nr_db::runtime::advance(&clock, ms);
+                }
                 Ok(js::undefined())
             }
             "timerSet" => {

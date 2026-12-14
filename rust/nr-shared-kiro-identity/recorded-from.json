@@ -1,0 +1,33 @@
+{
+  "unit": "open-sse/shared/kiroIdentity.js",
+  "files": 2,
+  "fingerprint": "074ed9baaf5f0ee3",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 238,
+  "cases_hash": "e6c8cc54461cc353",
+  "coverage": {
+    "lines": 57,
+    "reached": 57,
+    "files": [
+      {
+        "file": "open-sse/config/kiroClient.js",
+        "lines": 18,
+        "reached": 18,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/shared/kiroIdentity.js",
+        "lines": 39,
+        "reached": 39,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 238,
+  "dropped": 0,
+  "inapplicable": 0
+}

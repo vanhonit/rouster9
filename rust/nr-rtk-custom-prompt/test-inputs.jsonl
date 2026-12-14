@@ -1,0 +1,10 @@
+{"fn":"injectCustomPrompt","args":[{"messages":[{"role":"user","content":"hi"}]},"openai",""]}
+{"fn":"injectCustomPrompt","args":[{"messages":[{"role":"user","content":"hi"}]},"openai","   \n\t"]}
+{"fn":"injectCustomPrompt","args":[{"messages":[{"role":"user","content":"hi"}]},"openai",{"$undefined":true}]}
+{"fn":"injectCustomPrompt","args":[{"messages":[{"role":"system","content":"hello"},{"role":"user","content":"hi"}]},"openai","MY PROMPT"]}
+{"fn":"injectCustomPrompt","args":[{"messages":[{"role":"user","content":"hi"}]},"openai","MY PROMPT"]}
+{"fn":"injectCustomPrompt","args":[{"messages":[{"role":"system","content":"hello"}]},"openai","MY PROMPT"]}
+{"fn":"injectCustomPrompt","args":[{"messages":[{"role":"system","content":"hello\n\nMY PROMPT"}]},"openai","MY PROMPT"]}
+{"fn":"injectCustomPrompt","args":[{"system":"hello","messages":[{"role":"user","content":"hi"}]},"claude","MY PROMPT"]}
+{"fn":"injectCustomPrompt","args":[{"contents":[{"role":"user","parts":[{"text":"hi"}]}]},"gemini","MY PROMPT"]}
+{"fn":"injectCustomPrompt","args":[{"instructions":"hello","input":[]},"openai-responses","MY PROMPT"]}

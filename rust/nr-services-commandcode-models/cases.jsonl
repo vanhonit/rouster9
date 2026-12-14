@@ -1,0 +1,13 @@
+{"fn":"parseCommandCodeModels","args":[{"a":"b"}],"ok":[],"post":true}
+{"fn":"parseCommandCodeModels","args":[0],"ok":[],"post":true}
+{"fn":"parseCommandCodeModels","args":[[]],"ok":[],"post":true}
+{"fn":"parseCommandCodeModels","args":[{}],"ok":[],"post":true}
+{"fn":"parseCommandCodeModels","args":[null],"ok":[],"post":true}
+{"fn":"parseCommandCodeModels","args":[{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"parseCommandCodeModels","args":[true],"ok":[],"post":true}
+{"fn":"parseCommandCodeModels","args":[["a",1]],"ok":[],"post":true}
+{"fn":"parseCommandCodeModels","args":["x"],"ok":[],"post":true}
+{"fn":"parseCommandCodeModels","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":[],"post":true}
+{"fn":"parseCommandCodeModels","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":[],"post":true}
+{"fn":"parseCommandCodeModels","args":[[3,1,2]],"ok":[],"post":true}
+{"fn":"parseCommandCodeModels","args":[{"catalogVersion":"catalog-abc123","object":"list","refreshAfterSeconds":900,"data":[{"id":"claude-sonnet-5-5","name":"Claude Sonnet 5.5","context_length":1000000,"inputModalities":["text","image"],"reasoningEfforts":["low","medium","high"],"display":{"label":"Claude Sonnet 5.5","description":"best combo of speed & intelligence"}},{"id":"deepseek/deepseek-v4.1-flash-fast","name":"DeepSeek V4.1 Flash Fast","context_length":1000000,"maxOutputTokens":262144,"inputModalities":["text"],"reasoningEfforts":null,"display":{"label":"DeepSeek V4.1 Flash Fast (latest)","description":"High throughput V4.1 Flash"}},{"id":"stealth/glyph-cluster:free","hidden":true,"context_length":256000,"inputModalities":["text"],"reasoningEfforts":["high"],"display":{"label":"Glyph Cluster"}}]}],"ok":[{"id":"claude-sonnet-5-5","name":"Claude Sonnet 5.5","description":"best combo of speed & intelligence","contextLength":1000000,"maxOutputTokens":{"$undefined":true},"isVL":true,"isReasoning":true},{"id":"deepseek/deepseek-v4.1-flash-fast","name":"DeepSeek V4.1 Flash Fast (latest)","description":"High throughput V4.1 Flash","contextLength":1000000,"maxOutputTokens":262144,"isVL":false,"isReasoning":false}],"post":true}

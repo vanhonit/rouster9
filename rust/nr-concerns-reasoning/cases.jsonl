@@ -1,0 +1,151 @@
+{"fn":"reasoningDelta","args":[{"a":{"b":"c"}},false],"ok":{"reasoning_content":{"a":{"b":"c"}}},"post":true}
+{"fn":"reasoningDelta","args":[[],false],"ok":{"reasoning_content":[]},"post":true}
+{"fn":"reasoningDelta","args":[["a",1],true],"ok":{"role":"assistant","reasoning_content":["a",1]},"post":true}
+{"fn":"reasoningDelta","args":[{"a":{"b":"c"}},true],"ok":{"role":"assistant","reasoning_content":{"a":{"b":"c"}}},"post":true}
+{"fn":"reasoningDelta","args":["x"],"ok":{"reasoning_content":"x"},"post":true}
+{"fn":"reasoningDelta","args":[{"a":{"b":"c"}},{"$undefined":true}],"ok":{"reasoning_content":{"a":{"b":"c"}}},"post":true}
+{"fn":"reasoningDelta","args":[null,{"$undefined":true}],"ok":{"reasoning_content":null},"post":true}
+{"fn":"reasoningDelta","args":["x",false],"ok":{"reasoning_content":"x"},"post":true}
+{"fn":"reasoningDelta","args":[["a",1],false],"ok":{"reasoning_content":["a",1]},"post":true}
+{"fn":"reasoningDelta","args":[null,false],"ok":{"reasoning_content":null},"post":true}
+{"fn":"reasoningDelta","args":[true,false],"ok":{"reasoning_content":true},"post":true}
+{"fn":"reasoningDelta","args":[0,true],"ok":{"role":"assistant","reasoning_content":0},"post":true}
+{"fn":"reasoningDelta","args":["x",{"$undefined":true}],"ok":{"reasoning_content":"x"},"post":true}
+{"fn":"reasoningDelta","args":[[],true],"ok":{"role":"assistant","reasoning_content":[]},"post":true}
+{"fn":"reasoningDelta","args":["x",true],"ok":{"role":"assistant","reasoning_content":"x"},"post":true}
+{"fn":"reasoningDelta","args":[true,{"$undefined":true}],"ok":{"reasoning_content":true},"post":true}
+{"fn":"reasoningDelta","args":[{},true],"ok":{"role":"assistant","reasoning_content":{}},"post":true}
+{"fn":"reasoningDelta","args":[[]],"ok":{"reasoning_content":[]},"post":true}
+{"fn":"reasoningDelta","args":[0,false],"ok":{"reasoning_content":0},"post":true}
+{"fn":"reasoningDelta","args":[true,true],"ok":{"role":"assistant","reasoning_content":true},"post":true}
+{"fn":"reasoningDelta","args":[{"a":"b"},{"$undefined":true}],"ok":{"reasoning_content":{"a":"b"}},"post":true}
+{"fn":"reasoningDelta","args":[null,true],"ok":{"role":"assistant","reasoning_content":null},"post":true}
+{"fn":"reasoningDelta","args":[{"a":"b"},false],"ok":{"reasoning_content":{"a":"b"}},"post":true}
+{"fn":"reasoningDelta","args":[true],"ok":{"reasoning_content":true},"post":true}
+{"fn":"reasoningDelta","args":[[],{"$undefined":true}],"ok":{"reasoning_content":[]},"post":true}
+{"fn":"reasoningDelta","args":[{},false],"ok":{"reasoning_content":{}},"post":true}
+{"fn":"reasoningDelta","args":[null],"ok":{"reasoning_content":null},"post":true}
+{"fn":"reasoningDelta","args":[{},{"$undefined":true}],"ok":{"reasoning_content":{}},"post":true}
+{"fn":"reasoningDelta","args":[0,{"$undefined":true}],"ok":{"reasoning_content":0},"post":true}
+{"fn":"reasoningDelta","args":[{"a":{"b":"c"}}],"ok":{"reasoning_content":{"a":{"b":"c"}}},"post":true}
+{"fn":"reasoningDelta","args":[["a",1]],"ok":{"reasoning_content":["a",1]},"post":true}
+{"fn":"reasoningDelta","args":[{"a":"b"},true],"ok":{"role":"assistant","reasoning_content":{"a":"b"}},"post":true}
+{"fn":"reasoningDelta","args":[0],"ok":{"reasoning_content":0},"post":true}
+{"fn":"reasoningDelta","args":[["a",1],{"$undefined":true}],"ok":{"reasoning_content":["a",1]},"post":true}
+{"fn":"reasoningDelta","args":[{"a":"b"}],"ok":{"reasoning_content":{"a":"b"}},"post":true}
+{"fn":"reasoningDelta","args":[{}],"ok":{"reasoning_content":{}},"post":true}
+{"fn":"reasoningDelta","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},false],"ok":{"reasoning_content":{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}},"post":true}
+{"fn":"reasoningDelta","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},false],"ok":{"reasoning_content":{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}},"post":true}
+{"fn":"reasoningDelta","args":[[3,1,2],false],"ok":{"reasoning_content":[3,1,2]},"post":true}
+{"fn":"liftReasoningAliases","args":["x"],"ok":"x","post":true}
+{"fn":"liftReasoningAliases","args":[true],"ok":true,"post":true}
+{"fn":"liftReasoningAliases","args":[0],"ok":0,"post":true}
+{"fn":"liftReasoningAliases","args":[{}],"ok":{},"post":true}
+{"fn":"liftReasoningAliases","args":[{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"liftReasoningAliases","args":[null],"ok":null,"post":true}
+{"fn":"liftReasoningAliases","args":[[]],"ok":[],"post":true}
+{"fn":"liftReasoningAliases","args":[{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"liftReasoningAliases","args":[["a",1]],"ok":["a",1],"post":true}
+{"fn":"liftReasoningAliases","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"post":true}
+{"fn":"liftReasoningAliases","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"post":true}
+{"fn":"liftReasoningAliases","args":[[3,1,2]],"ok":[3,1,2],"post":true}
+{"fn":"extractReasoningText","args":[[]],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"a":"b"}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[true],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"a":{"b":"c"}}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[null],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[0],"ok":"","post":true}
+{"fn":"extractReasoningText","args":["x"],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[["a",1]],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[[3,1,2]],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_read","function":{"name":"Read","arguments":"{\"file_path\":\"/tmp/example.txt\",\"offset\":0,\"limit\":120,\"pages\":\"\"}"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"role":"assistant"}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"content":"from-m0"}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"content":"from-m1"}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"f","arguments":"{}"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"reasoning_content":"thinking..."}],"ok":"thinking...","post":true}
+{"fn":"extractReasoningText","args":[{"role":"assistant","content":"好"}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"content":"hi"}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"content":"OK"}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"reasoning":"abc"}],"ok":"abc","post":true}
+{"fn":"extractReasoningText","args":[{"reasoning_details":[{"text":"ab"},{"content":"c"}]}],"ok":"abc","post":true}
+{"fn":"extractReasoningText","args":[{"content":"no thinking"}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"role":"assistant","content":"","reasoning":"17*23 = 391","reasoning_details":[{"type":"reasoning.text","text":"17*23 = 391","index":0}]}],"ok":"17*23 = 391","post":true}
+{"fn":"extractReasoningText","args":[{"role":"assistant","content":"391"}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"content":"partial"}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"reasoning_content":"abc"}],"ok":"abc","post":true}
+{"fn":"extractReasoningText","args":[{"reasoning":"xyz"}],"ok":"xyz","post":true}
+{"fn":"extractReasoningText","args":[{"reasoning_details":[{"text":"a"},{"content":"b"},"c"]}],"ok":"abc","post":true}
+{"fn":"extractReasoningText","args":[{"content":"hello"}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"content":"Hello"}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"role":"assistant","content":"Hi"}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"reasoning_content":"391 factors as 17 times 23, so it's not prime."}],"ok":"391 factors as 17 times 23, so it's not prime.","post":true}
+{"fn":"extractReasoningText","args":[{"content":"No — 391 = 17 × 23."}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"role":"assistant","reasoning_content":"391 factors as 17 times 23, so it's not prime."}],"ok":"391 factors as 17 times 23, so it's not prime.","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"lookup","arguments":"{}"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"read","arguments":"{\"filePath\":\"a.txt\"}"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"read_client","arguments":"{\"filePath\":\"a.txt\"}"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"role":"assistant","reasoning":"think"}],"ok":"think","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"id":"bash-1797051318241-0","index":0,"type":"function","function":{"name":"bash","arguments":"{\"command\":\"git status\"}"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_9","type":"function","function":{"name":"shell","arguments":""}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"function":{"arguments":"{\"cmd\":\"pwd\"}"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_0","type":"function","function":{"name":"read_file","arguments":""}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":1,"id":"call_1","type":"function","function":{"name":"read_file","arguments":""}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":2,"id":"call_2","type":"function","function":{"name":"read_file","arguments":""}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":3,"id":"call_3","type":"function","function":{"name":"read_file","arguments":""}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"function":{"arguments":"{\"file_path\":\"/docs/"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"function":{"arguments":"PRODUCT.md\"}"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":1,"function":{"arguments":"{\"file_path\":\"/docs/"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":1,"function":{"arguments":"ROADMAP.md\"}"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":2,"function":{"arguments":"{\"file_path\":\"/docs/"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":2,"function":{"arguments":"openapi.custom.yaml\"}"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":3,"function":{"arguments":"{\"file_path\":\"/docs/"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":3,"function":{"arguments":".gitignore\"}"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_exec_2","type":"function","function":{"name":"exec","arguments":""}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"function":{"arguments":"{\"input\":\"const x = await tools.shell({command: 'pwd'});\"}"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_split","type":"function","function":{"arguments":""}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"function":{"name":"exec","arguments":"{\"input\":\"return 1;\"}"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_search","type":"function","function":{"name":"search","arguments":"{\"q\":\"x\"}"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"content":"O"}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"content":"K"}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_1","function":{"name":"get_weather","arguments":"{\"city\":\"Paris\"}"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"reasoning_content":"thinking"}],"ok":"thinking","post":true}
+{"fn":"extractReasoningText","args":[{"content":"answer"}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"content":"once"}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"role":"assistant","content":"","reasoning_content":"","tool_calls":[]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"content":"","reasoning_content":"thinking","tool_calls":[]}],"ok":"thinking","post":true}
+{"fn":"extractReasoningText","args":[{"content":"cod","reasoning_content":"","tool_calls":[]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"content":"ex","reasoning_content":"","tool_calls":[]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"content":"-ok","reasoning_content":"","tool_calls":[]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"content":"","reasoning_content":"","tool_calls":[]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"content":"Let me run that.","tool_calls":[]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"exec","arguments":""}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"content":[{"type":"thinking","thinking":[{"type":"text","text":"Check the fixture."}],"closed":true}]}],"ok":"Check the fixture.","post":true}
+{"fn":"extractReasoningText","args":[{"content":[{"type":"text","text":"Reading."}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_read","function":{"name":"Read","arguments":"{\"file_path\":\"/fixture/test.ts\"}"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"content":"DONE"}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"content":[{"type":"text","text":"DO"},{"type":"text","text":"NE"},{"type":"image_url","image_url":{}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"toolu_read","function":{"name":"Read"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"function":{"arguments":"{\"file_path\":\"F:/repo/file.js\",\"offset\":-5,\"limit\":999999999,\"pages\":\"\"}"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"toolu_pdf","function":{"name":"proxy_Read"}}]}],"ok":"","post":true}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"function":{"arguments":"{\"file_path\":\"F:/repo/doc.pdf\",\"pages\":\"1-3\"}"}}]}],"ok":"","post":true}
+{"fn":"liftReasoningAliases","args":[{"reasoning":"abc"}],"ok":{"reasoning":"abc","reasoning_content":"abc"},"post":true}
+{"fn":"liftReasoningAliases","args":[{"reasoning_details":[{"text":"ab"},{"content":"c"}]}],"ok":{"reasoning_details":[{"text":"ab"},{"content":"c"}],"reasoning_content":"abc"},"post":true}
+{"fn":"liftReasoningAliases","args":[{"reasoning_content":"kept","reasoning":"other"}],"ok":{"reasoning_content":"kept","reasoning":"other"},"post":true}
+{"fn":"liftReasoningAliases","args":[{"content":"no thinking"}],"ok":{"content":"no thinking"},"post":true}
+{"fn":"liftReasoningAliases","args":[{"role":"assistant","content":"","reasoning":"17*23 = 391","reasoning_details":[{"type":"reasoning.text","text":"17*23 = 391","index":0}]}],"ok":{"role":"assistant","content":"","reasoning":"17*23 = 391","reasoning_details":[{"type":"reasoning.text","text":"17*23 = 391","index":0}],"reasoning_content":"17*23 = 391"},"post":true}
+{"fn":"liftReasoningAliases","args":[{"role":"assistant","content":"391"}],"ok":{"role":"assistant","content":"391"},"post":true}
+{"fn":"liftReasoningAliases","args":[{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"read","arguments":"{\"filePath\":\"a.txt\"}"}}]}],"ok":{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"read","arguments":"{\"filePath\":\"a.txt\"}"}}]},"post":true}
+{"fn":"liftReasoningAliases","args":[{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"read_client","arguments":"{\"filePath\":\"a.txt\"}"}}]}],"ok":{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"read_client","arguments":"{\"filePath\":\"a.txt\"}"}}]},"post":true}
+{"fn":"liftReasoningAliases","args":[{"role":"assistant","reasoning":"think"}],"ok":{"role":"assistant","reasoning":"think","reasoning_content":"think"},"post":true}
+{"fn":"liftReasoningAliases","args":[{"content":"hi"}],"ok":{"content":"hi"},"post":true}
+{"fn":"reasoningDelta","args":["391 factors as 17 times 23, so it's not prime."],"ok":{"reasoning_content":"391 factors as 17 times 23, so it's not prime."},"post":true}
+{"fn":"reasoningDelta","args":["thinking",false],"ok":{"reasoning_content":"thinking"},"post":true}
+{"fn":"reasoningDelta","args":["thinking...",true],"ok":{"role":"assistant","reasoning_content":"thinking..."},"post":true}
+{"fn":"reasoningDelta","args":["let me think"],"ok":{"reasoning_content":"let me think"},"post":true}
+{"fn":"reasoningDelta","args":["thinking part"],"ok":{"reasoning_content":"thinking part"},"post":true}
+{"fn":"reasoningDelta","args":["thinking"],"ok":{"reasoning_content":"thinking"},"post":true}

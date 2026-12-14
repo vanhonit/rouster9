@@ -1,0 +1,681 @@
+{"fn":"deltaHasClientContent","args":[{}],"ok":false,"post":true}
+{"fn":"deltaHasClientContent","args":[{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"deltaHasClientContent","args":[["a",1]],"ok":false,"post":true}
+{"fn":"deltaHasClientContent","args":[{"a":"b"}],"ok":false,"post":true}
+{"fn":"deltaHasClientContent","args":["x"],"ok":false,"post":true}
+{"fn":"deltaHasClientContent","args":[[]],"ok":false,"post":true}
+{"fn":"deltaHasClientContent","args":[0],"ok":false,"post":true}
+{"fn":"deltaHasClientContent","args":[null],"ok":false,"post":true}
+{"fn":"deltaHasClientContent","args":[true],"ok":false,"post":true}
+{"fn":"deltaHasClientContent","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false,"post":true}
+{"fn":"deltaHasClientContent","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false,"post":true}
+{"fn":"deltaHasClientContent","args":[[3,1,2]],"ok":false,"post":true}
+{"fn":"inspectSSELine","args":[{"a":{"b":"c"}}],"error":"line.trimStart is not a function","error_type":"TypeError","post":true}
+{"fn":"inspectSSELine","args":[{}],"error":"line.trimStart is not a function","error_type":"TypeError","post":true}
+{"fn":"inspectSSELine","args":["x"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":[null],"error":"Cannot read properties of null (reading 'trimStart')","error_type":"TypeError","post":true}
+{"fn":"inspectSSELine","args":[{"a":"b"}],"error":"line.trimStart is not a function","error_type":"TypeError","post":true}
+{"fn":"inspectSSELine","args":[true],"error":"line.trimStart is not a function","error_type":"TypeError","post":true}
+{"fn":"inspectSSELine","args":[0],"error":"line.trimStart is not a function","error_type":"TypeError","post":true}
+{"fn":"inspectSSELine","args":[[]],"error":"line.trimStart is not a function","error_type":"TypeError","post":true}
+{"fn":"inspectSSELine","args":[["a",1]],"error":"line.trimStart is not a function","error_type":"TypeError","post":true}
+{"fn":"inspectSSELine","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"line.trimStart is not a function","error_type":"TypeError","post":true}
+{"fn":"inspectSSELine","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"line.trimStart is not a function","error_type":"TypeError","post":true}
+{"fn":"inspectSSELine","args":[[3,1,2]],"error":"line.trimStart is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{"a":"b"},true],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{"a":{"b":"c"}}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[null,0],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{},true],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[["a",1],{"a":{"b":"c"}}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{},null],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":["x"],"ok":{"sawContent":false,"finishReason":null,"pending":"x"},"post":true}
+{"fn":"scanSSEBuffer","args":[["a",1],null],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[["a",1],["a",1]],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[[],{"a":"b"}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[true,{"$undefined":true}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[0,null],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[[],"x"],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{"a":{"b":"c"}},{}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{"a":"b"},"x"],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[[],{}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[null,[]],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[["a",1],{"$undefined":true}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":["x",true],"error":"Cannot create property 'pending' on boolean 'true'","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{},{"a":{"b":"c"}}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":["x",{"$undefined":true}],"ok":{"sawContent":false,"finishReason":null,"pending":"x"},"post":true}
+{"fn":"scanSSEBuffer","args":[{"a":"b"},{"$undefined":true}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[true,{"a":"b"}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[["a",1]],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[["a",1],[]],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{"a":{"b":"c"}},"x"],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[true,["a",1]],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[0,[]],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{},["a",1]],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[[],["a",1]],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":["x",null],"error":"Cannot set properties of null (setting 'pending')","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{"a":"b"},{"a":"b"}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{},[]],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":["x",0],"error":"Cannot create property 'pending' on number '0'","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{"a":"b"},["a",1]],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[true,{"a":{"b":"c"}}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[[],true],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{"a":{"b":"c"}},["a",1]],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[["a",1],"x"],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[null,["a",1]],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":["x","x"],"error":"Cannot create property 'pending' on string 'x'","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{},0],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[[]],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[null,{"a":"b"}],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{"a":{"b":"c"}},0],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[0,true],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":["x",{"a":"b"}],"ok":{"a":"b","pending":"x"},"post":true,"args_after":["x",{"a":"b","pending":"x"}]}
+{"fn":"scanSSEBuffer","args":[[],0],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[true,[]],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{"a":"b"}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{"a":"b"},{}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[null,true],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[true,0],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{"a":{"b":"c"}},null],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[true,{}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{"a":{"b":"c"}},[]],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[true,null],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[null,null],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[true,"x"],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[null],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":["x",[]],"ok":[],"post":true}
+{"fn":"scanSSEBuffer","args":[[],null],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[null,"x"],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[true,true],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{},"x"],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":["x",{"a":{"b":"c"}}],"ok":{"a":{"b":"c"},"pending":"x"},"post":true,"args_after":["x",{"a":{"b":"c"},"pending":"x"}]}
+{"fn":"scanSSEBuffer","args":[[],{"$undefined":true}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[0,{"a":{"b":"c"}}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{},{"$undefined":true}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[0,{"a":"b"}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{},{"a":"b"}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[["a",1],true],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[0,"x"],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[0,0],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[[],[]],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[0],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[[],{"a":{"b":"c"}}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[["a",1],{}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{"a":"b"},0],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{"a":{"b":"c"}},true],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{"a":{"b":"c"}},{"$undefined":true}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[0,{"$undefined":true}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{"a":"b"},[]],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{},{}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[["a",1],{"a":"b"}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[null,{}],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{"a":"b"},null],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[["a",1],0],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[0,["a",1]],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[0,{}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[null,{"$undefined":true}],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":["x",["a",1]],"ok":["a",1],"post":true}
+{"fn":"scanSSEBuffer","args":["x",{}],"ok":{"pending":"x"},"post":true,"args_after":["x",{"pending":"x"}]}
+{"fn":"scanSSEBuffer","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[true],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},true],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},true],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"scanSSEBuffer","args":[[3,1,2],true],"error":"text.split is not a function","error_type":"TypeError","post":true}
+{"fn":"isNoRetryFinish","args":[true],"ok":false,"post":true}
+{"fn":"isNoRetryFinish","args":[{"a":"b"}],"ok":false,"post":true}
+{"fn":"isNoRetryFinish","args":["x"],"ok":false,"post":true}
+{"fn":"isNoRetryFinish","args":[["a",1]],"ok":false,"post":true}
+{"fn":"isNoRetryFinish","args":[{}],"ok":false,"post":true}
+{"fn":"isNoRetryFinish","args":[0],"ok":false,"post":true}
+{"fn":"isNoRetryFinish","args":[[]],"ok":false,"post":true}
+{"fn":"isNoRetryFinish","args":[null],"ok":false,"post":true}
+{"fn":"isNoRetryFinish","args":[{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"isNoRetryFinish","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false,"post":true}
+{"fn":"isNoRetryFinish","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false,"post":true}
+{"fn":"isNoRetryFinish","args":[[3,1,2]],"ok":false,"post":true}
+{"fn":"peekStreamForContent","args":[0,true],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[true,[]],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"a":"b"},{"a":"b"}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"a":{"b":"c"}},{}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[[],["a",1]],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[null,true],"error":"Cannot read properties of null (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"a":"b"},"x"],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[["a",1],{"$undefined":true}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[null],"error":"Cannot read properties of null (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[[],"x"],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[true],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":["x",0],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{},["a",1]],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":["x","x"],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":["x",[]],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[0,null],"error":"Cannot read properties of null (reading 'deadlineMs')","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"a":"b"},[]],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[[],[]],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{},{}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":["x",{}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"a":{"b":"c"}}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[true,["a",1]],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{},0],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[0,{"a":"b"}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{},{"a":{"b":"c"}}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[null,{"$undefined":true}],"error":"Cannot read properties of null (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[0],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[0,[]],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{},[]],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"a":"b"},null],"error":"Cannot read properties of null (reading 'deadlineMs')","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{},{"a":"b"}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{},"x"],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[["a",1],[]],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[null,0],"error":"Cannot read properties of null (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[["a",1],"x"],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"a":{"b":"c"}},0],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[null,{"a":"b"}],"error":"Cannot read properties of null (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"a":"b"},{}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{},true],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[null,{}],"error":"Cannot read properties of null (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[[],{"$undefined":true}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"a":{"b":"c"}},"x"],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"a":"b"},true],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"a":{"b":"c"}},[]],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[0,{"a":{"b":"c"}}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[[],{}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[true,{"a":{"b":"c"}}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":["x",true],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[[],true],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[null,null],"error":"Cannot read properties of null (reading 'deadlineMs')","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"a":{"b":"c"}},{"$undefined":true}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[true,0],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[true,true],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[null,"x"],"error":"Cannot read properties of null (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{},null],"error":"Cannot read properties of null (reading 'deadlineMs')","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[0,"x"],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[true,null],"error":"Cannot read properties of null (reading 'deadlineMs')","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[[],{"a":{"b":"c"}}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{},{"$undefined":true}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[["a",1],true],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[[],0],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[0,{"$undefined":true}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"a":"b"},0],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"a":{"b":"c"}},true],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"a":"b"},["a",1]],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":["x",{"a":"b"}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[true,{}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":["x",null],"error":"Cannot read properties of null (reading 'deadlineMs')","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[true,{"a":"b"}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[true,"x"],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[["a",1],{"a":"b"}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[[]],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[null,["a",1]],"error":"Cannot read properties of null (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":["x",{"$undefined":true}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[["a",1]],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[0,{}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[["a",1],["a",1]],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[0,0],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[[],null],"error":"Cannot read properties of null (reading 'deadlineMs')","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":["x",["a",1]],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[true,{"$undefined":true}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":["x",{"a":{"b":"c"}}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"a":"b"},{"$undefined":true}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[["a",1],0],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[null,[]],"error":"Cannot read properties of null (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[["a",1],{"a":{"b":"c"}}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[0,["a",1]],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"a":{"b":"c"}},["a",1]],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[[],{"a":"b"}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[["a",1],{}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[["a",1],null],"error":"Cannot read properties of null (reading 'deadlineMs')","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'deadlineMs')","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"a":"b"}],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":["x"],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},true],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},true],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"peekStreamForContent","args":[[3,1,2],true],"error":"body.getReader is not a function","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[[],{"a":"b"},{}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},[],0],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[[],true,["a",1]],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[[],"x","x"],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[["a",1],0,null],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[["a",1],"x","x"],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},null,0],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},["a",1],null],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[["a",1],"x",{"a":"b"}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[true,"x",0],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},[]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[[],"x",true],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[["a",1],{"a":"b"},0],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[[],[]],"ok":{},"post":true}
+{"fn":"reconstructStream","args":["x",true,"X"],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[["a",1],null,["a",1]],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[[],["a",1],null],"ok":{},"post":true}
+{"fn":"reconstructStream","args":["x",true,[]],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[true,{},null],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[null,{"a":{"b":"c"}},{"$undefined":true}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},{},{"a":{"b":"c"}}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[true,0,"x"],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},true,"x"],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[0,"x",{"$undefined":true}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[["a",1],{},0],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[true,["a",1],"x"],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[true,true,[]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},{}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[null,{"a":{"b":"c"}},"x"],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[[],{"a":{"b":"c"}},{}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[null,"x",{"$undefined":true}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},0],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":{"b":"c"}},"x",null],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[null,{"a":"b"},true],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":["x",[],"x"],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[null,[],"x"],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":["x",{"a":{"b":"c"}},[]],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[["a",1],[],{}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[{},"x",{"a":{"b":"c"}}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[["a",1],true,{"a":"b"}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[[],0],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},"x",{"a":"b"}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[null,{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[null,[],["a",1]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[[],[],null],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[true,[],{}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{},"x",null],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},[],{}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":["x","x",{"a":{"b":"c"}}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[null,{"a":{"b":"c"}},[]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[[],{},{"$undefined":true}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[null,{},{"a":{"b":"c"}}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[true,{"a":"b"},{"$undefined":true}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[["a",1],0,true],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[true,[],[]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},true],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[0,true,{}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},null,"x"],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":{"b":"c"}},true,["a",1]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},null],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[null,"x",0],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":["x","x","x"],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[{"a":{"b":"c"}},["a",1],{}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[true,{"a":"b"},{"a":"b"}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{},"x"],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":["x",[],{}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[null,0],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{},["a",1],{"a":"b"}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[0,{},{}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[null,{"a":"b"},{"a":{"b":"c"}}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[0,null,{"$undefined":true}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[[],["a",1],0],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[null,["a",1],"x"],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[[],["a",1],{}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[{},["a",1],{"a":{"b":"c"}}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[0,"x",0],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[true,"x",{"a":"b"}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":{"b":"c"}},true,[]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[0,true,null],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[true,"x",[]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":{"b":"c"}},true,true],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[["a",1],{"a":"b"},{}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":["x",["a",1],"x"],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[[],"x",{"a":"b"}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[0,{}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[null,{"a":"b"},null],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{},{},{"a":{"b":"c"}}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[["a",1],null,0],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[["a",1],["a",1],0],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[0,{},[]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":["x",["a",1],[]],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[true,null,["a",1]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},0,{}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[[],0,"x"],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[{"a":{"b":"c"}},null,true],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":["x",{"a":{"b":"c"}},0],"ok":{},"post":true}
+{"fn":"reconstructStream","args":["x",{},["a",1]],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[{},{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{},{"a":{"b":"c"}},["a",1]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},0,{"a":"b"}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},{"a":"b"},{"a":{"b":"c"}}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},[]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":{"b":"c"}},0,0],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},{},"x"],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":["x",{},"x"],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},"x",{"$undefined":true}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":{"b":"c"}},{"a":"b"},null],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":{"b":"c"}},null,null],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[[],null,"x"],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[{"a":{"b":"c"}},"x",{"a":{"b":"c"}}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":["x",null,[]],"ok":{},"post":true}
+{"fn":"reconstructStream","args":["x",{"a":"b"},{"$undefined":true}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[["a",1],"x",{}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":["x",null,{}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[{"a":{"b":"c"}},"x",["a",1]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[[],{"a":{"b":"c"}},["a",1]],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[true,{"a":{"b":"c"}},[]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[["a",1],{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[{},{"a":"b"},0],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{},[],[]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[null,null,null],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[0,0,true],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[[],["a",1],[]],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[["a",1],"x",true],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[[],["a",1],["a",1]],"ok":{},"post":true}
+{"fn":"reconstructStream","args":["x",["a",1]],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[[],"x",{}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[{"a":{"b":"c"}},{"a":"b"},"x"],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{},[],{}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":["x",true,"x"],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[0,{},{"a":"b"}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[[],{"a":{"b":"c"}},"x"],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[null,0,{"a":{"b":"c"}}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[true,{"a":{"b":"c"}},true],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{},{},"x"],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":["X",null,"x"],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[[],["a",1],{"a":"b"}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[null,null,{"$undefined":true}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[[],null,{"a":"b"}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[0,{"a":"b"},null],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":["x","x",[]],"ok":{},"post":true}
+{"fn":"reconstructStream","args":["x","x",{"$undefined":true}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[0,"x",[]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[0,{},0],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[["a",1],{"a":"b"},["a",1]],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[{"a":{"b":"c"}},null,{"$undefined":true}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[null,[],{"$undefined":true}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[null,0,"x"],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":{"b":"c"}},0,[]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[true,[],null],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[true,{},0],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[0,true,{"a":"b"}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[["a",1],{"a":{"b":"c"}},"x"],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[true,0,0],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[null,{}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[["a",1],{"a":"b"},[]],"ok":{},"post":true}
+{"fn":"reconstructStream","args":["x",{},{}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[true,[],true],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[[],0,0],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[[],null,true],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[{},[],["a",1]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[true,"x",["a",1]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},true,true],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":{"b":"c"}},["a",1],{"a":{"b":"c"}}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[["a",1],[],{"a":"b"}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[null,[],{}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":{"b":"c"}},0],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{},"x",{}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[null,true,[]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},"x",["a",1]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{},null,{"a":"b"}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":["x",0,true],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[{},true,{"a":{"b":"c"}}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[true,{},{}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[null,{"a":"b"},{"$undefined":true}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[["a",1],[],true],"ok":{},"post":true}
+{"fn":"reconstructStream","args":["x",{"a":"b"},[]],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[0,{},true],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":{"b":"c"}},{"a":"b"},0],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":["X","x"],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[["a",1],true],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},0,"x"],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[null,{"a":{"b":"c"}},["a",1]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[0,"x",["a",1]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":["x",[],null],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[[],{"a":"b"},"x"],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[null,[],0],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[["a",1],{"a":{"b":"c"}},{"a":"b"}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[[],{"a":"b"},{"$undefined":true}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[{"a":"b"},{"a":{"b":"c"}},null],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[[],{"a":{"b":"c"}},[]],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[0,{"a":{"b":"c"}},[]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{},{},[]],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":["x",["a",1],null],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[{"a":{"b":"c"}},[],{"a":{"b":"c"}}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},{"$undefined":true}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":["x","x",0],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[0,null,true],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":"b"},{}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":"b"},{}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[[3,1,2],{"a":"b"},{}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[{},{"a":"b"},{}],"error":"head is not iterable","error_type":"TypeError","post":true}
+{"fn":"reconstructStream","args":[[],{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[[],{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[[],[3,1,2],{}],"ok":{},"post":true}
+{"fn":"reconstructStream","args":[[],{},{}],"ok":{},"post":true}
+{"fn":"deltaHasClientContent","args":[{"role":"assistant"}],"ok":false,"post":true}
+{"fn":"deltaHasClientContent","args":[{"content":"from-model-b"}],"ok":true,"post":true}
+{"fn":"deltaHasClientContent","args":[{"content":""}],"ok":false,"post":true}
+{"fn":"deltaHasClientContent","args":[{"reasoning_content":"x"}],"ok":false,"post":true}
+{"fn":"deltaHasClientContent","args":[{"content":"hi"}],"ok":true,"post":true}
+{"fn":"deltaHasClientContent","args":[{"content":[{"type":"text","text":"a"}]}],"ok":true,"post":true}
+{"fn":"deltaHasClientContent","args":[{"tool_calls":[{"id":"1"}]}],"ok":true,"post":true}
+{"fn":"deltaHasClientContent","args":[null],"ok":false,"post":true}
+{"fn":"deltaHasClientContent","args":["x"],"ok":false,"post":true}
+{"fn":"deltaHasClientContent","args":[{}],"ok":false,"post":true}
+{"fn":"deltaHasClientContent","args":[{"content":"OK"}],"ok":true,"post":true}
+{"fn":"deltaHasClientContent","args":[{"reasoning_content":"thinking..."}],"ok":false,"post":true}
+{"fn":"deltaHasClientContent","args":[{"content":"from-m0"}],"ok":true,"post":true}
+{"fn":"deltaHasClientContent","args":[{"content":"from-m1"}],"ok":true,"post":true}
+{"fn":"deltaHasClientContent","args":[{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"f","arguments":"{}"}}]}],"ok":true,"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}]}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":[""],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"from-model-b\"},\"finish_reason\":null}]}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: [DONE]"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":30194,\"completion_tokens\":15}}"],"ok":{"content":false,"finishReason":"stop"},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"OK\"},\"finish_reason\":null}]}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["event: ping"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":[": keep-alive"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"thinking...\"},\"finish_reason\":null}]}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"content_filter\"}]}"],"ok":{"content":false,"finishReason":"content_filter"},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"hi\"}}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"\"}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"hmm\"}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"tool_use\",\"id\":\"t\",\"name\":\"f\",\"input\":{}}}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"{\\\"a\\\":\"}}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"message_start\",\"message\":{\"content\":[]}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"ping\"}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"message_stop\"}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"error\",\"error\":{\"type\":\"api_error\",\"message\":\"x\"}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\"}}"],"ok":{"content":false,"finishReason":"stop"},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"refusal\"}}"],"ok":{"content":false,"finishReason":"content_filter"},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.output_text.delta\",\"item_id\":\"msg_1\",\"delta\":\"hi\"}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.output_text.delta\",\"item_id\":\"msg_1\",\"delta\":\"\"}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.output_text.done\",\"item_id\":\"msg_1\",\"text\":\"hi\"}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.output_text.done\",\"item_id\":\"msg_1\",\"text\":\"\"}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"id\":\"fc_call_1\",\"type\":\"function_call\",\"arguments\":\"\",\"call_id\":\"call_1\",\"name\":\"f\"}}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.output_item.done\",\"output_index\":0,\"item\":{\"id\":\"fc_call_1\",\"type\":\"function_call\",\"arguments\":\"{}\",\"call_id\":\"call_1\",\"name\":\"f\"}}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"id\":\"ctc_call_2\",\"type\":\"custom_tool_call\",\"input\":\"\",\"call_id\":\"call_2\",\"name\":\"apply_patch\"}}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.function_call_arguments.delta\",\"item_id\":\"fc_call_1\",\"delta\":\"{\\\"a\\\":\"}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.function_call_arguments.delta\",\"item_id\":\"fc_call_1\",\"delta\":\"\"}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.custom_tool_call_input.delta\",\"item_id\":\"ctc_call_2\",\"delta\":\"*** Begin Patch\"}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"id\":\"rs_1\",\"type\":\"reasoning\",\"summary\":[]}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.reasoning_summary_part.added\",\"item_id\":\"rs_1\",\"summary_index\":0,\"part\":{\"type\":\"summary_text\",\"text\":\"\"}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.reasoning_summary_text.delta\",\"item_id\":\"rs_1\",\"summary_index\":0,\"delta\":\"thinking\"}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.reasoning_summary_text.done\",\"item_id\":\"rs_1\",\"summary_index\":0,\"text\":\"thinking\"}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.reasoning_text.delta\",\"item_id\":\"rs_1\",\"delta\":\"thinking\"}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.output_item.done\",\"output_index\":0,\"item\":{\"id\":\"rs_1\",\"type\":\"reasoning\",\"summary\":[{\"type\":\"summary_text\",\"text\":\"thinking\"}]}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_1\",\"status\":\"in_progress\",\"output\":[]}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.in_progress\",\"response\":{\"id\":\"resp_1\",\"status\":\"in_progress\"}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"id\":\"msg_1\",\"type\":\"message\",\"content\":[],\"role\":\"assistant\"}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.content_part.added\",\"item_id\":\"msg_1\",\"part\":{\"type\":\"output_text\",\"text\":\"\"}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"status\":\"completed\"}}"],"ok":{"content":false,"finishReason":"stop"},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.incomplete\",\"response\":{\"status\":\"incomplete\",\"incomplete_details\":{\"reason\":\"content_filter\"}}}"],"ok":{"content":false,"finishReason":"content_filter"},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.incomplete\",\"response\":{\"status\":\"incomplete\",\"incomplete_details\":{\"reason\":\"max_output_tokens\"}}}"],"ok":{"content":false,"finishReason":"length"},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.failed\",\"response\":{\"status\":\"failed\",\"error\":{\"code\":\"server_error\",\"message\":\"x\"}}}"],"ok":{"content":false,"finishReason":"failed"},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"chatcmpl-mxlsg9ir\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"chatcmpl-mxlsg9is\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"from-m0\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"chatcmpl-mxlsg9iv\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"chatcmpl-mxlsg9iv\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"object\":\"chat.completion.chunk\",\"created\":1797163004,\"usage\":{\"prompt_tokens\":2020,\"completion_tokens\":0,\"total_tokens\":2020,\"estimated\":true}}"],"ok":{"content":false,"finishReason":"stop"},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"chatcmpl-mxlsg9iw\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"chatcmpl-mxlsg9iw\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"from-m1\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"chatcmpl-mxlsg9iy\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"chatcmpl-mxlsg9iy\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"from-m1\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"chatcmpl-mxlsg9iz\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"chatcmpl-mxlsg9iz\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"object\":\"chat.completion.chunk\",\"created\":1797163004,\"usage\":{\"prompt_tokens\":2020,\"completion_tokens\":0,\"total_tokens\":2020,\"estimated\":true}}"],"ok":{"content":false,"finishReason":"stop"},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"chatcmpl-mxlsg9j0\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"chatcmpl-mxlsg9j0\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"object\":\"chat.completion.chunk\",\"created\":1797163004,\"usage\":{\"prompt_tokens\":2020,\"completion_tokens\":0,\"total_tokens\":2020,\"estimated\":true}}"],"ok":{"content":false,"finishReason":"stop"},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"chatcmpl-mxlsg9j1\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"xxxxxxxxxx\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"call_1\",\"type\":\"function\",\"function\":{\"name\":\"f\",\"arguments\":\"{}\"}}]},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"chatcmpl-mxlsg9j2\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"chatcmpl-mxlsg9j2\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"thinking...\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"chatcmpl-mxlsg9j2\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"object\":\"chat.completion.chunk\",\"created\":1797163004,\"usage\":{\"prompt_tokens\":2020,\"completion_tokens\":2,\"total_tokens\":2022,\"estimated\":true}}"],"ok":{"content":false,"finishReason":"stop"},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"chatcmpl-mxlsg9j3\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"chatcmpl-mxlsg9j3\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"from-m1\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["event: message_start"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004992\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["event: content_block_start"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["event: content_block_delta"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"from-m0\"}}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004993\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["event: message_delta"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\"},\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}"],"ok":{"content":false,"finishReason":"stop"},"post":true}
+{"fn":"inspectSSELine","args":["event: message_stop"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004994\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"from-m1\"}}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004995\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004996\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004997\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"tool_use\",\"id\":\"call_1\",\"name\":\"f\",\"input\":{}}}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004998\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\"}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"thinking...\"}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["event: content_block_stop"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"content_block_stop\",\"index\":0}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\"},\"usage\":{\"input_tokens\":2020,\"output_tokens\":2,\"estimated\":true}}"],"ok":{"content":false,"finishReason":"stop"},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004999\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["event: response.created"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_x\",\"object\":\"response\",\"created_at\":1797163005,\"status\":\"in_progress\",\"background\":false,\"error\":null,\"output\":[]},\"sequence_number\":1}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["event: response.in_progress"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.in_progress\",\"response\":{\"id\":\"resp_x\",\"object\":\"response\",\"created_at\":1797163005,\"status\":\"in_progress\"},\"sequence_number\":2}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["event: response.output_item.added"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"id\":\"msg_resp_x_0\",\"type\":\"message\",\"content\":[],\"role\":\"assistant\"},\"sequence_number\":3}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["event: response.content_part.added"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.content_part.added\",\"item_id\":\"msg_resp_x_0\",\"output_index\":0,\"content_index\":0,\"part\":{\"type\":\"output_text\",\"annotations\":[],\"logprobs\":[],\"text\":\"\"},\"sequence_number\":4}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["event: response.output_text.delta"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.output_text.delta\",\"item_id\":\"msg_resp_x_0\",\"output_index\":0,\"content_index\":0,\"delta\":\"from-m0\",\"logprobs\":[],\"sequence_number\":5}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["event: response.completed"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_x\",\"object\":\"response\",\"created_at\":1797163005,\"status\":\"completed\",\"background\":false,\"error\":null,\"output\":[]},\"sequence_number\":3}"],"ok":{"content":false,"finishReason":"stop"},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.output_text.delta\",\"item_id\":\"msg_resp_x_0\",\"output_index\":0,\"content_index\":0,\"delta\":\"from-m1\",\"logprobs\":[],\"sequence_number\":5}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1797163005003\",\"object\":\"response\",\"created_at\":1797163005,\"status\":\"completed\",\"background\":false,\"error\":null,\"output\":[]},\"sequence_number\":1}"],"ok":{"content":false,"finishReason":"stop"},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"id\":\"fc_call_1\",\"type\":\"function_call\",\"arguments\":\"\",\"call_id\":\"call_1\",\"name\":\"f\"},\"sequence_number\":3}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"id\":\"rs_resp_x_0\",\"type\":\"reasoning\",\"summary\":[]},\"sequence_number\":3}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["event: response.reasoning_summary_part.added"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.reasoning_summary_part.added\",\"item_id\":\"rs_resp_x_0\",\"output_index\":0,\"summary_index\":0,\"part\":{\"type\":\"summary_text\",\"text\":\"\"},\"sequence_number\":4}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["event: response.reasoning_summary_text.delta"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.reasoning_summary_text.delta\",\"item_id\":\"rs_resp_x_0\",\"output_index\":0,\"summary_index\":0,\"delta\":\"thinking...\",\"sequence_number\":5}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["event: response.reasoning_summary_text.done"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.reasoning_summary_text.done\",\"item_id\":\"rs_resp_x_0\",\"output_index\":0,\"summary_index\":0,\"text\":\"thinking...\",\"sequence_number\":6}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["event: response.reasoning_summary_part.done"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.reasoning_summary_part.done\",\"item_id\":\"rs_resp_x_0\",\"output_index\":0,\"summary_index\":0,\"part\":{\"type\":\"summary_text\",\"text\":\"thinking...\"},\"sequence_number\":7}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["event: response.output_item.done"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.output_item.done\",\"output_index\":0,\"item\":{\"id\":\"rs_resp_x_0\",\"type\":\"reasoning\",\"summary\":[{\"type\":\"summary_text\",\"text\":\"thinking...\"}]},\"sequence_number\":8}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_x\",\"object\":\"response\",\"created_at\":1797163005,\"status\":\"completed\",\"background\":false,\"error\":null,\"output\":[{\"id\":\"rs_resp_x_0\",\"type\":\"reasoning\",\"summary\":[{\"type\":\"summary_text\",\"text\":\"thinking...\"}]}]},\"sequence_number\":9}"],"ok":{"content":false,"finishReason":"stop"},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"chatcmpl-mxlsg9jl\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163005}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"id\":\"chatcmpl-mxlsg9jl\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"content_filter\"}],\"object\":\"chat.completion.chunk\",\"created\":1797163005,\"usage\":{\"prompt_tokens\":2020,\"completion_tokens\":0,\"total_tokens\":2020,\"estimated\":true}}"],"ok":{"content":false,"finishReason":"content_filter"},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163005010\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"refusal\"},\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}"],"ok":{"content":false,"finishReason":"content_filter"},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.output_text.delta\",\"item_id\":\"msg_1\",\"output_index\":0,\"content_index\":0,\"delta\":\"from-m0\"}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.output_text.delta\",\"item_id\":\"msg_1\",\"output_index\":0,\"content_index\":0,\"delta\":\"from-m1\"}"],"ok":{"content":true,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.reasoning_summary_text.delta\",\"item_id\":\"rs_1\",\"summary_index\":0,\"delta\":\"hmm\"}"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["event: response.incomplete"],"ok":{"content":false,"finishReason":null},"post":true}
+{"fn":"inspectSSELine","args":["data: {\"type\":\"response.incomplete\",\"response\":{\"id\":\"resp_1\",\"status\":\"incomplete\",\"incomplete_details\":{\"reason\":\"content_filter\"}}}"],"ok":{"content":false,"finishReason":"content_filter"},"post":true}
+{"fn":"isNoRetryFinish","args":["content_filter"],"ok":true,"post":true}
+{"fn":"isNoRetryFinish","args":["stop"],"ok":false,"post":true}
+{"fn":"isNoRetryFinish","args":[null],"ok":false,"post":true}
+{"fn":"isNoRetryFinish","args":["failed"],"ok":false,"post":true}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}]}\n\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}]}\n\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"from-model-b\"},\"finish_reason\":null}]}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":true,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"from-model-b\"},\"finish_reason\":null}]}\n\n",{"sawContent":true,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":30194,\"completion_tokens\":15}}\n\n"],"ok":{"sawContent":false,"finishReason":"stop","pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"OK\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":30194,\"completion_tokens\":15}}\n\n"],"ok":{"sawContent":true,"finishReason":"stop","pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":30194,\"completion_tokens\":15}}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":"stop","pending":""},"post":true,"args_after":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":30194,\"completion_tokens\":15}}\n\n",{"sawContent":false,"finishReason":"stop","pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: [DONE]\n\n",{"sawContent":false,"finishReason":"stop","pending":""}],"ok":{"sawContent":false,"finishReason":"stop","pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"OK\"},\"finish_reason\":null}]}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":true,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"OK\"},\"finish_reason\":null}]}\n\n",{"sawContent":true,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"thinking...\"},\"finish_reason\":null}]}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"content_filter\"}]}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":"content_filter","pending":""},"post":true,"args_after":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"content_filter\"}]}\n\n",{"sawContent":false,"finishReason":"content_filter","pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: [DONE]\n\n",{"sawContent":false,"finishReason":"content_filter","pending":""}],"ok":{"sawContent":false,"finishReason":"content_filter","pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}]}\n\ndata: {\"id\":\"x\",\"choices\":[{\"i"],"ok":{"sawContent":false,"finishReason":null,"pending":"data: {\"id\":\"x\",\"choices\":[{\"i"},"post":true}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"OK\"},\"finish_reason\":null}]}\n\n",{"sawContent":false,"finishReason":null,"pending":"data: {\"id\":\"x\",\"choices\":[{\"i"}],"ok":{"sawContent":true,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"OK\"},\"finish_reason\":null}]}\n\n",{"sawContent":true,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"OK\"},\"finish_reason\":null}]}",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":"data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"OK\"},\"finish_reason\":null}]}"},"post":true,"args_after":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"OK\"},\"finish_reason\":null}]}",{"sawContent":false,"finishReason":null,"pending":"data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"OK\"},\"finish_reason\":null}]}"}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"OK\"},\"finish_reason\":null}]}\n",{"sawContent":false,"finishReason":null,"pending":"data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"OK\"},\"finish_reason\":null}]}"}],"ok":{"sawContent":true,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"id\":\"x\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"OK\"},\"finish_reason\":null}]}\n",{"sawContent":true,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"chatcmpl-mxlsg9ir\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"id\":\"chatcmpl-mxlsg9ir\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"chatcmpl-mxlsg9is\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"from-m0\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":true,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"id\":\"chatcmpl-mxlsg9is\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"from-m0\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":true,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"chatcmpl-mxlsg9iv\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"id\":\"chatcmpl-mxlsg9iv\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"chatcmpl-mxlsg9iv\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"object\":\"chat.completion.chunk\",\"created\":1797163004,\"usage\":{\"prompt_tokens\":2020,\"completion_tokens\":0,\"total_tokens\":2020,\"estimated\":true}}\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":"stop","pending":""},"post":true,"args_after":["data: {\"id\":\"chatcmpl-mxlsg9iv\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"object\":\"chat.completion.chunk\",\"created\":1797163004,\"usage\":{\"prompt_tokens\":2020,\"completion_tokens\":0,\"total_tokens\":2020,\"estimated\":true}}\n",{"sawContent":false,"finishReason":"stop","pending":""}]}
+{"fn":"scanSSEBuffer","args":["\n",{"sawContent":false,"finishReason":"stop","pending":""}],"ok":{"sawContent":false,"finishReason":"stop","pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["data: [DONE]\n",{"sawContent":false,"finishReason":"stop","pending":""}],"ok":{"sawContent":false,"finishReason":"stop","pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"chatcmpl-mxlsg9iw\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"id\":\"chatcmpl-mxlsg9iw\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"chatcmpl-mxlsg9iw\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"from-m1\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":true,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"id\":\"chatcmpl-mxlsg9iw\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"from-m1\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":true,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: [DONE]\n\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["data: [DONE]\n\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"chatcmpl-mxlsg9iy\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"id\":\"chatcmpl-mxlsg9iy\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"chatcmpl-mxlsg9iy\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"from-m1\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":true,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"id\":\"chatcmpl-mxlsg9iy\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"from-m1\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":true,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"chatcmpl-mxlsg9iz\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"id\":\"chatcmpl-mxlsg9iz\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"chatcmpl-mxlsg9iz\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"object\":\"chat.completion.chunk\",\"created\":1797163004,\"usage\":{\"prompt_tokens\":2020,\"completion_tokens\":0,\"total_tokens\":2020,\"estimated\":true}}\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":"stop","pending":""},"post":true,"args_after":["data: {\"id\":\"chatcmpl-mxlsg9iz\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"object\":\"chat.completion.chunk\",\"created\":1797163004,\"usage\":{\"prompt_tokens\":2020,\"completion_tokens\":0,\"total_tokens\":2020,\"estimated\":true}}\n",{"sawContent":false,"finishReason":"stop","pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"chatcmpl-mxlsg9j0\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"id\":\"chatcmpl-mxlsg9j0\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"chatcmpl-mxlsg9j0\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"object\":\"chat.completion.chunk\",\"created\":1797163004,\"usage\":{\"prompt_tokens\":2020,\"completion_tokens\":0,\"total_tokens\":2020,\"estimated\":true}}\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":"stop","pending":""},"post":true,"args_after":["data: {\"id\":\"chatcmpl-mxlsg9j0\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"object\":\"chat.completion.chunk\",\"created\":1797163004,\"usage\":{\"prompt_tokens\":2020,\"completion_tokens\":0,\"total_tokens\":2020,\"estimated\":true}}\n",{"sawContent":false,"finishReason":"stop","pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"chatcmpl-mxlsg9j1\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"id\":\"chatcmpl-mxlsg9j1\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"xxxxxxxxxx\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"call_1\",\"type\":\"function\",\"function\":{\"name\":\"f\",\"arguments\":\"{}\"}}]},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":true,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"id\":\"xxxxxxxxxx\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"call_1\",\"type\":\"function\",\"function\":{\"name\":\"f\",\"arguments\":\"{}\"}}]},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":true,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"chatcmpl-mxlsg9j2\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"id\":\"chatcmpl-mxlsg9j2\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"chatcmpl-mxlsg9j2\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"thinking...\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"chatcmpl-mxlsg9j2\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"object\":\"chat.completion.chunk\",\"created\":1797163004,\"usage\":{\"prompt_tokens\":2020,\"completion_tokens\":2,\"total_tokens\":2022,\"estimated\":true}}\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":"stop","pending":""},"post":true,"args_after":["data: {\"id\":\"chatcmpl-mxlsg9j2\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"object\":\"chat.completion.chunk\",\"created\":1797163004,\"usage\":{\"prompt_tokens\":2020,\"completion_tokens\":2,\"total_tokens\":2022,\"estimated\":true}}\n",{"sawContent":false,"finishReason":"stop","pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"chatcmpl-mxlsg9j3\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"id\":\"chatcmpl-mxlsg9j3\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"chatcmpl-mxlsg9j3\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"from-m1\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":true,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"id\":\"chatcmpl-mxlsg9j3\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"from-m1\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163004}\n",{"sawContent":true,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004992\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}\n\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004992\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}\n\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"from-m0\"}}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":true,"finishReason":null,"pending":""},"post":true,"args_after":["event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"from-m0\"}}\n\n",{"sawContent":true,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004993\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}\n\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004993\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}\n\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\"},\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":"stop","pending":""},"post":true,"args_after":["event: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\"},\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}\n\n",{"sawContent":false,"finishReason":"stop","pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: message_stop\ndata: {\"type\":\"message_stop\"}\n\n",{"sawContent":false,"finishReason":"stop","pending":""}],"ok":{"sawContent":false,"finishReason":"stop","pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004994\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}\n\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004994\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}\n\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"from-m1\"}}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":true,"finishReason":null,"pending":""},"post":true,"args_after":["event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"from-m1\"}}\n\n",{"sawContent":true,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004995\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}\n\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004995\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}\n\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004996\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}\n\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004996\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}\n\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004997\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}\n\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004997\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}\n\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"tool_use\",\"id\":\"call_1\",\"name\":\"f\",\"input\":{}}}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":true,"finishReason":null,"pending":""},"post":true,"args_after":["event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"tool_use\",\"id\":\"call_1\",\"name\":\"f\",\"input\":{}}}\n\n",{"sawContent":true,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004998\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}\n\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004998\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}\n\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\"}}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"thinking...\"}}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["event: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":0}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["event: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\"},\"usage\":{\"input_tokens\":2020,\"output_tokens\":2,\"estimated\":true}}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":"stop","pending":""},"post":true,"args_after":["event: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\"},\"usage\":{\"input_tokens\":2020,\"output_tokens\":2,\"estimated\":true}}\n\n",{"sawContent":false,"finishReason":"stop","pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004999\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}\n\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163004999\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}\n\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: response.created\ndata: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_x\",\"object\":\"response\",\"created_at\":1797163005,\"status\":\"in_progress\",\"background\":false,\"error\":null,\"output\":[]},\"sequence_number\":1}\n\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["event: response.created\ndata: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_x\",\"object\":\"response\",\"created_at\":1797163005,\"status\":\"in_progress\",\"background\":false,\"error\":null,\"output\":[]},\"sequence_number\":1}\n\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: response.in_progress\ndata: {\"type\":\"response.in_progress\",\"response\":{\"id\":\"resp_x\",\"object\":\"response\",\"created_at\":1797163005,\"status\":\"in_progress\"},\"sequence_number\":2}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["event: response.output_item.added\ndata: {\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"id\":\"msg_resp_x_0\",\"type\":\"message\",\"content\":[],\"role\":\"assistant\"},\"sequence_number\":3}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["event: response.content_part.added\ndata: {\"type\":\"response.content_part.added\",\"item_id\":\"msg_resp_x_0\",\"output_index\":0,\"content_index\":0,\"part\":{\"type\":\"output_text\",\"annotations\":[],\"logprobs\":[],\"text\":\"\"},\"sequence_number\":4}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["event: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"item_id\":\"msg_resp_x_0\",\"output_index\":0,\"content_index\":0,\"delta\":\"from-m0\",\"logprobs\":[],\"sequence_number\":5}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":true,"finishReason":null,"pending":""},"post":true,"args_after":["event: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"item_id\":\"msg_resp_x_0\",\"output_index\":0,\"content_index\":0,\"delta\":\"from-m0\",\"logprobs\":[],\"sequence_number\":5}\n\n",{"sawContent":true,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_x\",\"object\":\"response\",\"created_at\":1797163005,\"status\":\"completed\",\"background\":false,\"error\":null,\"output\":[]},\"sequence_number\":3}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":"stop","pending":""},"post":true,"args_after":["event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_x\",\"object\":\"response\",\"created_at\":1797163005,\"status\":\"completed\",\"background\":false,\"error\":null,\"output\":[]},\"sequence_number\":3}\n\n",{"sawContent":false,"finishReason":"stop","pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"item_id\":\"msg_resp_x_0\",\"output_index\":0,\"content_index\":0,\"delta\":\"from-m1\",\"logprobs\":[],\"sequence_number\":5}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":true,"finishReason":null,"pending":""},"post":true,"args_after":["event: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"item_id\":\"msg_resp_x_0\",\"output_index\":0,\"content_index\":0,\"delta\":\"from-m1\",\"logprobs\":[],\"sequence_number\":5}\n\n",{"sawContent":true,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1797163005003\",\"object\":\"response\",\"created_at\":1797163005,\"status\":\"completed\",\"background\":false,\"error\":null,\"output\":[]},\"sequence_number\":1}\n\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":"stop","pending":""},"post":true,"args_after":["event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1797163005003\",\"object\":\"response\",\"created_at\":1797163005,\"status\":\"completed\",\"background\":false,\"error\":null,\"output\":[]},\"sequence_number\":1}\n\n",{"sawContent":false,"finishReason":"stop","pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: response.output_item.added\ndata: {\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"id\":\"fc_call_1\",\"type\":\"function_call\",\"arguments\":\"\",\"call_id\":\"call_1\",\"name\":\"f\"},\"sequence_number\":3}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":true,"finishReason":null,"pending":""},"post":true,"args_after":["event: response.output_item.added\ndata: {\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"id\":\"fc_call_1\",\"type\":\"function_call\",\"arguments\":\"\",\"call_id\":\"call_1\",\"name\":\"f\"},\"sequence_number\":3}\n\n",{"sawContent":true,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: response.output_item.added\ndata: {\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"id\":\"rs_resp_x_0\",\"type\":\"reasoning\",\"summary\":[]},\"sequence_number\":3}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["event: response.reasoning_summary_part.added\ndata: {\"type\":\"response.reasoning_summary_part.added\",\"item_id\":\"rs_resp_x_0\",\"output_index\":0,\"summary_index\":0,\"part\":{\"type\":\"summary_text\",\"text\":\"\"},\"sequence_number\":4}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["event: response.reasoning_summary_text.delta\ndata: {\"type\":\"response.reasoning_summary_text.delta\",\"item_id\":\"rs_resp_x_0\",\"output_index\":0,\"summary_index\":0,\"delta\":\"thinking...\",\"sequence_number\":5}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["event: response.reasoning_summary_text.done\ndata: {\"type\":\"response.reasoning_summary_text.done\",\"item_id\":\"rs_resp_x_0\",\"output_index\":0,\"summary_index\":0,\"text\":\"thinking...\",\"sequence_number\":6}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["event: response.reasoning_summary_part.done\ndata: {\"type\":\"response.reasoning_summary_part.done\",\"item_id\":\"rs_resp_x_0\",\"output_index\":0,\"summary_index\":0,\"part\":{\"type\":\"summary_text\",\"text\":\"thinking...\"},\"sequence_number\":7}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["event: response.output_item.done\ndata: {\"type\":\"response.output_item.done\",\"output_index\":0,\"item\":{\"id\":\"rs_resp_x_0\",\"type\":\"reasoning\",\"summary\":[{\"type\":\"summary_text\",\"text\":\"thinking...\"}]},\"sequence_number\":8}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_x\",\"object\":\"response\",\"created_at\":1797163005,\"status\":\"completed\",\"background\":false,\"error\":null,\"output\":[{\"id\":\"rs_resp_x_0\",\"type\":\"reasoning\",\"summary\":[{\"type\":\"summary_text\",\"text\":\"thinking...\"}]}]},\"sequence_number\":9}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":"stop","pending":""},"post":true,"args_after":["event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_x\",\"object\":\"response\",\"created_at\":1797163005,\"status\":\"completed\",\"background\":false,\"error\":null,\"output\":[{\"id\":\"rs_resp_x_0\",\"type\":\"reasoning\",\"summary\":[{\"type\":\"summary_text\",\"text\":\"thinking...\"}]}]},\"sequence_number\":9}\n\n",{"sawContent":false,"finishReason":"stop","pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"chatcmpl-mxlsg9jl\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163005}\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"id\":\"chatcmpl-mxlsg9jl\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}],\"object\":\"chat.completion.chunk\",\"created\":1797163005}\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"id\":\"chatcmpl-mxlsg9jl\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"content_filter\"}],\"object\":\"chat.completion.chunk\",\"created\":1797163005,\"usage\":{\"prompt_tokens\":2020,\"completion_tokens\":0,\"total_tokens\":2020,\"estimated\":true}}\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":"content_filter","pending":""},"post":true,"args_after":["data: {\"id\":\"chatcmpl-mxlsg9jl\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"content_filter\"}],\"object\":\"chat.completion.chunk\",\"created\":1797163005,\"usage\":{\"prompt_tokens\":2020,\"completion_tokens\":0,\"total_tokens\":2020,\"estimated\":true}}\n",{"sawContent":false,"finishReason":"content_filter","pending":""}]}
+{"fn":"scanSSEBuffer","args":["\n",{"sawContent":false,"finishReason":"content_filter","pending":""}],"ok":{"sawContent":false,"finishReason":"content_filter","pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["data: [DONE]\n",{"sawContent":false,"finishReason":"content_filter","pending":""}],"ok":{"sawContent":false,"finishReason":"content_filter","pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163005010\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}\n\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_1797163005010\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"unknown\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}\n\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"refusal\"},\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}\n\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":"content_filter","pending":""},"post":true,"args_after":["event: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"refusal\"},\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}\n\n",{"sawContent":false,"finishReason":"content_filter","pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: message_stop\ndata: {\"type\":\"message_stop\"}\n\n",{"sawContent":false,"finishReason":"content_filter","pending":""}],"ok":{"sawContent":false,"finishReason":"content_filter","pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["event: response.created\n",{"sawContent":false,"finishReason":null}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true,"args_after":["event: response.created\n",{"sawContent":false,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_1\",\"status\":\"in_progress\",\"output\":[]}}\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["event: response.output_text.delta\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["data: {\"type\":\"response.output_text.delta\",\"item_id\":\"msg_1\",\"output_index\":0,\"content_index\":0,\"delta\":\"from-m0\"}\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":true,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"type\":\"response.output_text.delta\",\"item_id\":\"msg_1\",\"output_index\":0,\"content_index\":0,\"delta\":\"from-m0\"}\n",{"sawContent":true,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: response.completed\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["data: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"status\":\"completed\"}}\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":"stop","pending":""},"post":true,"args_after":["data: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"status\":\"completed\"}}\n",{"sawContent":false,"finishReason":"stop","pending":""}]}
+{"fn":"scanSSEBuffer","args":["data: {\"type\":\"response.output_text.delta\",\"item_id\":\"msg_1\",\"output_index\":0,\"content_index\":0,\"delta\":\"from-m1\"}\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":true,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"type\":\"response.output_text.delta\",\"item_id\":\"msg_1\",\"output_index\":0,\"content_index\":0,\"delta\":\"from-m1\"}\n",{"sawContent":true,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: response.output_item.added\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["data: {\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"id\":\"fc_call_1\",\"type\":\"function_call\",\"arguments\":\"\",\"call_id\":\"call_1\",\"name\":\"f\"}}\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":true,"finishReason":null,"pending":""},"post":true,"args_after":["data: {\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"id\":\"fc_call_1\",\"type\":\"function_call\",\"arguments\":\"\",\"call_id\":\"call_1\",\"name\":\"f\"}}\n",{"sawContent":true,"finishReason":null,"pending":""}]}
+{"fn":"scanSSEBuffer","args":["event: response.reasoning_summary_text.delta\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["data: {\"type\":\"response.reasoning_summary_text.delta\",\"item_id\":\"rs_1\",\"summary_index\":0,\"delta\":\"hmm\"}\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["event: response.incomplete\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":null,"pending":""},"post":true}
+{"fn":"scanSSEBuffer","args":["data: {\"type\":\"response.incomplete\",\"response\":{\"id\":\"resp_1\",\"status\":\"incomplete\",\"incomplete_details\":{\"reason\":\"content_filter\"}}}\n",{"sawContent":false,"finishReason":null,"pending":""}],"ok":{"sawContent":false,"finishReason":"content_filter","pending":""},"post":true,"args_after":["data: {\"type\":\"response.incomplete\",\"response\":{\"id\":\"resp_1\",\"status\":\"incomplete\",\"incomplete_details\":{\"reason\":\"content_filter\"}}}\n",{"sawContent":false,"finishReason":"content_filter","pending":""}]}

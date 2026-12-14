@@ -1,0 +1,33 @@
+{
+  "unit": "open-sse/rtk/pxpipe.js",
+  "files": 2,
+  "fingerprint": "e7e0bc756fbc0af5",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 119,
+  "cases_hash": "2b4490b8cc1fa37e",
+  "coverage": {
+    "lines": 126,
+    "reached": 85,
+    "files": [
+      {
+        "file": "open-sse/rtk/pxpipe.js",
+        "lines": 95,
+        "reached": 64,
+        "missed": "12-18, 20-22, 35-36, 38-39, 42-43, 45-46, 58-65, 67-68, 92, 96-97"
+      },
+      {
+        "file": "open-sse/translator/formats.js",
+        "lines": 31,
+        "reached": 21,
+        "missed": "23-24, 26-27, 29-32, 34-35"
+      }
+    ]
+  },
+  "generated": 119,
+  "dropped": 0,
+  "inapplicable": 0
+}

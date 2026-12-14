@@ -1,0 +1,49 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/translator/request/openai-to-commandcode.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-request-openai-to-commandcode",
+  "exports": [
+    {
+      "name": "openaiToCommandCodeRequest",
+      "file": "open-sse/translator/request/openai-to-commandcode.js",
+      "line": 212,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "stream",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "credentials",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

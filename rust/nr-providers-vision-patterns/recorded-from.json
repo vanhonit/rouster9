@@ -1,0 +1,27 @@
+{
+  "unit": "open-sse/providers/visionPatterns.js",
+  "files": 1,
+  "fingerprint": "199d70f3b49a34fd",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 741,
+  "cases_hash": "f75be76fbd083e18",
+  "coverage": {
+    "lines": 38,
+    "reached": 38,
+    "files": [
+      {
+        "file": "open-sse/providers/visionPatterns.js",
+        "lines": 38,
+        "reached": 38,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 741,
+  "dropped": 0,
+  "inapplicable": 0
+}

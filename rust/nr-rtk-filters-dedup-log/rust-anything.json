@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/rtk/filters/dedupLog.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-rtk-filters-dedup-log",
+  "exports": [
+    {
+      "name": "dedupLog",
+      "file": "open-sse/rtk/filters/dedupLog.js",
+      "line": 3,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

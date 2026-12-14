@@ -1,0 +1,33 @@
+{
+  "unit": "open-sse/rtk/filters/grep.js",
+  "files": 2,
+  "fingerprint": "c3f0780b5f6f228a",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 15,
+  "cases_hash": "91db84f804b2ec3b",
+  "coverage": {
+    "lines": 108,
+    "reached": 108,
+    "files": [
+      {
+        "file": "open-sse/rtk/constants.js",
+        "lines": 67,
+        "reached": 67,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/rtk/filters/grep.js",
+        "lines": 41,
+        "reached": 41,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 15,
+  "dropped": 0,
+  "inapplicable": 0
+}

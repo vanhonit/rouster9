@@ -1,0 +1,127 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/translator/concerns/thinkingUnified.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-concerns-thinking-unified",
+  "exports": [
+    {
+      "name": "stripThinkingSuffix",
+      "file": "open-sse/translator/concerns/thinkingUnified.js",
+      "line": 26,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseSuffix",
+      "file": "open-sse/translator/concerns/thinkingUnified.js",
+      "line": 34,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "extractThinking",
+      "file": "open-sse/translator/concerns/thinkingUnified.js",
+      "line": 50,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "captureThinking",
+      "file": "open-sse/translator/concerns/thinkingUnified.js",
+      "line": 109,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "applyThinking",
+      "file": "open-sse/translator/concerns/thinkingUnified.js",
+      "line": 463,
+      "params": [
+        {
+          "name": "targetFormat",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "provider",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "intent",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

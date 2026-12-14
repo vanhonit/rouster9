@@ -1,0 +1,592 @@
+{"fn":"buildErrorBody","args":[2,"ünïcödé"],"ok":{"error":{"message":"ünïcödé","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2147483648,"line1\nline2"],"ok":{"error":{"message":"line1\nline2","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[10,"emoji 👍🏽 mix😀"],"ok":{"error":{"message":"emoji 👍🏽 mix😀","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[-1,"ünïcödé"],"ok":{"error":{"message":"ünïcödé","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"NaN"},"ünïcödéemoji 👍🏽 mix"],"ok":{"error":{"message":"ünïcödéemoji 👍🏽 mix","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[-1,"a.b.c"],"ok":{"error":{"message":"a.b.c","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0.5,".leading"],"ok":{"error":{"message":".leading","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[100,"ns:key.path"],"ok":{"error":{"message":"ns:key.path","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"NaN"},"abns:key.path"],"ok":{"error":{"message":"abns:key.path","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0.5,"./x/**/*.json"],"ok":{"error":{"message":"./x/**/*.json","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"-0"},"a😀b😀c"],"ok":{"error":{"message":"a😀b😀c","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0,"a"],"ok":{"error":{"message":"a","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0,"﻿bom"],"ok":{"error":{"message":"﻿bom","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"NaN"},"key_name-1"],"ok":{"error":{"message":"key_name-1","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"HELLO"],"ok":{"error":{"message":"HELLO","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2147483648,"a..b"],"ok":{"error":{"message":"a..b","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[1000000,"{name} has {count} items"],"ok":{"error":{"message":"{name} has {count} items","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[10,"{name} has {count} items"],"ok":{"error":{"message":"{name} has {count} items","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0.5,"﻿bom"],"ok":{"error":{"message":"﻿bom","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0.5,"a😀b😀cΣΊΣΥΦΟΣ"],"ok":{"error":{"message":"a😀b😀cΣΊΣΥΦΟΣ","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"  padded  line1\nline2"],"ok":{"error":{"message":"  padded  line1\nline2","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0.5,"ünïcödé"],"ok":{"error":{"message":"ünïcödé","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[-1,"﻿bom"],"ok":{"error":{"message":"﻿bom","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[3,"Hello Worldünïcödé"],"ok":{"error":{"message":"Hello Worldünïcödé","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"Infinity"},"abstraße"],"ok":{"error":{"message":"abstraße","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"-0"},"ΣΊΣΥΦΟΣ"],"ok":{"error":{"message":"ΣΊΣΥΦΟΣ","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"Infinity"},"a"],"ok":{"error":{"message":"a","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[2147483648,"İstanbul"],"ok":{"error":{"message":"İstanbul","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[10,"hello world"],"ok":{"error":{"message":"hello world","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1000000,"ünïcödéabc"],"ok":{"error":{"message":"ünïcödéabc","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[1000,"a"],"ok":{"error":{"message":"a","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[2,"é"],"ok":{"error":{"message":"é","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"Infinity"},"trailing.Hello World"],"ok":{"error":{"message":"trailing.Hello World","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"Infinity"},"straße"],"ok":{"error":{"message":"straße","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[2147483648,""],"ok":{"error":{"message":"An error occurred","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[2147483648,"./x/**/*.json"],"ok":{"error":{"message":"./x/**/*.json","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[3,""],"ok":{"error":{"message":"An error occurred","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"-0"},"./x/**/*.json  padded  "],"ok":{"error":{"message":"./x/**/*.json  padded  ","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[-2.5,"trailing."],"ok":{"error":{"message":"trailing.","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[-2.5,"{name} has {count} items"],"ok":{"error":{"message":"{name} has {count} items","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[100,"astraße"],"ok":{"error":{"message":"astraße","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1000000,"日本語のテキスト"],"ok":{"error":{"message":"日本語のテキスト","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[3,"./x/**/*.json"],"ok":{"error":{"message":"./x/**/*.json","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1000,"emoji 👍🏽 mix"],"ok":{"error":{"message":"emoji 👍🏽 mix","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[-1,"ΣΊΣΥΦΟΣ:"],"ok":{"error":{"message":"ΣΊΣΥΦΟΣ:","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1,"HELLO"],"ok":{"error":{"message":"HELLO","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[100,"./x/**/*.json"],"ok":{"error":{"message":"./x/**/*.json","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1,"ab"],"ok":{"error":{"message":"ab","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[9007199254740992,"﻿bom"],"ok":{"error":{"message":"﻿bom","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[2147483648,"key_name-1"],"ok":{"error":{"message":"key_name-1","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[2147483648,"a"],"ok":{"error":{"message":"a","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[0,"trailing."],"ok":{"error":{"message":"trailing.","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"-Infinity"},"﻿bom"],"ok":{"error":{"message":"﻿bom","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1000,"ab"],"ok":{"error":{"message":"ab","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[0,"line1\nline2"],"ok":{"error":{"message":"line1\nline2","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2147483648,"ΣΊΣΥΦΟΣ"],"ok":{"error":{"message":"ΣΊΣΥΦΟΣ","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[0,"İstanbula.b.c"],"ok":{"error":{"message":"İstanbula.b.c","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[42,"a.b.c"],"ok":{"error":{"message":"a.b.c","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1000,"😀"],"ok":{"error":{"message":"😀","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[10,".leading"],"ok":{"error":{"message":".leading","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[10,"ünïcödé"],"ok":{"error":{"message":"ünïcödé","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[10,"  padded  "],"ok":{"error":{"message":"  padded  ","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[100,"src/a/b.tssrc/a/b.ts"],"ok":{"error":{"message":"src/a/b.tssrc/a/b.ts","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"Infinity"},"aline1\nline2"],"ok":{"error":{"message":"aline1\nline2","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[0.5,"hello world"],"ok":{"error":{"message":"hello world","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[100,"é"],"ok":{"error":{"message":"é","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"NaN"},"﻿bom"],"ok":{"error":{"message":"﻿bom","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1000000,"hello"],"ok":{"error":{"message":"hello","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[-1,"key_name-1HELLO"],"ok":{"error":{"message":"key_name-1HELLO","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2147483648,"tab\tseparated"],"ok":{"error":{"message":"tab\tseparated","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[3,"Hello World"],"ok":{"error":{"message":"Hello World","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0,"a..b"],"ok":{"error":{"message":"a..b","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"-Infinity"},"{name} has {count} items:"],"ok":{"error":{"message":"{name} has {count} items:","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[-2.5,"é"],"ok":{"error":{"message":"é","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[3,"trailing."],"ok":{"error":{"message":"trailing.","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"-0"},"./x/**/*.json"],"ok":{"error":{"message":"./x/**/*.json","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1,"line1\nline2"],"ok":{"error":{"message":"line1\nline2","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1000000,"src/a/b.ts"],"ok":{"error":{"message":"src/a/b.ts","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[0.5,"  padded  "],"ok":{"error":{"message":"  padded  ","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0.5,"line1\nline2"],"ok":{"error":{"message":"line1\nline2","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0.5,"tab\tseparated"],"ok":{"error":{"message":"tab\tseparated","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[-2.5,"a:b:c"],"ok":{"error":{"message":"a:b:c","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"-0"},"Hello Worldİstanbul"],"ok":{"error":{"message":"Hello Worldİstanbul","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[100,"line1\nline2"],"ok":{"error":{"message":"line1\nline2","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[-2.5,"key_name-1"],"ok":{"error":{"message":"key_name-1","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"NaN"},"./x/**/*.json"],"ok":{"error":{"message":"./x/**/*.json","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[100,"Hello World"],"ok":{"error":{"message":"Hello World","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[10,"src/a/b.ts"],"ok":{"error":{"message":"src/a/b.ts","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2147483648,"hello"],"ok":{"error":{"message":"hello","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[1,"İstanbul"],"ok":{"error":{"message":"İstanbul","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1000,"日本語のテキストHELLO"],"ok":{"error":{"message":"日本語のテキストHELLO","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[1,"a.b.c"],"ok":{"error":{"message":"a.b.c","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[9007199254740992,"line1\nline2"],"ok":{"error":{"message":"line1\nline2","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[9007199254740992,"é"],"ok":{"error":{"message":"é","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[2147483648,"HELLOtrailing."],"ok":{"error":{"message":"HELLOtrailing.","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[1000000,".leading"],"ok":{"error":{"message":".leading","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[10,"emoji 👍🏽 mix"],"ok":{"error":{"message":"emoji 👍🏽 mix","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"-0"},"a..b"],"ok":{"error":{"message":"a..b","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1000,"abc"],"ok":{"error":{"message":"abc","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"Infinity"},"{name} has {count} items"],"ok":{"error":{"message":"{name} has {count} items","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[100,"aemoji 👍🏽 mix"],"ok":{"error":{"message":"aemoji 👍🏽 mix","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"hello"],"ok":{"error":{"message":"hello","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"éa..b"],"ok":{"error":{"message":"éa..b","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1000,""],"ok":{"error":{"message":"An error occurred","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[100,"ab"],"ok":{"error":{"message":"ab","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"Infinity"},"hello"],"ok":{"error":{"message":"hello","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[3,"emoji 👍🏽 mix"],"ok":{"error":{"message":"emoji 👍🏽 mix","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[42,"trailing."],"ok":{"error":{"message":"trailing.","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0,"a:b:c"],"ok":{"error":{"message":"a:b:c","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[-1,":"],"ok":{"error":{"message":":","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[10,"a..b"],"ok":{"error":{"message":"a..b","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[100,"hello"],"ok":{"error":{"message":"hello","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"Infinity"},"line1\nline2"],"ok":{"error":{"message":"line1\nline2","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[0.5,"{name} has {count} itemsemoji 👍🏽 mix"],"ok":{"error":{"message":"{name} has {count} itemsemoji 👍🏽 mix","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0.5,"é"],"ok":{"error":{"message":"é","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[3,"src/a/b.ts"],"ok":{"error":{"message":"src/a/b.ts","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[42,"straße"],"ok":{"error":{"message":"straße","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[3,"straße"],"ok":{"error":{"message":"straße","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[-1,"İstanbul"],"ok":{"error":{"message":"İstanbul","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"src/a/b.ts﻿bom"],"ok":{"error":{"message":"src/a/b.ts﻿bom","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0.5,"日本語のテキスト"],"ok":{"error":{"message":"日本語のテキスト","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[42,"😀"],"ok":{"error":{"message":"😀","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"straße日本語のテキスト"],"ok":{"error":{"message":"straße日本語のテキスト","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"Hello World"],"ok":{"error":{"message":"Hello World","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[9007199254740992,"ns:key.path"],"ok":{"error":{"message":"ns:key.path","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[1000000,"﻿bom"],"ok":{"error":{"message":"﻿bom","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"-0"},"abc"],"ok":{"error":{"message":"abc","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1,"ünïcödé"],"ok":{"error":{"message":"ünïcödé","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[9007199254740992,"a😀b😀c"],"ok":{"error":{"message":"a😀b😀c","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[1000,"ünïcödé"],"ok":{"error":{"message":"ünïcödé","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[-1,"a:b:c"],"ok":{"error":{"message":"a:b:c","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[-2.5,"a😀b😀c"],"ok":{"error":{"message":"a😀b😀c","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0.5,"a:b:c"],"ok":{"error":{"message":"a:b:c","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"emoji 👍🏽 mix"],"ok":{"error":{"message":"emoji 👍🏽 mix","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[-2.5,"tab\tseparated"],"ok":{"error":{"message":"tab\tseparated","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[-1,"  padded  "],"ok":{"error":{"message":"  padded  ","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"-0"},"trailing."],"ok":{"error":{"message":"trailing.","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0,":"],"ok":{"error":{"message":":","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[-1,"key_name-1"],"ok":{"error":{"message":"key_name-1","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[100,"a:b:c﻿bom"],"ok":{"error":{"message":"a:b:c﻿bom","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0.5,"emoji 👍🏽 mix"],"ok":{"error":{"message":"emoji 👍🏽 mix","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[3,"key_name-1./x/**/*.json"],"ok":{"error":{"message":"key_name-1./x/**/*.json","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[-2.5,"  padded  tab\tseparated"],"ok":{"error":{"message":"  padded  tab\tseparated","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1000,"tab\tseparated"],"ok":{"error":{"message":"tab\tseparated","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"-Infinity"},"a😀b😀c"],"ok":{"error":{"message":"a😀b😀c","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1000000,""],"ok":{"error":{"message":"An error occurred","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[1,"key_name-1"],"ok":{"error":{"message":"key_name-1","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"a.b.c"],"ok":{"error":{"message":"a.b.c","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"ab"],"ok":{"error":{"message":"ab","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"Infinity"},"😀"],"ok":{"error":{"message":"😀","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[3,"line1\nline2"],"ok":{"error":{"message":"line1\nline2","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0,"src/a/b.ts"],"ok":{"error":{"message":"src/a/b.ts","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"-Infinity"},"HELLOns:key.path"],"ok":{"error":{"message":"HELLOns:key.path","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[10,"straße:"],"ok":{"error":{"message":"straße:","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2147483648,"{name} has {count} itemstab\tseparated"],"ok":{"error":{"message":"{name} has {count} itemstab\tseparated","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[100,":"],"ok":{"error":{"message":":","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2147483648,"abc"],"ok":{"error":{"message":"abc","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[10,"é"],"ok":{"error":{"message":"é","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[3,"a:b:c"],"ok":{"error":{"message":"a:b:c","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"Infinity"},"éhello world"],"ok":{"error":{"message":"éhello world","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[9007199254740992,"trailing."],"ok":{"error":{"message":"trailing.","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[1000000,"trailing."],"ok":{"error":{"message":"trailing.","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"NaN"},"ΣΊΣΥΦΟΣ"],"ok":{"error":{"message":"ΣΊΣΥΦΟΣ","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[3,"HELLOhello"],"ok":{"error":{"message":"HELLOhello","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"-Infinity"},"ab"],"ok":{"error":{"message":"ab","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"NaN"},"hello world"],"ok":{"error":{"message":"hello world","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[-2.5,"İstanbulΣΊΣΥΦΟΣ"],"ok":{"error":{"message":"İstanbulΣΊΣΥΦΟΣ","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"-Infinity"},"  padded  "],"ok":{"error":{"message":"  padded  ","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[-1,"Hello World./x/**/*.json"],"ok":{"error":{"message":"Hello World./x/**/*.json","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"ΣΊΣΥΦΟΣ"],"ok":{"error":{"message":"ΣΊΣΥΦΟΣ","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"-Infinity"},".leading"],"ok":{"error":{"message":".leading","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"NaN"},"a.b.c"],"ok":{"error":{"message":"a.b.c","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1000,"HELLO"],"ok":{"error":{"message":"HELLO","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"-Infinity"},"a.b.c"],"ok":{"error":{"message":"a.b.c","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[3,"key_name-1"],"ok":{"error":{"message":"key_name-1","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"-Infinity"},"line1\nline2"],"ok":{"error":{"message":"line1\nline2","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1,"./x/**/*.json"],"ok":{"error":{"message":"./x/**/*.json","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0.5,"  padded  日本語のテキスト"],"ok":{"error":{"message":"  padded  日本語のテキスト","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[10,"a:b:c"],"ok":{"error":{"message":"a:b:c","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[100,"emoji 👍🏽 mix"],"ok":{"error":{"message":"emoji 👍🏽 mix","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0.5,"hello"],"ok":{"error":{"message":"hello","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[42,"İstanbul"],"ok":{"error":{"message":"İstanbul","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[42,"key_name-1"],"ok":{"error":{"message":"key_name-1","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[42,"ünïcödé"],"ok":{"error":{"message":"ünïcödé","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"-Infinity"},"ΣΊΣΥΦΟΣ"],"ok":{"error":{"message":"ΣΊΣΥΦΟΣ","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[-2.5,"ünïcödé"],"ok":{"error":{"message":"ünïcödé","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0,"hello world"],"ok":{"error":{"message":"hello world","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1000000,"a:b:c"],"ok":{"error":{"message":"a:b:c","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[42,"a..b"],"ok":{"error":{"message":"a..b","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"tab\tseparated"],"ok":{"error":{"message":"tab\tseparated","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1,"{name} has {count} items"],"ok":{"error":{"message":"{name} has {count} items","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0,"HELLO"],"ok":{"error":{"message":"HELLO","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0.5,"Hello World"],"ok":{"error":{"message":"Hello World","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"-Infinity"},"tab\tseparated"],"ok":{"error":{"message":"tab\tseparated","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1,"src/a/b.ts{name} has {count} items"],"ok":{"error":{"message":"src/a/b.ts{name} has {count} items","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0.5,"{name} has {count} items"],"ok":{"error":{"message":"{name} has {count} items","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0.5,"Hello Worldstraße"],"ok":{"error":{"message":"Hello Worldstraße","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[3,"日本語のテキスト"],"ok":{"error":{"message":"日本語のテキスト","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1,"😀"],"ok":{"error":{"message":"😀","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[10,":"],"ok":{"error":{"message":":","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[-7.5,"ünïcödé"],"ok":{"error":{"message":"ünïcödé","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0.1,"ünïcödé"],"ok":{"error":{"message":"ünïcödé","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[0.30000000000000004,"ünïcödé"],"ok":{"error":{"message":"ünïcödé","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1e+21,"ünïcödé"],"ok":{"error":{"message":"ünïcödé","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[1e-7,"ünïcödé"],"ok":{"error":{"message":"ünïcödé","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[5e-324,"ünïcödé"],"ok":{"error":{"message":"ünïcödé","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[1.7976931348623157e+308,"ünïcödé"],"ok":{"error":{"message":"ünïcödé","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[9007199254740992,"ünïcödé"],"ok":{"error":{"message":"ünïcödé","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[{"$num":"-0"},"ünïcödé"],"ok":{"error":{"message":"ünïcödé","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"héllo wörld"],"ok":{"error":{"message":"héllo wörld","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"👍🏽 thumbs"],"ok":{"error":{"message":"👍🏽 thumbs","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"日本語"],"ok":{"error":{"message":"日本語","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,""],"ok":{"error":{"message":"An error occurred","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"İstanbul"],"ok":{"error":{"message":"İstanbul","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"straße"],"ok":{"error":{"message":"straße","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"ılık ırmak"],"ok":{"error":{"message":"ılık ırmak","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"👨‍👩‍👧 family"],"ok":{"error":{"message":"👨‍👩‍👧 family","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"a b"],"ok":{"error":{"message":"a b","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"a😀b"],"ok":{"error":{"message":"a😀b","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"﻿bom"],"ok":{"error":{"message":"﻿bom","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"a²b x½ y①"],"ok":{"error":{"message":"a²b x½ y①","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"aⅠb Ⅻ"],"ok":{"error":{"message":"aⅠb Ⅻ","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"a𐐀b 𝐀bc"],"ok":{"error":{"message":"a𐐀b 𝐀bc","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[2,"कि ٣٤"],"ok":{"error":{"message":"कि ٣٤","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"formatProviderError","args":[0,"line1\nline2",".leadingtab\tseparated",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,"C",":","abca"],"ok":"[abca]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[[],"line1\nline2straße","ß",{}],"ok":"[[object Object]]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,"😀","😀",0],"ok":"[FETCH_FAILED]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[[],"straße","a.b.c","key_name-1"],"ok":"[key_name-1]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,"{name} has {count} items","src/a/b.tsa..b","日本語のテキストa😀b😀c"],"ok":"[日本語のテキストa😀b😀c]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"a","a..b",10],"ok":"[10]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"日本語のテキスト","ト",42],"ok":"[42]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["x","hello world","straße",".leading"],"ok":"[.leading]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[null,"日本語のテキスト","",-1],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[true,"ünïcödé","a..b",{"$num":"-0"}],"ok":"[FETCH_FAILED]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,"{name} has {count} items","HELLO","a"],"ok":"[a]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,"emoji 👍🏽 mixa😀b😀c","İstanbul",100],"ok":"[100]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[[],"Hello World","emoji 👍🏽 mixab","x"],"ok":"[x]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,":","./x/**/*.json",["a",1]],"ok":"[a,1]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":"b"},"name} has {","{name} has {count} items",10],"ok":"[10]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{},"straße","a..b","é"],"ok":"[é]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,"ΣΊΣΥΦΟΣ","😀",":abc"],"ok":"[:abc]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["x","ab","abc",{"$num":"NaN"}],"ok":"[FETCH_FAILED]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,"line1\nline2hello","ab:","tab\tseparated"],"ok":"[tab\tseparated]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},"Hello World","line1\nline2",1000],"ok":"[1000]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"﻿bom","日本語のテキスト","hello worldstraße"],"ok":"[hello worldstraße]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{},"a😀b😀c","ünïcödé","a😀b😀c"],"ok":"[a😀b😀c]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["x","ns:key.path","HELLO",9007199254740992],"ok":"[9007199254740992]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"日本語のテキスト","key_name-1emoji 👍🏽 mix","a😀b😀c.leading"],"ok":"[a😀b😀c.leading]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,"ra","straße",2],"ok":"[2]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["x","ns:key.path","key.pa",2147483648],"ok":"[2147483648]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"key_name-1","İstanbul",[]],"ok":"[]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},"a:b:c","a",1000000],"ok":"[1000000]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[["a",1],"","{name} has {count} items","./x/**/*.json"],"ok":"[./x/**/*.json]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,"  padded  ","日本語のテキスト","é"],"ok":"[é]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[["a",1],"日本語のテキスト","Hello World",42],"ok":"[42]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,"trailing.","😀",{"$num":"-Infinity"}],"ok":"[-Infinity]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["x","a😀b😀c","ns:key.path","  padded  "],"ok":"[  padded  ]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[null,":","a😀b😀c","straße"],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[null,"emoji 👍🏽 mix","straße",1000],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[[],"tab\tseparated","語のテキスト","hello world日本語のテキスト"],"ok":"[hello world日本語のテキスト]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[[],"ésrc/a/b.ts","ns:key.path",":"],"ok":"[:]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,"é","a:b:c","line1\nline2ns:key.path"],"ok":"[line1\nline2ns:key.path]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[null,"","HELLO","a.b.c"],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[true,"line1\nline2","a",0.5],"ok":"[0.5]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"l","a😀b😀c","hello"],"ok":"[hello]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"key_name-1",".leading",{"$num":"-Infinity"}],"ok":"[-Infinity]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[["a",1],"﻿bom","﻿BO","{name} has {count} items"],"ok":"[{name} has {count} items]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[null,"日本語のテキスト","語の",["a",1]],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[{},"ab😀","a.b.c","hello"],"ok":"[hello]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[null,"ünïcödé","İstanbul",0],"error":"Cannot read properties of null (reading 'code')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":["x","  padded  İstanbul","a😀b😀c",{"$num":"-0"}],"ok":"[FETCH_FAILED]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[["a",1],"a","a",1000],"ok":"[1000]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["e","tab\tseparatedİstanbul","abkey_name-1","ΣΊΣΥΦΟΣtab\tseparated"],"ok":"[ΣΊΣΥΦΟΣtab\tseparated]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"abc","abc","HELLO"],"ok":"[HELLO]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":"b"},"İstanbul","tab\tseparated","a.b.ca..b"],"ok":"[a.b.ca..b]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{},"a","a",{"$num":"Infinity"}],"ok":"[Infinity]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["x","😀","src/a/b.ts","line1\nline2:"],"ok":"[line1\nline2:]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[["a",1],"trailing.","trailing.",1000000],"ok":"[1000000]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["x","ab","﻿bom","ΣΊΣΥΦΟΣ"],"ok":"[ΣΊΣΥΦΟΣ]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"tr","straße",10],"ok":"[10]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[["a",1],"a","a:b:c",2147483648],"ok":"[2147483648]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[["a",1],"./x/**/*.jsonabc","l","a😀b😀chello"],"ok":"[a😀b😀chello]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[null,"straße","hello😀","a😀b😀c"],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[null,"ΣΊΣΥΦΟΣ","hello",1000],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[null,"é  padded  ","emoji 👍🏽 mix","日本語のテキスト"],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[true,"a..b","İstanbul",1000],"ok":"[1000]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[[],"İstanbul","ΣΊΣΥΦΟΣ",{"$num":"NaN"}],"ok":"[FETCH_FAILED]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[["a",1],"é","a😀b😀c",{"$num":"-0"}],"ok":"[FETCH_FAILED]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{},"﻿bom","﻿bomline1\nline2",{}],"ok":"[[object Object]]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["x","﻿bom","X",2],"ok":"[2]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":"b"},"hello world","llo","a:b:c"],"ok":"[a:b:c]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,"HELLO","a.b.c","ünïcödé{name} has {count} items"],"ok":"[ünïcödé{name} has {count} items]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["x","ns:key.path","","ns:key.pathtrailing."],"ok":"[ns:key.pathtrailing.]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["x","ns:key.path﻿bom","ünïcödé",100],"ok":"[100]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[["a",1],"Hello World",".leadingtab\tseparated","tab\tseparated"],"ok":"[tab\tseparated]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[["a",1],"a","﻿boma😀b😀c","ns:key.path"],"ok":"[ns:key.path]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},"Hello World","ld",100],"ok":"[100]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{},"src/a/b.tskey_name-1","a","./x/**/*.json"],"ok":"[./x/**/*.json]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[null,"","a.b.c",{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":["x","İstanbul","X",1000000],"ok":"[1000000]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["x","X",".leading",{"a":"b"}],"ok":"[[object Object]]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},"straße","tab\tseparated","a:b:c"],"ok":"[a:b:c]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":"b"},"line1\nline2","trailing.",9007199254740992],"ok":"[9007199254740992]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[null,"trailing.","日本語のテキストemoji 👍🏽 mix","ünïcödéünïcödé"],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[null,"ns:key.path","./x/**/*.json",10],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},".leading","İstanbul",{}],"ok":"[[object Object]]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":"b"},"ΣΊΣΥΦΟΣ","a.b.c",".b.c"],"ok":"[.b.c]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[[],"src/a/b.tsa.b.c",".t",":"],"ok":"[:]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},"Hello Worlda.b.c","ns:key.path",10],"ok":"[10]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":"b"},"ΣΊΣΥΦΟΣé","  padded  ",1],"ok":"[1]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[[],"é","ns:key.path",100],"ok":"[100]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{},"ad",".leading",0.5],"ok":"[0.5]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,"tab\tseparated{name} has {count} items","hello worlda:b:c",[]],"ok":"[]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},"{name} has {count} items","İstanbul",-1],"ok":"[-1]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},".leading","Hello World","İstanbul"],"ok":"[İstanbul]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},"é","key_name-1",{"$num":"Infinity"}],"ok":"[Infinity]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},"a..b","a.",null],"ok":"[FETCH_FAILED]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{},"😀","ns:key.path","😀"],"ok":"[😀]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,"a.b.c","  padded  ",{"a":"b"}],"ok":"[[object Object]]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{},"line1\nline2","HELLO","HELLO.leading"],"ok":"[HELLO.leading]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"src/a/b.ts","a/b.ts",0.5],"ok":"[0.5]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["x","日本語のテキスト","Hello Worldünïcödé",{}],"ok":"[[object Object]]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[null,"leading","straße.leading",100],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[true,"line1\nline2","a😀b😀c{name} has {count} items","abc"],"ok":"[abc]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":"b"},"日本語のテキスト","ünïcödéünïcödé",9007199254740992],"ok":"[9007199254740992]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["x","Hello World","a",1000000],"ok":"[1000000]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[null,"日本語のテキスト","trailing.",1],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[["a",1],"straße","日本語のテキストa:b:c",1],"ok":"[1]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0," has {count} items","key_name-1ΣΊΣΥΦΟΣ","{name} has {count} items"],"ok":"[{name} has {count} items]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,"ns:key.path","a.b.c",{"a":"b"}],"ok":"[[object Object]]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["x","line1\nline2","a..ba.b.c","line1\nline2"],"ok":"[line1\nline2]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[[],"ns:key.path","😀",42],"ok":"[42]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"trailing.",".","é"],"ok":"[é]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[[],"a..b","./x/**/*.json",{"$num":"Infinity"}],"ok":"[Infinity]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},"line2","line1\nline2","src/a/b.ts"],"ok":"[src/a/b.ts]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{},"é","tab\tseparated",10],"ok":"[10]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[null,"line1\nline2","abcHello World","src/a/b.ts"],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[[],"trailing.ns:key.path","key_name-1",10],"ok":"[10]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},"a..b",".b","a..b"],"ok":"[a..b]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[["a",1],"İstanbul","line1\nline2ab","ine"],"ok":"[ine]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},"src/a/b.ts","﻿bom",[]],"ok":"[]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":"b"},"a..ba.b.c","ünïcödé",{}],"ok":"[[object Object]]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["x","İstanbul","a.b.c{name} has {count} items",10],"ok":"[10]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,"HELLO","ELLO","a.b.c"],"ok":"[a.b.c]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},"src/a/b.ts","HELLO",1000],"ok":"[1000]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[["a",1],"src/a/b.tshello world","src/a/b.ts","ünïcödé"],"ok":"[ünïcödé]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":"b"},"trailing.","abc","ab"],"ok":"[ab]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,"HELLO","a..b","line1\nline2"],"ok":"[line1\nline2]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[null,"llo world","hello world",1000000],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[true,"a..b","abc",9007199254740992],"ok":"[9007199254740992]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[[],"hello world","straße","a.b.c"],"ok":"[a.b.c]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[null,"trailing.","./x/**/*.json","é"],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},"src/a/b.tsa",":emoji 👍🏽 mix","x"],"ok":"[x]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,"﻿bom","key_name-1","a..b"],"ok":"[a..b]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,"ns:key.path","line1\nline2",[]],"ok":"[]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[["a",1],"  padded  abc","trailing.",{}],"ok":"[[object Object]]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{},"日本語のテキスト","a","a:b:c"],"ok":"[a:b:c]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},"日本語のテキスト","a",100],"ok":"[100]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},"line1\nline2","Hello World",":"],"ok":"[:]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[[],"line1\nline2straße",".leading","﻿bom"],"ok":"[﻿bom]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[[],"{name} has {count} items","﻿bom",{"a":"b"}],"ok":"[[object Object]]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[[],"ΣΊΣΥΦΟΣ","İstanbul",0],"ok":"[FETCH_FAILED]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,"  ","a:b:c","  padded  "],"ok":"[  padded  ]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{},"tab\tseparated","a..b",{"a":{"b":"c"}}],"ok":"[[object Object]]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{},"abc","é","﻿bom"],"ok":"[﻿bom]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,"﻿bom","bom",{"a":{"b":"c"}}],"ok":"[[object Object]]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"e","ab","é"],"ok":"[é]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{},"hello world","Hello World","a..b"],"ok":"[a..b]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"﻿bom","src/a/b.ts﻿bom",0.5],"ok":"[0.5]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["x",":","😀😀",-2.5],"ok":"[-2.5]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[["a",1],"İstanbul","﻿bom",100],"ok":"[100]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[[],"İstanbul","u",42],"ok":"[42]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[["a",1],"li","a😀b😀cline1\nline2",-1],"ok":"[-1]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[null,"é","straße",{}],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},"straßeline1\nline2","Hello World","aé"],"ok":"[aé]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[[],"ΦΟ","./x/**/*.json","ΣΊΣΥΦΟΣ"],"ok":"[ΣΊΣΥΦΟΣ]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[null,"key_name-1","  padded  ",-2.5],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[[],"ünïcödé","😀",{"a":"b"}],"ok":"[[object Object]]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,":","İstanbula:b:c","İstanbultab\tseparated"],"ok":"[İstanbultab\tseparated]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{},"İstanbul","ΣΊΣΥΦΟΣtab\tseparated","hello./x/**/*.json"],"ok":"[hello./x/**/*.json]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["x","a.b.c","😀","ab"],"ok":"[ab]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[null,"hello world","  padded  ",true],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[true,"..","a..b",-2.5],"ok":"[-2.5]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["x","line1\nline2","X",3],"ok":"[3]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},"ΣΊΣΥΦΟΣ","src/a/b.ts",-1],"ok":"[-1]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},"hello:","trailing.",2],"ok":"[2]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"İstanbul","a:b:c",2147483648],"ok":"[2147483648]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["x","trailing.","abtrailing.",1000000],"ok":"[1000000]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[null,".leading","a..b",-1],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[true,"hello world","line1\nline2",1000000],"ok":"[1000000]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[null,"ab","tab\tseparatedHello World",2147483648],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[null,"straße","a",{"$num":"-Infinity"}],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[[],"́","é",0.5],"ok":"[0.5]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[[],"a","tab\tseparated","a..b"],"ok":"[a..b]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[null,"ünïcödé","./x/**/*.json","a"],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[["a",1],".leading:","Hello World",{"$num":"-0"}],"ok":"[FETCH_FAILED]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},"HELLO","Hello WorldHello World","HELLO"],"ok":"[HELLO]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["ili","ünïcödé","trailing.",null],"ok":"[FETCH_FAILED]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":"b"},"line1\nline2","hello","trailing."],"ok":"[trailing.]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[null,"src/a/b.tsİstanbul","a😀b😀c","﻿bom"],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[[],"hello","emoji 👍🏽 mix","  padded  "],"ok":"[  padded  ]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":"b"},"EMS","src/a/b.ts","{name} has {count} items"],"ok":"[{name} has {count} items]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[[],"./x/**/*.json","日本語のテキスト",1000],"ok":"[1000]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[null,"ns:key.path","emoji 👍🏽 mix",true],"error":"Cannot read properties of null (reading 'message')","error_type":"TypeError","post":true}
+{"fn":"formatProviderError","args":[0,"trailing.","abc",{"$num":"-Infinity"}],"ok":"[-Infinity]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},"trailing.","ILI",{"a":"b"}],"ok":"[[object Object]]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[["a",1],"日本語のテキスト","HELLO","key_name-1"],"ok":"[key_name-1]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{},"hello world","😀",100],"ok":"[100]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[[],"﻿bomΣΊΣΥΦΟΣ","key_name-1",-1],"ok":"[-1]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["x","İstanbul","./x/**/*.json","/x/**/*.json"],"ok":"[/x/**/*.json]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[true,"./x/**/*.jsonHello World","{name} has {count} items",3],"ok":"[3]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[["a",1],"src/a/b.ts","a",3],"ok":"[3]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":"b"},"ΣΊΣΥΦΟΣ",":","ünïcödé"],"ok":"[ünïcödé]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[["a",1],"ns:key.path","a..b.leading",{"$num":"Infinity"}],"ok":"[Infinity]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},".leadingé","﻿bom",{"$num":"-0"}],"ok":"[FETCH_FAILED]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[[],"hello","o",3],"ok":"[3]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":"b"},".leading","line1\nline2","ding"],"ok":"[ding]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":{"b":"c"}},"a..b","b",{"$num":"NaN"}],"ok":"[FETCH_FAILED]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,".leading","{name} has {count} items","src/a/b.ts"],"ok":"[src/a/b.ts]: Unknown error","post":true}
+{"fn":"formatProviderError","args":["x","x","trailing.",0],"ok":"[FETCH_FAILED]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[{"a":"b"},"straße","key_name-1",10],"ok":"[10]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"ab","b","src/a/b.ts"],"ok":"[src/a/b.ts]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[["a",1],":","HELLO",{"$num":"Infinity"}],"ok":"[Infinity]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"héllo wörld",".leadingtab\tseparated",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"👍🏽 thumbs",".leadingtab\tseparated",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"日本語",".leadingtab\tseparated",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"",".leadingtab\tseparated",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"é",".leadingtab\tseparated",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"İstanbul",".leadingtab\tseparated",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"straße",".leadingtab\tseparated",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"ılık ırmak",".leadingtab\tseparated",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"👨‍👩‍👧 family",".leadingtab\tseparated",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"a b",".leadingtab\tseparated",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"ΣΊΣΥΦΟΣ",".leadingtab\tseparated",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"a😀b",".leadingtab\tseparated",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"﻿bom",".leadingtab\tseparated",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"a²b x½ y①",".leadingtab\tseparated",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"aⅠb Ⅻ",".leadingtab\tseparated",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"a𐐀b 𝐀bc",".leadingtab\tseparated",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"कि ٣٤",".leadingtab\tseparated",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"line1\nline2","héllo wörld",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"line1\nline2","👍🏽 thumbs",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"line1\nline2","日本語",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"line1\nline2","",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"line1\nline2","é",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"line1\nline2","İstanbul",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"line1\nline2","straße",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"line1\nline2","ılık ırmak",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"line1\nline2","👨‍👩‍👧 family",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"line1\nline2","a b",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"line1\nline2","ΣΊΣΥΦΟΣ",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"line1\nline2","a😀b",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"line1\nline2","﻿bom",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"line1\nline2","a²b x½ y①",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"line1\nline2","aⅠb Ⅻ",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"line1\nline2","a𐐀b 𝐀bc",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"formatProviderError","args":[0,"line1\nline2","कि ٣٤",".leadingtab\tsepar"],"ok":"[.leadingtab\tsepar]: Unknown error","post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/model-a\""],"ok":{"error":{"message":"This API key is not allowed to use model \"openai/model-a\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/model-b\""],"ok":{"error":{"message":"This API key is not allowed to use model \"openai/model-b\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/gpt-4o\""],"ok":{"error":{"message":"This API key is not allowed to use model \"openai/gpt-4o\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"Main\""],"ok":{"error":{"message":"This API key is not allowed to use model \"Main\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/text-embedding-3-large\""],"ok":{"error":{"message":"This API key is not allowed to use model \"openai/text-embedding-3-large\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"No credentials for provider: openai"],"ok":{"error":{"message":"No credentials for provider: openai","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/text-embedding-3-small\""],"ok":{"error":{"message":"This API key is not allowed to use model \"openai/text-embedding-3-small\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/gpt-image-1\""],"ok":{"error":{"message":"This API key is not allowed to use model \"openai/gpt-image-1\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/dall-e-3\""],"ok":{"error":{"message":"This API key is not allowed to use model \"openai/dall-e-3\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/tts-1-hd\""],"ok":{"error":{"message":"This API key is not allowed to use model \"openai/tts-1-hd\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/tts-1\""],"ok":{"error":{"message":"This API key is not allowed to use model \"openai/tts-1\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"groq/whisper-large-v3\""],"ok":{"error":{"message":"This API key is not allowed to use model \"groq/whisper-large-v3\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"No credentials for provider: groq"],"ok":{"error":{"message":"No credentials for provider: groq","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/whisper-1\""],"ok":{"error":{"message":"This API key is not allowed to use model \"openai/whisper-1\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"xai/grok-imagine-video-pro\""],"ok":{"error":{"message":"This API key is not allowed to use model \"xai/grok-imagine-video-pro\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"No credentials for provider: xai"],"ok":{"error":{"message":"No credentials for provider: xai","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"xai/grok-imagine-video\""],"ok":{"error":{"message":"This API key is not allowed to use model \"xai/grok-imagine-video\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"exa\""],"ok":{"error":{"message":"This API key is not allowed to use model \"exa\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"No credentials for provider: tavily"],"ok":{"error":{"message":"No credentials for provider: tavily","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"No credentials for provider: exa"],"ok":{"error":{"message":"No credentials for provider: exa","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"tavily\""],"ok":{"error":{"message":"This API key is not allowed to use model \"tavily\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"firecrawl\""],"ok":{"error":{"message":"This API key is not allowed to use model \"firecrawl\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"No credentials for provider: firecrawl"],"ok":{"error":{"message":"No credentials for provider: firecrawl","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/gpt-4.1\""],"ok":{"error":{"message":"This API key is not allowed to use model \"openai/gpt-4.1\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"gemini-2.5-pro-preview-tts\""],"ok":{"error":{"message":"This API key is not allowed to use model \"gemini-2.5-pro-preview-tts\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"gemini-2.5-flash-preview-tts\""],"ok":{"error":{"message":"This API key is not allowed to use model \"gemini-2.5-flash-preview-tts\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"xai/\""],"ok":{"error":{"message":"This API key is not allowed to use model \"xai/\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"live models require the streaming endpoint"],"ok":{"error":{"message":"live models require the streaming endpoint","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[502,"Gemini Live error: Y"],"ok":{"error":{"message":"Gemini Live error: Y","type":"server_error","code":"bad_gateway"}},"post":true}
+{"fn":"buildErrorBody","args":[504,"Gemini Live timed out waiting for setupComplete"],"ok":{"error":{"message":"Gemini Live timed out waiting for setupComplete","type":"server_error","code":"gateway_timeout"}},"post":true}
+{"fn":"buildErrorBody","args":[504,"Gemini Live transcription timed out"],"ok":{"error":{"message":"Gemini Live transcription timed out","type":"server_error","code":"gateway_timeout"}},"post":true}
+{"fn":"buildErrorBody","args":[502,"Gemini Live socket closed before completion (code 1000)"],"ok":{"error":{"message":"Gemini Live socket closed before completion (code 1000)","type":"server_error","code":"bad_gateway"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"prompt is not supported by Codex transcription"],"ok":{"error":{"message":"prompt is not supported by Codex transcription","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"language is not supported by Codex transcription"],"ok":{"error":{"message":"language is not supported by Codex transcription","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"Only json and text response formats are supported"],"ok":{"error":{"message":"Only json and text response formats are supported","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"Unsupported or duplicate form field"],"ok":{"error":{"message":"Unsupported or duplicate form field","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[413,"Audio exceeds 25 MiB"],"ok":{"error":{"message":"Audio exceeds 25 MiB","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[429,"limited"],"ok":{"error":{"message":"limited","type":"rate_limit_error","code":"rate_limit_exceeded"}},"post":true}
+{"fn":"buildErrorBody","args":[504,"x"],"ok":{"error":{"message":"x","type":"server_error","code":"gateway_timeout"}},"post":true}
+{"fn":"buildErrorBody","args":[504,"stream stall timeout"],"ok":{"error":{"message":"stream stall timeout","type":"server_error","code":"gateway_timeout"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"xAI file transcription supports json, text, and verbose_json without streaming"],"ok":{"error":{"message":"xAI file transcription supports json, text, and verbose_json without streaming","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"xAI file transcription supports word timestamps"],"ok":{"error":{"message":"xAI file transcription supports word timestamps","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"Invalid xAI transcription parameter: redact"],"ok":{"error":{"message":"Invalid xAI transcription parameter: redact","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[503,"xAI transcription request failed"],"ok":{"error":{"message":"xAI transcription request failed","type":"server_error","code":"service_unavailable"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"Unsupported Grok speech model"],"ok":{"error":{"message":"Unsupported Grok speech model","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"Unsupported Grok speech output format"],"ok":{"error":{"message":"Unsupported Grok speech output format","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[502,"insufficient quota"],"ok":{"error":{"message":"insufficient quota","type":"server_error","code":"bad_gateway"}},"post":true}
+{"fn":"buildErrorBody","args":[502,"Codex Images API returned no image."],"ok":{"error":{"message":"Codex Images API returned no image.","type":"server_error","code":"bad_gateway"}},"post":true}
+{"fn":"buildErrorBody","args":[502,"Codex Images API returned invalid JSON."],"ok":{"error":{"message":"Codex Images API returned invalid JSON.","type":"server_error","code":"bad_gateway"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"[400]: {\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}"],"ok":{"error":{"message":"[400]: {\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"[400]: {\"detail\":\"Invalid size.\"}"],"ok":{"error":{"message":"[400]: {\"detail\":\"Invalid size.\"}","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"HuggingFace: model \"Qwen/Qwen-Image-Edit\" requires a source image. Send it as \"image\" (or \"images\") in the request body."],"ok":{"error":{"message":"HuggingFace: model \"Qwen/Qwen-Image-Edit\" requires a source image. Send it as \"image\" (or \"images\") in the request body.","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"HuggingFace: no HuggingFace router mapping for model \"some-org/unmapped-model\". Add it to imageConfig.modelMap in open-sse/providers/registry/huggingface.js, or set a custom base URL on the connection."],"ok":{"error":{"message":"HuggingFace: no HuggingFace router mapping for model \"some-org/unmapped-model\". Add it to imageConfig.modelMap in open-sse/providers/registry/huggingface.js, or set a custom base URL on the connection.","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[502,"HuggingFace: provider returned no image"],"ok":{"error":{"message":"HuggingFace: provider returned no image","type":"server_error","code":"bad_gateway"}},"post":true}
+{"fn":"buildErrorBody","args":[402,"[402]: You have depleted your monthly included credits."],"ok":{"error":{"message":"[402]: You have depleted your monthly included credits.","type":"billing_error","code":"payment_required"}},"post":true}
+{"fn":"buildErrorBody","args":[401,"A valid Codex OAuth account is required"],"ok":{"error":{"message":"A valid Codex OAuth account is required","type":"authentication_error","code":"invalid_api_key"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"bad voice"],"ok":{"error":{"message":"bad voice","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"voice not found"],"ok":{"error":{"message":"voice not found","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[401,"ElevenLabs TTS failed: 401"],"ok":{"error":{"message":"ElevenLabs TTS failed: 401","type":"authentication_error","code":"invalid_api_key"}},"post":true}
+{"fn":"buildErrorBody","args":[502,"Upstream failed"],"ok":{"error":{"message":"Upstream failed","type":"server_error","code":"bad_gateway"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"Upstream failed"],"ok":{"error":{"message":"Upstream failed","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[429,"Upstream failed"],"ok":{"error":{"message":"Upstream failed","type":"rate_limit_error","code":"rate_limit_exceeded"}},"post":true}
+{"fn":"buildErrorBody","args":[503,"Upstream failed"],"ok":{"error":{"message":"Upstream failed","type":"server_error","code":"service_unavailable"}},"post":true}
+{"fn":"buildErrorBody","args":[502,"Kiro integrity gate failed"],"ok":{"error":{"message":"Kiro integrity gate failed","type":"server_error","code":"bad_gateway"}},"post":true}
+{"fn":"buildErrorBody","args":[502,"Stream interrupted"],"ok":{"error":{"message":"Stream interrupted","type":"server_error","code":"bad_gateway"}},"post":true}
+{"fn":"buildErrorBody","args":[503,"Upstream SSE stream failed"],"ok":{"error":{"message":"Upstream SSE stream failed","type":"server_error","code":"service_unavailable"}},"post":true}
+{"fn":"buildErrorBody","args":[502,"Invalid SSE response for non-streaming request"],"ok":{"error":{"message":"Invalid SSE response for non-streaming request","type":"server_error","code":"bad_gateway"}},"post":true}
+{"fn":"buildErrorBody","args":[502,"Cannot connect to Ollama at http://localhost:11434. Please ensure Ollama is running (e.g. 'ollama serve')."],"ok":{"error":{"message":"Cannot connect to Ollama at http://localhost:11434. Please ensure Ollama is running (e.g. 'ollama serve').","type":"server_error","code":"bad_gateway"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"Missing required field: fields"],"ok":{"error":{"message":"Missing required field: fields","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"Provider 'openai' does not support video generation"],"ok":{"error":{"message":"Provider 'openai' does not support video generation","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[401,"[xai] {\"error\":\"unauthorized\"}"],"ok":{"error":{"message":"[xai] {\"error\":\"unauthorized\"}","type":"authentication_error","code":"invalid_api_key"}},"post":true}
+{"fn":"buildErrorBody","args":[500,"[xai] {\"error\":\"boom\"}"],"ok":{"error":{"message":"[xai] {\"error\":\"boom\"}","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"Invalid JSON body"],"ok":{"error":{"message":"Invalid JSON body","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[429,"quota exceeded"],"ok":{"error":{"message":"quota exceeded","type":"rate_limit_error","code":"rate_limit_exceeded"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"Provider 'gemini-cli' does not support embeddings."],"ok":{"error":{"message":"Provider 'gemini-cli' does not support embeddings.","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"Provider 'antigravity' does not support embeddings."],"ok":{"error":{"message":"Provider 'antigravity' does not support embeddings.","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"Missing required field: input"],"ok":{"error":{"message":"Missing required field: input","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"input must be a string or array of strings"],"ok":{"error":{"message":"input must be a string or array of strings","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[500,"[500]: Server exploded"],"ok":{"error":{"message":"[500]: Server exploded","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"[400]: Bad model"],"ok":{"error":{"message":"[400]: Bad model","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[429,"[429]: Rate limit exceeded"],"ok":{"error":{"message":"[429]: Rate limit exceeded","type":"rate_limit_error","code":"rate_limit_exceeded"}},"post":true}
+{"fn":"buildErrorBody","args":[500,"[500]: Internal error"],"ok":{"error":{"message":"[500]: Internal error","type":"server_error","code":"internal_server_error"}},"post":true}
+{"fn":"buildErrorBody","args":[502,"[502]: ECONNREFUSED"],"ok":{"error":{"message":"[502]: ECONNREFUSED","type":"server_error","code":"bad_gateway"}},"post":true}
+{"fn":"buildErrorBody","args":[502,"Invalid JSON response from openai"],"ok":{"error":{"message":"Invalid JSON response from openai","type":"server_error","code":"bad_gateway"}},"post":true}
+{"fn":"buildErrorBody","args":[401,"[401]: unauthorized"],"ok":{"error":{"message":"[401]: unauthorized","type":"authentication_error","code":"invalid_api_key"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/model-b-plus\""],"ok":{"error":{"message":"This API key is not allowed to use model \"openai/model-b-plus\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"fast\""],"ok":{"error":{"message":"This API key is not allowed to use model \"fast\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"other\""],"ok":{"error":{"message":"This API key is not allowed to use model \"other\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"cx/gpt-5-mini\""],"ok":{"error":{"message":"This API key is not allowed to use model \"cx/gpt-5-mini\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/gpt-5\""],"ok":{"error":{"message":"This API key is not allowed to use model \"openai/gpt-5\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"mock/glm-5\""],"ok":{"error":{"message":"This API key is not allowed to use model \"mock/glm-5\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"MAIN\""],"ok":{"error":{"message":"This API key is not allowed to use model \"MAIN\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"main\""],"ok":{"error":{"message":"This API key is not allowed to use model \"main\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"cx/gpt-5\""],"ok":{"error":{"message":"This API key is not allowed to use model \"cx/gpt-5\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"\""],"ok":{"error":{"message":"This API key is not allowed to use model \"\"","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"[400]: test response"],"ok":{"error":{"message":"[400]: test response","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"Unsupported inline data media type"],"ok":{"error":{"message":"Unsupported inline data media type","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"Invalid inline text data or charset"],"ok":{"error":{"message":"Invalid inline text data or charset","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[401,"[xai] {\"error\":\"still expired\"}"],"ok":{"error":{"message":"[xai] {\"error\":\"still expired\"}","type":"authentication_error","code":"invalid_api_key"}},"post":true}
+{"fn":"buildErrorBody","args":[401,"[xai] {\"error\":\"expired\"}"],"ok":{"error":{"message":"[xai] {\"error\":\"expired\"}","type":"authentication_error","code":"invalid_api_key"}},"post":true}
+{"fn":"buildErrorBody","args":[401,"[xai] {\"error\":\"bad key\"}"],"ok":{"error":{"message":"[xai] {\"error\":\"bad key\"}","type":"authentication_error","code":"invalid_api_key"}},"post":true}
+{"fn":"buildErrorBody","args":[502,"[xai] video upstream fetch failed: socket hang up"],"ok":{"error":{"message":"[xai] video upstream fetch failed: socket hang up","type":"server_error","code":"bad_gateway"}},"post":true}
+{"fn":"buildErrorBody","args":[403,"[xai] {\"error\":\"denied for Bearer [redacted] (token [redacted])\"}"],"ok":{"error":{"message":"[xai] {\"error\":\"denied for Bearer [redacted] (token [redacted])\"}","type":"permission_error","code":"insufficient_quota"}},"post":true}
+{"fn":"buildErrorBody","args":[408,"[xai] video POST aborted: This operation was aborted"],"ok":{"error":{"message":"[xai] video POST aborted: This operation was aborted","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[502,"reference_id must be 1..=128 chars"],"ok":{"error":{"message":"reference_id must be 1..=128 chars","type":"server_error","code":"bad_gateway"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"[openrouter] OpenRouter video supports 'generations' only (got 'extensions')"],"ok":{"error":{"message":"[openrouter] OpenRouter video supports 'generations' only (got 'extensions')","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"[vertex] Vertex video requires a project_id — use Service Account JSON or set providerSpecificData.projectId"],"ok":{"error":{"message":"[vertex] Vertex video requires a project_id — use Service Account JSON or set providerSpecificData.projectId","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"[vertex] Vertex video requires Service Account JSON or an OAuth access token (raw API keys are not supported)"],"ok":{"error":{"message":"[vertex] Vertex video requires Service Account JSON or an OAuth access token (raw API keys are not supported)","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"[vertex] Invalid Vertex video job id"],"ok":{"error":{"message":"[vertex] Invalid Vertex video job id","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"[vertex] Invalid Vertex video model id"],"ok":{"error":{"message":"[vertex] Invalid Vertex video model id","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"Missing required field: prompt"],"ok":{"error":{"message":"Missing required field: prompt","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[400,"Provider 'unknown-provider' does not support image generation"],"ok":{"error":{"message":"Provider 'unknown-provider' does not support image generation","type":"invalid_request_error","code":"bad_request"}},"post":true}
+{"fn":"buildErrorBody","args":[502,"[502]: Network timeout"],"ok":{"error":{"message":"[502]: Network timeout","type":"server_error","code":"bad_gateway"}},"post":true}
+{"fn":"buildErrorBody","args":[401,"No credentials for STT provider: elevenlabs"],"ok":{"error":{"message":"No credentials for STT provider: elevenlabs","type":"authentication_error","code":"invalid_api_key"}},"post":true}
+{"fn":"buildErrorBody","args":[422,"{\"detail\":[{\"msg\":\"invalid model_id\"}]}"],"ok":{"error":{"message":"{\"detail\":[{\"msg\":\"invalid model_id\"}]}","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[502,"Kiro stream ended incompletely"],"ok":{"error":{"message":"Kiro stream ended incompletely","type":"server_error","code":"bad_gateway"}},"post":true}
+{"fn":"buildErrorBody","args":[422,"{\"detail\":[{\"msg\":\"héllo wörld\"}]}"],"ok":{"error":{"message":"{\"detail\":[{\"msg\":\"héllo wörld\"}]}","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[422,"{\"detail\":[{\"msg\":\"👍🏽 thumbs\"}]}"],"ok":{"error":{"message":"{\"detail\":[{\"msg\":\"👍🏽 thumbs\"}]}","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[422,"{\"detail\":[{\"msg\":\"日本語\"}]}"],"ok":{"error":{"message":"{\"detail\":[{\"msg\":\"日本語\"}]}","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[422,"{\"detail\":[{\"msg\":\"\"}]}"],"ok":{"error":{"message":"{\"detail\":[{\"msg\":\"\"}]}","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[422,"{\"detail\":[{\"msg\":\"é\"}]}"],"ok":{"error":{"message":"{\"detail\":[{\"msg\":\"é\"}]}","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[422,"{\"detail\":[{\"msg\":\"İstanbul\"}]}"],"ok":{"error":{"message":"{\"detail\":[{\"msg\":\"İstanbul\"}]}","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[422,"{\"detail\":[{\"msg\":\"straße\"}]}"],"ok":{"error":{"message":"{\"detail\":[{\"msg\":\"straße\"}]}","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[422,"{\"detail\":[{\"msg\":\"ılık ırmak\"}]}"],"ok":{"error":{"message":"{\"detail\":[{\"msg\":\"ılık ırmak\"}]}","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[422,"{\"detail\":[{\"msg\":\"👨‍👩‍👧 family\"}]}"],"ok":{"error":{"message":"{\"detail\":[{\"msg\":\"👨‍👩‍👧 family\"}]}","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[422,"{\"detail\":[{\"msg\":\"a b\"}]}"],"ok":{"error":{"message":"{\"detail\":[{\"msg\":\"a b\"}]}","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[422,"{\"detail\":[{\"msg\":\"ΣΊΣΥΦΟΣ\"}]}"],"ok":{"error":{"message":"{\"detail\":[{\"msg\":\"ΣΊΣΥΦΟΣ\"}]}","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[422,"{\"detail\":[{\"msg\":\"a😀b\"}]}"],"ok":{"error":{"message":"{\"detail\":[{\"msg\":\"a😀b\"}]}","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[422,"{\"detail\":[{\"msg\":\"﻿bom\"}]}"],"ok":{"error":{"message":"{\"detail\":[{\"msg\":\"﻿bom\"}]}","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[422,"{\"detail\":[{\"msg\":\"a²b x½ y①\"}]}"],"ok":{"error":{"message":"{\"detail\":[{\"msg\":\"a²b x½ y①\"}]}","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[422,"{\"detail\":[{\"msg\":\"aⅠb Ⅻ\"}]}"],"ok":{"error":{"message":"{\"detail\":[{\"msg\":\"aⅠb Ⅻ\"}]}","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[422,"{\"detail\":[{\"msg\":\"a𐐀b 𝐀bc\"}]}"],"ok":{"error":{"message":"{\"detail\":[{\"msg\":\"a𐐀b 𝐀bc\"}]}","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[422,"{\"detail\":[{\"msg\":\"कि ٣٤\"}]}"],"ok":{"error":{"message":"{\"detail\":[{\"msg\":\"कि ٣٤\"}]}","type":"invalid_request_error","code":""}},"post":true}
+{"fn":"buildErrorBody","args":[422,"{\"detail\":[{\"msg\":null}]}"],"ok":{"error":{"message":"{\"detail\":[{\"msg\":null}]}","type":"invalid_request_error","code":""}},"post":true}

@@ -5,11 +5,11 @@ use std::collections::HashMap;
 use axum::Router;
 use axum::extract::{Request, State};
 use axum::response::Response;
-use axum::routing::{get, options};
+use axum::routing::{get, options, post};
 
 use crate::original::{self, Original};
-use crate::peer;
 
+mod nr_auth;
 mod nr_edge;
 
 /// `RUST_ANYTHING_UNIT_<NAME>=original` sends that unit back to the original.
@@ -19,11 +19,18 @@ fn sent_to_original(unit: &str) -> bool {
 
 pub fn router() -> Router<Original> {
     Router::new()
+        .route("/api/auth/login", post(route_4).fallback(original::proxy))
+        .route("/api/auth/logout", post(route_5).fallback(original::proxy))
+        .route("/api/auth/status", get(route_6).fallback(original::proxy))
         .route(
             "/api/health",
             get(route_0).options(route_1).fallback(original::proxy),
         )
         .route("/api/init", get(route_2).fallback(original::proxy))
+        .route(
+            "/api/settings/require-login",
+            get(route_7).fallback(original::proxy),
+        )
         .route("/api/version", get(route_3).fallback(original::proxy))
         .fallback(original::proxy)
 }
@@ -32,8 +39,6 @@ async fn route_0(State(original): State<Original>, req: Request) -> Response {
     if sent_to_original("NR_EDGE") {
         return original::proxy(State(original), req).await;
     }
-    let mut req = req;
-    peer::stamp(&mut req);
     nr_edge::handle("GET /api/health", HashMap::new(), req).await
 }
 
@@ -41,8 +46,6 @@ async fn route_1(State(original): State<Original>, req: Request) -> Response {
     if sent_to_original("NR_EDGE") {
         return original::proxy(State(original), req).await;
     }
-    let mut req = req;
-    peer::stamp(&mut req);
     nr_edge::handle("OPTIONS /api/health", HashMap::new(), req).await
 }
 
@@ -50,8 +53,6 @@ async fn route_2(State(original): State<Original>, req: Request) -> Response {
     if sent_to_original("NR_EDGE") {
         return original::proxy(State(original), req).await;
     }
-    let mut req = req;
-    peer::stamp(&mut req);
     nr_edge::handle("GET /api/init", HashMap::new(), req).await
 }
 
@@ -59,7 +60,33 @@ async fn route_3(State(original): State<Original>, req: Request) -> Response {
     if sent_to_original("NR_EDGE") {
         return original::proxy(State(original), req).await;
     }
-    let mut req = req;
-    peer::stamp(&mut req);
     nr_edge::handle("GET /api/version", HashMap::new(), req).await
+}
+
+async fn route_4(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("NR_AUTH") {
+        return original::proxy(State(original), req).await;
+    }
+    nr_auth::handle("POST /api/auth/login", HashMap::new(), req).await
+}
+
+async fn route_5(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("NR_AUTH") {
+        return original::proxy(State(original), req).await;
+    }
+    nr_auth::handle("POST /api/auth/logout", HashMap::new(), req).await
+}
+
+async fn route_6(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("NR_AUTH") {
+        return original::proxy(State(original), req).await;
+    }
+    nr_auth::handle("GET /api/auth/status", HashMap::new(), req).await
+}
+
+async fn route_7(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("NR_AUTH") {
+        return original::proxy(State(original), req).await;
+    }
+    nr_auth::handle("GET /api/settings/require-login", HashMap::new(), req).await
 }

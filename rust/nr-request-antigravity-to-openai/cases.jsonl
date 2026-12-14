@@ -1,0 +1,251 @@
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},null,[]],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},{"a":"b"},["a",1]],"ok":{"model":{"a":"b"},"messages":[],"stream":["a",1]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[true,"x",{"a":{"b":"c"}}],"ok":{"model":true,"messages":[],"stream":{"a":{"b":"c"}}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,["a",1],{"a":{"b":"c"}}],"ok":{"model":0,"messages":[],"stream":{"a":{"b":"c"}}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},{"a":"b"},{"a":{"b":"c"}}],"ok":{"model":{"a":"b"},"messages":[],"stream":{"a":{"b":"c"}}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,["a",1],["a",1]],"ok":{"model":0,"messages":[],"stream":["a",1]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[["a",1],null,{}],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[["a",1],[],"x"],"ok":{"model":["a",1],"messages":[],"stream":"x"},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,0,null],"ok":{"model":0,"messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[null,0,["a",1]],"ok":{"model":null,"messages":[],"stream":["a",1]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},["a",1],true],"ok":{"model":{"a":"b"},"messages":[],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[null,null,{"a":"b"}],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},{},{}],"ok":{"model":{"a":"b"},"messages":[],"stream":{}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["x",[],"x"],"ok":{"model":"x","messages":[],"stream":"x"},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[["a",1],{"a":{"b":"c"}},{}],"ok":{"model":["a",1],"messages":[],"stream":{}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[[],true,{}],"ok":{"model":[],"messages":[],"stream":{}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},{"a":"b"},null],"ok":{"model":{},"messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,true,{"a":"b"}],"ok":{"model":0,"messages":[],"stream":{"a":"b"}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,[],"x"],"ok":{"model":0,"messages":[],"stream":"x"},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[["a",1],{},true],"ok":{"model":["a",1],"messages":[],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},null,null],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,{"a":{"b":"c"}},0],"ok":{"model":0,"messages":[],"stream":0},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[[],["a",1],true],"ok":{"model":[],"messages":[],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[[],[],{}],"ok":{"model":[],"messages":[],"stream":{}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["x",null,[]],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,{},0],"ok":{"model":0,"messages":[],"stream":0},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},null,true],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":["x",{"a":{"b":"c"}},["a",1]],"ok":{"model":"x","messages":[],"stream":["a",1]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},{"a":{"b":"c"}},{"a":"b"}],"ok":{"model":{"a":"b"},"messages":[],"stream":{"a":"b"}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[null,["a",1],"x"],"ok":{"model":null,"messages":[],"stream":"x"},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},{},[]],"ok":{"model":{"a":"b"},"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[null,true,"x"],"ok":{"model":null,"messages":[],"stream":"x"},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[null,0,{"a":"b"}],"ok":{"model":null,"messages":[],"stream":{"a":"b"}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},"x","x"],"ok":{"model":{"a":{"b":"c"}},"messages":[],"stream":"x"},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[[],[],null],"ok":{"model":[],"messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,true,"x"],"ok":{"model":0,"messages":[],"stream":"x"},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[null,{"a":{"b":"c"}},true],"ok":{"model":null,"messages":[],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["x",null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[["a",1],true,["a",1]],"ok":{"model":["a",1],"messages":[],"stream":["a",1]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[[],{"a":"b"},["a",1]],"ok":{"model":[],"messages":[],"stream":["a",1]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,["a",1],true],"ok":{"model":0,"messages":[],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[[],true,null],"ok":{"model":[],"messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,["a",1],[]],"ok":{"model":0,"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["x",null,["a",1]],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},"x",{"a":"b"}],"ok":{"model":{"a":"b"},"messages":[],"stream":{"a":"b"}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["x",true,{}],"ok":{"model":"x","messages":[],"stream":{}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,"x",true],"ok":{"model":0,"messages":[],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},{},null],"ok":{"model":{},"messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[null,{"a":"b"},"x"],"ok":{"model":null,"messages":[],"stream":"x"},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[null,{},null],"ok":{"model":null,"messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[null,{"a":"b"},{"a":"b"}],"ok":{"model":null,"messages":[],"stream":{"a":"b"}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[null,true,[]],"ok":{"model":null,"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[null,null,"x"],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},true,[]],"ok":{"model":{"a":{"b":"c"}},"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[true,[],{"a":{"b":"c"}}],"ok":{"model":true,"messages":[],"stream":{"a":{"b":"c"}}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},true,{}],"ok":{"model":{"a":{"b":"c"}},"messages":[],"stream":{}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},[],[]],"ok":{"model":{},"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[true,true,0],"ok":{"model":true,"messages":[],"stream":0},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[["a",1],[],[]],"ok":{"model":["a",1],"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[null,["a",1],[]],"ok":{"model":null,"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},{"a":"b"},true],"ok":{"model":{"a":{"b":"c"}},"messages":[],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[["a",1],["a",1],{"a":{"b":"c"}}],"ok":{"model":["a",1],"messages":[],"stream":{"a":{"b":"c"}}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[[],0,0],"ok":{"model":[],"messages":[],"stream":0},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[[],["a",1],[]],"ok":{"model":[],"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},[],{}],"ok":{"model":{"a":"b"},"messages":[],"stream":{}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["x",true,{"a":"b"}],"ok":{"model":"x","messages":[],"stream":{"a":"b"}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},0,{"a":{"b":"c"}}],"ok":{"model":{},"messages":[],"stream":{"a":{"b":"c"}}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},{},["a",1]],"ok":{"model":{"a":"b"},"messages":[],"stream":["a",1]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},[],null],"ok":{"model":{"a":{"b":"c"}},"messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[[],{"a":"b"},"x"],"ok":{"model":[],"messages":[],"stream":"x"},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[[],{"a":{"b":"c"}},[]],"ok":{"model":[],"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},0,[]],"ok":{"model":{},"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[["a",1],{},"x"],"ok":{"model":["a",1],"messages":[],"stream":"x"},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[["a",1],{"a":{"b":"c"}},["a",1]],"ok":{"model":["a",1],"messages":[],"stream":["a",1]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},["a",1],0],"ok":{"model":{"a":"b"},"messages":[],"stream":0},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},["a",1],["a",1]],"ok":{"model":{"a":"b"},"messages":[],"stream":["a",1]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[true,["a",1],["a",1]],"ok":{"model":true,"messages":[],"stream":["a",1]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[["a",1],null,[]],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[[],{"a":{"b":"c"}},["a",1]],"ok":{"model":[],"messages":[],"stream":["a",1]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[true,true,"x"],"ok":{"model":true,"messages":[],"stream":"x"},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[[],{"a":{"b":"c"}},{"a":"b"}],"ok":{"model":[],"messages":[],"stream":{"a":"b"}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},"x",{"a":{"b":"c"}}],"ok":{"model":{},"messages":[],"stream":{"a":{"b":"c"}}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},{"a":"b"},{"a":"b"}],"ok":{"model":{"a":"b"},"messages":[],"stream":{"a":"b"}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["x",["a",1],{}],"ok":{"model":"x","messages":[],"stream":{}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[true,["a",1],null],"ok":{"model":true,"messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[["a",1],null,0],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},[],["a",1]],"ok":{"model":{},"messages":[],"stream":["a",1]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[[],"x",{"a":"b"}],"ok":{"model":[],"messages":[],"stream":{"a":"b"}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"model":0,"messages":[],"stream":{"a":{"b":"c"}}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[true,"x",["a",1]],"ok":{"model":true,"messages":[],"stream":["a",1]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,0,"x"],"ok":{"model":0,"messages":[],"stream":"x"},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,true,null],"ok":{"model":0,"messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},0,{"a":"b"}],"ok":{"model":{"a":{"b":"c"}},"messages":[],"stream":{"a":"b"}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},0,[]],"ok":{"model":{"a":"b"},"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[true,{},{}],"ok":{"model":true,"messages":[],"stream":{}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[true,0,{}],"ok":{"model":true,"messages":[],"stream":{}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},"x",{"a":{"b":"c"}}],"ok":{"model":{"a":{"b":"c"}},"messages":[],"stream":{"a":{"b":"c"}}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["x","x",0],"ok":{"model":"x","messages":[],"stream":0},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},{},true],"ok":{"model":{},"messages":[],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},{},[]],"ok":{"model":{"a":{"b":"c"}},"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[null,["a",1],0],"ok":{"model":null,"messages":[],"stream":0},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},[],{}],"ok":{"model":{},"messages":[],"stream":{}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},null,null],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},true,{"a":{"b":"c"}}],"ok":{"model":{"a":{"b":"c"}},"messages":[],"stream":{"a":{"b":"c"}}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},{"a":{"b":"c"}},true],"ok":{"model":{},"messages":[],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[true,0,{"a":{"b":"c"}}],"ok":{"model":true,"messages":[],"stream":{"a":{"b":"c"}}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},"x",0],"ok":{"model":{"a":"b"},"messages":[],"stream":0},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,{"a":"b"},[]],"ok":{"model":0,"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},true,{"a":{"b":"c"}}],"ok":{"model":{"a":"b"},"messages":[],"stream":{"a":{"b":"c"}}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},null,null],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[["a",1],true,{"a":{"b":"c"}}],"ok":{"model":["a",1],"messages":[],"stream":{"a":{"b":"c"}}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},[],["a",1]],"ok":{"model":{"a":{"b":"c"}},"messages":[],"stream":["a",1]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},0,0],"ok":{"model":{},"messages":[],"stream":0},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[null,{},"x"],"ok":{"model":null,"messages":[],"stream":"x"},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},{},[]],"ok":{"model":{},"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},null,0],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":["x",0,[]],"ok":{"model":"x","messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["x",{},null],"ok":{"model":"x","messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},{"a":"b"},null],"ok":{"model":{"a":"b"},"messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[["a",1],{},null],"ok":{"model":["a",1],"messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},{},true],"ok":{"model":{"a":"b"},"messages":[],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,0,["a",1]],"ok":{"model":0,"messages":[],"stream":["a",1]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},true,null],"ok":{"model":{},"messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},{"a":{"b":"c"}},[]],"ok":{"model":{},"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[null,null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},[],"x"],"ok":{"model":{"a":"b"},"messages":[],"stream":"x"},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},"x",{}],"ok":{"model":{},"messages":[],"stream":{}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[true,{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"model":true,"messages":[],"stream":{"a":{"b":"c"}}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["x",null,0],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,null,{"a":"b"}],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":["x",[],true],"ok":{"model":"x","messages":[],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},true,0],"ok":{"model":{"a":{"b":"c"}},"messages":[],"stream":0},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},null,{"a":"b"}],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[null,["a",1],true],"ok":{"model":null,"messages":[],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},["a",1],null],"ok":{"model":{},"messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[[],true,[]],"ok":{"model":[],"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},[],{"a":"b"}],"ok":{"model":{"a":{"b":"c"}},"messages":[],"stream":{"a":"b"}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[null,[],"x"],"ok":{"model":null,"messages":[],"stream":"x"},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,true,["a",1]],"ok":{"model":0,"messages":[],"stream":["a",1]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},"x"],"ok":{"model":{"a":{"b":"c"}},"messages":[],"stream":"x"},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[["a",1],{"a":"b"},{}],"ok":{"model":["a",1],"messages":[],"stream":{}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,["a",1],"x"],"ok":{"model":0,"messages":[],"stream":"x"},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},null,0],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":["x",[],{"a":"b"}],"ok":{"model":"x","messages":[],"stream":{"a":"b"}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},"x",null],"ok":{"model":{"a":{"b":"c"}},"messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},0,0],"ok":{"model":{"a":{"b":"c"}},"messages":[],"stream":0},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},["a",1],[]],"ok":{"model":{},"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,"x",0],"ok":{"model":0,"messages":[],"stream":0},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[null,["a",1],{"a":"b"}],"ok":{"model":null,"messages":[],"stream":{"a":"b"}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,true,[]],"ok":{"model":0,"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,[],null],"ok":{"model":0,"messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[["a",1],null,true],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},{"a":"b"},[]],"ok":{"model":{},"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[[],{"a":{"b":"c"}},null],"ok":{"model":[],"messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},null,["a",1]],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[true,null,null],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[["a",1],true,null],"ok":{"model":["a",1],"messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[["a",1],true,[]],"ok":{"model":["a",1],"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},[],0],"ok":{"model":{},"messages":[],"stream":0},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},[],"x"],"ok":{"model":{},"messages":[],"stream":"x"},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,{"a":{"b":"c"}},true],"ok":{"model":0,"messages":[],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[null,[],[]],"ok":{"model":null,"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},{"a":"b"},true],"ok":{"model":{},"messages":[],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["x",{},{}],"ok":{"model":"x","messages":[],"stream":{}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[true,{"a":{"b":"c"}},"x"],"ok":{"model":true,"messages":[],"stream":"x"},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[[],"x","X"],"ok":{"model":[],"messages":[],"stream":"X"},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,[],["a",1]],"ok":{"model":0,"messages":[],"stream":["a",1]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},[],0],"ok":{"model":{"a":{"b":"c"}},"messages":[],"stream":0},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["x",{"a":"b"},{"a":{"b":"c"}}],"ok":{"model":"x","messages":[],"stream":{"a":{"b":"c"}}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[["a",1],{"a":"b"},true],"ok":{"model":["a",1],"messages":[],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[[],{"a":"b"},{}],"ok":{"model":[],"messages":[],"stream":{}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["x",["a",1],{"a":{"b":"c"}}],"ok":{"model":"x","messages":[],"stream":{"a":{"b":"c"}}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},"x","x"],"ok":{"model":{"a":"b"},"messages":[],"stream":"x"},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},{"a":"b"},true],"ok":{"model":{"a":"b"},"messages":[],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,{"a":"b"},{"a":{"b":"c"}}],"ok":{"model":0,"messages":[],"stream":{"a":{"b":"c"}}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[true,0,0],"ok":{"model":true,"messages":[],"stream":0},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[[],["a",1],{"a":{"b":"c"}}],"ok":{"model":[],"messages":[],"stream":{"a":{"b":"c"}}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},["a",1],{"a":{"b":"c"}}],"ok":{"model":{},"messages":[],"stream":{"a":{"b":"c"}}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[["a",1],["a",1],["a",1]],"ok":{"model":["a",1],"messages":[],"stream":["a",1]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[null,"x",true],"ok":{"model":null,"messages":[],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["x",{"a":"b"},null],"ok":{"model":"x","messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,{"a":"b"},0],"ok":{"model":0,"messages":[],"stream":0},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,["a",1],{"a":"b"}],"ok":{"model":0,"messages":[],"stream":{"a":"b"}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["x",0,{}],"ok":{"model":"x","messages":[],"stream":{}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[0,[],[]],"ok":{"model":0,"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[[],{},["a",1]],"ok":{"model":[],"messages":[],"stream":["a",1]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[true,{},null],"ok":{"model":true,"messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},{}],"ok":{"model":{"a":{"b":"c"}},"messages":[],"stream":{}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[true,[],0],"ok":{"model":true,"messages":[],"stream":0},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},null,{"a":"b"}],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},{},null],"ok":{"model":{"a":"b"},"messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},true,true],"ok":{"model":{"a":"b"},"messages":[],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},["a",1],null],"ok":{"model":{"a":{"b":"c"}},"messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[true,{"a":"b"},null],"ok":{"model":true,"messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},[],{"a":{"b":"c"}}],"ok":{"model":{},"messages":[],"stream":{"a":{"b":"c"}}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},["a",1],{"a":{"b":"c"}}],"ok":{"model":{"a":"b"},"messages":[],"stream":{"a":{"b":"c"}}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[true,null,"x"],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":"b"},true,null],"ok":{"model":{"a":"b"},"messages":[],"stream":null},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},{"a":"b"},{"a":{"b":"c"}}],"ok":{"model":{"a":{"b":"c"}},"messages":[],"stream":{"a":{"b":"c"}}},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},null,[]],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},null,[]],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[[3,1,2],null,[]],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{},null,[]],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},[]],"ok":{"model":{"a":{"b":"c"}},"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},[]],"ok":{"model":{"a":{"b":"c"}},"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},[3,1,2],[]],"ok":{"model":{"a":{"b":"c"}},"messages":[],"stream":[]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},null,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},null,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},null,[3,1,2]],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":[{"a":{"b":"c"}},null,{}],"error":"Cannot read properties of null (reading 'request')","error_type":"TypeError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":["m",{"request":{"contents":[{"role":"model","parts":[{"functionResponse":{"id":"c1","name":"prev","response":{"result":"done"}}},{"functionCall":{"id":"c2","name":"next","args":{}}}]}]}},true,null,{"preserveCacheControl":false}],"ok":{"model":"m","messages":[{"role":"tool","tool_call_id":"c1","content":"\"done\""},{"role":"assistant","tool_calls":[{"id":"c2","type":"function","function":{"name":"next","arguments":"{}"}}]}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["m",{"request":{"contents":[{"role":"model","parts":[{"functionCall":{"name":"search","args":{"q":"x"}}}]},{"role":"user","parts":[{"functionResponse":{"name":"search","response":{"result":"r"}}}]}]}},true,null,{"preserveCacheControl":false}],"ok":{"model":"m","messages":[{"role":"assistant","tool_calls":[{"id":"call_search","type":"function","function":{"name":"search","arguments":"{\"q\":\"x\"}"}}]},{"role":"tool","tool_call_id":"call_search","content":"\"r\""}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["m",{"request":{"contents":[{"role":"model","parts":[{"thoughtSignature":"sig","text":""}]}]}},true,null,{"preserveCacheControl":false}],"ok":{"model":"m","messages":[],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["test-model",{"userAgent":"antigravity","request":{"contents":[{"role":"user","parts":[{"text":"Read this file:"},{"inlineData":{"mimeType":"text/markdown","data":"IyBIxrDhu5tuZyBk4bqrbiDwn4y/Ck7hu5lpIGR1bmcgdGnhur9uZyBWaeG7h3Q="}},{"text":"End of file."}]}]}},true,{"_clientSessionId":"f1f48a3d-f8fc-4a23-80a5-87969a3270b21797161484470"},{"preserveCacheControl":false}],"ok":{"model":"test-model","messages":[{"role":"user","content":[{"type":"text","text":"Read this file:"},{"type":"text","text":"# Hướng dẫn 🌿\nNội dung tiếng Việt"},{"type":"text","text":"End of file."}]}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["test-model",{"userAgent":"antigravity","request":{"contents":[{"role":"user","parts":[{"text":"Read this file:"},{"inlineData":{"mimeType":"TEXT/PLAIN; charset=utf-8","data":"IyBIxrDhu5tuZyBk4bqrbiDwn4y/Ck7hu5lpIGR1bmcgdGnhur9uZyBWaeG7h3Q="}},{"text":"End of file."}]}]}},true,{"_clientSessionId":"e371ba1e-a0ec-49bc-baef-dfab9eddf91e1797161484475"},{"preserveCacheControl":false}],"ok":{"model":"test-model","messages":[{"role":"user","content":[{"type":"text","text":"Read this file:"},{"type":"text","text":"# Hướng dẫn 🌿\nNội dung tiếng Việt"},{"type":"text","text":"End of file."}]}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["test-model",{"userAgent":"antigravity","request":{"contents":[{"role":"user","parts":[{"text":"Read this file:"},{"inlineData":{"mimeType":"application/json","data":"IyBIxrDhu5tuZyBk4bqrbiDwn4y/Ck7hu5lpIGR1bmcgdGnhur9uZyBWaeG7h3Q="}},{"text":"End of file."}]}]}},true,{"_clientSessionId":"f132e20c-6427-49f8-b707-b797b6e60a1b1797161484476"},{"preserveCacheControl":false}],"ok":{"model":"test-model","messages":[{"role":"user","content":[{"type":"text","text":"Read this file:"},{"type":"text","text":"# Hướng dẫn 🌿\nNội dung tiếng Việt"},{"type":"text","text":"End of file."}]}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["test-model",{"userAgent":"antigravity","request":{"contents":[{"role":"user","parts":[{"text":"Read this file:"},{"inlineData":{"mimeType":"application/ld+json","data":"IyBIxrDhu5tuZyBk4bqrbiDwn4y/Ck7hu5lpIGR1bmcgdGnhur9uZyBWaeG7h3Q="}},{"text":"End of file."}]}]}},true,{"_clientSessionId":"48aeb5a5-d428-4f47-b6a7-b96738f637541797161484476"},{"preserveCacheControl":false}],"ok":{"model":"test-model","messages":[{"role":"user","content":[{"type":"text","text":"Read this file:"},{"type":"text","text":"# Hướng dẫn 🌿\nNội dung tiếng Việt"},{"type":"text","text":"End of file."}]}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["test-model",{"userAgent":"antigravity","request":{"contents":[{"role":"user","parts":[{"text":"Read this file:"},{"inlineData":{"mimeType":"application/xml","data":"IyBIxrDhu5tuZyBk4bqrbiDwn4y/Ck7hu5lpIGR1bmcgdGnhur9uZyBWaeG7h3Q="}},{"text":"End of file."}]}]}},true,{"_clientSessionId":"950d7324-2e34-418a-bc21-3cb046f885511797161484477"},{"preserveCacheControl":false}],"ok":{"model":"test-model","messages":[{"role":"user","content":[{"type":"text","text":"Read this file:"},{"type":"text","text":"# Hướng dẫn 🌿\nNội dung tiếng Việt"},{"type":"text","text":"End of file."}]}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["test-model",{"userAgent":"antigravity","request":{"contents":[{"role":"user","parts":[{"text":"Read this file:"},{"inlineData":{"mimeType":"application/soap+xml","data":"IyBIxrDhu5tuZyBk4bqrbiDwn4y/Ck7hu5lpIGR1bmcgdGnhur9uZyBWaeG7h3Q="}},{"text":"End of file."}]}]}},true,{"_clientSessionId":"215cdaf4-92fa-49ea-951c-6ce1944efe301797161484477"},{"preserveCacheControl":false}],"ok":{"model":"test-model","messages":[{"role":"user","content":[{"type":"text","text":"Read this file:"},{"type":"text","text":"# Hướng dẫn 🌿\nNội dung tiếng Việt"},{"type":"text","text":"End of file."}]}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["test-model",{"userAgent":"antigravity","request":{"contents":[{"role":"user","parts":[{"text":"Read this file:"},{"inlineData":{"mimeType":"application/yaml","data":"IyBIxrDhu5tuZyBk4bqrbiDwn4y/Ck7hu5lpIGR1bmcgdGnhur9uZyBWaeG7h3Q="}},{"text":"End of file."}]}]}},true,{"_clientSessionId":"0303d413-ddf1-4db5-9e53-cf6e58af9bfe1797161484478"},{"preserveCacheControl":false}],"ok":{"model":"test-model","messages":[{"role":"user","content":[{"type":"text","text":"Read this file:"},{"type":"text","text":"# Hướng dẫn 🌿\nNội dung tiếng Việt"},{"type":"text","text":"End of file."}]}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["test-model",{"userAgent":"antigravity","request":{"contents":[{"role":"user","parts":[{"text":"Read this file:"},{"inlineData":{"mimeType":"application/x-yaml","data":"IyBIxrDhu5tuZyBk4bqrbiDwn4y/Ck7hu5lpIGR1bmcgdGnhur9uZyBWaeG7h3Q="}},{"text":"End of file."}]}]}},true,{"_clientSessionId":"0f24f53e-7ea8-4187-9d35-b075a61f48e51797161484478"},{"preserveCacheControl":false}],"ok":{"model":"test-model","messages":[{"role":"user","content":[{"type":"text","text":"Read this file:"},{"type":"text","text":"# Hướng dẫn 🌿\nNội dung tiếng Việt"},{"type":"text","text":"End of file."}]}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["test-model",{"userAgent":"antigravity","request":{"contents":[{"role":"user","parts":[{"text":"Read this file:"},{"inlineData":{"mimeType":"text/markdown","data":"IyBIxrDhu5tuZyBk4bqrbiDwn4y/Ck7hu5lpIGR1bmcgdGnhur9uZyBWaeG7h3Q="}},{"text":"End of file."}]}]}},true,{"_clientSessionId":"471b9361-9b8b-419e-a64d-1b220f23f4ac1797161484479"},{"preserveCacheControl":false}],"ok":{"model":"test-model","messages":[{"role":"user","content":[{"type":"text","text":"Read this file:"},{"type":"text","text":"# Hướng dẫn 🌿\nNội dung tiếng Việt"},{"type":"text","text":"End of file."}]}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["test-model",{"userAgent":"antigravity","request":{"contents":[{"role":"user","parts":[{"text":"Read this file:"},{"inlineData":{"mimeType":"text/markdown","data":"IyBIxrDhu5tuZyBk4bqrbiDwn4y/Ck7hu5lpIGR1bmcgdGnhur9uZyBWaeG7h3Q="}},{"text":"End of file."}]}]}},true,{"_clientSessionId":"76aabad7-bec8-4953-a702-2adb3ac3cd6c1797161484480"},{"preserveCacheControl":false}],"ok":{"model":"test-model","messages":[{"role":"user","content":[{"type":"text","text":"Read this file:"},{"type":"text","text":"# Hướng dẫn 🌿\nNội dung tiếng Việt"},{"type":"text","text":"End of file."}]}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["test-model",{"userAgent":"antigravity","request":{"contents":[{"role":"user","parts":[{"text":"Read this file:"},{"inlineData":{"mimeType":"image/png","data":"iVBORw0KGgo="}},{"text":"End of file."}]}]}},true,{"_clientSessionId":"6768855f-2d9c-4690-8194-6377acf3ecce1797161484481"},{"preserveCacheControl":false}],"ok":{"model":"test-model","messages":[{"role":"user","content":[{"type":"text","text":"Read this file:"},{"type":"image_url","image_url":{"url":"data:image/png;base64,iVBORw0KGgo="}},{"type":"text","text":"End of file."}]}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["test-model",{"userAgent":"antigravity","request":{"contents":[{"role":"user","parts":[{"text":"Read this file:"},{"inlineData":{"mimeType":"IMAGE/PNG; name=example.png","data":"iVBORw0KGgo="}},{"text":"End of file."}]}]}},true,{"_clientSessionId":"d99e4a73-eff0-4ce5-bdfd-6bc4afc860321797161484481"},{"preserveCacheControl":false}],"ok":{"model":"test-model","messages":[{"role":"user","content":[{"type":"text","text":"Read this file:"},{"type":"image_url","image_url":{"url":"data:image/png;base64,iVBORw0KGgo="}},{"type":"text","text":"End of file."}]}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["test-model",{"userAgent":"antigravity","request":{"contents":[{"role":"user","parts":[{"text":"Read this file:"},{"inlineData":{"mimeType":"image/svg+xml","data":"PHN2Zz48L3N2Zz4="}},{"text":"End of file."}]}]}},true,{"_clientSessionId":"24972e77-4bd9-4a32-9df7-50e208275d7d1797161484482"},{"preserveCacheControl":false}],"ok":{"model":"test-model","messages":[{"role":"user","content":[{"type":"text","text":"Read this file:"},{"type":"image_url","image_url":{"url":"data:image/svg+xml;base64,PHN2Zz48L3N2Zz4="}},{"type":"text","text":"End of file."}]}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["test-model",{"userAgent":"antigravity","request":{"contents":[{"role":"user","parts":[{"text":"Read this file:"},{"inlineData":{"mimeType":"text/plain; charset=\"iso-8859-1\"","data":"Y2Fm6Q=="}},{"text":"End of file."}]}]}},true,{"_clientSessionId":"e21451c1-9798-40ec-a8c9-50bd340e45a01797161484482"},{"preserveCacheControl":false}],"ok":{"model":"test-model","messages":[{"role":"user","content":[{"type":"text","text":"Read this file:"},{"type":"text","text":"café"},{"type":"text","text":"End of file."}]}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["gpt-6.1-sol",{"userAgent":"antigravity","request":{"contents":[{"role":"user","parts":[{"text":"Read:"},{"inlineData":{"mimeType":"text/markdown","data":"IyBIxrDhu5tuZyBk4bqrbg=="}}]}]}},true,{"accessToken":"test-token","providerSpecificData":{},"rawHeaders":{},"_clientSessionId":"fdf94b9d-d0bb-4dd2-a13d-2bb66e5106941797161489359"},{"preserveCacheControl":false}],"ok":{"model":"gpt-6.1-sol","messages":[{"role":"user","content":[{"type":"text","text":"Read:"},{"type":"text","text":"# Hướng dẫn"}]}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["claude-opus-5-5",{"userAgent":"antigravity","request":{"contents":[{"role":"user","parts":[{"text":"Read:"},{"inlineData":{"mimeType":"text/markdown","data":"IyBIxrDhu5tuZyBk4bqrbg=="}}]}]}},true,{"accessToken":"test-token","providerSpecificData":{},"rawHeaders":{},"_clientSessionId":"fdf94b9d-d0bb-4dd2-a13d-2bb66e5106941797161489359"},{"preserveCacheControl":false}],"ok":{"model":"claude-opus-5-5","messages":[{"role":"user","content":[{"type":"text","text":"Read:"},{"type":"text","text":"# Hướng dẫn"}]}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["gemini-2.5-pro",{"request":{"generationConfig":{"maxOutputTokens":512,"temperature":0.2,"topP":0.8,"topK":32,"thinkingConfig":{"thinkingBudget":1024}},"systemInstruction":{"parts":[{"text":"You are a careful assistant."},{"text":" Follow the tools."}]},"contents":[{"role":"user","parts":[{"text":"Hello"}]}],"tools":[{"functionDeclarations":[{"name":"lookup","description":"Look up a value","parameters":{"type":"OBJECT","enumDescriptions":["ignored"],"properties":{"query":{"type":"STRING","description":"Search text"},"filters":{"type":"ARRAY","items":{"type":"OBJECT","properties":{"kind":{"type":"STRING","enum":["a","b"],"enumDescriptions":["ignored"]}}}}},"required":["query"]}}]}]}},false],"ok":{"model":"gemini-2.5-pro","messages":[{"role":"system","content":"You are a careful assistant. Follow the tools."},{"role":"user","content":"Hello"}],"stream":false,"max_tokens":32000,"temperature":0.2,"top_p":0.8,"top_k":32,"reasoning_effort":"low","tools":[{"type":"function","function":{"name":"lookup","description":"Look up a value","parameters":{"type":"object","properties":{"query":{"type":"string","description":"Search text"},"filters":{"type":"array","items":{"type":"object","properties":{"kind":{"type":"string","enum":["a","b"]}}}}},"required":["query"]}}}]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["gemini-flash",{"request":{"systemInstruction":"Be concise.","contents":[{"role":"user","parts":[{"text":"plain question"}]}]}},true],"ok":{"model":"gemini-flash","messages":[{"role":"system","content":"Be concise."},{"role":"user","content":"plain question"}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["gemini-flash",{"request":{"contents":[{"role":"user"},{"role":"model","parts":[]},{"role":"user","parts":[{"text":"after empty"}]}]}},false],"ok":{"model":"gemini-flash","messages":[{"role":"user","content":"after empty"}],"stream":false},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["gemini-flash",{"request":{"contents":[{"role":"model","parts":[{"thought":true,"text":"private reasoning"},{"text":"answer"}]}]}},true],"ok":{"model":"gemini-flash","messages":[{"role":"assistant","content":"answer","reasoning_content":"private reasoning"}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["gemini-flash",{"request":{"contents":[{"role":"user","parts":[{"thoughtSignature":"sig-1","text":"signed text"},{"thoughtSignature":"sig-2","text":""}]}]}},false],"ok":{"model":"gemini-flash","messages":[{"role":"user","content":"signed text"}],"stream":false},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["gemini-flash",{"request":{"contents":[{"role":"user","parts":[{"inlineData":{"mimeType":"application/octet-stream","data":"AAECAw=="}}]}]}},true],"error":"Unsupported inline data media type","error_type":"AntigravityInlineDataError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":["gemini-flash",{"request":{"contents":[{"role":"user","parts":[{"inlineData":{"mimeType":"text/plain","data":"!not-base64!"}}]}]}},false],"error":"Invalid inline text data or charset","error_type":"AntigravityInlineDataError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":["gemini-flash",{"request":{"contents":[{"role":"user","parts":[{"inlineData":{"mimeType":"text/plain","data":123}}]}]}},true],"error":"Invalid inline data payload","error_type":"AntigravityInlineDataError","post":true}
+{"fn":"antigravityToOpenAIRequest","args":["gemini-flash",{"request":{"contents":[{"role":"user","parts":[{"functionCall":{"name":"weather","args":{"city":"Hanoi"}}}]}]}},true],"ok":{"model":"gemini-flash","messages":[{"role":"assistant","tool_calls":[{"id":"call_weather","type":"function","function":{"name":"weather","arguments":"{\"city\":\"Hanoi\"}"}}]}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["gemini-flash",{"request":{"contents":[{"role":"model","parts":[{"text":"I will check"},{"functionCall":{"name":"weather","id":"call-weather","args":{"city":"Hanoi"}}}]}]}},true],"ok":{"model":"gemini-flash","messages":[{"role":"assistant","content":"I will check","tool_calls":[{"id":"call-weather","type":"function","function":{"name":"weather","arguments":"{\"city\":\"Hanoi\"}"}}]}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["gemini-flash",{"request":{"contents":[{"role":"user","parts":[{"functionResponse":{"name":"weather","id":"call-weather","response":{"result":{"temperature":25,"unit":"C"}}}}]}]}},false],"ok":{"model":"gemini-flash","messages":[{"role":"tool","tool_call_id":"call-weather","content":"{\"temperature\":25,\"unit\":\"C\"}"}],"stream":false},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["gemini-flash",{"request":{"contents":[{"role":"model","parts":[{"thought":true,"text":"reason before result"},{"text":"The tool returned:"},{"functionResponse":{"name":"weather","response":{"result":"sunny"}}},{"functionCall":{"name":"next_step","args":{}}}]}]}},true],"ok":{"model":"gemini-flash","messages":[{"role":"tool","tool_call_id":"call_weather","content":"\"sunny\""},{"role":"assistant","content":"The tool returned:","reasoning_content":"reason before result","tool_calls":[{"id":"call_next_step","type":"function","function":{"name":"next_step","arguments":"{}"}}]}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["gemini-flash",{"request":{"contents":[{"role":"model","parts":[{"thought":true,"text":"reasoning with result"},{"functionResponse":{"name":"lookup","response":{"ok":true}}}]}]}},true],"ok":{"model":"gemini-flash","messages":[{"role":"tool","tool_call_id":"call_lookup","content":"{\"ok\":true}"},{"role":"assistant","reasoning_content":"reasoning with result"}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["gemini-flash",{"request":{"contents":[{"role":"model","parts":[{"thought":true,"text":"reason before tool"},{"functionCall":{"name":"lookup","args":{"q":"router"}}}]}]}},false],"ok":{"model":"gemini-flash","messages":[{"role":"assistant","reasoning_content":"reason before tool","tool_calls":[{"id":"call_lookup","type":"function","function":{"name":"lookup","arguments":"{\"q\":\"router\"}"}}]}],"stream":false},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["gemini-flash",{"request":{"contents":[{"role":"model","parts":[{"text":"tool call explanation"},{"functionCall":{"name":"lookup","args":{"q":"router"}}}]}]}},false],"ok":{"model":"gemini-flash","messages":[{"role":"assistant","content":"tool call explanation","tool_calls":[{"id":"call_lookup","type":"function","function":{"name":"lookup","arguments":"{\"q\":\"router\"}"}}]}],"stream":false},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["gemini-flash",{"contents":[{"role":"user","parts":[{"text":"direct body form"}]}]},true],"ok":{"model":"gemini-flash","messages":[{"role":"user","content":"direct body form"}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["gemini-flash",{"request":{"contents":[{"role":"user","parts":[{"functionResponse":{"name":"raw","response":{"message":"ok","items":[1,2]}}}]}]}},false],"ok":{"model":"gemini-flash","messages":[{"role":"tool","tool_call_id":"call_raw","content":"{\"message\":\"ok\",\"items\":[1,2]}"}],"stream":false},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["gemini-flash",{"request":{"tools":[{"functionDeclarations":[{"name":"no_schema","parameters":null},{"name":"simple","parameters":{"type":"STRING"}}]}],"contents":[{"role":"user","parts":[{"text":"use tools"}]}]}},true],"ok":{"model":"gemini-flash","messages":[{"role":"user","content":"use tools"}],"stream":true,"tools":[{"type":"function","function":{"name":"no_schema","description":"","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"simple","description":"","parameters":{"type":"string"}}}]},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["gemini-flash",{"request":{"generationConfig":{"thinkingConfig":{"thinkingBudget":0}},"contents":[{"role":"user","parts":[{"text":"no effort"}]}]}},false],"ok":{"model":"gemini-flash","messages":[{"role":"user","content":"no effort"}],"stream":false},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["gemini-flash",{"request":{"systemInstruction":{"parts":[{"text":""}]},"contents":[{"role":"user","parts":[{"text":"still works"}]}]}},true],"ok":{"model":"gemini-flash","messages":[{"role":"user","content":"still works"}],"stream":true},"post":true}
+{"fn":"antigravityToOpenAIRequest","args":["gemini-flash",{"request":{"contents":[{"role":"user","parts":[{"inlineData":{"mimeType":"application/json; charset=\"utf-8\"","data":"eyJrZXkiOiAidmFsdWUifQ=="}}]}]}},false],"ok":{"model":"gemini-flash","messages":[{"role":"user","content":"{\"key\": \"value\"}"}],"stream":false},"post":true}

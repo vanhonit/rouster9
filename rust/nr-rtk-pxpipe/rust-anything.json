@@ -1,0 +1,55 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/rtk/pxpipe.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-rtk-pxpipe",
+  "exports": [
+    {
+      "name": "compressWithPxpipe",
+      "file": "open-sse/rtk/pxpipe.js",
+      "line": 32,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg1",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "formatPxpipeLog",
+      "file": "open-sse/rtk/pxpipe.js",
+      "line": 100,
+      "params": [
+        {
+          "name": "summary",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

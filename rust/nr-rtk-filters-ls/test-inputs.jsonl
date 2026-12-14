@@ -1,0 +1,2 @@
+{"fn":"ls","args":["total 48\ndrwxr-xr-x  2 user staff   64 Jan  1 12:00 .\ndrwxr-xr-x  2 user staff   64 Jan  1 12:00 ..\ndrwxr-xr-x  2 user staff   64 Jan  1 12:00 src\n-rw-r--r--  1 user staff 1234 Jan  1 12:00 Cargo.toml\n-rw-r--r--  1 user staff 5678 Jan  1 12:00 README.md"]}
+{"fn":"ls","args":["total 8\ndrwxr-xr-x  2 user staff 64 Jan  1 12:00 node_modules\ndrwxr-xr-x  2 user staff 64 Jan  1 12:00 .git\ndrwxr-xr-x  2 user staff 64 Jan  1 12:00 src\n-rw-r--r--  1 user staff 100 Jan  1 12:00 main.js"]}

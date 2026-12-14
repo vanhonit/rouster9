@@ -1,0 +1,241 @@
+{"fn":"openaiToCursorRequest","args":[{},0,{"a":"b"},null],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],0,null,{"a":"b"}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},"x",{},0],"ok":{"0":"x","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[["a",1],{"a":"b"},{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[0,null,0,["a",1]],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},true,"x",{"a":"b"}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["x",0,0,"x"],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":{"b":"c"}},null,{"a":{"b":"c"}},"x"],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":["x",{"a":"b"},true,[]],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],0,true,{}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],null,0,[]],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":[0,["a",1],true,null],"ok":{"0":"a","1":1,"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],{"a":"b"},0,[]],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[true,{"a":"b"},["a",1],{"a":"b"}],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["x",{"a":{"b":"c"}},{},{"a":{"b":"c"}}],"ok":{"a":{"b":"c"},"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["x",[],["a",1],true],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[null,{"a":"b"},["a",1],["a",1]],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["x",["a",1],true,{}],"ok":{"0":"a","1":1,"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],{"a":{"b":"c"}},{},null],"ok":{"a":{"b":"c"},"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[true,null,{},"x"],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":[null,{"a":"b"},{},true],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[null,"x",{"a":"b"},{"a":{"b":"c"}}],"ok":{"0":"x","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[["a",1],null,{},["a",1]],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},"x","x",{}],"ok":{"0":"x","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],{},["a",1],true],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},[],{},null],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},{},true],"ok":{"a":{"b":"c"},"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[true,null,["a",1],"x"],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":[{},{},{"a":{"b":"c"}},"x"],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[true,[],{"a":"b"},null],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],{},{},null],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[0,"x",{},{"a":{"b":"c"}}],"ok":{"0":"x","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[null,null,0,{}],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":{"b":"c"}},null,true,0],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":[{},{"a":"b"},{"a":"b"},[]],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},"x",{"a":"b"},"x"],"ok":{"0":"x","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["x",["a",1],null,{"a":"b"}],"ok":{"0":"a","1":1,"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[0,[],null,{"a":"b"}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[true,{"a":{"b":"c"}},{"a":"b"},{"a":{"b":"c"}}],"ok":{"a":{"b":"c"},"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},[],{"a":"b"},{}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},"x",{"a":{"b":"c"}},"x"],"ok":{"0":"x","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[null,null,{},{}],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":[true,{"a":"b"},{"a":"b"},[]],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[0,[],"x",{}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},0,{},[]],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],0,"x",[]],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[true,0,true,[]],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],0,"x",true],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],0,[],{"a":"b"}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[["a",1],[],["a",1],["a",1]],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[null,{},["a",1],{"a":{"b":"c"}}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["x",null,true,["a",1]],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":[{},0,["a",1],true],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},[],"x",{}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[true,0,0,0],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[null,["a",1],null,"x"],"ok":{"0":"a","1":1,"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},{"a":"b"},"x",{"a":{"b":"c"}}],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],[],{"a":{"b":"c"}},{}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[0,[],{"a":{"b":"c"}},0],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},{"a":{"b":"c"}},{"a":"b"},"x"],"ok":{"a":{"b":"c"},"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},true,true,{}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["x",{},true,[]],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},{"a":"b"},[],"x"],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":{"b":"c"}},{"a":"b"},{"a":{"b":"c"}},{"a":"b"}],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},0,0,{}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":{"b":"c"}},{"a":"b"},null,{"a":{"b":"c"}}],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":{"b":"c"}},true,true,null],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[["a",1],[],{"a":{"b":"c"}},null],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[null,0,["a",1],true],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[true,{},{},{"a":"b"}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},null,{"a":{"b":"c"}},"x"],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":[["a",1],[],"x","x"],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},"x",true,{}],"ok":{"0":"x","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":{"b":"c"}},{"a":"b"},{},[]],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["x",[],{},true],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},["a",1],0,0],"ok":{"0":"a","1":1,"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["x","x",[],{}],"ok":{"0":"x","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],0,["a",1],null],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],0,null,"x"],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[0,"x",null,[]],"ok":{"0":"x","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},{},["a",1],["a",1]],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},true,null,"x"],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[true,null,["a",1],null],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":[true,["a",1],[],{"a":{"b":"c"}}],"ok":{"0":"a","1":1,"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],true,"x",{}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":{"b":"c"}},{"a":"b"},{"a":{"b":"c"}},{}],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[["a",1],["a",1],{"a":"b"},"x"],"ok":{"0":"a","1":1,"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[0,true,["a",1],{}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[true,{"a":{"b":"c"}},[],true],"ok":{"a":{"b":"c"},"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},null,true,0],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":[true,true,true,{}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},[],{"a":"b"},"x"],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[0,[],null,"x"],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[["a",1],[],true,{"a":{"b":"c"}}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},{},{},true],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[["a",1],[],"x",true],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},["a",1],{},0],"ok":{"0":"a","1":1,"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[true,{},true,"x"],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[["a",1],"x",true,{"a":{"b":"c"}}],"ok":{"0":"x","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},true,true,[]],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[null,[],0,["a",1]],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[true,["a",1],true,null],"ok":{"0":"a","1":1,"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[true,"x",null,[]],"ok":{"0":"x","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],{"a":{"b":"c"}},["a",1],{}],"ok":{"a":{"b":"c"},"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[null,true,"x",{"a":{"b":"c"}}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},true,{"a":"b"},["a",1]],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":{"b":"c"}},{"a":"b"},true,{"a":"b"}],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[["a",1],null,0,null],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":[["a",1],null,0,["a",1]],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":["x",0,0,{"a":"b"}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},true,[],"x"],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":{"b":"c"}},0,[],0],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],0,{"a":{"b":"c"}},[]],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":{"b":"c"}},{},0,"x"],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},[],{},0],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":{"b":"c"}},"x",true,null],"ok":{"0":"x","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[true,0,[],{"a":"b"}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},{},[],["a",1]],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],null,["a",1],{}],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":[{},{"a":"b"},{"a":{"b":"c"}},{"a":"b"}],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[true,[],["a",1],[]],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["x",{"a":{"b":"c"}},true,{}],"ok":{"a":{"b":"c"},"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[["a",1],[],[],{"a":"b"}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[null,["a",1],null,["a",1]],"ok":{"0":"a","1":1,"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],[],"x",{"a":"b"}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[0,{},{"a":"b"},{}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],{},{"a":"b"},0],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["x","x",{"a":{"b":"c"}},{}],"ok":{"0":"x","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},[],"x","x"],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["x",[],{"a":"b"},["a",1]],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[["a",1],0,[],true],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[true,true,0,null],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},{"a":"b"},[],true],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],true,0,0],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[0,0,true,{"a":"b"}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[null,null,true,{"a":"b"}],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":[0,{},0,{"a":{"b":"c"}}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},{"a":"b"},null,{}],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[null,"x","x",{}],"ok":{"0":"x","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},[],["a",1],true],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[null,true,"x","x"],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},{},null,"x"],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[["a",1],{},{},[]],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},true,null,["a",1]],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["x",["a",1],true,[]],"ok":{"0":"a","1":1,"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":{"b":"c"}},0,[],{}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],null,{},null],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":[true,{"a":{"b":"c"}},{},true],"ok":{"a":{"b":"c"},"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},0,"x",true],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[["a",1],{},true,0],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[["a",1],"x","x",null],"ok":{"0":"x","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[null,0,true,{"a":"b"}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[0,[],0,["a",1]],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["x",[],true,{"a":"b"}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},["a",1],0],"ok":{"a":{"b":"c"},"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["x",null,{"a":{"b":"c"}},0],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":["x",null,0,[]],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":[null,{"a":{"b":"c"}},true,{}],"ok":{"a":{"b":"c"},"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],0,"x",{"a":{"b":"c"}}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},[],null,"x"],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[0,{"a":"b"},["a",1],{"a":"b"}],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[0,["a",1],0,"x"],"ok":{"0":"a","1":1,"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[true,[],[],"x"],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},null,{"a":"b"},0],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":[{},"x",null,{}],"ok":{"0":"x","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["x",{"a":"b"},true,{"a":{"b":"c"}}],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},null,"x",[]],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":[{},[],{},{"a":{"b":"c"}}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":{"b":"c"}},[],0,0],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["x",{"a":{"b":"c"}},null,["a",1]],"ok":{"a":{"b":"c"},"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[0,null,{"a":{"b":"c"}},true],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":[0,[],"x",{"a":"b"}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[["a",1],{"a":"b"},null,{}],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],{},[],{}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},0,null,"x"],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["x",["a",1],{},{}],"ok":{"0":"a","1":1,"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},{"a":"b"},true,0],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[["a",1],0,0,{"a":{"b":"c"}}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},0,0,"x"],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["x",["a",1],{"a":{"b":"c"}},true],"ok":{"0":"a","1":1,"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["x","x","x",[]],"ok":{"0":"x","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[true,{"a":"b"},null,{}],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[true,null,{"a":"b"},true],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},"x",null,0],"ok":{"0":"x","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["x",{},{"a":"b"},null],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[true,[],"x",true],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[null,{"a":{"b":"c"}},["a",1],[]],"ok":{"a":{"b":"c"},"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[true,["a",1],[],true],"ok":{"0":"a","1":1,"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[null,true,["a",1],"x"],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],0,["a",1],{"a":"b"}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":{"b":"c"}},{"a":"b"},null,[]],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[null,{},"x",{"a":"b"}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[null,null,{"a":"b"},{"a":"b"}],"error":"Cannot read properties of null (reading 'messages')","error_type":"TypeError","post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},{"a":"b"},0,["a",1]],"ok":{"a":"b","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[],"x",["a",1],[]],"ok":{"0":"x","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[null,[],{},true],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":"b"},{},true,{}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"a":{"b":"c"}},0,["a",1],{"a":{"b":"c"}}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[true,"x",["a",1],true],"ok":{"0":"x","messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["x",true,"x","x"],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},0,{"a":"b"},null],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},0,{"a":"b"},null],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[[3,1,2],0,{"a":"b"},null],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":"b"},null],"ok":{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6,"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":"b"},null],"ok":{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7,"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},[3,1,2],{"a":"b"},null],"ok":{"0":3,"1":1,"2":2,"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},{},{"a":"b"},null],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},0,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},null],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},0,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},null],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},0,[3,1,2],null],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},0,{},null],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},0,{"a":"b"},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},0,{"a":"b"},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},0,{"a":"b"},[3,1,2]],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":[{},0,{"a":"b"},{}],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["default",{"model":"default","stream":true,"max_tokens":64,"messages":[{"role":"system","content":"You are a helper."},{"role":"user","content":[{"type":"text","text":"Hello"},{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},true,null,{"preserveCacheControl":false}],"ok":{"model":"default","stream":true,"max_tokens":32000,"messages":[{"role":"user","content":"[System Instructions]\nYou are a helper."},{"role":"user","content":"Hello"}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},"post":true}
+{"fn":"openaiToCursorRequest","args":["claude-4.5-opus-high-thinking",{"model":"claude-4.5-opus-high-thinking","stream":true,"max_tokens":64,"messages":[{"role":"system","content":"You are a helper."},{"role":"user","content":[{"type":"text","text":"Hello"},{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},true,null,{"preserveCacheControl":false}],"ok":{"model":"claude-4.5-opus-high-thinking","stream":true,"max_tokens":32000,"messages":[{"role":"user","content":"[System Instructions]\nYou are a helper."},{"role":"user","content":"Hello"}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},"post":true}
+{"fn":"openaiToCursorRequest","args":["claude-4.5-opus-high",{"model":"claude-4.5-opus-high","stream":true,"max_tokens":64,"messages":[{"role":"system","content":"You are a helper."},{"role":"user","content":[{"type":"text","text":"Hello"},{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},true,null,{"preserveCacheControl":false}],"ok":{"model":"claude-4.5-opus-high","stream":true,"max_tokens":32000,"messages":[{"role":"user","content":"[System Instructions]\nYou are a helper."},{"role":"user","content":"Hello"}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},"post":true}
+{"fn":"openaiToCursorRequest","args":["claude-4.5-sonnet-thinking",{"model":"claude-4.5-sonnet-thinking","stream":true,"max_tokens":64,"messages":[{"role":"system","content":"You are a helper."},{"role":"user","content":[{"type":"text","text":"Hello"},{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},true,null,{"preserveCacheControl":false}],"ok":{"model":"claude-4.5-sonnet-thinking","stream":true,"max_tokens":32000,"messages":[{"role":"user","content":"[System Instructions]\nYou are a helper."},{"role":"user","content":"Hello"}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},"post":true}
+{"fn":"openaiToCursorRequest","args":["claude-4.5-sonnet",{"model":"claude-4.5-sonnet","stream":true,"max_tokens":64,"messages":[{"role":"system","content":"You are a helper."},{"role":"user","content":[{"type":"text","text":"Hello"},{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},true,null,{"preserveCacheControl":false}],"ok":{"model":"claude-4.5-sonnet","stream":true,"max_tokens":32000,"messages":[{"role":"user","content":"[System Instructions]\nYou are a helper."},{"role":"user","content":"Hello"}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},"post":true}
+{"fn":"openaiToCursorRequest","args":["claude-4.5-haiku",{"model":"claude-4.5-haiku","stream":true,"max_tokens":64,"messages":[{"role":"system","content":"You are a helper."},{"role":"user","content":[{"type":"text","text":"Hello"},{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},true,null,{"preserveCacheControl":false}],"ok":{"model":"claude-4.5-haiku","stream":true,"max_tokens":32000,"messages":[{"role":"user","content":"[System Instructions]\nYou are a helper."},{"role":"user","content":"Hello"}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},"post":true}
+{"fn":"openaiToCursorRequest","args":["claude-4.5-opus",{"model":"claude-4.5-opus","stream":true,"max_tokens":64,"messages":[{"role":"system","content":"You are a helper."},{"role":"user","content":[{"type":"text","text":"Hello"},{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},true,null,{"preserveCacheControl":false}],"ok":{"model":"claude-4.5-opus","stream":true,"max_tokens":32000,"messages":[{"role":"user","content":"[System Instructions]\nYou are a helper."},{"role":"user","content":"Hello"}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},"post":true}
+{"fn":"openaiToCursorRequest","args":["gpt-5.2-codex",{"model":"gpt-5.2-codex","stream":true,"max_tokens":64,"messages":[{"role":"system","content":"You are a helper."},{"role":"user","content":[{"type":"text","text":"Hello"},{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},true,null,{"preserveCacheControl":false}],"ok":{"model":"gpt-5.2-codex","stream":true,"max_tokens":32000,"messages":[{"role":"user","content":"[System Instructions]\nYou are a helper."},{"role":"user","content":"Hello"}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},"post":true}
+{"fn":"openaiToCursorRequest","args":["claude-4.6-opus-max",{"model":"claude-4.6-opus-max","stream":true,"max_tokens":64,"messages":[{"role":"system","content":"You are a helper."},{"role":"user","content":[{"type":"text","text":"Hello"},{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},true,null,{"preserveCacheControl":false}],"ok":{"model":"claude-4.6-opus-max","stream":true,"max_tokens":32000,"messages":[{"role":"user","content":"[System Instructions]\nYou are a helper."},{"role":"user","content":"Hello"}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},"post":true}
+{"fn":"openaiToCursorRequest","args":["claude-4.6-sonnet-medium-thinking",{"model":"claude-4.6-sonnet-medium-thinking","stream":true,"max_tokens":64,"messages":[{"role":"system","content":"You are a helper."},{"role":"user","content":[{"type":"text","text":"Hello"},{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},true,null,{"preserveCacheControl":false}],"ok":{"model":"claude-4.6-sonnet-medium-thinking","stream":true,"max_tokens":32000,"messages":[{"role":"user","content":"[System Instructions]\nYou are a helper."},{"role":"user","content":"Hello"}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},"post":true}
+{"fn":"openaiToCursorRequest","args":["kimi-k2.5",{"model":"kimi-k2.5","stream":true,"max_tokens":64,"messages":[{"role":"system","content":"You are a helper."},{"role":"user","content":[{"type":"text","text":"Hello"},{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},true,null,{"preserveCacheControl":false}],"ok":{"model":"kimi-k2.5","stream":true,"max_tokens":32000,"messages":[{"role":"user","content":"[System Instructions]\nYou are a helper."},{"role":"user","content":"Hello"}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},"post":true}
+{"fn":"openaiToCursorRequest","args":["gemini-3-flash-preview",{"model":"gemini-3-flash-preview","stream":true,"max_tokens":64,"messages":[{"role":"system","content":"You are a helper."},{"role":"user","content":[{"type":"text","text":"Hello"},{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},true,null,{"preserveCacheControl":false}],"ok":{"model":"gemini-3-flash-preview","stream":true,"max_tokens":32000,"messages":[{"role":"user","content":"[System Instructions]\nYou are a helper."},{"role":"user","content":"Hello"}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},"post":true}
+{"fn":"openaiToCursorRequest","args":["gpt-5.2",{"model":"gpt-5.2","stream":true,"max_tokens":64,"messages":[{"role":"system","content":"You are a helper."},{"role":"user","content":[{"type":"text","text":"Hello"},{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},true,null,{"preserveCacheControl":false}],"ok":{"model":"gpt-5.2","stream":true,"max_tokens":32000,"messages":[{"role":"user","content":"[System Instructions]\nYou are a helper."},{"role":"user","content":"Hello"}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},"post":true}
+{"fn":"openaiToCursorRequest","args":["gpt-5.3-codex",{"model":"gpt-5.3-codex","stream":true,"max_tokens":64,"messages":[{"role":"system","content":"You are a helper."},{"role":"user","content":[{"type":"text","text":"Hello"},{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},true,null,{"preserveCacheControl":false}],"ok":{"model":"gpt-5.3-codex","stream":true,"max_tokens":32000,"messages":[{"role":"user","content":"[System Instructions]\nYou are a helper."},{"role":"user","content":"Hello"}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},"post":true}
+{"fn":"openaiToCursorRequest","args":["m",{"messages":[{"role":"user","content":[{"type":"text","text":"look"},{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}]},true,null,{"preserveCacheControl":false}],"ok":{"messages":[{"role":"user","content":"look"}],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["m",{"max_tokens":200,"messages":[{"role":"user","content":"hi"}]},true,null,{"preserveCacheControl":false}],"ok":{"max_tokens":32000,"messages":[{"role":"user","content":"hi"}]},"post":true}
+{"fn":"openaiToCursorRequest","args":["default",{"model":"cu/default","stream":false,"messages":[{"role":"system","content":"hi"},{"role":"user","content":"run cargo build"},{"role":"assistant","content":null,"tool_calls":[{"id":"call_1","type":"function","function":{"name":"Bash","arguments":"{\"command\":\"cargo build\"}"}}]},{"role":"tool","tool_call_id":"call_1","content":"Compiled 200 packages\n    Finished dev [unoptimized] target(s) in 12.3s"},{"role":"user","content":"summarize"}]},false,{"apiKey":"test-key","providerSpecificData":{},"rawHeaders":{"accept":"application/json"},"_clientSessionId":"6c76b726-b2d2-4518-95e2-9d24aab6bf941797161484776"},{"preserveCacheControl":false}],"ok":{"model":"cu/default","stream":false,"messages":[{"role":"user","content":"[System Instructions]\nhi"},{"role":"user","content":"run cargo build"},{"role":"assistant","content":"","tool_calls":[{"id":"call_1","type":"function","function":{"name":"Bash","arguments":"{\"command\":\"cargo build\"}"}}]},{"role":"user","content":"<tool_result>\n<tool_name>Bash</tool_name>\n<tool_call_id>call_1</tool_call_id>\n<result>Compiled 200 packages\n    Finished dev [unoptimized] target(s) in 12.3s</result>\n</tool_result>"},{"role":"user","content":"summarize"}],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["cursor-model",{"messages":[{"role":"system","content":"Follow rules."},{"role":"user","content":"start"},{"role":"assistant","content":null,"tool_calls":[{"id":"multi\nignored","type":"function","function":{"name":"search","arguments":"{}"}}]},{"role":"tool","tool_call_id":"multi","content":"<ok>\u0001&"}]},false],"ok":{"messages":[{"role":"user","content":"[System Instructions]\nFollow rules."},{"role":"user","content":"start"},{"role":"assistant","content":"","tool_calls":[{"id":"multi\nignored","type":"function","function":{"name":"search","arguments":"{}"}}]},{"role":"user","content":"<tool_result>\n<tool_name>search</tool_name>\n<tool_call_id>multi</tool_call_id>\n<result>&lt;ok&gt;&amp;</result>\n</tool_result>"}],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["cursor-model",{"messages":[{"role":"assistant","content":[{"type":"tool_use","id":"claude-call","name":"read_file","input":{"path":"a.txt"}},{"type":"text","text":"Reading."}]},{"role":"user","content":[{"type":"text","text":"continue"},{"type":"tool_result","tool_use_id":"claude-call","content":[{"type":"text","text":"contents"}]}]}]},true],"ok":{"messages":[{"role":"assistant","content":"Reading.","tool_calls":[{"id":"claude-call","type":"function","function":{"name":"read_file","arguments":"{\"path\":\"a.txt\"}"}}]},{"role":"user","content":"continue\n<tool_result>\n<tool_name>read_file</tool_name>\n<tool_call_id>claude-call</tool_call_id>\n<result>contents</result>\n</tool_result>"}],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["cursor-model",{"messages":[{"role":"assistant","content":[{"type":"tool_use","id":"claude-only","name":"list","input":{"dir":"."}}]}]},true],"ok":{"messages":[{"role":"assistant","content":"","tool_calls":[{"id":"claude-only","type":"function","function":{"name":"list","arguments":"{\"dir\":\".\"}"}}]}],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["cursor-model",{"messages":[{"role":"user","content":[{"type":"text","text":"one"},{"type":"text","text":"two"},{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}]},true],"ok":{"messages":[{"role":"user","content":"one\ntwo"}],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["cursor-model",{"messages":[{"role":"assistant","content":"answer","tool_calls":[{"id":"indexed","index":4,"type":"function","function":{"name":"fn","arguments":"{\"x\":1}"}}]}]},true],"ok":{"messages":[{"role":"assistant","content":"answer","tool_calls":[{"id":"indexed","type":"function","function":{"name":"fn","arguments":"{\"x\":1}"}}]}],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["cursor-model",{"messages":[{"role":"assistant","content":[{"type":"text","text":"just text"}]},{"role":"user","content":"plain"}]},true],"ok":{"messages":[{"role":"assistant","content":"just text"},{"role":"user","content":"plain"}],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["cursor-model",{"messages":[{"role":"tool","name":"custom&name","tool_call_id":"missing\nid","content":[{"type":"text","text":"tool output"}]}]},true],"ok":{"messages":[{"role":"user","content":"<tool_result>\n<tool_name>custom&amp;name</tool_name>\n<tool_call_id>missing\nid</tool_call_id>\n<result>tool output</result>\n</tool_result>"}],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["cursor-model",{"messages":[{"role":"user","content":null},{"role":"assistant","content":null}]},true],"ok":{"messages":[],"max_tokens":32000},"post":true}
+{"fn":"openaiToCursorRequest","args":["cursor-model",{"user":"u","metadata":{"trace":true},"tool_choice":"auto","stream_options":{"include_usage":true},"system":"removed","temperature":0.3,"reasoning_effort":"high","messages":[{"role":"user","content":"hello"}]},true],"ok":{"temperature":0.3,"reasoning_effort":"high","messages":[{"role":"user","content":"hello"}],"max_tokens":32000},"post":true}

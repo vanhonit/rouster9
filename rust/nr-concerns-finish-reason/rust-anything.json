@@ -1,0 +1,61 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/translator/concerns/finishReason.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-concerns-finish-reason",
+  "exports": [
+    {
+      "name": "toOpenAIFinish",
+      "file": "open-sse/translator/concerns/finishReason.js",
+      "line": 6,
+      "params": [
+        {
+          "name": "reason",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "format",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "fromOpenAIFinish",
+      "file": "open-sse/translator/concerns/finishReason.js",
+      "line": 55,
+      "params": [
+        {
+          "name": "reason",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "format",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

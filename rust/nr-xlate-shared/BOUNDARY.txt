@@ -1,0 +1,2 @@
+services_account_fallback ADR-038 (held-out: V8 legacy date parsing of non-ISO strings)
+utils_opencode_fingerprint ADR-039 (size: behavior exact at 1384/1384)

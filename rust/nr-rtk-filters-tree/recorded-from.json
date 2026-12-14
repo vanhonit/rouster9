@@ -1,0 +1,27 @@
+{
+  "unit": "open-sse/rtk/filters/tree.js",
+  "files": 1,
+  "fingerprint": "d468a82772b95152",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 14,
+  "cases_hash": "9169490bb8b601dc",
+  "coverage": {
+    "lines": 20,
+    "reached": 20,
+    "files": [
+      {
+        "file": "open-sse/rtk/filters/tree.js",
+        "lines": 20,
+        "reached": 20,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 14,
+  "dropped": 0,
+  "inapplicable": 0
+}

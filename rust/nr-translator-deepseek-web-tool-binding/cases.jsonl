@@ -1,0 +1,789 @@
+{"fn":"asRecord","args":[{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"asRecord","args":[0],"ok":null,"post":true}
+{"fn":"asRecord","args":["x"],"ok":null,"post":true}
+{"fn":"asRecord","args":[true],"ok":null,"post":true}
+{"fn":"asRecord","args":[{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"asRecord","args":[[]],"ok":null,"post":true}
+{"fn":"asRecord","args":[{}],"ok":{},"post":true}
+{"fn":"asRecord","args":[["a",1]],"ok":null,"post":true}
+{"fn":"asRecord","args":[null],"ok":null,"post":true}
+{"fn":"asRecord","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"post":true}
+{"fn":"asRecord","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"post":true}
+{"fn":"asRecord","args":[[3,1,2]],"ok":null,"post":true}
+{"fn":"validateToolArguments","args":[{},{},"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[],true,"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},{"a":{"b":"c"}},0],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[null,{"a":"b"},0],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},0,{"a":"b"}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":["x",{"a":{"b":"c"}},{"a":"b"}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[],["a",1],"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},[],{"a":"b"}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},"x",["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[null,{"a":"b"},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":["x",{},null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[],{},[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],{},{"a":"b"}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},{"a":{"b":"c"}},["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[null,["a",1],{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":["x",[],"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},null,{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],0,{"a":"b"}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],"x",null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},{},{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[],{"a":"b"},null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,true,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[true,0,0],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},0,{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},null,true],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},[],[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},0,["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,["a",1],{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},["a",1],{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,{"a":{"b":"c"}},true],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[null,[],["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[null,{"a":"b"},{"a":"b"}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[],{"a":{"b":"c"}},[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[true,{},"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[true,null,{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[null,{},["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,{},true],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],null,0],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},[],{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},{"a":"b"},null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,null,null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},[],[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[],{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[],{"a":{"b":"c"}},true],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],null,"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},true,null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},0,[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],[],["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[null,[],0],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],["a",1],"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},{"a":"b"},[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[null,"x",[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[null,true,0],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},"x",true],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[null,[],null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,{"a":"b"},[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[],"x",0],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},null,[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},"x",{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,{"a":{"b":"c"}},["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,[],null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],null,{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},"x",[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,"x",[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},0,"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],"x",["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},["a",1],null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,[],[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},[],"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},"x",["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],{"a":"b"},0],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[],{},true],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[null,"x","x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[true,0,["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,true,{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},{"a":"b"},{"a":"b"}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":["x",0,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],{},["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[true,true,["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[],"x",true],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},null,{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[],{"a":"b"},0],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],[],[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,true,null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},{},true],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},[],{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[true,{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[],null,["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[null,["a",1],["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":["x",{},["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},{"a":"b"},{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,[],["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[null,{},0],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],[],null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[true,{"a":"b"},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},null,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[null,{},{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[null,{"a":"b"},["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},[],[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],true,[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":["x",null,null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},{},["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,0,["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},["a",1],0],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[true,"x","x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},0,"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},true,null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[],true,[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,"x",{"a":"b"}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],{"a":{"b":"c"}},["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":["x",null,["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":["x",[],null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[null,{"a":"b"},"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},true,{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[null,{"a":"b"},null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":["x",{"a":"b"},[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},null,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],[],{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[],"x",{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":["x",["a",1],"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},["a",1],{"a":"b"}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,{},"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},0],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":["x",{"a":{"b":"c"}},null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":["x","x","x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],["a",1],true],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[true,{"a":"b"},"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,{},0],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],{},[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],["a",1],["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},["a",1],["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},null,null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":["x","x",true],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},{},true],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},{},["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},"x",0],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,[],{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,["a",1],{"a":"b"}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[true,[],{"a":"b"}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":["x",{"a":{"b":"c"}},["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[true,true,"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],{},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},["a",1],"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},true,[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":["x",{"a":"b"},["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},{"a":"b"},{"a":"b"}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},[],["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},true,true],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,{"a":{"b":"c"}},0],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,null,{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[null,["a",1],[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},{},["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":["x",0,0],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],0,{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[true,{"a":"b"},0],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},{"a":"b"},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":["x",null,{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[true,null,["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":["x",true,"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[true,"x",{"a":"b"}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},{"a":{"b":"c"}},true],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],{"a":{"b":"c"}},null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[],"x","x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[true,["a",1],{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},[],"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},["a",1],[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],0,["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},"x","x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[true,{"a":{"b":"c"}},[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,{"a":"b"},"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[null,true,null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},0,"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},{"a":"b"},{"a":"b"}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],0,true],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},{},0],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},0,0],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[],null,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},true,{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},{"a":"b"},"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},true,{"a":"b"}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[],true,null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":"b"},{"a":"b"},["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],["a",1],{"a":"b"}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[null,true,["a",1]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[true,true,null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],"x","x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"a":{"b":"c"}},["a",1],[]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},"x",{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":["x",null,"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[],null,{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[0,"x",null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[],{},"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],{},0],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],0,null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[null,[],{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[["a",1],{"a":{"b":"c"}},0],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{},"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{},"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[3,1,2],{},"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},[3,1,2],"x"],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},{},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},{},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},{},[3,1,2]],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[{},{},{}],"ok":false,"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},0,true],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[[],{},"x"],"ok":{},"post":true}
+{"fn":"finalizeBoundCalls","args":[true,{},0],"ok":{},"post":true}
+{"fn":"finalizeBoundCalls","args":[null,{},[]],"ok":{},"post":true}
+{"fn":"finalizeBoundCalls","args":[null,{"a":"b"},["a",1]],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeBoundCalls","args":[0,null,{"a":"b"}],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":[{},{},0],"ok":{},"post":true}
+{"fn":"finalizeBoundCalls","args":[null,0,null],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[0,[],{}],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},0,{"a":"b"}],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[0,["a",1],true],"ok":["a",1],"post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],true,0],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[true,true,{"a":"b"}],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[true,null,{"a":"b"}],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":[{},"x","x"],"ok":"x","post":true}
+{"fn":"finalizeBoundCalls","args":[true,true,"x"],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[0,{},[]],"ok":{},"post":true}
+{"fn":"finalizeBoundCalls","args":[[],null,{"a":"b"}],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},true],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeBoundCalls","args":["x",{"a":{"b":"c"}},[]],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},true,[]],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[null,"x",{"a":"b"}],"ok":"x","post":true}
+{"fn":"finalizeBoundCalls","args":[null,null,"x"],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":["x",true,"X"],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[null,{},{}],"ok":{},"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},{},true],"ok":{},"post":true}
+{"fn":"finalizeBoundCalls","args":["x",[],true],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},{"a":"b"},[]],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},{},{"a":"b"}],"ok":{},"post":true}
+{"fn":"finalizeBoundCalls","args":[true,{"a":{"b":"c"}},"x"],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeBoundCalls","args":["x",[],0],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],[],{}],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},[],null],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},0,{"a":"b"}],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},"x",true],"ok":"x","post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],{"a":"b"},["a",1]],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeBoundCalls","args":[{},{"a":{"b":"c"}},true],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeBoundCalls","args":["x",null,["a",1]],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],{"a":"b"},true],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeBoundCalls","args":[null,{"a":{"b":"c"}},{}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeBoundCalls","args":[0,"x",0],"ok":"x","post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},[],true],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},["a",1],{"a":"b"}],"ok":["a",1],"post":true}
+{"fn":"finalizeBoundCalls","args":["x",["a",1],["a",1]],"ok":["a",1],"post":true}
+{"fn":"finalizeBoundCalls","args":[0,["a",1],"x"],"ok":["a",1],"post":true}
+{"fn":"finalizeBoundCalls","args":["x",0,{}],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":["x",true,0],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":["x",[],null],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":["X",null,"x"],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":["x",null,"x"],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":[0,true,{"a":{"b":"c"}}],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],[],null],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[{},null,{"a":"b"}],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":[null,{"a":"b"},{"a":{"b":"c"}}],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],["a",1],"x"],"ok":["a",1],"post":true}
+{"fn":"finalizeBoundCalls","args":[0,{"a":"b"},[]],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],true,{}],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],null,{}],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},["a",1]],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},true,0],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[0,{},["a",1]],"ok":{},"post":true}
+{"fn":"finalizeBoundCalls","args":[{},0,"x"],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[[],[],"x"],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":["x","x","x"],"ok":"x","post":true}
+{"fn":"finalizeBoundCalls","args":["x",{"a":{"b":"c"}},true],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},{},["a",1]],"ok":{},"post":true}
+{"fn":"finalizeBoundCalls","args":[null,"x","x"],"ok":"x","post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},true,{"a":"b"}],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[0,{"a":"b"},0],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},{"a":"b"},true],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},{"a":"b"},{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeBoundCalls","args":["x",{"a":{"b":"c"}},null],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},0,[]],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],null,0],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":[{},"x",null],"ok":"x","post":true}
+{"fn":"finalizeBoundCalls","args":[null,["a",1],[]],"ok":["a",1],"post":true}
+{"fn":"finalizeBoundCalls","args":["x",{},["a",1]],"ok":{},"post":true}
+{"fn":"finalizeBoundCalls","args":[null,[],true],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[{},{},[]],"ok":{},"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},0,{}],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},[],{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],{"a":{"b":"c"}},{}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeBoundCalls","args":[0,null,true],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":["x","x",{}],"ok":"x","post":true}
+{"fn":"finalizeBoundCalls","args":["x",{"a":"b"},{"a":{"b":"c"}}],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeBoundCalls","args":[[],true,"x"],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[[],{"a":"b"},[]],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeBoundCalls","args":["x",true,{}],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},[],["a",1]],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[0,true,0],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":["x","x",0],"ok":"x","post":true}
+{"fn":"finalizeBoundCalls","args":[[],0,null],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},{},[]],"ok":{},"post":true}
+{"fn":"finalizeBoundCalls","args":["x",null,0],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":[[],"x",{"a":"b"}],"ok":"x","post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},{},{}],"ok":{},"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},true,["a",1]],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[true,"x","x"],"ok":"x","post":true}
+{"fn":"finalizeBoundCalls","args":["x",true,{"a":"b"}],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[true,{"a":{"b":"c"}},true],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeBoundCalls","args":[0,true,{}],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[{},true,true],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[true,{"a":{"b":"c"}},{}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},[]],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeBoundCalls","args":[0,[],{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[0,{"a":"b"},{"a":{"b":"c"}}],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeBoundCalls","args":[{},[],0],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[0,"x",null],"ok":"x","post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],true,[]],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[0,null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":["x",null,[]],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":["x",[],["a",1]],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[{},["a",1],{"a":{"b":"c"}}],"ok":["a",1],"post":true}
+{"fn":"finalizeBoundCalls","args":[{},0,0],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},[],{}],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[null,[],["a",1]],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],["a",1],[]],"ok":["a",1],"post":true}
+{"fn":"finalizeBoundCalls","args":[[],0,["a",1]],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeBoundCalls","args":[{},{},{"a":"b"}],"ok":{},"post":true}
+{"fn":"finalizeBoundCalls","args":[true,["a",1],{"a":"b"}],"ok":["a",1],"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},true,{"a":{"b":"c"}}],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[{},null,true],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":[0,{},0],"ok":{},"post":true}
+{"fn":"finalizeBoundCalls","args":[null,"x",{}],"ok":"x","post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},["a",1],{"a":"b"}],"ok":["a",1],"post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],null,["a",1]],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],{"a":{"b":"c"}},["a",1]],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeBoundCalls","args":[true,[],["a",1]],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],[],"x"],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[true,{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeBoundCalls","args":[{},true,["a",1]],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],["a",1],0],"ok":["a",1],"post":true}
+{"fn":"finalizeBoundCalls","args":[{},{"a":"b"},"x"],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeBoundCalls","args":[{},[],["a",1]],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[{},true,{}],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[0,{"a":"b"},["a",1]],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeBoundCalls","args":[true,[],[]],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[0,["a",1],[]],"ok":["a",1],"post":true}
+{"fn":"finalizeBoundCalls","args":[{},null,0],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},true,[]],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[null,[],{}],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},true,{"a":{"b":"c"}}],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[0,true,{"a":"b"}],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},{"a":"b"},{"a":{"b":"c"}}],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeBoundCalls","args":[[],null,["a",1]],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":[{},{"a":{"b":"c"}},null],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},null,"x"],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},0,{"a":{"b":"c"}}],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[true,["a",1],{"a":{"b":"c"}}],"ok":["a",1],"post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],"x",0],"ok":"x","post":true}
+{"fn":"finalizeBoundCalls","args":[{},null,null],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],0,"x"],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[[],null,[]],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},null,["a",1]],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":[0,0,{"a":"b"}],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},"x",["a",1]],"ok":"x","post":true}
+{"fn":"finalizeBoundCalls","args":[0,[],["a",1]],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[[],{},{"a":{"b":"c"}}],"ok":{},"post":true}
+{"fn":"finalizeBoundCalls","args":[0,[],null],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[{},{"a":{"b":"c"}},{}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},0,{"a":{"b":"c"}}],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},"x",0],"ok":"x","post":true}
+{"fn":"finalizeBoundCalls","args":["x",{},{"a":{"b":"c"}}],"ok":{},"post":true}
+{"fn":"finalizeBoundCalls","args":["x",{},0],"ok":{},"post":true}
+{"fn":"finalizeBoundCalls","args":[null,0,{}],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":["x",[],{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":["x",0,[]],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[[],0,true],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[null,null,["a",1]],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":[{},0,{"a":{"b":"c"}}],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],true,{"a":{"b":"c"}}],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},0,[]],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],[],["a",1]],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":["x",{},{"a":"b"}],"ok":{},"post":true}
+{"fn":"finalizeBoundCalls","args":[true,null,null],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},"x",0],"ok":"x","post":true}
+{"fn":"finalizeBoundCalls","args":[{},true,0],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],[],[]],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":["x",[],{}],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},{"a":"b"},{}],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},"x",{"a":"b"}],"ok":"x","post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],{},{"a":{"b":"c"}}],"ok":{},"post":true}
+{"fn":"finalizeBoundCalls","args":[["a",1],true,["a",1]],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":["x",true,["a",1]],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[{},"x",true],"ok":"x","post":true}
+{"fn":"finalizeBoundCalls","args":[{},[],{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[0,{"a":{"b":"c"}},null],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeBoundCalls","args":[true,{"a":{"b":"c"}},[]],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},{},null],"ok":{},"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},{"a":"b"},0],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},{"a":{"b":"c"}},true],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeBoundCalls","args":[[],0,{"a":"b"}],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[true,null,{}],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":["x",true,true],"ok":true,"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":"b"},{"a":"b"},["a",1]],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeBoundCalls","args":[0,[],"x"],"ok":[],"post":true}
+{"fn":"finalizeBoundCalls","args":[{},["a",1],"x"],"ok":["a",1],"post":true}
+{"fn":"finalizeBoundCalls","args":[true,null,true],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},"x",{"a":{"b":"c"}}],"ok":"x","post":true}
+{"fn":"finalizeBoundCalls","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},0,true],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},0,true],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[[3,1,2],0,true],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[{},0,true],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},true],"ok":{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},true],"ok":{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},[3,1,2],true],"ok":[3,1,2],"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},0,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},0,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},0,[3,1,2]],"ok":0,"post":true}
+{"fn":"finalizeBoundCalls","args":[{"a":{"b":"c"}},0,{}],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},true,{"a":"b"}],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[["a",1],0,"x"],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[null,{},0],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":["x",{},["a",1]],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[0,{},["a",1]],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,{"a":"b"},{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},null,["a",1]],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":[["a",1],["a",1],["a",1]],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":["x","x",{"a":"b"}],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,{"a":{"b":"c"}},["a",1]],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},null,{"a":"b"}],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":"b"},[],true],"ok":[],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[0,"x",[]],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":[null,true,{"a":"b"}],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":["x",{"a":"b"},true],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[0,"x",["a",1]],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},{"a":{"b":"c"}},[]],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[0,{},0],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[["a",1],true,true],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":{"b":"c"}},{"a":"b"},null],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeParsedToolCalls","args":["x",true,true],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},{},["a",1]],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":["x",true,[]],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,{"a":{"b":"c"}},{"a":"b"}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeParsedToolCalls","args":["x",null,[]],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":"b"},["a",1],{"a":{"b":"c"}}],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":"b"},[],{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],[],null],"ok":[],"post":true}
+{"fn":"finalizeParsedToolCalls","args":["x",{"a":{"b":"c"}},0],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[0,[],["a",1]],"ok":[],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[0,true,null],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[["a",1],0,["a",1]],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[0,true,{}],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[null,0,{"a":"b"}],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":{"b":"c"}},"x",[]],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":[0,{"a":"b"},null],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":"b"},["a",1],[]],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[["a",1],["a",1],null],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,"x","x"],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":"b"},[],0],"ok":[],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,[],{}],"ok":[],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[0,0,0],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":["x",{},{"a":{"b":"c"}}],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},"x",[]],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},{"a":"b"},["a",1]],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[null,true,{}],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[0,"x",true],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":[null,{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[null,{},[]],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[["a",1],["a",1],0],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":{"b":"c"}},true,"x"],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],["a",1],0],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,["a",1],{"a":"b"}],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},["a",1],{"a":"b"}],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[null,true,"x"],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":{"b":"c"}},0,true],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[null,null,"x"],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":{"b":"c"}},["a",1],null],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,0,{"a":"b"}],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},true,null],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":"b"},{"a":{"b":"c"}},{"a":"b"}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],[],[]],"ok":[],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,true,{"a":"b"}],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":{"b":"c"}},true,null],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],null,["a",1]],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":[null,["a",1],"x"],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":["x","x",{"a":{"b":"c"}}],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":[["a",1],[],{}],"ok":[],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":{"b":"c"}},["a",1],{"a":"b"}],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[null,"x",[]],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":{"b":"c"}},{},null],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":"b"},{},{}],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[["a",1],{},{}],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],["a",1],{}],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},null,null],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":["x","x","x"],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":"b"},{},"x"],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":{"b":"c"}},0,{"a":"b"}],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,true,0],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,null,{}],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":[["a",1],{"a":"b"},0],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],"x",{"a":"b"}],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},[],{}],"ok":[],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[0,0,{"a":"b"}],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":{"b":"c"}},{"a":"b"},{"a":{"b":"c"}}],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":"b"},true,{"a":"b"}],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],0,[]],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],{},"x"],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},null,true],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":["x",[],{}],"ok":[],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":"b"},"x",null],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],{"a":{"b":"c"}},0],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[["a",1],[],true],"ok":[],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],0,{"a":{"b":"c"}}],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],["a",1],null],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},{},{"a":"b"}],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":"b"},{"a":"b"},{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],{"a":{"b":"c"}},{"a":"b"}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],{"a":"b"},true],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],"x","x"],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],0,["a",1]],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":["x",[],{"a":"b"}],"ok":[],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,true,null],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[0,{},{"a":{"b":"c"}}],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":"b"},true,["a",1]],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":["x",null,true],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":["x",{"a":{"b":"c"}},{"a":"b"}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":{"b":"c"}},0,null],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,"x",["a",1]],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":[["a",1],{},"x"],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[null,"x",true],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":[0,0,true],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,true,"x"],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[0,true,0],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[0,{"a":"b"},{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,{},true],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[["a",1],"x",0],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},["a",1],true],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[null,"x","x"],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],{},null],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],null,[]],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],{"a":{"b":"c"}},{}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,{},[]],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[["a",1],["a",1],{"a":{"b":"c"}}],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":{"b":"c"}},[],["a",1]],"ok":[],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":"b"},{"a":{"b":"c"}},0],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":"b"},"x",{"a":{"b":"c"}}],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":[["a",1],{},{"a":"b"}],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[0,null,{}],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,{"a":{"b":"c"}},"x"],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":{"b":"c"}},true,{}],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],0,null],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":"b"},null,null],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},0,{"a":"b"}],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":"b"},["a",1],0],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],{"a":"b"},{"a":{"b":"c"}}],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,{},"x"],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,0,["a",1]],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":{"b":"c"}},true,["a",1]],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[0,{},null],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],{},{"a":"b"}],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],true,"x"],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],{"a":"b"},"x"],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[null,true,{"a":{"b":"c"}}],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,["a",1],{"a":{"b":"c"}}],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[null,[],0],"ok":[],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[0,{"a":"b"},{}],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":{"b":"c"}},"x",{"a":{"b":"c"}}],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":["x",{"a":{"b":"c"}},{}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],0,{"a":"b"}],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,"x",true],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":["x",{"a":"b"},{}],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],{"a":"b"},{}],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeParsedToolCalls","args":["x",{"a":{"b":"c"}},"x"],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeParsedToolCalls","args":["x",0,["a",1]],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[["a",1],null,0],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":["x",["a",1],{"a":"b"}],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":{"b":"c"}},"x",{}],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":["x","x",0],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":[0,null,{"a":"b"}],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,null,[]],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":[["a",1],{"a":{"b":"c"}},"x"],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeParsedToolCalls","args":["x",true,["a",1]],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[["a",1],{"a":{"b":"c"}},["a",1]],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,true,{}],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,{},{"a":"b"}],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":"b"},["a",1],{}],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":["x",{},{"a":"b"}],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},{}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,["a",1],[]],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":"b"},0,"x"],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[["a",1],[],"x"],"ok":[],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":"b"},null,{"a":"b"}],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":"b"},0,0],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},{},{}],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[0,["a",1],{}],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},[]],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},true,["a",1]],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[["a",1],"x",{"a":"b"}],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},["a",1],["a",1]],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[0,true,["a",1]],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[["a",1],true,{"a":"b"}],"ok":true,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[null,{"a":{"b":"c"}},{}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],"x",true],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":[["a",1],{"a":"b"},{}],"ok":{"a":"b"},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[[],0,"x"],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":["x",["a",1],true],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},0,{"a":{"b":"c"}}],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":["x",0,{"a":"b"}],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":["x",null,{}],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},["a",1],{}],"ok":["a",1],"post":true}
+{"fn":"finalizeParsedToolCalls","args":["x","x",{}],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":[0,{},{"a":"b"}],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":"b"},{},{"a":{"b":"c"}}],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"a":"b"},"x",["a",1]],"ok":"x","post":true}
+{"fn":"finalizeParsedToolCalls","args":["x",null,0],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":[true,0,{}],"ok":0,"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":[[3,1,2],null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":{"b":"c"}}],"ok":{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":{"b":"c"}}],"ok":{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},[3,1,2],{"a":{"b":"c"}}],"ok":[3,1,2],"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},{},{"a":{"b":"c"}}],"ok":{},"post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},null,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},null,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},null,[3,1,2]],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":[{},null,{}],"error":"Cannot read properties of null (reading 'toolCalls')","error_type":"TypeError","post":true}
+{"fn":"hasMalformedDeepSeekToolMarkup","args":[{}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolMarkup","args":[null],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolMarkup","args":["x"],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolMarkup","args":[true],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolMarkup","args":[["a",1]],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolMarkup","args":[0],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolMarkup","args":[{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolMarkup","args":[{"a":"b"}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolMarkup","args":[[]],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolMarkup","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolMarkup","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolMarkup","args":[[3,1,2]],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[true,true],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[[],null],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[true,{}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{"a":{"b":"c"}},true],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[true,["a",1]],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[[],{"a":"b"}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[0,true],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[["a",1],"x"],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{},{}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[[],true],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{"a":"b"},true],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[null,{}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[true,{"a":"b"}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{"a":{"b":"c"}},{}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[0,0],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[[],"x"],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{"a":{"b":"c"}},null],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[null,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[["a",1],null],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[null,0],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[true,"x"],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[true,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[0,{"a":"b"}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":["x",true],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[null,["a",1]],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[null,{"a":"b"}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[["a",1],true],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{},"x"],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":["x",null],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{"a":"b"},{"a":"b"}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[0,null],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[0,"x"],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[null,[]],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":["x",{}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[null,"x"],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{"a":{"b":"c"}},0],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":["x",0],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[["a",1],{}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[[],0],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":["x",[]],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{"a":"b"},null],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[["a",1],{"a":"b"}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{"a":"b"},{}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":["x",{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[0,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{"a":"b"},0],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":["x","x"],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[0,["a",1]],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":["x",["a",1]],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[true,null],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{},[]],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[["a",1],0],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{},["a",1]],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{},{"a":"b"}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[[],["a",1]],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[[],[]],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[true,[]],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{},0],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[null,true],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[[],{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":["x",{"a":"b"}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[true,0],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[0,[]],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{},null],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{"a":{"b":"c"}},["a",1]],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[["a",1],{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{"a":"b"},"x"],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{"a":{"b":"c"}},"x"],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{"a":{"b":"c"}},[]],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[[],{}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[["a",1],["a",1]],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[0,{}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{},true],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[null,null],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{"a":"b"},[]],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{"a":"b"},["a",1]],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[["a",1],[]],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":["x","X"],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":["X","x"],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},true],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},true],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[[3,1,2],true],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[true,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[true,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false,"post":true}
+{"fn":"hasMalformedDeepSeekToolIntent","args":[true,[3,1,2]],"ok":false,"post":true}
+{"fn":"finalizeBoundCalls","args":["text",{"content":"plain","toolCalls":null},[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}]],"ok":{"content":"plain","toolCalls":null},"post":true}
+{"fn":"finalizeBoundCalls","args":["text",{"content":"clean","toolCalls":[]},[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}]],"ok":{"content":"clean","toolCalls":[]},"post":true}
+{"fn":"finalizeBoundCalls","args":["text",{"content":"clean","toolCalls":[{"id":"call_0","type":"function","function":{"name":"get_weather","arguments":"{\"city\":\"Paris\"}"}}]},[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}]],"ok":{"content":"clean","toolCalls":[{"id":"call_0","type":"function","function":{"name":"get_weather","arguments":"{\"city\":\"Paris\"}"}}]},"post":true}
+{"fn":"finalizeBoundCalls","args":["text",{"content":"","toolCalls":[{"id":"call_0","type":"function","function":{"name":"get_weather","arguments":"{\"city\":\"Paris\"}"}}]},null],"ok":{"content":"","toolCalls":[{"id":"call_0","type":"function","function":{"name":"get_weather","arguments":"{\"city\":\"Paris\"}"}}]},"post":true}
+{"fn":"finalizeBoundCalls","args":["text",{"content":"","toolCalls":[{"id":"call_0","type":"function","function":{"name":"get_weather","arguments":"{\"city\":\"Paris\"}"}}]},[]],"ok":{"content":"","toolCalls":[{"id":"call_0","type":"function","function":{"name":"get_weather","arguments":"{\"city\":\"Paris\"}"}}]},"post":true}
+{"fn":"finalizeBoundCalls","args":["text",{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"get_weather","arguments":"{\"city\":\"Paris\",\"_nonce\":\"nope\"}"}}]},[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}]],"ok":{"content":"text","toolCalls":null},"post":true}
+{"fn":"finalizeBoundCalls","args":["raw",{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"get_weather","arguments":"{bad"}}]},[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}]],"ok":{"content":"raw","toolCalls":null},"post":true}
+{"fn":"finalizeBoundCalls","args":["raw",{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"get_weather","arguments":"{\"city\":5}"}}]},[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}]],"ok":{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"get_weather","arguments":"{\"city\":5}"}}]},"post":true}
+{"fn":"finalizeBoundCalls","args":["raw",{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"mystery","arguments":"{}"}}]},[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}]],"ok":{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"mystery","arguments":"{}"}}]},"post":true}
+{"fn":"finalizeBoundCalls","args":["raw",{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"noschema","arguments":"{}"}}]},[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}]],"ok":{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"noschema","arguments":"{}"}}]},"post":true}
+{"fn":"finalizeBoundCalls","args":["raw",{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"noargs","arguments":"{\"x\":1}"}}]},[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}]],"ok":{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"noargs","arguments":"{\"x\":1}"}}]},"post":true}
+{"fn":"finalizeBoundCalls","args":["raw",{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"noschema","arguments":"{}"}}]},[{"function":{"name":"noschema","parameters":"bad"}}]],"ok":{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"noschema","arguments":"{}"}}]},"post":true}
+{"fn":"finalizeBoundCalls","args":["raw",{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"noschema","arguments":"{}"}}]},[{"function":{"name":"noschema","parameters":true}}]],"ok":{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"noschema","arguments":"{}"}}]},"post":true}
+{"fn":"finalizeBoundCalls","args":["raw",{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"get_weather","arguments":"{\"city\":\"Paris\"}"}},{"id":"call_0","type":"function","function":{"name":"noargs","arguments":null}}]},[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}]],"error":"Cannot read properties of null (reading 'trim')","error_type":"TypeError","post":true}
+{"fn":"finalizeBoundCalls","args":["raw",{"content":"","toolCalls":["str",5]},[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}]],"error":"Cannot read properties of undefined (reading 'arguments')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":["text",{"content":"plain","toolCalls":null},[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}]],"ok":{"content":"plain","toolCalls":null},"post":true}
+{"fn":"finalizeParsedToolCalls","args":["text",{"content":"clean","toolCalls":[]},[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}]],"ok":{"content":"clean","toolCalls":[]},"post":true}
+{"fn":"finalizeParsedToolCalls","args":["text",{"content":"clean","toolCalls":[{"id":"call_0","type":"function","function":{"name":"get_weather","arguments":"{\"city\":\"Paris\"}"}}]},[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}]],"ok":{"content":"clean","toolCalls":[{"id":"call_0","type":"function","function":{"name":"get_weather","arguments":"{\"city\":\"Paris\"}"}}]},"post":true}
+{"fn":"finalizeParsedToolCalls","args":["text",{"content":"","toolCalls":[{"id":"call_0","type":"function","function":{"name":"get_weather","arguments":"{\"city\":\"Paris\"}"}}]},null],"ok":{"content":"text","toolCalls":null},"post":true}
+{"fn":"finalizeParsedToolCalls","args":["text",{"content":"","toolCalls":[{"id":"call_0","type":"function","function":{"name":"get_weather","arguments":"{\"city\":\"Paris\"}"}}]},[]],"ok":{"content":"text","toolCalls":null},"post":true}
+{"fn":"finalizeParsedToolCalls","args":["text",{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"get_weather","arguments":"{\"city\":\"Paris\",\"_nonce\":\"nope\"}"}}]},[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}]],"ok":{"content":"text","toolCalls":null},"post":true}
+{"fn":"finalizeParsedToolCalls","args":["raw",{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"get_weather","arguments":"{bad"}}]},[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}]],"ok":{"content":"raw","toolCalls":null},"post":true}
+{"fn":"finalizeParsedToolCalls","args":["raw",{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"get_weather","arguments":"{\"city\":5}"}}]},[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}]],"ok":{"content":"raw","toolCalls":null},"post":true}
+{"fn":"finalizeParsedToolCalls","args":["raw",{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"mystery","arguments":"{}"}}]},[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}]],"ok":{"content":"raw","toolCalls":null},"post":true}
+{"fn":"finalizeParsedToolCalls","args":["raw",{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"noschema","arguments":"{}"}}]},[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}]],"ok":{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"noschema","arguments":"{}"}}]},"post":true}
+{"fn":"finalizeParsedToolCalls","args":["raw",{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"noargs","arguments":"{\"x\":1}"}}]},[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}]],"ok":{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"noargs","arguments":"{\"x\":1}"}}]},"post":true}
+{"fn":"finalizeParsedToolCalls","args":["raw",{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"noschema","arguments":"{}"}}]},[{"function":{"name":"noschema","parameters":"bad"}}]],"ok":{"content":"raw","toolCalls":null},"post":true}
+{"fn":"finalizeParsedToolCalls","args":["raw",{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"noschema","arguments":"{}"}}]},[{"function":{"name":"noschema","parameters":true}}]],"ok":{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"noschema","arguments":"{}"}}]},"post":true}
+{"fn":"finalizeParsedToolCalls","args":["raw",{"content":"c","toolCalls":[{"id":"call_0","type":"function","function":{"name":"get_weather","arguments":"{\"city\":\"Paris\"}"}},{"id":"call_0","type":"function","function":{"name":"noargs","arguments":null}}]},[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}]],"error":"Cannot read properties of null (reading 'trim')","error_type":"TypeError","post":true}
+{"fn":"finalizeParsedToolCalls","args":["raw",{"content":"","toolCalls":["str",5]},[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}]],"error":"Cannot read properties of undefined (reading 'arguments')","error_type":"TypeError","post":true}
+{"fn":"validateToolArguments","args":[[],"get_weather",{"city":"Paris"}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}],"get_weather",{"city":"Paris"}],"ok":true,"post":true}
+{"fn":"validateToolArguments","args":[[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}],"get_weather",{"city":5}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}],"get_weather",null],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}],"mystery",{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}],"noschema",{"anything":[1,2]}],"ok":true,"post":true}
+{"fn":"validateToolArguments","args":[[{"type":"function","function":{"name":"get_weather","description":"Get the weather of a city","parameters":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"],"additionalProperties":false}}},{"type":"function","function":{"name":"noargs","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"noschema"}}],"noargs",{"x":1}],"ok":true,"post":true}
+{"fn":"validateToolArguments","args":[[{"function":{"name":"bad","parameters":{"type":"nope"}}}],"bad",{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[{"function":{"name":"ref","parameters":{"$ref":"https://example.com/s.json"}}}],"ref",{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[{"function":{"name":"bool","parameters":false}}],"bool",{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[{"function":{"name":"fmt","parameters":{"type":"string","format":"email"}}}],"fmt","not-an-email"],"ok":true,"post":true}
+{"fn":"validateToolArguments","args":[[{"function":{"name":"nested","parameters":{"type":"object","required":["a"],"properties":{"a":{"type":"array","items":{"type":"integer"},"minItems":2}}}}}],"nested",{"a":[1]}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":[[{"function":null}],"get_weather",{}],"ok":false,"post":true}
+{"fn":"validateToolArguments","args":["not a list","get_weather",{}],"ok":false,"post":true}

@@ -1,0 +1,196 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/translator/concerns/toolCall.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-concerns-tool-call",
+  "exports": [
+    {
+      "name": "fallbackToolCallId",
+      "file": "open-sse/translator/concerns/toolCall.js",
+      "line": 9,
+      "params": [
+        {
+          "name": "index",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "generateToolCallId",
+      "file": "open-sse/translator/concerns/toolCall.js",
+      "line": 14,
+      "params": [
+        {
+          "name": "msgIndex",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "tcIndex",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "toolName",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "ensureToolCallIds",
+      "file": "open-sse/translator/concerns/toolCall.js",
+      "line": 27,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getToolCallIds",
+      "file": "open-sse/translator/concerns/toolCall.js",
+      "line": 77,
+      "params": [
+        {
+          "name": "msg",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "hasToolResults",
+      "file": "open-sse/translator/concerns/toolCall.js",
+      "line": 102,
+      "params": [
+        {
+          "name": "msg",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "toolCallIds",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "fixMissingToolResponses",
+      "file": "open-sse/translator/concerns/toolCall.js",
+      "line": 123,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "mutates": [
+        "body"
+      ]
+    },
+    {
+      "name": "defaultClaudeToolType",
+      "file": "open-sse/translator/concerns/toolCall.js",
+      "line": 165,
+      "params": [
+        {
+          "name": "tools",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "shouldDefaultClaudeToolType",
+      "file": "open-sse/translator/concerns/toolCall.js",
+      "line": 175,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "finalFormat",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "tools",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "PROVIDERS",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

@@ -241,6 +241,19 @@ impl Original {
     pub fn stop(&self) {
         self.child.stop();
     }
+
+    pub fn wait_for_exit(&self, timeout: Duration) -> bool {
+        let deadline = Instant::now() + timeout;
+        loop {
+            if self.child.exited().is_some() {
+                return true;
+            }
+            if Instant::now() >= deadline {
+                return false;
+            }
+            std::thread::sleep(Duration::from_millis(10));
+        }
+    }
 }
 
 /// Writes the journal line off the async workers (the file system may be slow) and waits for it

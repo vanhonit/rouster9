@@ -72,11 +72,12 @@
 | repo-kv-pricing-corrupt | PASS |  |
 | repo-kv-pricing-extra | PASS |  |
 | runtime-timers | PASS |  |
-| repo-usage | FAIL | NOT_PORTED getActiveRequests, trackPendingRequest, saveRequestUsage, getUsageHistory, getUsageStats, getChartData, getRecentLogs |
+| repo-usage | PASS |  |
 | repo-request-details | PASS |  |
+| repo-usage-day-shapes | PASS |  |
 | repo-db-export-import | PASS |  |
 | repo-db-export-import-extra | PASS |  |
 | repo-db-export-import-extra2 | PASS |  |
 | crud-all | PASS |  |
 
-76 scenarios, 75 PASS, 1 FAIL
+77 scenarios, 77 PASS, 0 FAIL

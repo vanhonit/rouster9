@@ -1,0 +1,33 @@
+{
+  "unit": "open-sse/providers/models/helpers.js",
+  "files": 2,
+  "fingerprint": "4278d456ce11bb0e",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 218,
+  "cases_hash": "b2d6fc237a62224b",
+  "coverage": {
+    "lines": 90,
+    "reached": 72,
+    "files": [
+      {
+        "file": "open-sse/providers/models/helpers.js",
+        "lines": 59,
+        "reached": 51,
+        "missed": "9-16"
+      },
+      {
+        "file": "open-sse/translator/formats.js",
+        "lines": 31,
+        "reached": 21,
+        "missed": "23-24, 26-27, 29-32, 34-35"
+      }
+    ]
+  },
+  "generated": 218,
+  "dropped": 0,
+  "inapplicable": 0
+}

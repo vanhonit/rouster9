@@ -1,0 +1,4 @@
+{"fn":"getAzureDeploymentPool","args":[{"azureEndpoint":"https://example.openai.azure.com/","deployment":"fixed-deployment"}]}
+{"fn":"getAzureDeploymentPool","args":[{"azureEndpoint":"https://example.openai.azure.com/","deployment":"fixed-a","deploymentMode":"pool","enabledModels":["assistant-a"]}]}
+{"fn":"getAzureDeploymentPool","args":[{"azureEndpoint":"https://example.openai.azure.com/","deployment":"fixed-b","deploymentMode":"pool","enabledModels":["assistant-b"]}]}
+{"fn":"parseAzureDeploymentNames","args":[" assistant-a , assistant-b, assistant-a, "]}

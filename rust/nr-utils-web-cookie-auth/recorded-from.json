@@ -1,0 +1,27 @@
+{
+  "unit": "open-sse/utils/webCookieAuth.js",
+  "files": 1,
+  "fingerprint": "846f5829c525ffa9",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 860,
+  "cases_hash": "4a136f55942cf857",
+  "coverage": {
+    "lines": 170,
+    "reached": 148,
+    "files": [
+      {
+        "file": "open-sse/utils/webCookieAuth.js",
+        "lines": 170,
+        "reached": 148,
+        "missed": "44-45, 110-111, 113, 117-126, 143-146, 171-173"
+      }
+    ]
+  },
+  "generated": 860,
+  "dropped": 0,
+  "inapplicable": 0
+}

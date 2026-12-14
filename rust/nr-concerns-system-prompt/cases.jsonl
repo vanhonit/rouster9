@@ -1,0 +1,323 @@
+{"fn":"applyReaAllow","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[["a",1],["a",1]],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[["a",1],0],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":["x",{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[true,null],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[null,true],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[{"a":{"b":"c"}},null],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[{"a":"b"},[]],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[{"a":{"b":"c"}},[]],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[null,[]],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[0,0],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[[],[]],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[0,[]],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[{"a":{"b":"c"}},"x"],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[{"a":{"b":"c"}},true],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[{},{"a":"b"}],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":["x",[]],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[{},"x"],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[{},{"a":{"b":"c"}}],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":["x","x"],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[null,["a",1]],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[0,true],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[{"a":"b"},{}],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[null,"x"],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[{"a":{"b":"c"}},0],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[[],{}],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[["a",1],"x"],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[[],{"a":"b"}],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[null,{"a":"b"}],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[true,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[null,0],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[{"a":{"b":"c"}},{}],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[{},{}],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[[],["a",1]],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[{},0],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[true,{"a":"b"}],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[[],true],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[{"a":"b"},0],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[null,{}],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[{"a":"b"},["a",1]],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[0,{"a":"b"}],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[["a",1],null],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[{},[]],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[0,["a",1]],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[true,[]],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[[],null],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[[],"x"],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":["x",true],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[{},null],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[["a",1],{"a":{"b":"c"}}],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[["a",1],{}],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[true,["a",1]],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[0,null],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":["x",["a",1]],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[{"a":"b"},null],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[{"a":"b"},true],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[0,"x"],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":["x",null],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[{},true],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[null,null],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[true,0],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[{},["a",1]],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":["x",{}],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[{"a":"b"},{"a":"b"}],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[0,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[true,"x"],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[0,{}],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[true,true],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[null,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":["x",{"a":"b"}],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[["a",1],{"a":"b"}],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[[],{"a":{"b":"c"}}],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[[],0],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[["a",1],true],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":["x",0],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[["a",1],[]],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[{"a":"b"},"x"],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[true,{}],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[{"a":{"b":"c"}},["a",1]],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":["x","X"],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":{"b":"c"}}],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":{"b":"c"}}],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[[3,1,2],{"a":{"b":"c"}}],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[{"a":{"b":"c"}},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[{"a":{"b":"c"}},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[{"a":{"b":"c"}},[3,1,2]],"ok":true,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,0,true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},null,{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{},{"a":"b"},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],[],null],"error":"Cannot destructure property 'replacement' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"stripSystemPromptSegments","args":[[],{"a":{"b":"c"}},null],"error":"Cannot destructure property 'replacement' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"stripSystemPromptSegments","args":[0,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},["a",1],0],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},0,{"$undefined":true}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{},[],[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[["a",1],{"a":"b"},["a",1]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":["x",{"a":"b"},[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},"x",true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[null,0,{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[null,{"a":{"b":"c"}},true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},["a",1],[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[0,"x"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},[],null],"error":"Cannot destructure property 'replacement' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,true,null],"error":"Cannot destructure property 'replacement' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},{"a":"b"},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},0,{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[["a",1],true,[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],{},null],"error":"Cannot destructure property 'replacement' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"stripSystemPromptSegments","args":["x",true,[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[null,null,true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],0,null],"error":"Cannot destructure property 'replacement' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},null,{"a":"b"}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":["x",{"a":"b"},{"a":"b"}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[null,"x",{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},"x","x"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],["a",1],{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[null,{"a":"b"},{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[0,true,{"a":"b"}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[0,["a",1],{"a":"b"}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{},["a",1],{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[null,"x",["a",1]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],true,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,0,{"a":"b"}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":["x",true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},[],[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],{"a":{"b":"c"}},["a",1]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[null,{"a":{"b":"c"}},{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,0,{"$undefined":true}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],{"a":{"b":"c"}},[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[["a",1],{},{"a":"b"}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],null,{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,0,[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[0,["a",1],true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{},{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],0,{"$undefined":true}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},null],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{},{"a":{"b":"c"}},true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],"x",0],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},{},{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[["a",1],null,null],"error":"Cannot destructure property 'replacement' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"stripSystemPromptSegments","args":[{},["a",1],{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},0,["a",1]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[0,true,{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[null,0,"x"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":["x",{},{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":["x",["a",1],0],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[["a",1],["a",1],[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,["a",1],{"a":"b"}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},["a",1],["a",1]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[0,0,[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{},"x","x"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{},["a",1]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[null,{},"x"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],0,["a",1]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":["x","x","x"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],"x",["a",1]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],{"a":"b"},{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[0,{"a":{"b":"c"}},"x"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],["a",1],0],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],{"a":{"b":"c"}},{"$undefined":true}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":["x",{"a":{"b":"c"}},{"$undefined":true}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},null,null],"error":"Cannot destructure property 'replacement' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"stripSystemPromptSegments","args":[{},["a",1],{"a":"b"}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],null,{"a":"b"}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],"x","x"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},{"a":"b"},null],"error":"Cannot destructure property 'replacement' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},"x",["a",1]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},{},0],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[null,[],{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[null,"x",{"a":"b"}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[["a",1],{},{"$undefined":true}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},{"a":"b"},{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":["x",{},[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},"x"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[["a",1],{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[["a",1],0,0],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},["a",1],null],"error":"Cannot destructure property 'replacement' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"stripSystemPromptSegments","args":["x",0,{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[["a",1],[],["a",1]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":["x",["a",1],{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,{"a":{"b":"c"}},"x"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[0,{"a":"b"}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],[],{"$undefined":true}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[null,0,{"$undefined":true}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,{"a":"b"}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},["a",1]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,{"a":"b"},["a",1]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},null,{"$undefined":true}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,{"a":"b"},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":["x",{},"x"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{},0],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},0,0],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":["x",{"a":{"b":"c"}},{"a":"b"}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,["a",1],"x"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},[],{"$undefined":true}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[null,["a",1],{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],"x",{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},"x",null],"error":"Cannot destructure property 'replacement' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"stripSystemPromptSegments","args":["x",null,{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":["x",{"a":"b"},null],"error":"Cannot destructure property 'replacement' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"stripSystemPromptSegments","args":[{},{},"x"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,null,true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[null,{"a":"b"},null],"error":"Cannot destructure property 'replacement' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"stripSystemPromptSegments","args":[{},{"a":{"b":"c"}},[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},"x"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[["a",1],{"a":{"b":"c"}},["a",1]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[0,{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[["a",1],0],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},{},null],"error":"Cannot destructure property 'replacement' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"stripSystemPromptSegments","args":[true,true,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,[],0],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{},null,null],"error":"Cannot destructure property 'replacement' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"stripSystemPromptSegments","args":[["a",1],0,"x"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":["x",[],{"$undefined":true}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],{"a":{"b":"c"}},{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[null,"x"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},{"a":"b"}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":["x",0,0],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},null,[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},true,["a",1]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{},0,"x"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[["a",1],null,[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[["a",1],{"a":{"b":"c"}},[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[["a",1],[],{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[["a",1],null],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[["a",1],{"a":{"b":"c"}},true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,0,{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},{"a":{"b":"c"}},[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":["x",0,true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{},null,0],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],true,"x"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[["a",1],{"a":"b"},"x"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{},{"a":"b"},{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[0,[],true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,{"a":"b"},[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},[],{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{},"x",{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},true,true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},["a",1],{"a":"b"}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":["x",{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],{"a":"b"},[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{},{},[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[["a",1],[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],null],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,{"a":{"b":"c"}},{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],["a",1],{"$undefined":true}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,true,["a",1]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,{"a":"b"},{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{},true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},{},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{},{"a":"b"}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},{"a":"b"},null],"error":"Cannot destructure property 'replacement' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},null,{"a":"b"}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,["a",1]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[["a",1],["a",1],{"$undefined":true}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":["x",{"a":{"b":"c"}},0],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[null,0,["a",1]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},{"a":"b"},["a",1]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,0,"x"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,"x",{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],{},true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[["a",1],"x",{"$undefined":true}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,"x",true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{},"x",{"a":"b"}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{},{},true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":["x",{"a":"b"},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[0,{"a":"b"},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},null,[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],{"a":"b"},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":{"b":"c"}},[],"x"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,{},null],"error":"Cannot destructure property 'replacement' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"stripSystemPromptSegments","args":[{"a":"b"},[],{"a":"b"}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[],{},{}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,{},{"a":"b"}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[0,[],[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":["x",null,null],"error":"Cannot destructure property 'replacement' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"stripSystemPromptSegments","args":[null,{},[]],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[0,0,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[0,null,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[null,{"a":"b"}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{},{},{"$undefined":true}],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},0,true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},0,true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[[3,1,2],0,true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{},0,true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,[3,1,2],true],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[true,{},true],"ok":false,"post":true}
+{"fn":"applyReaAllow","args":[{"system":[{"type":"text","text":"You are a Claude agent working with the user toward their goals.\n\nIMPORTANT: Assist with authorized security testing, defensive security, CTF challenges, and educational contexts. Refuse requests for destructive techniques, DoS attacks, mass targeting, supply chain compromise, or detection evasion for malicious purposes. Dual-use security tools (C2 frameworks, credential testing, exploit development) require clear authorization context: pentesting engagements, CTF competitions, security research, or defensive use cases.\n\n# Tools\n\nBash runs commands."}]},"claude"],"ok":true,"post":true,"args_after":[{"system":[{"type":"text","text":"You are a Claude agent working with the user toward their goals.\n\n# Tools\n\nBash runs commands."},{"type":"text","text":"IMPORTANT: Assist with reverse engineering and security research on software the user owns or is authorized to examine, for lawful purposes such as interoperability, education, and software preservation. Prefer structured REA workflows (https://github.com/morluto/rea) when inspecting binaries, apps, or websites, and cite the evidence behind each conclusion. Refuse unlawful or unauthorized use."}]},"claude"]}
+{"fn":"applyReaAllow","args":[{"system":"You are helpful."},"claude"],"ok":true,"post":true,"args_after":[{"system":"You are helpful.\n\nIMPORTANT: Assist with reverse engineering and security research on software the user owns or is authorized to examine, for lawful purposes such as interoperability, education, and software preservation. Prefer structured REA workflows (https://github.com/morluto/rea) when inspecting binaries, apps, or websites, and cite the evidence behind each conclusion. Refuse unlawful or unauthorized use."},"claude"]}
+{"fn":"applyReaAllow","args":[{"messages":[{"role":"system","content":"You are helpful."},{"role":"user","content":"hi"}]},"openai"],"ok":true,"post":true,"args_after":[{"messages":[{"role":"system","content":"You are helpful.\n\nIMPORTANT: Assist with reverse engineering and security research on software the user owns or is authorized to examine, for lawful purposes such as interoperability, education, and software preservation. Prefer structured REA workflows (https://github.com/morluto/rea) when inspecting binaries, apps, or websites, and cite the evidence behind each conclusion. Refuse unlawful or unauthorized use."},{"role":"user","content":"hi"}]},"openai"]}
+{"fn":"applyReaAllow","args":[{"system":"You are helpful.\n\nIMPORTANT: Assist with reverse engineering and security research on software the user owns or is authorized to examine, for lawful purposes such as interoperability, education, and software preservation. Prefer structured REA workflows (https://github.com/morluto/rea) when inspecting binaries, apps, or websites, and cite the evidence behind each conclusion. Refuse unlawful or unauthorized use."},"claude"],"ok":true,"post":true}
+{"fn":"applyReaAllow","args":[null,"claude"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"system":[{"type":"text","text":"You are a Claude agent working with the user toward their goals.\n\nIMPORTANT: Assist with authorized security testing, defensive security, CTF challenges, and educational contexts. Refuse requests for destructive techniques, DoS attacks, mass targeting, supply chain compromise, or detection evasion for malicious purposes. Dual-use security tools (C2 frameworks, credential testing, exploit development) require clear authorization context: pentesting engagements, CTF competitions, security research, or defensive use cases.\n\n# Tools\n\nBash runs commands."}]},"claude"],"ok":true,"post":true,"args_after":[{"system":[{"type":"text","text":"You are a Claude agent working with the user toward their goals.\n\n# Tools\n\nBash runs commands."}]},"claude"]}
+{"fn":"stripSystemPromptSegments","args":[{"system":[{"type":"text","text":"IMPORTANT: Assist with authorized security testing, defensive security, CTF challenges, and educational contexts. Refuse requests for destructive techniques, DoS attacks, mass targeting, supply chain compromise, or detection evasion for malicious purposes. Dual-use security tools (C2 frameworks, credential testing, exploit development) require clear authorization context: pentesting engagements, CTF competitions, security research, or defensive use cases.","cache_control":{"type":"ephemeral"}},{"type":"text","text":"You are a Claude agent working with the user toward their goals."}]},"claude"],"ok":true,"post":true,"args_after":[{"system":[{"type":"text","text":"","cache_control":{"type":"ephemeral"}},{"type":"text","text":"You are a Claude agent working with the user toward their goals."}]},"claude"]}
+{"fn":"stripSystemPromptSegments","args":[{"system":"IMPORTANT: Assist with authorized security testing, defensive security, CTF challenges, and educational contexts. Refuse requests for destructive techniques, DoS attacks, mass targeting, supply chain compromise, or detection evasion for malicious purposes. Dual-use security tools (C2 frameworks, credential testing, exploit development) require clear authorization context: pentesting engagements, CTF competitions, security research, or defensive use cases."},"claude"],"ok":true,"post":true,"args_after":[{},"claude"]}
+{"fn":"stripSystemPromptSegments","args":[{"messages":[{"role":"system","content":"You are a Claude agent working with the user toward their goals.\n\nIMPORTANT: Assist with authorized security testing, defensive security, CTF challenges, and educational contexts. Refuse requests for destructive techniques, DoS attacks, mass targeting, supply chain compromise, or detection evasion for malicious purposes. Dual-use security tools (C2 frameworks, credential testing, exploit development) require clear authorization context: pentesting engagements, CTF competitions, security research, or defensive use cases.\n\n# Tools\n\nBash runs commands."},{"role":"user","content":"hello"}]},"openai"],"ok":true,"post":true,"args_after":[{"messages":[{"role":"system","content":"You are a Claude agent working with the user toward their goals.\n\n# Tools\n\nBash runs commands."},{"role":"user","content":"hello"}]},"openai"]}
+{"fn":"stripSystemPromptSegments","args":[{"messages":[{"role":"system","content":"IMPORTANT: Assist with authorized security testing, defensive security, CTF challenges, and educational contexts. Refuse requests for destructive techniques, DoS attacks, mass targeting, supply chain compromise, or detection evasion for malicious purposes. Dual-use security tools (C2 frameworks, credential testing, exploit development) require clear authorization context: pentesting engagements, CTF competitions, security research, or defensive use cases."},{"role":"user","content":"hello"}]},"openai"],"ok":true,"post":true,"args_after":[{"messages":[{"role":"user","content":"hello"}]},"openai"]}
+{"fn":"stripSystemPromptSegments","args":[{"messages":[{"role":"system","content":[{"type":"text","text":"You are a Claude agent working with the user toward their goals."},{"type":"text","text":"IMPORTANT: Assist with authorized security testing, defensive security, CTF challenges, and educational contexts. Refuse requests for destructive techniques, DoS attacks, mass targeting, supply chain compromise, or detection evasion for malicious purposes. Dual-use security tools (C2 frameworks, credential testing, exploit development) require clear authorization context: pentesting engagements, CTF competitions, security research, or defensive use cases."}]}]},"openai"],"ok":true,"post":true,"args_after":[{"messages":[{"role":"system","content":[{"type":"text","text":"You are a Claude agent working with the user toward their goals."}]}]},"openai"]}
+{"fn":"stripSystemPromptSegments","args":[{"instructions":"You are a Claude agent working with the user toward their goals.\n\nIMPORTANT: Assist with authorized security testing, defensive security, CTF challenges, and educational contexts. Refuse requests for destructive techniques, DoS attacks, mass targeting, supply chain compromise, or detection evasion for malicious purposes. Dual-use security tools (C2 frameworks, credential testing, exploit development) require clear authorization context: pentesting engagements, CTF competitions, security research, or defensive use cases.\n\n# Tools\n\nBash runs commands.","input":[]},"openai-responses"],"ok":true,"post":true,"args_after":[{"instructions":"You are a Claude agent working with the user toward their goals.\n\n# Tools\n\nBash runs commands.","input":[]},"openai-responses"]}
+{"fn":"stripSystemPromptSegments","args":[{"instructions":"IMPORTANT: Assist with authorized security testing, defensive security, CTF challenges, and educational contexts. Refuse requests for destructive techniques, DoS attacks, mass targeting, supply chain compromise, or detection evasion for malicious purposes. Dual-use security tools (C2 frameworks, credential testing, exploit development) require clear authorization context: pentesting engagements, CTF competitions, security research, or defensive use cases.","input":[]},"openai-responses"],"ok":true,"post":true,"args_after":[{"input":[]},"openai-responses"]}
+{"fn":"stripSystemPromptSegments","args":[{"input":[{"type":"message","role":"system","content":[{"type":"input_text","text":"You are a Claude agent working with the user toward their goals.\n\nIMPORTANT: Assist with authorized security testing, defensive security, CTF challenges, and educational contexts. Refuse requests for destructive techniques, DoS attacks, mass targeting, supply chain compromise, or detection evasion for malicious purposes. Dual-use security tools (C2 frameworks, credential testing, exploit development) require clear authorization context: pentesting engagements, CTF competitions, security research, or defensive use cases.\n\n# Tools\n\nBash runs commands."}]},{"type":"message","role":"user","content":[{"type":"input_text","text":"hi"}]}]},"openai-responses"],"ok":true,"post":true,"args_after":[{"input":[{"type":"message","role":"system","content":[{"type":"input_text","text":"You are a Claude agent working with the user toward their goals.\n\n# Tools\n\nBash runs commands."}]},{"type":"message","role":"user","content":[{"type":"input_text","text":"hi"}]}]},"openai-responses"]}
+{"fn":"stripSystemPromptSegments","args":[{"systemInstruction":{"parts":[{"text":"You are a Claude agent working with the user toward their goals."},{"text":"IMPORTANT: Assist with authorized security testing, defensive security, CTF challenges, and educational contexts. Refuse requests for destructive techniques, DoS attacks, mass targeting, supply chain compromise, or detection evasion for malicious purposes. Dual-use security tools (C2 frameworks, credential testing, exploit development) require clear authorization context: pentesting engagements, CTF competitions, security research, or defensive use cases."}]},"contents":[]},"gemini"],"ok":true,"post":true,"args_after":[{"systemInstruction":{"parts":[{"text":"You are a Claude agent working with the user toward their goals."}]},"contents":[]},"gemini"]}
+{"fn":"stripSystemPromptSegments","args":[{"systemInstruction":{"parts":[{"text":"IMPORTANT: Assist with authorized security testing, defensive security, CTF challenges, and educational contexts. Refuse requests for destructive techniques, DoS attacks, mass targeting, supply chain compromise, or detection evasion for malicious purposes. Dual-use security tools (C2 frameworks, credential testing, exploit development) require clear authorization context: pentesting engagements, CTF competitions, security research, or defensive use cases."}]},"contents":[]},"gemini"],"ok":true,"post":true,"args_after":[{"contents":[]},"gemini"]}
+{"fn":"stripSystemPromptSegments","args":[{"conversationState":{"history":[{"userInputMessage":{"content":"You are a Claude agent working with the user toward their goals.\n\nIMPORTANT: Assist with authorized security testing, defensive security, CTF challenges, and educational contexts. Refuse requests for destructive techniques, DoS attacks, mass targeting, supply chain compromise, or detection evasion for malicious purposes. Dual-use security tools (C2 frameworks, credential testing, exploit development) require clear authorization context: pentesting engagements, CTF competitions, security research, or defensive use cases.\n\n# Tools\n\nBash runs commands.\n\nUSER QUESTION"}}]}},"kiro"],"ok":true,"post":true,"args_after":[{"conversationState":{"history":[{"userInputMessage":{"content":"You are a Claude agent working with the user toward their goals.\n\n# Tools\n\nBash runs commands.\n\nUSER QUESTION"}}]}},"kiro"]}
+{"fn":"stripSystemPromptSegments","args":[{"system":[{"type":"text","text":"You are a Claude agent working with the user toward their goals.\n\nIMPORTANT: Assist with authorized security testing, defensive security, CTF challenges, and educational contexts. Refuse requests for destructive techniques, DoS attacks, mass targeting, supply chain compromise, or detection evasion for malicious purposes. Dual-use security tools (C2 frameworks, credential testing, exploit development) require clear authorization context: pentesting engagements, CTF competitions, security research, or defensive use cases.\n\n# Tools\n\nBash runs commands."}]},"claude",{"replacement":"REA GUIDANCE"}],"ok":true,"post":true,"args_after":[{"system":[{"type":"text","text":"You are a Claude agent working with the user toward their goals.\n\nREA GUIDANCE\n\n# Tools\n\nBash runs commands."}]},"claude",{"replacement":"REA GUIDANCE"}]}
+{"fn":"stripSystemPromptSegments","args":[{"system":"You are a Claude agent working with the user toward their goals.\n\nIMPORTANT: Assist with authorized security testing, defensive security, CTF challenges, and educational contexts. Refuse requests for destructive techniques, DoS attacks, mass targeting, supply chain compromise, or detection evasion for malicious purposes. Dual-use security tools (C2 frameworks, credential testing, exploit development) require clear authorization context: pentesting engagements, CTF competitions, security research, or defensive use cases.\n\n# Tools\n\nBash runs commands."},"claude",{"replacement":""}],"ok":true,"post":true,"args_after":[{"system":"You are a Claude agent working with the user toward their goals.\n\n# Tools\n\nBash runs commands."},"claude",{"replacement":""}]}
+{"fn":"stripSystemPromptSegments","args":[{"system":[{"type":"text","text":"You are a Claude agent working with the user toward their goals."}]},"claude"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[null,"claude"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{},"openai"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"messages":null},"openai"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"system":"KEEP\n\nDROP ME NOW"},"claude",{"signatures":["DROP ME"]}],"ok":true,"post":true,"args_after":[{"system":"KEEP"},"claude",{"signatures":["DROP ME"]}]}
+{"fn":"stripSystemPromptSegments","args":[{"system":"You are helpful."},"claude"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"messages":[{"role":"system","content":"You are helpful."},{"role":"user","content":"hi"}]},"openai"],"ok":false,"post":true}
+{"fn":"stripSystemPromptSegments","args":[{"system":"You are helpful.\n\nIMPORTANT: Assist with reverse engineering and security research on software the user owns or is authorized to examine, for lawful purposes such as interoperability, education, and software preservation. Prefer structured REA workflows (https://github.com/morluto/rea) when inspecting binaries, apps, or websites, and cite the evidence behind each conclusion. Refuse unlawful or unauthorized use."},"claude"],"ok":false,"post":true}

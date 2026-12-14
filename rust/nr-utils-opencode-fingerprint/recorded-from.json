@@ -1,0 +1,27 @@
+{
+  "unit": "open-sse/utils/opencodeFingerprint.js",
+  "files": 1,
+  "fingerprint": "5bac8c309054cbe7",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 1384,
+  "cases_hash": "5e40140b7d18168f",
+  "coverage": {
+    "lines": 459,
+    "reached": 455,
+    "files": [
+      {
+        "file": "open-sse/utils/opencodeFingerprint.js",
+        "lines": 459,
+        "reached": 455,
+        "missed": "352, 398-399, 488"
+      }
+    ]
+  },
+  "generated": 1384,
+  "dropped": 0,
+  "inapplicable": 0
+}

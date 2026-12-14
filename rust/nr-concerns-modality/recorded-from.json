@@ -1,0 +1,33 @@
+{
+  "unit": "open-sse/translator/concerns/modality.js",
+  "files": 2,
+  "fingerprint": "8cfebafaedd2268e",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 320,
+  "cases_hash": "f9aa1bf8aeeab911",
+  "coverage": {
+    "lines": 188,
+    "reached": 172,
+    "files": [
+      {
+        "file": "open-sse/translator/concerns/modality.js",
+        "lines": 157,
+        "reached": 151,
+        "missed": "73-76, 164-165"
+      },
+      {
+        "file": "open-sse/translator/formats.js",
+        "lines": 31,
+        "reached": 21,
+        "missed": "23-24, 26-27, 29-32, 34-35"
+      }
+    ]
+  },
+  "generated": 320,
+  "dropped": 0,
+  "inapplicable": 0
+}

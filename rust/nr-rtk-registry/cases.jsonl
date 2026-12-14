@@ -1,0 +1,13 @@
+{"fn":"resolveFilter","args":[{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"resolveFilter","args":[["a",1]],"ok":null,"post":true}
+{"fn":"resolveFilter","args":[{"a":"b"}],"ok":null,"post":true}
+{"fn":"resolveFilter","args":[[]],"ok":null,"post":true}
+{"fn":"resolveFilter","args":[{}],"ok":null,"post":true}
+{"fn":"resolveFilter","args":["x"],"ok":null,"post":true}
+{"fn":"resolveFilter","args":[true],"ok":null,"post":true}
+{"fn":"resolveFilter","args":[null],"ok":null,"post":true}
+{"fn":"resolveFilter","args":[0],"ok":null,"post":true}
+{"fn":"resolveFilter","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":null,"post":true}
+{"fn":"resolveFilter","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":null,"post":true}
+{"fn":"resolveFilter","args":[[3,1,2]],"ok":null,"post":true}
+{"fn":"allFilters","args":[],"ok":{"git-diff":{"$function":"gitDiff"},"git-status":{"$function":"gitStatus"},"git-log":{"$function":"gitLog"},"grep":{"$function":"grep"},"find":{"$function":"find"},"dedup-log":{"$function":"dedupLog"},"ls":{"$function":"ls"},"tree":{"$function":"tree"},"smart-truncate":{"$function":"smartTruncate"},"read-numbered":{"$function":"readNumbered"},"search-list":{"$function":"searchList"},"pytest":{"$function":"pytest"},"go-test":{"$function":"goTest"}},"post":true}

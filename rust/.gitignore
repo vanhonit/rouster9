@@ -1,5 +1,9 @@
-# Build output of the Rust crates (one target directory per crate).
+# Build output of the Rust crates (one directory shared by all of them: rust/target).
 target/
 
 # PID file of a helper process: runtime state, not evidence.
 *.pid
+
+# Python bytecode of the testkit scripts.
+__pycache__/
+*.pyc

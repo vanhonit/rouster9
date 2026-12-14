@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/utils/modelMarkers.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-utils-model-markers",
+  "exports": [
+    {
+      "name": "stripModelContextMarker",
+      "file": "open-sse/utils/modelMarkers.js",
+      "line": 14,
+      "params": [
+        {
+          "name": "modelStr",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

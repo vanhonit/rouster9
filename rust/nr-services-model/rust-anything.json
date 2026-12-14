@@ -1,0 +1,97 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/services/model.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-services-model",
+  "exports": [
+    {
+      "name": "resolveProviderAlias",
+      "file": "open-sse/services/model.js",
+      "line": 27,
+      "params": [
+        {
+          "name": "aliasOrId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseModel",
+      "file": "open-sse/services/model.js",
+      "line": 34,
+      "params": [
+        {
+          "name": "modelStr",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resolveModelAliasFromMap",
+      "file": "open-sse/services/model.js",
+      "line": 61,
+      "params": [
+        {
+          "name": "alias",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "aliases",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getModelInfoCore",
+      "file": "open-sse/services/model.js",
+      "line": 94,
+      "params": [
+        {
+          "name": "modelStr",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "aliasesOrGetter",
+          "ts_type": "object|function",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

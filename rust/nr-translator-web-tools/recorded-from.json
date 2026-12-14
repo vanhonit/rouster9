@@ -1,0 +1,33 @@
+{
+  "unit": "open-sse/translator/webTools.js",
+  "files": 2,
+  "fingerprint": "7258614e504cb702",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 804,
+  "cases_hash": "593adcc5b6749eef",
+  "coverage": {
+    "lines": 541,
+    "reached": 453,
+    "files": [
+      {
+        "file": "open-sse/translator/webTools.js",
+        "lines": 507,
+        "reached": 419,
+        "missed": "41-49, 124-125, 144-145, 170-173, 176-179, 183, 192-195, 219-223, 226-230, 270-275, 277-278, 280-282, 284-287, 289-296, 298-301, 303-307, 309-322, 324-325, 358-359, 387-388"
+      },
+      {
+        "file": "open-sse/utils/tagBlocks.js",
+        "lines": 34,
+        "reached": 34,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 804,
+  "dropped": 0,
+  "inapplicable": 0
+}

@@ -1,0 +1,33 @@
+{
+  "unit": "open-sse/services/commandcodeModels.js",
+  "files": 2,
+  "fingerprint": "64fc7e00162ed401",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 13,
+  "cases_hash": "90a26d6131e462c2",
+  "coverage": {
+    "lines": 118,
+    "reached": 106,
+    "files": [
+      {
+        "file": "open-sse/providers/registry/commandcode.js",
+        "lines": 68,
+        "reached": 68,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/services/commandcodeModels.js",
+        "lines": 50,
+        "reached": 38,
+        "missed": "43-54"
+      }
+    ]
+  },
+  "generated": 13,
+  "dropped": 0,
+  "inapplicable": 0
+}

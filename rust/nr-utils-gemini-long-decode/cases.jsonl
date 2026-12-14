@@ -1,0 +1,937 @@
+{"fn":"supportsGeminiLongDecode","args":[[],{}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[0,{"a":"b"}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[{},[]],"error":"baseModel.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":["x",0],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[true,null],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[0,null],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[{"a":{"b":"c"}},["a",1]],"error":"baseModel.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[["a",1],{}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[0,"x"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[{"a":{"b":"c"}},"x"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[true,true],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[0,0],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[true,[]],"error":"baseModel.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[["a",1],{"a":"b"}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[0,{}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[null,[]],"error":"baseModel.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[0,["a",1]],"error":"baseModel.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[{"a":{"b":"c"}},0],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[["a",1],0],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[true,"x"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[[],["a",1]],"error":"baseModel.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":["x",{"a":{"b":"c"}}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[["a",1],["a",1]],"error":"baseModel.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[null,0],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[0,{"a":{"b":"c"}}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":["x",true],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[null,{"a":{"b":"c"}}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[true,{"a":"b"}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[true,0],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[["a",1],[]],"error":"baseModel.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[{"a":"b"},["a",1]],"error":"baseModel.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[[],0],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[[],{"a":{"b":"c"}}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[{"a":"b"},{}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[{"a":"b"},0],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["x",{}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":["x",["a",1]],"error":"baseModel.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[null,"x"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["x",{"a":"b"}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[0,[]],"error":"baseModel.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[{"a":{"b":"c"}},{}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[{},0],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[{"a":{"b":"c"}},null],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[[],[]],"error":"baseModel.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[{},"x"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[{"a":"b"},null],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[{"a":"b"},[]],"error":"baseModel.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[{},true],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[null,{"a":"b"}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[[],null],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[true,{}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[{"a":"b"},"x"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[null,["a",1]],"error":"baseModel.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[["a",1],{"a":{"b":"c"}}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[null,true],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[{},{"a":{"b":"c"}}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[true,["a",1]],"error":"baseModel.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[[],"x"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[null,{}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[{},["a",1]],"error":"baseModel.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[["a",1],null],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[true,{"a":{"b":"c"}}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[{"a":"b"},{"a":"b"}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[{"a":{"b":"c"}},true],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[["a",1],true],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[[],true],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[{},{}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":["x","x"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[0,true],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[["a",1],"x"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["x",null],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":["x",[]],"error":"baseModel.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[null,null],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[{},null],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[{"a":"b"},true],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[{},{"a":"b"}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[{"a":{"b":"c"}},[]],"error":"baseModel.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[[],{"a":"b"}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":["x","X"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["X","x"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[[3,1,2],{}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[[],{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[[],{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"model.includes is not a function","error_type":"TypeError","post":true}
+{"fn":"supportsGeminiLongDecode","args":[[],[3,1,2]],"error":"baseModel.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],0,{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,"x",{}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{},{"a":{"b":"c"}},0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":{"b":"c"}},["a",1],"x"],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,"x",{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{},{"a":"b"},{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":{"b":"c"}},0,{}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[true,{"a":"b"},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,{},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[[],"x","x"],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,null,{}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{},{},true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":{"b":"c"}},[],0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,{"a":{"b":"c"}},[]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,["a",1],{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":{"b":"c"}},null,{}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,{"a":{"b":"c"}},null],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,["a",1],{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,0,["a",1]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":{"b":"c"}},"x",{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[[],["a",1],["a",1]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[[],0,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[true,[],["a",1]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[true,{},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],{"a":"b"},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[[],0,0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,0,"x"],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":{"b":"c"}},[],true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,0,true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[[],{},[]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{},"x",null],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,0,["a",1]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,true,{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],true,true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,{},{}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x",{},{}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,0,null],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":{"b":"c"}},["a",1],0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[[],0,["a",1]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{},0,0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{},{},{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,["a",1],0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],"x",{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[[],"x",null],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":"b"},"x",[]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,"x",true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{},[],null],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":"b"},[],"x"],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,["a",1],[]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,null,null],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,0,{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[true,[],null],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[[],["a",1],{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x",null,0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[true,"x",["a",1]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[true,{"a":{"b":"c"}},0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,"x",null],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[true,true,[]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,null,null],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[true,null,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[true,{},0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":{"b":"c"}},{"a":"b"},"x"],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,0,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[[],true,{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[[],[],{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":"b"},{"a":{"b":"c"}},[]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],true,{}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],[],{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":{"b":"c"}},[],{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[[],{"a":"b"},0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,0,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],null,true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,{"a":"b"},true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{},[],{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],[],{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":"b"},{"a":{"b":"c"}},{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],{},["a",1]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,{"a":"b"},0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[true,{},{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,0,0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{},{},0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{},{"a":{"b":"c"}},[]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{},"x",{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{},["a",1],true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x",{},["a",1]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,true,"x"],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,["a",1],true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x",["a",1],0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":{"b":"c"}},{"a":"b"},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[true,null,{}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[[],{},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,0,{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,[],["a",1]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,{"a":{"b":"c"}},"x"],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],{"a":"b"},"x"],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[true,[],0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":"b"},{"a":{"b":"c"}},null],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":{"b":"c"}},[],null],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,{},["a",1]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x",0,null],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,null,true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],0,["a",1]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[true,true,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":"b"},{"a":"b"},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,"x",["a",1]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{},{},{}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{},null,"x"],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,["a",1],"x"],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":"b"},{"a":{"b":"c"}},true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[[],{"a":"b"},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x","x",0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,{"a":"b"},true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":{"b":"c"}},0,true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x",[],0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,[],true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x",{"a":"b"},true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x",{"a":"b"},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],null,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,{},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":"b"},["a",1],true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,["a",1],{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[[],["a",1],0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],true,0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{},true,{}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":"b"},["a",1],{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,["a",1],[]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":"b"},true,null],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},"x"],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[[],{},true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":"b"},{},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":{"b":"c"}},null,0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],{},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":{"b":"c"}},"x",{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x",true,{}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],true,{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[true,0,[]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x",null,{}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,true,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,0,{}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x",{"a":{"b":"c"}},null],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[true,true,null],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":"b"},true,[]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,{"a":{"b":"c"}},{}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x",{"a":"b"},["a",1]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x",0,{}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,0,null],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],{"a":"b"},{}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":"b"},true,["a",1]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{},{"a":{"b":"c"}},"x"],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[[],{"a":{"b":"c"}},{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,"X","x"],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x",true,"x"],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{},[],[]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,{"a":{"b":"c"}},0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,true,null],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[[],true,[]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x",true,true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{},[],"x"],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x",{"a":"b"},[]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[true,["a",1],true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,null,{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x",null,[]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,{"a":{"b":"c"}},true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,{"a":{"b":"c"}},"x"],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,{"a":"b"},{}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":"b"},null,["a",1]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,{},null],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x",["a",1],{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x",{},0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,[],{}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,null,{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x",{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":"b"},["a",1],null],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":"b"},{},[]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,{"a":"b"},null],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,{"a":{"b":"c"}},["a",1]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x",true,[]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":{"b":"c"}},0,[]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,"x",[]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],"x",["a",1]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[true,["a",1],["a",1]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},null],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":"b"},true,0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[[],true,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,{"a":{"b":"c"}},null],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,["a",1],{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{},"x","x"],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["x",{"a":{"b":"c"}},true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":"b"},0,{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":"b"},{},true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,"x",["a",1]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[[],[],"x"],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"a":"b"},true,true],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[[],0,{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,{},0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[null,"x",0],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[0,["a",1],{}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},0,{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},0,{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[[3,1,2],0,{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[{},0,{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],[3,1,2],{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],{},{"a":"b"}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],0,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],0,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],0,[3,1,2]],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":[["a",1],0,{}],"ok":false,"post":true}
+{"fn":"addGeminiUsage","args":[{"a":{"b":"c"}},{}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"addGeminiUsage","args":[0,true],"ok":0,"post":true}
+{"fn":"addGeminiUsage","args":[[],0],"ok":[],"post":true}
+{"fn":"addGeminiUsage","args":[true,[]],"ok":{},"post":true}
+{"fn":"addGeminiUsage","args":[{},{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"addGeminiUsage","args":[true,{}],"ok":{},"post":true}
+{"fn":"addGeminiUsage","args":[true,{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"addGeminiUsage","args":[{"a":{"b":"c"}},null],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"addGeminiUsage","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"addGeminiUsage","args":[null,0],"ok":null,"post":true}
+{"fn":"addGeminiUsage","args":[{"a":{"b":"c"}},true],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"addGeminiUsage","args":[null,["a",1]],"ok":{"0":"a","1":1},"post":true}
+{"fn":"addGeminiUsage","args":[true,{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"addGeminiUsage","args":[{"a":"b"},0],"ok":{"a":"b"},"post":true}
+{"fn":"addGeminiUsage","args":[[],[]],"ok":{},"post":true}
+{"fn":"addGeminiUsage","args":["x","x"],"ok":"x","post":true}
+{"fn":"addGeminiUsage","args":["x",{}],"ok":{"0":"x"},"post":true}
+{"fn":"addGeminiUsage","args":[0,{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"addGeminiUsage","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"addGeminiUsage","args":[{},true],"ok":{},"post":true}
+{"fn":"addGeminiUsage","args":["x",null],"ok":"x","post":true}
+{"fn":"addGeminiUsage","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"addGeminiUsage","args":[null,{}],"ok":{},"post":true}
+{"fn":"addGeminiUsage","args":[{},["a",1]],"ok":{"0":"a","1":1},"post":true}
+{"fn":"addGeminiUsage","args":[[],{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"addGeminiUsage","args":[0,null],"ok":0,"post":true}
+{"fn":"addGeminiUsage","args":[{},null],"ok":{},"post":true}
+{"fn":"addGeminiUsage","args":["x",["a",1]],"ok":{"0":"a","1":1},"post":true}
+{"fn":"addGeminiUsage","args":[null,true],"ok":null,"post":true}
+{"fn":"addGeminiUsage","args":[0,0],"ok":0,"post":true}
+{"fn":"addGeminiUsage","args":[[],{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"addGeminiUsage","args":["x",[]],"ok":{"0":"x"},"post":true}
+{"fn":"addGeminiUsage","args":[null,null],"ok":null,"post":true}
+{"fn":"addGeminiUsage","args":[true,"x"],"ok":true,"post":true}
+{"fn":"addGeminiUsage","args":[{"a":"b"},{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"addGeminiUsage","args":[{},"x"],"ok":{},"post":true}
+{"fn":"addGeminiUsage","args":[0,[]],"ok":{},"post":true}
+{"fn":"addGeminiUsage","args":[null,{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"addGeminiUsage","args":[{"a":"b"},"x"],"ok":{"a":"b"},"post":true}
+{"fn":"addGeminiUsage","args":["x",true],"ok":"x","post":true}
+{"fn":"addGeminiUsage","args":[[],["a",1]],"ok":{"0":"a","1":1},"post":true}
+{"fn":"addGeminiUsage","args":[["a",1],null],"ok":["a",1],"post":true}
+{"fn":"addGeminiUsage","args":[true,0],"ok":true,"post":true}
+{"fn":"addGeminiUsage","args":[["a",1],{"a":"b"}],"ok":{"0":"a","1":1,"a":"b"},"post":true}
+{"fn":"addGeminiUsage","args":[true,null],"ok":true,"post":true}
+{"fn":"addGeminiUsage","args":[{},{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"addGeminiUsage","args":[[],null],"ok":[],"post":true}
+{"fn":"addGeminiUsage","args":[["a",1],["a",1]],"ok":{"0":"a","1":2},"post":true}
+{"fn":"addGeminiUsage","args":[0,{}],"ok":{},"post":true}
+{"fn":"addGeminiUsage","args":[0,"x"],"ok":0,"post":true}
+{"fn":"addGeminiUsage","args":["x",{"a":{"b":"c"}}],"ok":{"0":"x","a":{"b":"c"}},"post":true}
+{"fn":"addGeminiUsage","args":[{"a":"b"},{}],"ok":{"a":"b"},"post":true}
+{"fn":"addGeminiUsage","args":[{},0],"ok":{},"post":true}
+{"fn":"addGeminiUsage","args":[true,true],"ok":true,"post":true}
+{"fn":"addGeminiUsage","args":[["a",1],{}],"ok":{"0":"a","1":1},"post":true}
+{"fn":"addGeminiUsage","args":["x",{"a":"b"}],"ok":{"0":"x","a":"b"},"post":true}
+{"fn":"addGeminiUsage","args":[["a",1],{"a":{"b":"c"}}],"ok":{"0":"a","1":1,"a":{"b":"c"}},"post":true}
+{"fn":"addGeminiUsage","args":[{"a":{"b":"c"}},0],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"addGeminiUsage","args":[[],true],"ok":[],"post":true}
+{"fn":"addGeminiUsage","args":[{"a":{"b":"c"}},[]],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"addGeminiUsage","args":[0,{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"addGeminiUsage","args":[["a",1],"x"],"ok":["a",1],"post":true}
+{"fn":"addGeminiUsage","args":[{"a":"b"},null],"ok":{"a":"b"},"post":true}
+{"fn":"addGeminiUsage","args":[{"a":"b"},["a",1]],"ok":{"0":"a","1":1,"a":"b"},"post":true}
+{"fn":"addGeminiUsage","args":[[],"x"],"ok":[],"post":true}
+{"fn":"addGeminiUsage","args":[0,["a",1]],"ok":{"0":"a","1":1},"post":true}
+{"fn":"addGeminiUsage","args":[null,"x"],"ok":null,"post":true}
+{"fn":"addGeminiUsage","args":[{"a":{"b":"c"}},"x"],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"addGeminiUsage","args":[{"a":"b"},true],"ok":{"a":"b"},"post":true}
+{"fn":"addGeminiUsage","args":[["a",1],true],"ok":["a",1],"post":true}
+{"fn":"addGeminiUsage","args":[{},{}],"ok":{},"post":true}
+{"fn":"addGeminiUsage","args":[{"a":"b"},[]],"ok":{"a":"b"},"post":true}
+{"fn":"addGeminiUsage","args":[[],{}],"ok":{},"post":true}
+{"fn":"addGeminiUsage","args":[["a",1],[]],"ok":{"0":"a","1":1},"post":true}
+{"fn":"addGeminiUsage","args":[true,["a",1]],"ok":{"0":"a","1":1},"post":true}
+{"fn":"addGeminiUsage","args":["x",0],"ok":"x","post":true}
+{"fn":"addGeminiUsage","args":[null,[]],"ok":{},"post":true}
+{"fn":"addGeminiUsage","args":[{"a":{"b":"c"}},["a",1]],"ok":{"0":"a","1":1,"a":{"b":"c"}},"post":true}
+{"fn":"addGeminiUsage","args":[null,{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"addGeminiUsage","args":[{},[]],"ok":{},"post":true}
+{"fn":"addGeminiUsage","args":["x","X"],"ok":"x","post":true}
+{"fn":"addGeminiUsage","args":[["a",1],0],"ok":["a",1],"post":true}
+{"fn":"addGeminiUsage","args":["X","x"],"ok":"X","post":true}
+{"fn":"addGeminiUsage","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{}],"ok":{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"post":true}
+{"fn":"addGeminiUsage","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{}],"ok":{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"post":true}
+{"fn":"addGeminiUsage","args":[[3,1,2],{}],"ok":{"0":3,"1":1,"2":2},"post":true}
+{"fn":"addGeminiUsage","args":[{"a":{"b":"c"}},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"2":4,"10":3,"a":{"b":"c"},"zebra":1,"apple":2,"é":5,"Apple":6},"post":true}
+{"fn":"addGeminiUsage","args":[{"a":{"b":"c"}},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"a":{"b":"c"},"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"post":true}
+{"fn":"addGeminiUsage","args":[{"a":{"b":"c"}},[3,1,2]],"ok":{"0":3,"1":1,"2":2,"a":{"b":"c"}},"post":true}
+{"fn":"continueGeminiJson","args":[[],{}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x","X",{"a":"b"}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],null,0],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{},{"a":{"b":"c"}},["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[[],true,{"a":{"b":"c"}}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,[],true],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[0,["a",1],["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":"b"},["a",1],["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},{},[]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,"x",{"$undefined":true}],"error":"Cannot read properties of null (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{},null,{"$undefined":true}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[0,{"a":{"b":"c"}},null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],true,null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x","x"],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":"b"},true,true],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x",{},{"$undefined":true}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":"b"},{},null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":"b"},[],{}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},null,null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],["a",1],null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,{"a":{"b":"c"}},{"$undefined":true}],"error":"Cannot read properties of null (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x",{"a":{"b":"c"}},0],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x",["a",1],{"$undefined":true}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":"b"},["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{},"x",{"a":"b"}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,{"a":{"b":"c"}},null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[0,{"a":"b"},{"a":{"b":"c"}}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[0,["a",1],[]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[[],"x",{}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,"x",true],"error":"Cannot read properties of null (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],null,true],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x","x",{}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x",["a",1],null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[[],{},true],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,{"a":{"b":"c"}},"x"],"error":"Cannot read properties of null (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[[],["a",1],{"$undefined":true}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,true,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,{},["a",1]],"error":"Cannot read properties of null (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,[],["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],0,{"a":{"b":"c"}}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,[],{}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,true,["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},[],null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,{},null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[0,"x",["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x",0,null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x",true,{"$undefined":true}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],{},{"$undefined":true}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x",{"a":"b"},null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":"b"},true,["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,true,{"a":"b"}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},{"a":"b"},{"a":"b"}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[[],{"a":{"b":"c"}},{}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],{},"x"],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{},{},{}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},["a",1],"x"],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x",["a",1],true],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[[],{"a":"b"},true],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{},null,[]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],null,[]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x",{"a":{"b":"c"}},{}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,{"a":"b"},{"a":{"b":"c"}}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[[],["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,["a",1],{"a":"b"}],"error":"Cannot read properties of null (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x",{},"x"],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[0,{"a":{"b":"c"}},["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},{"a":"b"},{}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],{"a":{"b":"c"}},{}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x",{"a":"b"},[]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},true],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},0,{"a":{"b":"c"}}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},"x",true],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[[],null,[]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[[],["a",1],"x"],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},[]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{},"x",{"$undefined":true}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x",0,{"$undefined":true}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[[],[],true],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},null],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,"x",["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,null,[]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":"b"},"x",{}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[[],[],["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,[],[]],"error":"Cannot read properties of null (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,"x",{"$undefined":true}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},true,{"$undefined":true}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,{"a":{"b":"c"}},0],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},{},null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[[],true,"x"],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,null,{}],"error":"Cannot read properties of null (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":"b"},{"a":{"b":"c"}},0],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],0,null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],[],{"a":{"b":"c"}}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,[],{"$undefined":true}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},{"a":"b"},0],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x","x",true],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,{"a":{"b":"c"}},true],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x",true,[]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],{"a":{"b":"c"}},"x"],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[0,["a",1],{"a":"b"}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],null,"x"],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":"b"},{"a":"b"},{"$undefined":true}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,0,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x",null,{"a":{"b":"c"}}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":"b"},0],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,0,[]],"error":"Cannot read properties of null (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[0,{"a":"b"},{"a":"b"}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[0,0,{"a":"b"}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[0,{"a":"b"},["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x",0,{"a":{"b":"c"}}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{},{},["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,{},"x"],"error":"Cannot read properties of null (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},{"a":"b"},null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],{"a":"b"},"x"],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,{"a":"b"},{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":"b"},true],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":"b"},[],null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[0,null,null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,{},true],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},null,{}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x",0,["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},["a",1],["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{},null,["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,true,{"$undefined":true}],"error":"Cannot read properties of null (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,[]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,{"a":"b"}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],{"a":"b"},{"a":{"b":"c"}}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],{"a":{"b":"c"}},0],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],["a",1],[]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[0,true],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},0,null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[0,true,{"$undefined":true}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{},0,{"$undefined":true}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":"b"},{},["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,{"a":"b"},{}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{},{"a":{"b":"c"}},{"$undefined":true}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],{},{}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{},0,0],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{},0,{"a":"b"}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[[],{"a":"b"},"x"],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,{"a":{"b":"c"}},{"a":"b"}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,0,true],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],[],["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x",[],"x"],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x",[],{"$undefined":true}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[[],{"a":{"b":"c"}},0],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":"b"},0,0],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[[],[],"x"],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},[],0],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},"x",{}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x",true,{"a":"b"}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":"b"},["a",1],{"a":{"b":"c"}}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{},{"a":{"b":"c"}},true],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[0,0,0],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,true,{}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[0,true,true],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},{"$undefined":true}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},[],["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x",0,true],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,[]],"error":"Cannot read properties of null (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{},["a",1],null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,true,{"a":"b"}],"error":"Cannot read properties of null (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{},"x",true],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{},["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],"x",0],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,0,{"a":"b"}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":"b"},{"a":{"b":"c"}},[]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,true],"error":"Cannot read properties of null (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,[],"x"],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":"b"},[],"x"],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],{},[]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[[],{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[0,{},["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,null,{"$undefined":true}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[[],{"a":"b"},[]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[0,null,[]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{},{"a":{"b":"c"}},null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,{"a":{"b":"c"}},["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{},true,"x"],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],["a",1],"x"],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":"b"},["a",1],{"$undefined":true}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},{},["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,null,["a",1]],"error":"Cannot read properties of null (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":{"b":"c"}},0,{}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[[],{"a":"b"},null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[["a",1],{"a":"b"},{"a":"b"}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":["x",null,true],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":"b"},{"a":"b"},[]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,["a",1],true],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":"b"},"x",{"a":{"b":"c"}}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{},null],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,"x",null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[true,"x",null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[null,[],true],"error":"Cannot read properties of null (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[{"a":"b"},{"a":"b"},{}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[0,0,true],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[[],0,{"$undefined":true}],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiJson","args":[[],{"a":{"b":"c"}},["a",1]],"error":"firstResponse.text is not a function","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},0,{}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,{"a":{"b":"c"}},true],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[[],{"a":{"b":"c"}},{}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":"b"},{"a":{"b":"c"}},{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[["a",1],0,0],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[[],"x",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,{"a":"b"},0],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[true,{"a":"b"},["a",1]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[true,"x",{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[[],[]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",null,["a",1]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":"b"},{"a":{"b":"c"}},0],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},{"a":"b"},{}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",0,["a",1]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},0,[]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},null],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,{"a":{"b":"c"}},0],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":"b"},{},{}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":"b"},true],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",[]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,["a",1],{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[true,0,[]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,{"a":"b"},true],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[["a",1],true,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[[],0,null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},0,"x"],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[["a",1],null,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,[],0],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,{"a":"b"},"x"],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":"b"},null,["a",1]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[[],true,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},{"a":"b"},{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[["a",1],true,true],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",true,true],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},true,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},true,{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,0,null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,{"a":{"b":"c"}},null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,true,{}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[["a",1],true,[]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[true,null,0],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":"b"},"x"],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[["a",1],true,{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",["a",1],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},"x",{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x","x"],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[["a",1],null,"x"],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,[],{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",{"a":"b"},0],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",{"a":{"b":"c"}},["a",1]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},0,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[[],{"a":{"b":"c"}},"x"],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},{}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[true,"x",null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[["a",1],{},null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[true,["a",1],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},{"a":"b"},[]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,null,true],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},{"a":"b"},true],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,"x"],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[[],{"a":"b"},0],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[true,{},{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":"b"},[],{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},[],{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},["a",1],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},[],true],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",0,{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},[],[]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,0,"x"],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",0,"x"],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},{},["a",1]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},{"a":{"b":"c"}},["a",1]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},[],0],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[[],true,[]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,null,0],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[true,0],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},true,"x"],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[["a",1],"x",{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,{"a":{"b":"c"}},{"$undefined":true}],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",true,{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",{"a":"b"},{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[["a",1],{"a":{"b":"c"}},{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x","x",null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[["a",1],["a",1],"x"],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,{"a":"b"},0],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":"b"},0,true],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,["a",1],true],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,0,true],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":"b"},0,{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[true,{"a":"b"},{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",true,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,["a",1],{}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[["a",1],null,{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",{},{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[["a",1],{"a":{"b":"c"}},null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[true,{},0],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":"b"},true,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",{},{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},0,{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[true,true],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":"b"},[],0],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x","x",["a",1]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,[],{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":"b"},{"a":"b"},true],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",true,{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},["a",1],"x"],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,[],["a",1]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},{"a":"b"},{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[[],"x",{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},{"a":"b"},0],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},["a",1],[]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,[]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[["a",1],"x",{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},0,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,"x",{"a":"b"}],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",null,0],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[true,null,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[true,null,{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[[],{"a":"b"},{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},{"a":"b"},null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},0],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[["a",1],{"a":"b"},null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,{"a":"b"},{"$undefined":true}],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},"x"],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[true,[],[]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},null,{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",{"a":{"b":"c"}},{}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,{"a":"b"},{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",null,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,"x",{"$undefined":true}],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,[],[]],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[["a",1],true],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",["a",1]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[[],0,{}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[["a",1],"x",["a",1]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},[],{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,[],0],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},0],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},["a",1],{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[["a",1],[],{}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[[],[],[]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[["a",1],0,[]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[true,true,{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},{"a":"b"},{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[["a",1],{"a":{"b":"c"}},{}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},{},0],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[[],["a",1],true],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,{"a":{"b":"c"}},true],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,0,0],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":"b"},"x",{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[[],{"a":"b"},{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,{"a":{"b":"c"}},{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[["a",1],{"a":"b"},0],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},[],"x"],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":"b"},{"a":{"b":"c"}},true],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",null],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},{"a":{"b":"c"}},[]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",{"a":"b"},true],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},true,null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,{},true],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},"x",[]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,["a",1],0],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[[],"x",["a",1]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,"x",["a",1]],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,null,{}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":{"b":"c"}},{"a":"b"},["a",1]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,{},{"a":"b"}],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",{"a":{"b":"c"}},{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},null,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":"b"},{},["a",1]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":"b"},null,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,null,true],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,0,[]],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},"x"],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[true,0,0],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,null,["a",1]],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",["a",1],{}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[true,{},{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",null,null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,{},0],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[true,{},["a",1]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x","x",{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":"b"},"x",[]],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},{"a":"b"},{"a":"b"}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[null,0,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[true,null,{"$undefined":true}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,[],null],"error":"Cannot destructure property 'log' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[true,{"a":{"b":"c"}},true],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},{},{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[true,{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":["x",0,0],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[0,[],{}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[["a",1],0,true],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":"b"},true,true],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"a":"b"},{},"x"],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},{},true],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[[],0,0],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},0,{}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},0,{}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[[3,1,2],0,{}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},[3,1,2],{}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"continueGeminiStream","args":[{},{},{}],"error":"Cannot read properties of undefined (reading 'getReader')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{},0],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{"a":{"b":"c"}},0],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[null,{"a":"b"}],"error":"Cannot destructure property 'response' of 'result' as it is null.","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[["a",1],["a",1]],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[null,true],"error":"Cannot destructure property 'response' of 'result' as it is null.","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[null,{}],"error":"Cannot destructure property 'response' of 'result' as it is null.","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{"a":{"b":"c"}},"x"],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[true,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{},null],"error":"Cannot destructure property 'stream' of 'object null' as it is null.","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{},"x"],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[["a",1],0],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{"a":"b"},{"a":"b"}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":["x",null],"error":"Cannot destructure property 'stream' of 'object null' as it is null.","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[["a",1],{"a":"b"}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[true,0],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[true,null],"error":"Cannot destructure property 'stream' of 'object null' as it is null.","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":["x",{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{"a":"b"},{}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[true,{}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[0,null],"error":"Cannot destructure property 'stream' of 'object null' as it is null.","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{"a":"b"},true],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":["x",{}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{},{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[0,0],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{"a":"b"},null],"error":"Cannot destructure property 'stream' of 'object null' as it is null.","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[[],{"a":"b"}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[[],{}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":["x",[]],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[0,{}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[0,["a",1]],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[true,["a",1]],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[null,null],"error":"Cannot destructure property 'stream' of 'object null' as it is null.","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[["a",1],{}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[0,{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[0,{"a":"b"}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{},{"a":"b"}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[[],{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{"a":{"b":"c"}},true],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{"a":{"b":"c"}},{}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[["a",1],null],"error":"Cannot destructure property 'stream' of 'object null' as it is null.","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":["x",["a",1]],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[["a",1],[]],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{"a":"b"},["a",1]],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[true,true],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{"a":{"b":"c"}},[]],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{"a":"b"},[]],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[0,[]],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":["x","x"],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{"a":"b"},0],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[[],[]],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[[],true],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{"a":{"b":"c"}},["a",1]],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[null,{"a":{"b":"c"}}],"error":"Cannot destructure property 'response' of 'result' as it is null.","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[["a",1],{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[true,"x"],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[null,0],"error":"Cannot destructure property 'response' of 'result' as it is null.","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[true,[]],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[[],"x"],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":["x",0],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[null,[]],"error":"Cannot destructure property 'response' of 'result' as it is null.","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{},["a",1]],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":["x",{"a":"b"}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[0,"x"],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[["a",1],true],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{"a":"b"},"x"],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[[],0],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[[],["a",1]],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{},[]],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[null,["a",1]],"error":"Cannot destructure property 'response' of 'result' as it is null.","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{"a":{"b":"c"}},null],"error":"Cannot destructure property 'stream' of 'object null' as it is null.","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[true,{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[0,true],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{},true],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[null,"x"],"error":"Cannot destructure property 'response' of 'result' as it is null.","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[[],null],"error":"Cannot destructure property 'stream' of 'object null' as it is null.","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{},{}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":["x",true],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[["a",1],"x"],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":["X","x"],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},0],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},0],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[[3,1,2],0],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"withGeminiLongDecode","args":[{},[3,1,2]],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"addGeminiUsage","args":[{"promptTokenCount":10,"totalTokenCount":15},{"promptTokenCount":20,"totalTokenCount":30,"thoughtsTokenCount":4}],"ok":{"promptTokenCount":30,"totalTokenCount":45,"thoughtsTokenCount":4},"post":true}
+{"fn":"addGeminiUsage","args":[{},{"promptTokenCount":10,"candidatesTokenCount":5,"thoughtsTokenCount":3,"totalTokenCount":18}],"ok":{"promptTokenCount":10,"candidatesTokenCount":5,"thoughtsTokenCount":3,"totalTokenCount":18},"post":true}
+{"fn":"addGeminiUsage","args":[{"promptTokenCount":10,"candidatesTokenCount":5,"thoughtsTokenCount":3,"totalTokenCount":18},{"promptTokenCount":20,"candidatesTokenCount":7,"totalTokenCount":27}],"ok":{"promptTokenCount":30,"candidatesTokenCount":12,"thoughtsTokenCount":3,"totalTokenCount":45},"post":true}
+{"fn":"addGeminiUsage","args":[{},{"$undefined":true}],"ok":{},"post":true}
+{"fn":"addGeminiUsage","args":[{},{"promptTokenCount":10,"candidatesTokenCount":1,"totalTokenCount":11}],"ok":{"promptTokenCount":10,"candidatesTokenCount":1,"totalTokenCount":11},"post":true}
+{"fn":"addGeminiUsage","args":[{},{"promptTokenCount":10,"candidatesTokenCount":2,"totalTokenCount":12}],"ok":{"promptTokenCount":10,"candidatesTokenCount":2,"totalTokenCount":12},"post":true}
+{"fn":"addGeminiUsage","args":[{"promptTokenCount":10,"candidatesTokenCount":2,"totalTokenCount":12},{"promptTokenCount":12,"candidatesTokenCount":1,"totalTokenCount":13}],"ok":{"promptTokenCount":22,"candidatesTokenCount":3,"totalTokenCount":25},"post":true}
+{"fn":"addGeminiUsage","args":[{"promptTokenCount":10,"candidatesTokenCount":2,"totalTokenCount":12},{"promptTokenCount":12,"candidatesTokenCount":2,"totalTokenCount":14}],"ok":{"promptTokenCount":22,"candidatesTokenCount":4,"totalTokenCount":26},"post":true}
+{"fn":"addGeminiUsage","args":[{},{"totalTokenCount":5}],"ok":{"totalTokenCount":5},"post":true}
+{"fn":"addGeminiUsage","args":[{},{"totalTokenCount":100}],"ok":{"totalTokenCount":100},"post":true}
+{"fn":"addGeminiUsage","args":[{"totalTokenCount":100},{"totalTokenCount":50}],"ok":{"totalTokenCount":150},"post":true}
+{"fn":"addGeminiUsage","args":[{},null],"ok":{},"post":true}
+{"fn":"supportsGeminiLongDecode","args":["gemini","gemini-4-hydrogen"],"ok":true,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen-xhigh"],"ok":true,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["gemini","gemini-4-argon"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["gemini","gemini-3.8-flash"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen-high"],"ok":true,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-4-argon-high"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gpt-oss-120b-medium"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen"],"ok":true,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-3.6-flash-tiered"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-3.7-flash-tiered"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","claude-sonnet-5-5-medium"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","claude-sonnet-5-5-low"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","claude-sonnet-5-5-high"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","claude-sonnet-5-5-max"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","claude-opus-5-5-medium"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","claude-opus-5-5-max"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen-medium"],"ok":true,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen-low"],"ok":true,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-3.8-flash-high"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-3.8-flash-medium"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-3.8-flash-low"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-2.5-pro"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-3.5-flash-low"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","claude-opus-4-6-thinking"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-4-argon-medium"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-4-argon-low"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-4-neon-xhigh"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-4-carbon-high"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-3.8-flash-tiered"],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["gemini","gemini-4-hydrogen",{"maxOutputTokens":262144}],"ok":true,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen-xhigh",{"maxOutputTokens":262144}],"ok":true,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["gemini","gemini-4-hydrogen",{"maxOutputTokens":65536}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["gemini","gemini-4-argon",{"maxOutputTokens":262144}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["gemini","gemini-3.8-flash",{"maxOutputTokens":262144}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["gemini","gemini-4-hydrogen",{"maxOutputTokens":8192}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen-high",{"maxOutputTokens":300000}],"ok":true,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["antigravity","gemini-4-argon-high",{"maxOutputTokens":64000}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen-high",{}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen-high",{"maxOutputTokens":262144}],"ok":true,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen",{}],"ok":false,"post":true}

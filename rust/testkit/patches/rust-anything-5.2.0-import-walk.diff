@@ -1,0 +1,54 @@
+--- /Users/honnguyen/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rust-anything-5.2.0/src/gate.rs	2006-07-24 08:21:28
++++ /Users/honnguyen/.hermes/cache/scratch/ramplan/ra-patched/src/src/gate.rs	2026-12-13 18:39:41
+@@ -221,8 +221,29 @@
+             .chain(js_to_ts.then(|| stem.with_extension("ts")))
+             .find(|p| p.is_file())
+     };
+-    let mut seen: std::collections::BTreeSet<PathBuf> = files.into_iter().collect();
+-    let mut todo: Vec<PathBuf> = seen.iter().cloned().collect();
++    // Lexical normalization (`.` dropped, `name/..` collapsed). `Path::join` keeps both segments,
++    // so without it two spellings of one file were two entries, and an import cycle through `..`
++    // never ended (the translator hub of one repository: 107,650 "files" after 35 seconds, then
++    // 29.4 GB and a frozen machine; 2026-12-13). Each file keeps the spelling of its first
++    // discovery in the result, so a fingerprint taken before this change still matches a walk
++    // that never met a second spelling of a file.
++    let normalize = |path: &Path| -> PathBuf {
++        let mut out = PathBuf::new();
++        for component in path.components() {
++            match component {
++                std::path::Component::CurDir => {}
++                std::path::Component::ParentDir => {
++                    out.pop();
++                }
++                other => out.push(other.as_os_str()),
++            }
++        }
++        out
++    };
++    let mut seen: std::collections::BTreeSet<PathBuf> =
++        files.iter().map(|file| normalize(file)).collect();
++    let mut found_all: Vec<PathBuf> = files;
++    let mut todo: Vec<PathBuf> = found_all.clone();
+     while let Some(file) = todo.pop() {
+         let Ok(text) = std::fs::read_to_string(&file) else {
+             continue;
+@@ -234,13 +255,16 @@
+             if let Some(found) = resolve(&file, &import.specifier)
+                 && found.starts_with(root)
+                 && !found.components().any(|c| c.as_os_str() == "node_modules")
+-                && seen.insert(found.clone())
++                && seen.insert(normalize(&found))
+             {
+-                todo.push(found);
++                todo.push(found.clone());
++                found_all.push(found);
+             }
+         }
+     }
+-    seen.into_iter().collect()
++    found_all.sort();
++    found_all.dedup();
++    found_all
+ }
+ 
+ /// The original's files a port stands for: the unit, plus what it imports (TS) or calls (C).

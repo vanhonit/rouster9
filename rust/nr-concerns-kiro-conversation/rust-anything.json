@@ -1,0 +1,97 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/translator/concerns/kiroConversation.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-concerns-kiro-conversation",
+  "exports": [
+    {
+      "name": "kiroEmptyUserContent",
+      "file": "open-sse/translator/concerns/kiroConversation.js",
+      "line": 19,
+      "params": [
+        {
+          "name": "hasToolResults",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "normalizeKiroToolSpecs",
+      "file": "open-sse/translator/concerns/kiroConversation.js",
+      "line": 92,
+      "params": [
+        {
+          "name": "tools",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "validateKiroConversation",
+      "file": "open-sse/translator/concerns/kiroConversation.js",
+      "line": 341,
+      "params": [
+        {
+          "name": "history",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "currentMessage",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "toolSpecs",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "canonicalizeKiroConversation",
+      "file": "open-sse/translator/concerns/kiroConversation.js",
+      "line": 397,
+      "params": [
+        {
+          "name": "arg0",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

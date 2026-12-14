@@ -1,0 +1,313 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/services/accountFallback.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-services-account-fallback",
+  "exports": [
+    {
+      "name": "getQuotaCooldown",
+      "file": "open-sse/services/accountFallback.js",
+      "line": 9,
+      "params": [
+        {
+          "name": "backoffLevel",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "checkFallbackError",
+      "file": "open-sse/services/accountFallback.js",
+      "line": 29,
+      "params": [
+        {
+          "name": "status",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "errorText",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "backoffLevel",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "provider",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "{ shouldFallback: boolean, cooldownMs: number, newBackoffLevel?: number, requestScoped?: boolean }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isAccountUnavailable",
+      "file": "open-sse/services/accountFallback.js",
+      "line": 80,
+      "params": [
+        {
+          "name": "unavailableUntil",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getUnavailableUntil",
+      "file": "open-sse/services/accountFallback.js",
+      "line": 88,
+      "params": [
+        {
+          "name": "cooldownMs",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getEarliestRateLimitedUntil",
+      "file": "open-sse/services/accountFallback.js",
+      "line": 97,
+      "params": [
+        {
+          "name": "accounts",
+          "ts_type": "Array",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string|null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "formatRetryAfter",
+      "file": "open-sse/services/accountFallback.js",
+      "line": 115,
+      "params": [
+        {
+          "name": "rateLimitedUntil",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getModelLockKey",
+      "file": "open-sse/services/accountFallback.js",
+      "line": 137,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isModelLockActive",
+      "file": "open-sse/services/accountFallback.js",
+      "line": 145,
+      "params": [
+        {
+          "name": "connection",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getEarliestModelLockUntil",
+      "file": "open-sse/services/accountFallback.js",
+      "line": 156,
+      "params": [
+        {
+          "name": "connection",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildModelLockUpdate",
+      "file": "open-sse/services/accountFallback.js",
+      "line": 172,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "cooldownMs",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildClearModelLocksUpdate",
+      "file": "open-sse/services/accountFallback.js",
+      "line": 180,
+      "params": [
+        {
+          "name": "connection",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "filterAvailableAccounts",
+      "file": "open-sse/services/accountFallback.js",
+      "line": 191,
+      "params": [
+        {
+          "name": "accounts",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "excludeId",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resetAccountState",
+      "file": "open-sse/services/accountFallback.js",
+      "line": 209,
+      "params": [
+        {
+          "name": "account",
+          "ts_type": "object",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "object",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "applyErrorState",
+      "file": "open-sse/services/accountFallback.js",
+      "line": 227,
+      "params": [
+        {
+          "name": "account",
+          "ts_type": "object",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "status",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "errorText",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "object",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

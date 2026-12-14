@@ -1,0 +1,27 @@
+{
+  "unit": "open-sse/rtk/filters/dedupLog.js",
+  "files": 1,
+  "fingerprint": "d43bd2086c31b412",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 18,
+  "cases_hash": "908172c912a201a5",
+  "coverage": {
+    "lines": 36,
+    "reached": 29,
+    "files": [
+      {
+        "file": "open-sse/rtk/filters/dedupLog.js",
+        "lines": 36,
+        "reached": 29,
+        "missed": "18-24"
+      }
+    ]
+  },
+  "generated": 18,
+  "dropped": 0,
+  "inapplicable": 0
+}

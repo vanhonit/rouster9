@@ -283,6 +283,11 @@ impl Adapter {
         let _ = self.exec_inner("PRAGMA wal_checkpoint(TRUNCATE)");
     }
 
+    /// nodeSqliteAdapter.js:36-39: the period of the WAL checkpoint interval. It is unref'd in
+    /// the original (it does not keep the process alive); the production wiring starts it, the
+    /// probe runtime has no intervals.
+    pub const CHECKPOINT_INTERVAL_MS: i64 = 60_000;
+
     /// Run a dynamic SQL text. sqlx 0.9 refuses non-literal SQL unless it is asserted safe.
     ///
     /// SECURITY AUDIT (why the assertion holds): this adapter is the single place the ported

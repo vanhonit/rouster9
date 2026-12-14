@@ -1,0 +1,3 @@
+{"fn":"detectFormatByEndpoint","args":["/v1/chat/completions",{"model":"Main","stream":true,"messages":[{"role":"user","content":"hi"}]}]}
+{"fn":"detectFormatByEndpoint","args":["/v1/chat/completions",{"model":"openai/model-b","stream":true,"messages":[{"role":"user","content":"hi"}]}]}
+{"fn":"detectFormatByEndpoint","args":["/v1/chat/completions",{"model":"openai/model-a","stream":true,"messages":[{"role":"user","content":"hi"}]}]}

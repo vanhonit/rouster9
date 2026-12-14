@@ -1,0 +1,98 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/services/thoughtSignatureStore.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-services-thought-signature-store",
+  "exports": [
+    {
+      "name": "signatureFamily",
+      "file": "open-sse/services/thoughtSignatureStore.js",
+      "line": 18,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getGeminiThoughtSignature",
+      "file": "open-sse/services/thoughtSignatureStore.js",
+      "line": 123,
+      "params": [
+        {
+          "name": "toolCallId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "sessionId",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getGeminiThoughtSignatureSync",
+      "file": "open-sse/services/thoughtSignatureStore.js",
+      "line": 181,
+      "params": [
+        {
+          "name": "toolCallId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "sessionId",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "storeGeminiThoughtSignature",
+      "file": "open-sse/services/thoughtSignatureStore.js",
+      "line": 86,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    }
+  ],
+  "end_state": "scaffold"
+}

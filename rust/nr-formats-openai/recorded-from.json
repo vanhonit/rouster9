@@ -1,0 +1,63 @@
+{
+  "unit": "open-sse/translator/formats/openai.js",
+  "files": 7,
+  "fingerprint": "c3e0980bdc94d5d1",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 1002,
+  "cases_hash": "8b9bf199b652d3d9",
+  "coverage": {
+    "lines": 264,
+    "reached": 221,
+    "files": [
+      {
+        "file": "open-sse/translator/formats/openai.js",
+        "lines": 111,
+        "reached": 68,
+        "missed": "44-49, 54-55, 60, 77, 82-83, 91, 93-101, 103, 105-113, 115, 121-130"
+      },
+      {
+        "file": "open-sse/translator/schema/blocks.js",
+        "lines": 51,
+        "reached": 51,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/defaults.js",
+        "lines": 5,
+        "reached": 5,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/finishReasons.js",
+        "lines": 48,
+        "reached": 48,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/index.js",
+        "lines": 9,
+        "reached": 9,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/roles.js",
+        "lines": 14,
+        "reached": 14,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/streamEvents.js",
+        "lines": 26,
+        "reached": 26,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 1002,
+  "dropped": 0,
+  "inapplicable": 0
+}

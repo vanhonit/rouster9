@@ -1,0 +1,98 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/providers/capabilities.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-providers-capabilities",
+  "exports": [
+    {
+      "name": "capabilitiesFromServiceKind",
+      "file": "open-sse/providers/capabilities.js",
+      "line": 83,
+      "params": [
+        {
+          "name": "kind",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getCapabilitiesForModel",
+      "file": "open-sse/providers/capabilities.js",
+      "line": 938,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "catalogProvider",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isGemini4Model",
+      "file": "open-sse/providers/capabilities.js",
+      "line": 990,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "aggregateComboCapabilities",
+      "file": "open-sse/providers/capabilities.js",
+      "line": 774,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "setCatalogSource",
+      "file": "open-sse/providers/capabilities.js",
+      "line": 834,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "setCustomCapsSource",
+      "file": "open-sse/providers/capabilities.js",
+      "line": 853,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    }
+  ],
+  "end_state": "scaffold"
+}

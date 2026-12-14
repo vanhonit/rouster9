@@ -1,0 +1,33 @@
+{
+  "unit": "open-sse/services/accountFallback.js",
+  "files": 2,
+  "fingerprint": "e48f9933688358a5",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 1228,
+  "cases_hash": "c371cf3f9034597f",
+  "coverage": {
+    "lines": 317,
+    "reached": 311,
+    "files": [
+      {
+        "file": "open-sse/config/errorConfig.js",
+        "lines": 99,
+        "reached": 99,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/services/accountFallback.js",
+        "lines": 218,
+        "reached": 212,
+        "missed": "102-103, 107, 196-198"
+      }
+    ]
+  },
+  "generated": 1228,
+  "dropped": 0,
+  "inapplicable": 0
+}

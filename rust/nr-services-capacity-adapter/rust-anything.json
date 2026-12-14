@@ -1,0 +1,164 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/services/capacityAdapter.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-services-capacity-adapter",
+  "exports": [
+    {
+      "name": "getCapacityAdapterConfig",
+      "file": "open-sse/services/capacityAdapter.js",
+      "line": 37,
+      "params": [
+        {
+          "name": "cap",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "settings",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getCapacityAdapterModels",
+      "file": "open-sse/services/capacityAdapter.js",
+      "line": 46,
+      "params": [
+        {
+          "name": "settings",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getCapacityAdapterStrategy",
+      "file": "open-sse/services/capacityAdapter.js",
+      "line": 63,
+      "params": [
+        {
+          "name": "cap",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "settings",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getActiveAdapterStrategy",
+      "file": "open-sse/services/capacityAdapter.js",
+      "line": 70,
+      "params": [
+        {
+          "name": "requiredCapabilities",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "settings",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "augmentModelsWithCapacityAdapter",
+      "file": "open-sse/services/capacityAdapter.js",
+      "line": 96,
+      "params": [
+        {
+          "name": "models",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "requiredCapabilities",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "settings",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "stripHistoryForContext",
+      "file": "open-sse/services/capacityAdapter.js",
+      "line": 121,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "contextWindow",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "withCapacityAdapterStripping",
+      "file": "open-sse/services/capacityAdapter.js",
+      "line": 164,
+      "reason": "calls its parameter `handleSingleModel`: a function value cannot cross the bridge"
+    }
+  ],
+  "end_state": "scaffold"
+}

@@ -1,0 +1,75 @@
+{
+  "unit": "open-sse/translator/concerns/claudeMessage.js",
+  "files": 9,
+  "fingerprint": "6bc4c4d8246b2931",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 21,
+  "cases_hash": "9c28104b255dedd6",
+  "coverage": {
+    "lines": 302,
+    "reached": 240,
+    "files": [
+      {
+        "file": "open-sse/translator/concerns/claudeMessage.js",
+        "lines": 52,
+        "reached": 50,
+        "missed": "11-12"
+      },
+      {
+        "file": "open-sse/translator/concerns/finishReason.js",
+        "lines": 66,
+        "reached": 16,
+        "missed": "7-52, 62-63, 65-66"
+      },
+      {
+        "file": "open-sse/translator/formats.js",
+        "lines": 31,
+        "reached": 21,
+        "missed": "23-24, 26-27, 29-32, 34-35"
+      },
+      {
+        "file": "open-sse/translator/schema/blocks.js",
+        "lines": 51,
+        "reached": 51,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/defaults.js",
+        "lines": 5,
+        "reached": 5,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/finishReasons.js",
+        "lines": 48,
+        "reached": 48,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/index.js",
+        "lines": 9,
+        "reached": 9,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/roles.js",
+        "lines": 14,
+        "reached": 14,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/streamEvents.js",
+        "lines": 26,
+        "reached": 26,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 21,
+  "dropped": 0,
+  "inapplicable": 0
+}

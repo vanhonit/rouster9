@@ -1,0 +1,15 @@
+{"fn":"extractPromptState","args":[null]}
+{"fn":"extractPromptState","args":[{"messages":[{"role":"system","content":""},{"role":"assistant","content":" fallback state "}]}]}
+{"fn":"extractPromptState","args":[{"messages":[{"role":"user","content":[{"type":"text","text":"array text"},{"type":"image","url":"ignored"}]}]},5]}
+{"fn":"extractPromptState","args":[{"messages":[{"role":"user","content":{"bad":true}}]}]}
+{"fn":"extractPromptState","args":[{"prompt":"  direct prompt  "},8]}
+{"fn":"extractPromptState","args":[{"input":"  direct input  "}]}
+{"fn":"buildChoiceCriteria","args":[null]}
+{"fn":"buildChoiceCriteria","args":[[" claude-sonnet ","","gpt-4o","claude-sonnet",42]]}
+{"fn":"parseSystemOneRouteAnswer","args":[{}]}
+{"fn":"parseSystemOneRouteAnswer","args":[{"answers":{}}]}
+{"fn":"parseSystemOneRouteAnswer","args":[{"answers":{"route":{"choice":"  claude-sonnet ","confidence":"high","probabilities":{"claude-sonnet":"0.8","gpt-4o":0.2,"bad":"no"}}}}]}
+{"fn":"orderModelsByChoice","args":[["gpt-4o","claude-sonnet","gemini"],{"choice":"claude-sonnet","probabilities":{"gpt-4o":0.1,"gemini":0.9}}]}
+{"fn":"orderModelsByChoice","args":[["a","b"],{"choice":"missing"}]}
+{"fn":"getStickyComboModel","args":["smart","sess-1",["claude-sonnet","gpt-4o"]]}
+{"fn":"getStickyComboModel","args":["smart","sess-1",["gpt-4o"]]}

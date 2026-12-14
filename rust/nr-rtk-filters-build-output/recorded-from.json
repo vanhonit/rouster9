@@ -1,0 +1,27 @@
+{
+  "unit": "open-sse/rtk/filters/buildOutput.js",
+  "files": 1,
+  "fingerprint": "f37cbb3a7af19cb2",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 44,
+  "cases_hash": "2967f9e79d53924e",
+  "coverage": {
+    "lines": 78,
+    "reached": 78,
+    "files": [
+      {
+        "file": "open-sse/rtk/filters/buildOutput.js",
+        "lines": 78,
+        "reached": 78,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 44,
+  "dropped": 0,
+  "inapplicable": 0
+}

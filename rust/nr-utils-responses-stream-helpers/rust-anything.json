@@ -1,0 +1,79 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/utils/responsesStreamHelpers.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-utils-responses-stream-helpers",
+  "exports": [
+    {
+      "name": "getOpenAIResponsesEventName",
+      "file": "open-sse/utils/responsesStreamHelpers.js",
+      "line": 13,
+      "params": [
+        {
+          "name": "eventName",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "chunk",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isOpenAIResponsesTerminalEvent",
+      "file": "open-sse/utils/responsesStreamHelpers.js",
+      "line": 19,
+      "params": [
+        {
+          "name": "eventName",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "chunk",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildAbortedResponsesTerminalBytes",
+      "file": "open-sse/utils/responsesStreamHelpers.js",
+      "line": 29,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "formatIncompleteOpenAIResponsesStreamFailure",
+      "file": "open-sse/utils/responsesStreamHelpers.js",
+      "line": 34,
+      "reason": "takes nothing and reads the clock or randomness (`Date.now`): one recorded case is one moment"
+    }
+  ],
+  "end_state": "scaffold"
+}

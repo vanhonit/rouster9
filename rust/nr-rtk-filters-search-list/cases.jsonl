@@ -1,0 +1,13 @@
+{"fn":"searchList","args":[[]],"error":"input.split is not a function","error_type":"TypeError","post":true}
+{"fn":"searchList","args":[["a",1]],"error":"input.split is not a function","error_type":"TypeError","post":true}
+{"fn":"searchList","args":[null],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"searchList","args":[{}],"error":"input.split is not a function","error_type":"TypeError","post":true}
+{"fn":"searchList","args":[{"a":{"b":"c"}}],"error":"input.split is not a function","error_type":"TypeError","post":true}
+{"fn":"searchList","args":[0],"error":"input.split is not a function","error_type":"TypeError","post":true}
+{"fn":"searchList","args":[{"a":"b"}],"error":"input.split is not a function","error_type":"TypeError","post":true}
+{"fn":"searchList","args":["x"],"ok":"x","post":true}
+{"fn":"searchList","args":[true],"error":"input.split is not a function","error_type":"TypeError","post":true}
+{"fn":"searchList","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"input.split is not a function","error_type":"TypeError","post":true}
+{"fn":"searchList","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"input.split is not a function","error_type":"TypeError","post":true}
+{"fn":"searchList","args":[[3,1,2]],"error":"input.split is not a function","error_type":"TypeError","post":true}
+{"fn":"searchList","args":["Result of search in '/Users/x' (total 40 files):\n- src/a/f0.js\n- src/a/f1.js\n- src/a/f2.js\n- src/a/f3.js\n- src/a/f4.js\n- src/a/f5.js\n- src/a/f6.js\n- src/a/f7.js\n- src/a/f8.js\n- src/a/f9.js\n- src/a/f10.js\n- src/a/f11.js\n- src/a/f12.js\n- src/a/f13.js\n- src/a/f14.js\n- src/a/f15.js\n- src/a/f16.js\n- src/a/f17.js\n- src/a/f18.js\n- src/a/f19.js\n- src/a/f20.js\n- src/a/f21.js\n- src/a/f22.js\n- src/a/f23.js\n- src/a/f24.js\n- src/a/f25.js\n- src/a/f26.js\n- src/a/f27.js\n- src/a/f28.js\n- src/a/f29.js\n- src/b/g0.js\n- src/b/g1.js\n- src/b/g2.js\n- src/b/g3.js\n- src/b/g4.js\n- src/b/g5.js\n- src/b/g6.js\n- src/b/g7.js\n- src/b/g8.js\n- src/b/g9.js"],"ok":"Result of search in '/Users/x' (total 40 files):\n40 files in 2 dirs:\n\nsrc/a/ (30):\n  f0.js\n  f1.js\n  f2.js\n  f3.js\n  f4.js\n  f5.js\n  f6.js\n  f7.js\n  f8.js\n  f9.js\n  +20\n\nsrc/b/ (10):\n  g0.js\n  g1.js\n  g2.js\n  g3.js\n  g4.js\n  g5.js\n  g6.js\n  g7.js\n  g8.js\n  g9.js","post":true}

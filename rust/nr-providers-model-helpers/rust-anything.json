@@ -1,0 +1,103 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/providers/models/helpers.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-providers-model-helpers",
+  "exports": [
+    {
+      "name": "withCodexReviewModels",
+      "file": "open-sse/providers/models/helpers.js",
+      "line": 6,
+      "params": [
+        {
+          "name": "models",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isMuseSparkModel",
+      "file": "open-sse/providers/models/helpers.js",
+      "line": 24,
+      "params": [
+        {
+          "name": "modelId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isDeepSeekModel",
+      "file": "open-sse/providers/models/helpers.js",
+      "line": 33,
+      "params": [
+        {
+          "name": "modelId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isOpencodeFreeTierModel",
+      "file": "open-sse/providers/models/helpers.js",
+      "line": 44,
+      "params": [
+        {
+          "name": "modelId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "opencodeFamilyFormats",
+      "file": "open-sse/providers/models/helpers.js",
+      "line": 62,
+      "params": [
+        {
+          "name": "modelId",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

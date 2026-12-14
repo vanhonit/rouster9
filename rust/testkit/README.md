@@ -33,3 +33,14 @@ confirms `node:sqlite`. The stream fixtures cite the OpenAI and Anthropic refere
 `mock-upstream.mjs`.
 
 Raw outputs are written to `rust/bench/raw/`; the scanner supports `--selftest` and scans both artifact trees.
+
+## xlate-dispatch-diff.mjs
+
+Replay the captured translator pair calls through the hub and compare the original JavaScript hub with itself or with the Rust hub:
+
+```sh
+node --import ./rust/testkit/alias-loader.mjs --import ./rust/testkit/crypto-global-register.mjs rust/testkit/xlate-dispatch-diff.mjs
+node --import ./rust/testkit/alias-loader.mjs --import ./rust/testkit/crypto-global-register.mjs rust/testkit/xlate-dispatch-diff.mjs --rust rust/nr-translator-index/index.cjs
+```
+
+The first command is the JavaScript self-check; the second is the JS-versus-Rust proof. The harness reports each explicit registered route, the first five differences per route and their JSON paths. It skips function, stream and error-marker arguments as required by ADR-035.

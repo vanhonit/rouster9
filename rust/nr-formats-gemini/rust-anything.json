@@ -1,0 +1,152 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/translator/formats/gemini.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-formats-gemini",
+  "exports": [
+    {
+      "name": "convertOpenAIContentToParts",
+      "file": "open-sse/translator/formats/gemini.js",
+      "line": 67,
+      "params": [
+        {
+          "name": "content",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "extractTextContent",
+      "file": "open-sse/translator/formats/gemini.js",
+      "line": 125,
+      "params": [
+        {
+          "name": "content",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "separator",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "tryParseJSON",
+      "file": "open-sse/translator/formats/gemini.js",
+      "line": 134,
+      "params": [
+        {
+          "name": "str",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "cleanJSONSchemaForAntigravity",
+      "file": "open-sse/translator/formats/gemini.js",
+      "line": 362,
+      "params": [
+        {
+          "name": "schema",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "sanitizeFunctionResponsePayload",
+      "file": "open-sse/translator/formats/gemini.js",
+      "line": 380,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "normalizeGeminiContents",
+      "file": "open-sse/translator/formats/gemini.js",
+      "line": 405,
+      "params": [
+        {
+          "name": "contents",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "generateRequestId",
+      "file": "open-sse/translator/formats/gemini.js",
+      "line": 139,
+      "reason": "takes nothing and reads the clock or randomness (`crypto.randomUUID`): one recorded case is one moment"
+    },
+    {
+      "name": "generateSessionId",
+      "file": "open-sse/translator/formats/gemini.js",
+      "line": 144,
+      "reason": "takes nothing and reads the clock or randomness (`Date.now`): one recorded case is one moment"
+    },
+    {
+      "name": "generateProjectId",
+      "file": "open-sse/translator/formats/gemini.js",
+      "line": 149,
+      "reason": "takes nothing and reads the clock or randomness (`Math.random`): one recorded case is one moment"
+    }
+  ],
+  "end_state": "scaffold"
+}

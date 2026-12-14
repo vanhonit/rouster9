@@ -1,0 +1,67 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/translator/response/openai-responses.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-response-openai-responses",
+  "exports": [
+    {
+      "name": "openaiToOpenAIResponsesResponse",
+      "file": "open-sse/translator/response/openai-responses.js",
+      "line": 50,
+      "params": [
+        {
+          "name": "chunk",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "state",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "mutates": [
+        "state"
+      ]
+    },
+    {
+      "name": "openaiResponsesToOpenAIResponse",
+      "file": "open-sse/translator/response/openai-responses.js",
+      "line": 510,
+      "params": [
+        {
+          "name": "chunk",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "state",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "mutates": [
+        "state"
+      ]
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

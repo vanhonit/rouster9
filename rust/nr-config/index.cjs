@@ -175,8 +175,8 @@ let wIn = new Uint8Array(1 << 16), wOut = new Uint8Array(1 << 16)
 // nobody read, and Rust then reads a length of 0 and reports `wire data ended early`.
 const wLen = new Uint32Array(new ArrayBuffer(8))
 let iv = new DataView(wIn.buffer), ov = new DataView(wOut.buffer), at = 0, p = 0
-native.rustAnythingWireInit(wIn, wOut, wLen)
-const regrow = () => native.rustAnythingWireInit(wIn, wOut, wLen)
+native.rustAnythingWireInit_nr_config(wIn, wOut, wLen)
+const regrow = () => native.rustAnythingWireInit_nr_config(wIn, wOut, wLen)
 // Runs a wire function; a result larger than `wOut` is fetched once `wOut` has grown.
 const wireCall = fn => {
   if (wLen[1] !== 1) regrow()
@@ -190,8 +190,8 @@ const wireCall = fn => {
   if (n < 0) {
     wOut = new Uint8Array(Math.max(wOut.length * 2, -n))
     ov = new DataView(wOut.buffer)
-    native.rustAnythingWireInit(wIn, wOut, wLen)
-    native.rustAnythingWireFlush()
+    native.rustAnythingWireInit_nr_config(wIn, wOut, wLen)
+    native.rustAnythingWireFlush_nr_config()
   }
   p = 0
   return true
@@ -295,7 +295,7 @@ return true
 const decode = () => {
 let t
 t = rDyn()
-return t
+return revive(t)
 }
 module.exports.geminiCLIUserAgent = function geminiCLIUserAgent (a0) {
   if (illFormed(a0)) throw new TypeError('argument 1 of geminiCLIUserAgent has a lone surrogate, which a Rust String cannot hold')
@@ -326,7 +326,7 @@ return true
 const decode = () => {
 let t
 t = rDyn()
-return t
+return revive(t)
 }
 module.exports.getPlatformEnum = function getPlatformEnum () {
   try {
@@ -356,7 +356,7 @@ return true
 const decode = () => {
 let t
 t = rDyn()
-return t
+return revive(t)
 }
 module.exports.getPlatformUserAgent = function getPlatformUserAgent () {
   try {
@@ -387,7 +387,7 @@ return true
 const decode = () => {
 let t
 t = rDyn()
-return t
+return revive(t)
 }
 module.exports.buildKimiHeaders = function buildKimiHeaders (a0) {
   try {
@@ -433,7 +433,7 @@ else {
 t = rStr()
 }
 }
-return t
+return revive(t)
 }
 module.exports.resolveInputType = function resolveInputType (a0, a1) {
   if (illFormed(a0)) throw new TypeError('argument 1 of resolveInputType has a lone surrogate, which a Rust String cannot hold')
@@ -465,7 +465,7 @@ return true
 const decode = () => {
 let t
 t = rDyn()
-return t
+return revive(t)
 }
 module.exports.supportsGrokCliReasoningEffort = function supportsGrokCliReasoningEffort (a0) {
   try {
@@ -496,7 +496,7 @@ return true
 const decode = () => {
 let t
 t = rDyn()
-return t
+return revive(t)
 }
 module.exports.resolveDefaultProfileArn = function resolveDefaultProfileArn (a0) {
   try {
@@ -527,7 +527,7 @@ return true
 const decode = () => {
 let t
 t = rStr()
-return t
+return revive(t)
 }
 module.exports.normalizeKiroUpstreamModelId = function normalizeKiroUpstreamModelId (a0) {
   try {
@@ -558,7 +558,7 @@ return true
 const decode = () => {
 let t
 t = rDyn()
-return t
+return revive(t)
 }
 module.exports.resolveKiroModelIntent = function resolveKiroModelIntent (a0) {
   try {
@@ -590,7 +590,7 @@ return true
 const decode = () => {
 let t
 t = rDyn()
-return t
+return revive(t)
 }
 module.exports.applyKiroThinkingOverride = function applyKiroThinkingOverride (a0, a1) {
   try {
@@ -639,7 +639,7 @@ else {
 t = rF64()
 }
 }
-return t
+return revive(t)
 }
 module.exports.resolveKiroThinkingBudget = function resolveKiroThinkingBudget (a0, a1, a2) {
   if (illFormed(a2)) throw new TypeError('argument 3 of resolveKiroThinkingBudget has a lone surrogate, which a Rust String cannot hold')
@@ -672,7 +672,7 @@ return true
 const decode = () => {
 let t
 t = rDyn()
-return t
+return revive(t)
 }
 module.exports.extractKiroEffortLevel = function extractKiroEffortLevel (a0, a1) {
   try {
@@ -714,7 +714,7 @@ return true
 const decode = () => {
 let t
 t = rDyn()
-return t
+return revive(t)
 }
 module.exports.buildKiroAdditionalModelRequestFields = function buildKiroAdditionalModelRequestFields (a0, a1, a2) {
   if (illFormed(a1)) throw new TypeError('argument 2 of buildKiroAdditionalModelRequestFields has a lone surrogate, which a Rust String cannot hold')
@@ -746,7 +746,7 @@ return true
 const decode = () => {
 let t
 t = rDyn()
-return t
+return revive(t)
 }
 module.exports.resolveKiroEffortPath = function resolveKiroEffortPath (a0) {
   try {
@@ -777,7 +777,7 @@ return true
 const decode = () => {
 let t
 t = rDyn()
-return t
+return revive(t)
 }
 module.exports.supportsKiroAdditionalModelRequestFields = function supportsKiroAdditionalModelRequestFields (a0) {
   try {
@@ -809,7 +809,7 @@ return true
 const decode = () => {
 let t
 t = rDyn()
-return t
+return revive(t)
 }
 module.exports.usesKiroNativeGptEffort = function usesKiroNativeGptEffort (a0, a1) {
   try {
@@ -841,7 +841,7 @@ return true
 const decode = () => {
 let t
 t = rDyn()
-return t
+return revive(t)
 }
 module.exports.buildKiroAdditionalModelRequestFieldsForModel = function buildKiroAdditionalModelRequestFieldsForModel (a0, a1) {
   try {
@@ -883,7 +883,7 @@ return true
 const decode = () => {
 let t
 t = rU8() === 1
-return t
+return revive(t)
 }
 module.exports.isThinkingEnabled = function isThinkingEnabled (a0, a1, a2) {
   if (illFormed(a2)) throw new TypeError('argument 3 of isThinkingEnabled has a lone surrogate, which a Rust String cannot hold')
@@ -916,7 +916,7 @@ return true
 const decode = () => {
 let t
 t = rU8() === 1
-return t
+return revive(t)
 }
 module.exports.isAgenticModel = function isAgenticModel (a0) {
   if (illFormed(a0)) throw new TypeError('argument 1 of isAgenticModel has a lone surrogate, which a Rust String cannot hold')
@@ -949,7 +949,7 @@ return true
 const decode = () => {
 let t
 t = rStr()
-return t
+return revive(t)
 }
 module.exports.stripAgenticSuffix = function stripAgenticSuffix (a0) {
   if (illFormed(a0)) throw new TypeError('argument 1 of stripAgenticSuffix has a lone surrogate, which a Rust String cannot hold')
@@ -982,7 +982,7 @@ return true
 const decode = () => {
 let t
 t = rU8() === 1
-return t
+return revive(t)
 }
 module.exports.isThinkingModel = function isThinkingModel (a0) {
   if (illFormed(a0)) throw new TypeError('argument 1 of isThinkingModel has a lone surrogate, which a Rust String cannot hold')
@@ -1015,7 +1015,7 @@ return true
 const decode = () => {
 let t
 t = rStr()
-return t
+return revive(t)
 }
 module.exports.stripThinkingSuffix = function stripThinkingSuffix (a0) {
   if (illFormed(a0)) throw new TypeError('argument 1 of stripThinkingSuffix has a lone surrogate, which a Rust String cannot hold')
@@ -1078,7 +1078,7 @@ put(o0, k0, rDyn())
 }
 t = o0
 }
-return t
+return revive(t)
 }
 module.exports.resolveKiroModel = function resolveKiroModel (a0) {
   if (illFormed(a0)) throw new TypeError('argument 1 of resolveKiroModel has a lone surrogate, which a Rust String cannot hold')
@@ -1119,7 +1119,7 @@ return true
 const decode = () => {
 let t
 t = rDyn()
-return t
+return revive(t)
 }
 module.exports.buildThinkingSystemPrefix = function buildThinkingSystemPrefix (a0) {
   try {
@@ -1150,7 +1150,7 @@ return true
 const decode = () => {
 let t
 t = rDyn()
-return t
+return revive(t)
 }
 module.exports.getModelInfo = function getModelInfo (a0) {
   try {
@@ -1181,7 +1181,7 @@ return true
 const decode = () => {
 let t
 t = rDyn()
-return t
+return revive(t)
 }
 module.exports.resolveOllamaLocalHost = function resolveOllamaLocalHost (a0) {
   try {
@@ -1211,7 +1211,7 @@ return true
 const decode = () => {
 let t
 t = rDyn()
-return t
+return revive(t)
 }
 module.exports.resolveKeepAliveTimeouts = function resolveKeepAliveTimeouts () {
   try {
@@ -1242,7 +1242,7 @@ return true
 const decode = () => {
 let t
 t = rDyn()
-return t
+return revive(t)
 }
 module.exports.resolveRetryEntry = function resolveRetryEntry (a0) {
   try {
@@ -1274,7 +1274,7 @@ return true
 const decode = () => {
 let t
 t = rDyn()
-return t
+return revive(t)
 }
 module.exports.getTtsVoicesForModel = function getTtsVoicesForModel (a0, a1) {
   try {
@@ -1304,7 +1304,7 @@ return true
 const decode = () => {
 let t
 t = rDyn()
-return t
+return revive(t)
 }
 module.exports.buildTtsProviderModels = function buildTtsProviderModels () {
   try {

@@ -1,0 +1,10 @@
+{"fn":"stripModelContextMarker","args":["Main"]}
+{"fn":"stripModelContextMarker","args":["openai/model-b"]}
+{"fn":"stripModelContextMarker","args":["openai/model-a"]}
+{"fn":"stripModelContextMarker","args":["openai/gpt-4o"]}
+{"fn":"stripModelContextMarker","args":["claude-opus-5[1m]"]}
+{"fn":"stripModelContextMarker","args":["cc/claude-sonnet-4.5[1m]"]}
+{"fn":"stripModelContextMarker","args":["claude-opus-5[1M]"]}
+{"fn":"stripModelContextMarker","args":["claude-opus-5"]}
+{"fn":"stripModelContextMarker","args":["weird[1m]name"]}
+{"fn":"stripModelContextMarker","args":[{"$undefined":true}]}

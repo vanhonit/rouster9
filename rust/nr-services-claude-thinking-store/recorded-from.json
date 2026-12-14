@@ -1,0 +1,27 @@
+{
+  "unit": "open-sse/services/claudeThinkingStore.js",
+  "files": 1,
+  "fingerprint": "a2d82cf391169ade",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 138,
+  "cases_hash": "864d5f7e4d705af1",
+  "coverage": {
+    "lines": 197,
+    "reached": 139,
+    "files": [
+      {
+        "file": "open-sse/services/claudeThinkingStore.js",
+        "lines": 197,
+        "reached": 139,
+        "missed": "47-48, 56-59, 128, 133-140, 150-163, 172-180, 194-195, 197-210, 214-217"
+      }
+    ]
+  },
+  "generated": 138,
+  "dropped": 0,
+  "inapplicable": 0
+}

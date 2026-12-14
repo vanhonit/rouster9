@@ -1,0 +1,78 @@
+{"fn":"findBillingText","args":[{"system":[{"type":"text","text":"x-anthropic-billing-header: cc_version=1.2.3.abc;"}]}]}
+{"fn":"findBillingText","args":[{"system":"x-anthropic-billing-header: legacy;"}]}
+{"fn":"findBillingText","args":[{"x-anthropic-billing-header":"x-anthropic-billing-header: top;"}]}
+{"fn":"extractFirstUserMessageText","args":[{"messages":[{"role":"assistant","content":"skip"},{"role":"user","content":[{"type":"text","text":"<system-reminder>ignore</system-reminder>"},{"type":"text","text":"real user text at positions"}]}]}]}
+{"fn":"extractFirstUserMessageText","args":[{"messages":[{"role":"user","content":[{"type":"text","text":"<system-reminder>only"}]}]}]}
+{"fn":"computeBuildHash","args":["abcdefghijklmnopqrstuvwxy","1.2.3"]}
+{"fn":"computeBuildHash","args":["hi","2.0.0"]}
+{"fn":"computeCch","args":["{\"model\":\"claude-sonnet-4\",\"max_tokens\":256,\"messages\":[]}"]}
+{"fn":"computeCch","args":["{\"messages\":[],\"max_tokens\":100,\"model\":\"x\"}"]}
+{"fn":"isOfficialAnthropicBase","args":[""]}
+{"fn":"isOfficialAnthropicBase","args":["https://api.anthropic.com"]}
+{"fn":"isOfficialAnthropicBase","args":["https://api.anthropic.com:443/v1"]}
+{"fn":"isOfficialAnthropicBase","args":["http://api.anthropic.com"]}
+{"fn":"isOfficialAnthropicBase","args":["https://api.anthropic.com:8443"]}
+{"fn":"isOfficialAnthropicBase","args":["not a url"]}
+{"fn":"detectClaudeCodeRequest","args":[{"user-agent":"claude-cli/2.1.337 (external, cli)","x-app":"cli","anthropic-beta":"claude-code-20250219"},{"metadata":{"user_id":"claude:session-123"}}]}
+{"fn":"detectClaudeCodeRequest","args":[{"user-agent":"claude-cli/2.1.337 (external, sdk-ts)","x-app":"cli","anthropic-beta":"claude-code-20250219"},{"system":[{"type":"text","text":"x-anthropic-billing-header: x;"}]}]}
+{"fn":"detectClaudeCodeRequest","args":[{"user-agent":"Mozilla/5.0","x-app":"web"},{}]}
+{"fn":"applyClaudeFingerprintHeaders","args":[{}, {"rawHeaders":{"user-agent":"claude-cli/2.1.337 (external, cli)","x-app":"cli","anthropic-beta":"claude-code-20250219","x-client-request-id":"req-1","x-claude-code-agent-id":"agent-1","x-claude-code-parent-agent-id":"parent-1"}}, {"metadata":{"user_id":"{\"session_id\":\"sid\"}"}}]}
+{"fn":"applyClaudeFingerprintHeaders","args":[{"x-stainless-arch":"old","X-Client-Request-Id":"old"},{"rawHeaders":{"user-agent":"curl","x-app":"web"}},{}]}
+{"fn":"sanitizeClaudeRequestParams","args":[{"model":"claude-sonnet-4","thinking":{"type":"enabled"},"tool_choice":{"type":"tool","name":"search"},"top_k":20,"top_p":0.5,"temperature":0.2},"claude"]}
+{"fn":"sanitizeClaudeRequestParams","args":[{"model":"claude-opus-4","thinking":{"type":"enabled"},"tool_choice":"any","output_config":{"effort":"high","format":{"type":"json_schema"}},"top_p":0.9},"claude"]}
+{"fn":"sanitizeClaudeRequestParams","args":[{"model":"claude-sonnet-4","tool_choice":{"type":"any","disable_parallel_tool_use":true},"top_k":5,"top_p":0.8},"unknown-provider"]}
+{"fn":"sanitizeClaudeRequestParams","args":[{"model":"claude-sonnet-4","top_p":"low","temperature":0.4},"claude"]}
+{"fn":"finalizeClaudeRequest","args":[{"model":"claude-sonnet-4","messages":[{"role":"user","content":"hello"}],"metadata":{"user_id":"claude:session-1"}},"claude","claude",{"accessToken":"sk-ant-oat-fake-token","connectionId":"conn-1","rawHeaders":{}}]}
+{"fn":"finalizeClaudeRequest","args":[{"model":"claude-sonnet-4","system":"You are helpful","messages":[{"role":"user","content":"hello"}]},"claude","claude",{"apiKey":"sk-ant-api03-fake-key"}]}
+{"fn":"finalizeClaudeRequest","args":[{"model":"claude-sonnet-4","messages":[]},"anthropic-compatible-proxy","claude",{"accessToken":"sk-ant-oat-fake-token","providerSpecificData":{"baseUrl":"https://proxy.example.test"}}]}
+{"fn":"applyClaudeRequestHeaders","args":[{},"claude","claude-opus-5-5",{"thinking":{"type":"adaptive","display":"updates"},"messages":[{"role":"user","content":"hello"}]},{"accessToken":"sk-ant-oat-fake","rawHeaders":{"anthropic-beta":"claude-code-20250219,thinking-display-updates-2026-08-18","user-agent":"claude-cli/2.1.337 (external, cli)","x-app":"cli"}}]}
+{"fn":"applyClaudeRequestHeaders","args":[{},"anthropic-compatible-proxy","claude-sonnet-4",{}, {"apiKey":"sk-ant-api03-fake","providerSpecificData":{"baseUrl":"https://api.anthropic.com"},"rawHeaders":{}}]}
+{"fn":"applyClaudeRequestHeaders","args":[{"Accept":"old"},"openai","gpt-4",{},{}]}
+{"fn":"selectClaudeBeta","args":["claude-opus-4[1m]",{"thinking":{"type":"enabled","display":"updates","block_binding":true},"safeguards":true,"fallbacks":true,"fallback_credit_token":"credit","speed":"fast","evict_on_complete":true,"diagnostics":true,"output_config":{"format":{"type":"json_schema"}},"messages":[{"role":"user","content":[{"type":"text","text":"x","cache_control":{"ttl":"1h"}}]},{"role":"system","content":"mid","output_config":{},"clear_at":"end"}],"tools":[{"type":"tool_search","name":"tool_search"},{"type":"advisor_remote","name":"advisor_remote"}]},{"oauth":true,"clientBeta":"claude-code-20250219,redact-thinking-2026-02-12,timing-2026-09-09,thinking-resumption-2026-07-17,afk-mode-2026-01-31","firstParty":true,"rawHeaders":{"user-agent":"claude-cli/2.1.337 (external, cli)","x-app":"cli","anthropic-beta":"claude-code-20250219"}}]}
+{"fn":"selectClaudeBeta","args":["claude-sonnet-5-20260101",{"thinking":{"type":"disabled","display":"updates"},"messages":[{"role":"user","content":"a"},{"role":"system","content":"b"}],"tools":[{"name":"normal"}]},{"oauth":false,"clientBeta":"mid-conversation-output-config-2026-07-01,per-turn-control-2026-07-01,inline-tools-2026-09-15,advisor-tool-2026-03-01,advanced-tool-use-2025-11-20,mid-conversation-clear-at-2026-08-21,dangerous-tool-use-2026-09-03,server-side-fallback-2026-06-01,fallback-credit-2026-06-01,structured-outputs-2025-12-15,thinking-binding-controls-2026-08-01,fast-mode-2026-02-01,extended-cache-ttl-2025-04-11,prompt-caching-evict-2026-05-12,cache-diagnosis-2026-04-07,new-future-beta","firstParty":false}]}
+{"fn":"selectClaudeBeta","args":["claude-fable-5-1",{"response_format":{"type":"json_object"},"fallback_credit_token":"x"},{"oauth":true,"clientBeta":"","firstParty":false}]}
+{"fn":"isUnifiedRateLimitRejection","args":[{"anthropic-ratelimit-unified-status":"rejected","anthropic-ratelimit-unified-5h-status":"allowed","anthropic-ratelimit-unified-7d-status":"allowed","anthropic-ratelimit-unified-overage-status":"rejected"}]}
+{"fn":"isUnifiedRateLimitRejection","args":[{"anthropic-ratelimit-unified-5h-status":"rejected"}]}
+{"fn":"isUnifiedRateLimitRejection","args":[{"anthropic-ratelimit-unified-status":"rejected","anthropic-ratelimit-unified-7d_oi-status":"rejected"}]}
+{"fn":"isUnifiedRateLimitRejection","args":[{"anthropic-ratelimit-unified-status":"allowed"}]}
+{"fn":"parseClaudeResetMs","args":[{"anthropic-ratelimit-unified-status":"rejected","retry-after":"120","anthropic-ratelimit-unified-5h-status":"rejected","anthropic-ratelimit-unified-5h-reset":"2099-01-01T00:00:00Z","anthropic-ratelimit-unified-7d-status":"rejected","anthropic-ratelimit-unified-7d-reset":"4102444800","anthropic-ratelimit-unified-7d_oi-status":"rejected","anthropic-ratelimit-unified-7d_oi-reset":"300","anthropic-ratelimit-unified-reset":"invalid"}]}
+{"fn":"parseClaudeResetMs","args":[{"anthropic-ratelimit-unified-status":"rejected","retry-after":"0.5"}]}
+{"fn":"parseClaudeResetMs","args":[{"anthropic-ratelimit-unified-status":"allowed","retry-after":"120"}]}
+{"fn":"classifyClaudeError","args":[502,"ECONNRESET while reading upstream",{}]}
+{"fn":"classifyClaudeError","args":[502,"did not send response headers",{}]}
+{"fn":"classifyClaudeError","args":[400,"bad request",{}]}
+{"fn":"classifyClaudeError","args":[429,"rate limited",{"anthropic-ratelimit-unified-5h-status":"rejected","anthropic-ratelimit-unified-5h-reset":"120"}]}
+{"fn":"classifyClaudeError","args":[429,"fast request rejected: usage credits are required",{}]}
+{"fn":"classifyClaudeError","args":[429,"fast request rejected",{}]}
+{"fn":"ensureBillingHeader","args":[{"system":[{"type":"text","text":"system"}],"messages":[{"role":"user","content":"hello"}]},{"entrypoint":"sdk-ts","version":"2.1.337"}]}
+{"fn":"ensureBillingHeader","args":[{"system":"system","messages":[]},{"version":"2.0.0"}]}
+{"fn":"ensureBillingHeader","args":[{"messages":[]},{"version":"2.0.0"}]}
+{"fn":"ensureBillingHeader","args":[{"system":"x-anthropic-billing-header: existing;"},{}]}
+{"fn":"stripBillingHeader","args":[{"system":[{"type":"text","text":"x-anthropic-billing-header: one;"},{"type":"text","text":"keep"}],"x-anthropic-billing-header":"x-anthropic-billing-header: two;"}]}
+{"fn":"stripBillingHeader","args":[{"system":"x-anthropic-billing-header: one;"}]}
+{"fn":"stripBillingHeader","args":[{"system":[{"type":"text","text":"keep"}]}]}
+{"fn":"signClaudeBody","args":[{"system":[{"type":"text","text":"x-anthropic-billing-header: cc_version=1.2.3.abc; cc_entrypoint=cli; cch=00000;"}],"messages":[]}]}
+{"fn":"signClaudeBody","args":[{"system":[{"type":"text","text":"x-anthropic-billing-header: cc_version=1.2.3.abc; cc_entrypoint=cli;"}]}]}
+{"fn":"signClaudeBody","args":[{"messages":[]}]}
+{"fn":"needsClaudeIdentity","args":["claude","claude",{"accessToken":"sk-ant-oat-fake"}]}
+{"fn":"needsClaudeIdentity","args":["anthropic-compatible-proxy","claude",{"accessToken":"sk-ant-oat-fake","runtimeTransport":{"baseUrl":"https://api.anthropic.com"}}]}
+{"fn":"needsClaudeIdentity","args":["anthropic-compatible-proxy","claude",{"accessToken":"sk-ant-oat-fake","runtimeTransport":{"baseUrl":"https://proxy.example.test"}}]}
+{"fn":"needsClaudeIdentity","args":["claude","openai",{"accessToken":"sk-ant-oat-fake"}]}
+{"fn":"extractClaudeSessionIdFromUserId","args":["claude: session-abc "]}
+{"fn":"extractClaudeSessionIdFromUserId","args":["{\"session_id\":\"claude:session-json\"}"]}
+{"fn":"extractClaudeSessionIdFromUserId","args":["{bad json"]}
+{"fn":"extractClaudeSessionIdFromUserId","args":[""]}
+{"fn":"cloakClaudeTools","args":[{"tools":[{"name":"search","description":"search","input_schema":{"type":"object"}},{"name":"Bash","description":"native"},{"type":"web_search_20250305","name":"web_search_20250305"}],"messages":[{"role":"assistant","content":[{"type":"tool_use","name":"search","id":"u1"},{"type":"tool_use","name":"Bash","id":"u2"},{"type":"tool_result","content":[{"type":"tool_reference","tool_name":"search"}]}]}],"tool_choice":{"type":"tool","name":"search"}}]}
+{"fn":"cloakClaudeTools","args":[{"tools":[{"name":"Task","description":"client task","input_schema":{"type":"object"}}],"messages":[]}]}
+{"fn":"cloakClaudeTools","args":[{"tools":[],"messages":[]}]}
+{"fn":"decloakToolNames","args":[{"content":[{"type":"tool_use","name":"search_ide"},{"type":"text","text":"done"}]},null]}
+{"fn":"decloakToolNames","args":[{"content":[{"type":"tool_use","name":"Bash"},{"type":"tool_use","name":"plain"}]},null]}
+{"fn":"decloakToolNames","args":[{"content":"not blocks"},null]}
+{"fn":"decloakStreamChunk","args":[{"type":"content_block_start","content_block":{"type":"tool_use","name":"search_ide"}},null]}
+{"fn":"decloakStreamChunk","args":[{"type":"content_block_start","content_block":{"type":"tool_use","name":"Bash"}},null]}
+{"fn":"decloakStreamChunk","args":[{"type":"message_start"},null]}
+{"fn":"decloakStreamChunk","args":[null,null]}
+{"fn":"applyCloaking","args":[{"system":"You are helpful","messages":[{"role":"user","content":"hello"}]},"sk-ant-oat-fake-token","session-xyz"]}
+{"fn":"applyCloaking","args":[{"system":[{"type":"text","text":"x-anthropic-billing-header: existing;"}],"metadata":{"user_id":"already"}},"sk-ant-oat-fake-token","session-xyz"]}
+{"fn":"applyCloaking","args":[{"messages":[]},"sk-ant-api03-fake-key","session-xyz"]}
+{"fn":"applyCloaking","args":[{"system":[]},"sk-ant-oat-fake-token",null]}

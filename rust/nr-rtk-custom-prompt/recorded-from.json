@@ -1,0 +1,51 @@
+{
+  "unit": "open-sse/rtk/customPrompt.js",
+  "files": 5,
+  "fingerprint": "d3bc6822c8972abf",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 219,
+  "cases_hash": "0e2d69fe7ae008d9",
+  "coverage": {
+    "lines": 379,
+    "reached": 247,
+    "files": [
+      {
+        "file": "open-sse/rtk/customPrompt.js",
+        "lines": 11,
+        "reached": 11,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/rtk/systemInject.js",
+        "lines": 272,
+        "reached": 150,
+        "missed": "18-20, 47-50, 52-54, 58-59, 66-68, 123-126, 143-151, 156-174, 176-191, 193-210, 222-238, 255-258, 273-286, 288-293"
+      },
+      {
+        "file": "open-sse/translator/formats.js",
+        "lines": 31,
+        "reached": 21,
+        "missed": "23-24, 26-27, 29-32, 34-35"
+      },
+      {
+        "file": "open-sse/translator/schema/blocks.js",
+        "lines": 51,
+        "reached": 51,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/roles.js",
+        "lines": 14,
+        "reached": 14,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 219,
+  "dropped": 0,
+  "inapplicable": 0
+}

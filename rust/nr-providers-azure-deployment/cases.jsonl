@@ -1,0 +1,28 @@
+{"fn":"parseAzureDeploymentNames","args":[{}],"error":"names.split is not a function","error_type":"TypeError","post":true}
+{"fn":"parseAzureDeploymentNames","args":[[]],"error":"names.split is not a function","error_type":"TypeError","post":true}
+{"fn":"parseAzureDeploymentNames","args":[["a",1]],"error":"names.split is not a function","error_type":"TypeError","post":true}
+{"fn":"parseAzureDeploymentNames","args":[{"a":{"b":"c"}}],"error":"names.split is not a function","error_type":"TypeError","post":true}
+{"fn":"parseAzureDeploymentNames","args":[null],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"parseAzureDeploymentNames","args":[0],"error":"names.split is not a function","error_type":"TypeError","post":true}
+{"fn":"parseAzureDeploymentNames","args":[{"a":"b"}],"error":"names.split is not a function","error_type":"TypeError","post":true}
+{"fn":"parseAzureDeploymentNames","args":["x"],"ok":["x"],"post":true}
+{"fn":"parseAzureDeploymentNames","args":[true],"error":"names.split is not a function","error_type":"TypeError","post":true}
+{"fn":"parseAzureDeploymentNames","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"names.split is not a function","error_type":"TypeError","post":true}
+{"fn":"parseAzureDeploymentNames","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"names.split is not a function","error_type":"TypeError","post":true}
+{"fn":"parseAzureDeploymentNames","args":[[3,1,2]],"error":"names.split is not a function","error_type":"TypeError","post":true}
+{"fn":"getAzureDeploymentPool","args":[{"a":"b"}],"ok":[],"post":true}
+{"fn":"getAzureDeploymentPool","args":[true],"ok":[],"post":true}
+{"fn":"getAzureDeploymentPool","args":[{}],"ok":[],"post":true}
+{"fn":"getAzureDeploymentPool","args":[[]],"ok":[],"post":true}
+{"fn":"getAzureDeploymentPool","args":[0],"ok":[],"post":true}
+{"fn":"getAzureDeploymentPool","args":["x"],"ok":[],"post":true}
+{"fn":"getAzureDeploymentPool","args":[{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"getAzureDeploymentPool","args":[["a",1]],"ok":[],"post":true}
+{"fn":"getAzureDeploymentPool","args":[null],"ok":[],"post":true}
+{"fn":"getAzureDeploymentPool","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":[],"post":true}
+{"fn":"getAzureDeploymentPool","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":[],"post":true}
+{"fn":"getAzureDeploymentPool","args":[[3,1,2]],"ok":[],"post":true}
+{"fn":"getAzureDeploymentPool","args":[{"azureEndpoint":"https://example.openai.azure.com/","deployment":"fixed-deployment"}],"ok":[],"post":true}
+{"fn":"getAzureDeploymentPool","args":[{"azureEndpoint":"https://example.openai.azure.com/","deployment":"fixed-a","deploymentMode":"pool","enabledModels":["assistant-a"]}],"ok":["assistant-a"],"post":true}
+{"fn":"getAzureDeploymentPool","args":[{"azureEndpoint":"https://example.openai.azure.com/","deployment":"fixed-b","deploymentMode":"pool","enabledModels":["assistant-b"]}],"ok":["assistant-b"],"post":true}
+{"fn":"parseAzureDeploymentNames","args":[" assistant-a , assistant-b, assistant-a, "],"ok":["assistant-a","assistant-b"],"post":true}

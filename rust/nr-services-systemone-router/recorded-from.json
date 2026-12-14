@@ -1,0 +1,27 @@
+{
+  "unit": "open-sse/services/systemoneRouter.js",
+  "files": 1,
+  "fingerprint": "6bc5ea9eb30cc9a3",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 859,
+  "cases_hash": "258ef94f30e7464d",
+  "coverage": {
+    "lines": 228,
+    "reached": 177,
+    "files": [
+      {
+        "file": "open-sse/services/systemoneRouter.js",
+        "lines": 228,
+        "reached": 177,
+        "missed": "113, 177-181, 183-187, 189-190, 201, 203-206, 215-228, 234, 236-242, 244-252, 258-259"
+      }
+    ]
+  },
+  "generated": 859,
+  "dropped": 0,
+  "inapplicable": 0
+}

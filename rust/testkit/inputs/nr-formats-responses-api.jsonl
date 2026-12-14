@@ -1,0 +1,20 @@
+{"fn": "convertResponsesApiFormat", "args": [{}]}
+{"fn": "convertResponsesApiFormat", "args": [{"model": "m"}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": "hello", "model": "m", "store": false, "include": ["x"], "prompt_cache_key": "k", "reasoning": {"effort": "low"}, "instructions": "Be brief."}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": {"role": "user", "content": "hi"}}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": {"role": "user", "content": [{"type": "input_text", "text": "a"}, {"type": "output_text", "text": "b"}, {"type": "input_image", "image_url": "data:image/png;base64,AA", "detail": "low"}, {"type": "input_image", "file_id": "file_1"}, {"type": "input_file", "file_id": "f"}]}}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": "x"}]}, {"type": "reasoning", "summary": []}, {"type": "message", "role": "user", "content": "next"}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"type": "function_call", "call_id": "call_1", "name": "get_weather", "arguments": "{\"city\":\"Paris\"}"}, {"type": "function_call_output", "call_id": "call_1", "output": "sunny"}, {"role": "user", "content": "hi"}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"type": "function_call", "call_id": "call_1", "name": "get_weather", "arguments": "{\"city\":\"Paris\"}"}, {"type": "function_call_output", "call_id": "call_1", "output": {"t": 21, "ok": true}}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"type": "function_call", "call_id": "c1", "name": "get_weather", "arguments": "{\"city\":\"Paris\"}"}, {"type": "function_call", "call_id": "c2", "name": "noargs", "arguments": "{}"}, {"type": "function_call_output", "call_id": "c1", "output": "a"}, {"type": "function_call_output", "call_id": "c2", "output": "b"}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"type": "function_call", "call_id": "c1", "name": "get_weather", "arguments": "{\"city\":\"Paris\"}"}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"type": "function_call_output", "call_id": "c1", "output": "orphan"}, {"role": "user", "content": "hi"}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"type": "function_call", "call_id": "c1", "name": "", "arguments": "{\"city\":\"Paris\"}"}, {"type": "function_call", "call_id": "c2", "name": "   ", "arguments": "{\"city\":\"Paris\"}"}, {"type": "function_call", "call_id": "c3", "name": 5, "arguments": "{\"city\":\"Paris\"}"}, {"type": "function_call", "call_id": "c4", "name": "get_weather", "arguments": "{\"city\":\"Paris\"}"}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"type": "function_call", "call_id": "c1", "name": "get_weather", "arguments": "{\"city\":\"Paris\"}"}, {"type": "message", "role": "user", "content": "mid"}, {"type": "function_call_output", "call_id": "c1", "output": "late"}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"role": "user", "content": "droid"}, {"role": "assistant", "content": "cli"}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"type": "shiny_new_item", "x": 1}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": 5}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [null, "text item", {"content": "no role"}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"role": "user", "content": []}, {"role": "user", "content": null}]}]}
+{"fn": "convertResponsesApiFormat", "args": [{"instructions": "Only instructions."}]}
+{"fn": "convertResponsesApiFormat", "args": [{"input": [{"type": "function_call", "call_id": "x", "name": "get_weather", "arguments": "{bad"}]}]}

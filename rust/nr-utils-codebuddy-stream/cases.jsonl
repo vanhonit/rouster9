@@ -1,0 +1,12 @@
+{"fn":"normalizeCodeBuddyStream","args":[[]],"error":"body.pipeThrough is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeCodeBuddyStream","args":[{"a":"b"}],"error":"body.pipeThrough is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeCodeBuddyStream","args":[{"a":{"b":"c"}}],"error":"body.pipeThrough is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeCodeBuddyStream","args":[{}],"error":"body.pipeThrough is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeCodeBuddyStream","args":[["a",1]],"error":"body.pipeThrough is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeCodeBuddyStream","args":[0],"error":"body.pipeThrough is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeCodeBuddyStream","args":["x"],"error":"body.pipeThrough is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeCodeBuddyStream","args":[true],"error":"body.pipeThrough is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeCodeBuddyStream","args":[null],"error":"Cannot read properties of null (reading 'pipeThrough')","error_type":"TypeError","post":true}
+{"fn":"normalizeCodeBuddyStream","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"body.pipeThrough is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeCodeBuddyStream","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"body.pipeThrough is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeCodeBuddyStream","args":[[3,1,2]],"error":"body.pipeThrough is not a function","error_type":"TypeError","post":true}

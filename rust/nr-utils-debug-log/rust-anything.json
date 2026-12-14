@@ -1,0 +1,38 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/utils/debugLog.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-utils-debug-log",
+  "exports": [
+    {
+      "name": "dbg",
+      "file": "open-sse/utils/debugLog.js",
+      "line": 9,
+      "params": [
+        {
+          "name": "tag",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "msg",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "prints": true
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/rtk/filters/gitDiff.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-rtk-filters-git-diff",
+  "exports": [
+    {
+      "name": "gitDiff",
+      "file": "open-sse/rtk/filters/gitDiff.js",
+      "line": 5,
+      "params": [
+        {
+          "name": "diff",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "maxLines",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

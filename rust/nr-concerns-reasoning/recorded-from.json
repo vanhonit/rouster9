@@ -1,0 +1,93 @@
+{
+  "unit": "open-sse/translator/concerns/reasoning.js",
+  "files": 18,
+  "fingerprint": "5c89d5b0dcc26ef8",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 151,
+  "cases_hash": "8a805cef56aae880",
+  "coverage": {
+    "lines": 2047,
+    "reached": 1544,
+    "files": [
+      {
+        "file": "open-sse/providers/capabilities.js",
+        "lines": 933,
+        "reached": 802,
+        "missed": "84-85, 775-807, 835-837, 839-842, 854-856, 858-861, 867-868, 870-877, 879-884, 886-894, 896, 898-899, 929-937, 939, 941-942, 944-963, 965-970, 972-976, 978-983, 985-987, 991-992"
+      },
+      {
+        "file": "open-sse/providers/pricing.js",
+        "lines": 484,
+        "reached": 419,
+        "missed": "23-26, 422-424, 438, 440-443, 445-446, 448-451, 453-458, 460-461, 468-469, 477-479, 488, 490, 492-497, 499-504, 506, 508-510, 512-513, 515-518, 520-527, 529-530"
+      },
+      {
+        "file": "open-sse/providers/visionPatterns.js",
+        "lines": 38,
+        "reached": 33,
+        "missed": "38-42"
+      },
+      {
+        "file": "open-sse/translator/concerns/json.js",
+        "lines": 5,
+        "reached": 2,
+        "missed": "3-5"
+      },
+      {
+        "file": "open-sse/translator/concerns/reasoning.js",
+        "lines": 43,
+        "reached": 43,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/formats/gemini.js",
+        "lines": 391,
+        "reached": 92,
+        "missed": "55-64, 68, 70-82, 84-119, 121-122, 130, 135-136, 140-141, 145-146, 150-155, 163-165, 168-174, 177-178, 180-181, 183-196, 198-201, 203-204, 207-209, 211-214, 216-222, 224-228, 230-231, 234-235, 237-248, 250-251, 254-255, 257-281, 283-284, 288-289, 291-299, 301-302, 304-312, 314-323, 325-330, 332-337, 339-343, 345-352, 354-360, 363-370, 381-388, 391-395, 398-402, 406-439"
+      },
+      {
+        "file": "open-sse/translator/schema/blocks.js",
+        "lines": 51,
+        "reached": 51,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/defaults.js",
+        "lines": 5,
+        "reached": 5,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/finishReasons.js",
+        "lines": 48,
+        "reached": 48,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/index.js",
+        "lines": 9,
+        "reached": 9,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/roles.js",
+        "lines": 14,
+        "reached": 14,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/streamEvents.js",
+        "lines": 26,
+        "reached": 26,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 151,
+  "dropped": 0,
+  "inapplicable": 0
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/shared/kiroIdentity.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-shared-kiro-identity",
+  "exports": [
+    {
+      "name": "buildKiroIdentityHeaders",
+      "file": "open-sse/shared/kiroIdentity.js",
+      "line": 21,
+      "params": [
+        {
+          "name": "credentials",
+          "ts_type": "object",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "client",
+          "ts_type": "\"streaming\"|\"runtime\"",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

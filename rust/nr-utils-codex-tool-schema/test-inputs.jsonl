@@ -1,0 +1,14 @@
+{"fn":"hasUnicodePropertyEscape","args":["^(?!__.*__$)[^\\p{Cc}\\p{Cf}\\p{Zl}\\p{Zp}]{1,200}$"]}
+{"fn":"hasUnicodePropertyEscape","args":["^[a-z][a-z0-9_-]{0,31}$"]}
+{"fn":"hasUnicodePropertyEscape","args":["^\\\\p{Cc}$"]}
+{"fn":"hasUnicodePropertyEscape","args":["^[A-Z]+$"]}
+{"fn":"hasUnicodePropertyEscape","args":["^\\p{Cc}+$"]}
+{"fn":"stripCodexUnsupportedPatterns","args":[{"type":"object","properties":{"sessionID":{"type":"string"}},"required":[]},{"removed":0}]}
+{"fn":"stripCodexUnsupportedPatterns","args":[{"type":"object","properties":{}},{"removed":0}]}
+{"fn":"stripCodexUnsupportedPatterns","args":[{"type":"object","properties":{"artifact":{"type":"object","properties":{"name":{"type":"string","pattern":"^(?!__.*__$)[^\\p{Cc}\\p{Cf}\\p{Zl}\\p{Zp}]{1,200}$"},"slug":{"type":"string","pattern":"^[a-z][a-z0-9_-]{0,31}$"}}},"pattern":{"type":"string","pattern":"^[a-z][a-z0-9_-]{0,31}$"}},"allOf":[{"properties":{"title":{"type":"string","pattern":"^(?!__.*__$)[^\\p{Cc}\\p{Cf}\\p{Zl}\\p{Zp}]{1,200}$"}}}]},{"removed":0}]}
+{"fn":"stripCodexUnsupportedPatterns","args":[{"type":"object","properties":{"literal":{"type":"string","pattern":"^\\\\p{Cc}$"},"simple":{"type":"string","pattern":"^[A-Z]+$"}}},{"removed":0}]}
+{"fn":"stripCodexUnsupportedPatterns","args":[{"type":"object","properties":{"name":{"type":"string","pattern":"^\\p{Cc}+$"}}},{"removed":0}]}
+{"fn":"stripCodexUnsupportedPatterns","args":[{"type":"object","required":["tags","uniqueItems"],"properties":{"tags":{"type":"array","items":{"type":"string"},"uniqueItems":true},"nested":{"type":"array","items":{"type":"object","properties":{"ids":{"type":"array","items":{"type":"integer"},"uniqueItems":true}}}},"combo":{"anyOf":[{"type":"array","items":{"type":"string"},"uniqueItems":true},{"type":"string"}],"oneOf":[{"$ref":"#/$defs/UniqueList"}]},"uniqueItems":{"type":"boolean","default":{"uniqueItems":true},"enum":[{"uniqueItems":false}]},"data":{"type":"object","properties":{"uniqueItems":{"type":"array","items":{"type":"string"},"uniqueItems":false}}}},"$defs":{"UniqueList":{"type":"array","items":{"type":"string"},"uniqueItems":false}}},{"removed":0}]}
+{"fn":"stripCodexUnsupportedPatterns","args":[{"type":"object","properties":{"items":{"type":"array","items":{"type":"string"},"uniqueItems":true}}},{"removed":5}]}
+{"fn":"stripCodexUnsupportedPatterns","args":[{"type":"object","properties":{"list":{"type":"array","items":{"type":"string"},"uniqueItems":true}}},{"removed":6}]}
+{"fn":"stripCodexUnsupportedPatterns","args":[{"type":"object","properties":{"targets":{"type":"array","items":{"type":"string"},"uniqueItems":true},"uniqueItems":{"type":"boolean","default":{"uniqueItems":true}}},"required":["targets"]},{"removed":0}]}

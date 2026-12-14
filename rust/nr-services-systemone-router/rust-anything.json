@@ -1,0 +1,152 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/services/systemoneRouter.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-services-systemone-router",
+  "exports": [
+    {
+      "name": "extractPromptState",
+      "file": "open-sse/services/systemoneRouter.js",
+      "line": 27,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "object",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "maxChars",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildChoiceCriteria",
+      "file": "open-sse/services/systemoneRouter.js",
+      "line": 86,
+      "params": [
+        {
+          "name": "models",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Record<string, null>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseSystemOneRouteAnswer",
+      "file": "open-sse/services/systemoneRouter.js",
+      "line": 103,
+      "params": [
+        {
+          "name": "json",
+          "ts_type": "object",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{ choice: string, confidence: number|null, probabilities: Record<string, number>|null } | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "orderModelsByChoice",
+      "file": "open-sse/services/systemoneRouter.js",
+      "line": 144,
+      "params": [
+        {
+          "name": "models",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "choiceResult",
+          "ts_type": "object",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getStickyComboModel",
+      "file": "open-sse/services/systemoneRouter.js",
+      "line": 170,
+      "params": [
+        {
+          "name": "comboName",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "sessionId",
+          "ts_type": "string|null",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "models",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string|null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "setStickyComboModel",
+      "file": "open-sse/services/systemoneRouter.js",
+      "line": 200,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "clearStickyComboSession",
+      "file": "open-sse/services/systemoneRouter.js",
+      "line": 214,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "pruneStickyComboSessions",
+      "file": "open-sse/services/systemoneRouter.js",
+      "line": 233,
+      "reason": "takes nothing and reads the clock or randomness (`Date.now`): one recorded case is one moment"
+    },
+    {
+      "name": "resetStickyComboStore",
+      "file": "open-sse/services/systemoneRouter.js",
+      "line": 257,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    }
+  ],
+  "end_state": "scaffold"
+}

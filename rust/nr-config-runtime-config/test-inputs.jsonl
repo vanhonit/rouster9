@@ -1,0 +1,10 @@
+{"fn":"resolveKeepAliveTimeouts","args":[]}
+{"fn":"resolveRetryEntry","args":[{"attempts":2,"delayMs":0}]}
+{"fn":"resolveRetryEntry","args":[{"$undefined":true}]}
+{"fn":"resolveRetryEntry","args":[{"attempts":3,"delayMs":0}]}
+{"fn":"resolveRetryEntry","args":[{"attempts":0,"delayMs":0}]}
+{"fn":"resolveRetryEntry","args":[{"attempts":0}]}
+{"fn":"resolveRetryEntry","args":[{"attempts":1,"delayMs":0}]}
+{"fn":"resolveRetryEntry","args":[{"attempts":5,"delayMs":0}]}
+{"fn":"resolveRetryEntry","args":[{"attempts":3}]}
+{"fn":"resolveRetryEntry","args":[{"attempts":3,"delayMs":2000}]}

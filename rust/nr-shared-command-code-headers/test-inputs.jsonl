@@ -1,0 +1,25 @@
+{"fn":"buildCommandCodeHeaders","args":[{"apiKey":"k","accept":"application/json"}]}
+{"fn":"buildCommandCodeHeaders","args":[{"apiKey":"user_test","accept":"application/json"}]}
+{"fn":"buildCommandCodeHeaders","args":[{"apiKey":"bad","accept":"application/json"}]}
+{"fn":"buildCommandCodeHeaders","args":[{"apiKey":"user_test","sessionId":"sid-1","accept":"text/event-stream"}]}
+{"fn":"buildCommandCodeHeaders","args":[{"apiKey":"k"}]}
+{"fn":"buildCommandCodeHeaders","args":[{"apiKey":"user_test","sessionId":"1eef1854-fea7-488b-9e49-ca0ec811fb0c","accept":"text/event-stream"}]}
+{"fn":"slugifyPath","args":["/home/bertho/proyek-web"]}
+{"fn":"slugifyPath","args":["/opt/data/tools/commandcode"]}
+{"fn":"slugifyPath","args":["/home/user/Proyek Saya (2026)"]}
+{"fn":"slugifyPath","args":["/mnt/c/Users/Budi/My Project"]}
+{"fn":"slugifyPath","args":["/root"]}
+{"fn":"slugifyPath","args":[""]}
+{"fn":"slugifyPath","args":["útflækur"]}
+{"fn":"slugifyPath","args":["C:\\DEKSTOP\\9router"]}
+{"fn":"slugifyPath","args":["/home/u/MyProject"]}
+{"fn":"slugifyPath","args":["Déjà Vu!"]}
+{"fn":"slugifyPath","args":["I ♥ Dogs & Cats"]}
+{"fn":"slugifyPath","args":["/Users/honnguyen/Workspace/9router"]}
+{"fn":"toCommandCodeSessionUuid","args":[{"$undefined":true}]}
+{"fn":"toCommandCodeSessionUuid","args":["4a5aec71-5fa4-4782-9280-2f191692b01f1797183355247"]}
+{"fn":"toCommandCodeSessionUuid","args":["session-abc"]}
+{"fn":"toCommandCodeSessionUuid","args":["session-xyz"]}
+{"fn":"toCommandCodeSessionUuid","args":[null]}
+{"fn":"toCommandCodeSessionUuid","args":["conv-1"]}
+{"fn":"toCommandCodeSessionUuid","args":["conv-2"]}

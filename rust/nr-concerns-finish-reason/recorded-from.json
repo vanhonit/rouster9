@@ -1,0 +1,33 @@
+{
+  "unit": "open-sse/translator/concerns/finishReason.js",
+  "files": 2,
+  "fingerprint": "d43d30113d22d657",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 206,
+  "cases_hash": "80b7865dc47662e9",
+  "coverage": {
+    "lines": 114,
+    "reached": 110,
+    "files": [
+      {
+        "file": "open-sse/translator/concerns/finishReason.js",
+        "lines": 66,
+        "reached": 62,
+        "missed": "23, 26-27, 63"
+      },
+      {
+        "file": "open-sse/translator/schema/finishReasons.js",
+        "lines": 48,
+        "reached": 48,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 206,
+  "dropped": 0,
+  "inapplicable": 0
+}

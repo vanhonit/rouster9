@@ -1,0 +1,56 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/rtk/index.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-rtk-index",
+  "exports": [
+    {
+      "name": "normalizeToolResult",
+      "file": "open-sse/rtk/index.js",
+      "line": 20,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "formatRtkLog",
+      "file": "open-sse/rtk/index.js",
+      "line": 231,
+      "params": [
+        {
+          "name": "stats",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "compressMessages",
+      "file": "open-sse/rtk/index.js",
+      "line": 63,
+      "reason": "prints (`console.warn`): the recording only compares return values, not output"
+    }
+  ],
+  "end_state": "scaffold"
+}

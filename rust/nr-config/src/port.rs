@@ -482,6 +482,20 @@ pub fn extract_kiro_effort_level(body: Value, model: Value) -> Result<Value, Str
         .map(|x| Value::String(x.to_string()))
         .unwrap_or(Value::Null))
 }
+/// `extractKiroGptEffortLevel` (kiroConstants.js:274): `max` maps to `xhigh`, and only
+/// low/medium/high/xhigh are GPT wire values (`usesKiroNativeGptEffort` reads this one, not the
+/// generic effort, so `auto`/`minimal` keep the legacy thinking prompt).
+fn gpt_effort(body: &Value) -> Option<String> {
+    effort(body).and_then(|x| {
+        if x == "max" {
+            Some("xhigh".into())
+        } else if ["low", "medium", "high", "xhigh"].contains(&x.as_str()) {
+            Some(x)
+        } else {
+            None
+        }
+    })
+}
 pub fn build_kiro_additional_model_request_fields(
     body: Value,
     path: Option<String>,
@@ -489,15 +503,7 @@ pub fn build_kiro_additional_model_request_fields(
 ) -> Result<Value, String> {
     let p = path.unwrap_or("output_config".into());
     let e = if p == "reasoning" {
-        effort(&body).and_then(|x| {
-            if x == "max" {
-                Some("xhigh".into())
-            } else if ["low", "medium", "high", "xhigh"].contains(&x.as_str()) {
-                Some(x)
-            } else {
-                None
-            }
-        })
+        gpt_effort(&body)
     } else {
         thinking_effort(&body, &model)
     };
@@ -522,7 +528,7 @@ pub fn supports_kiro_additional_model_request_fields(v: Value) -> Result<Value, 
 }
 pub fn uses_kiro_native_gpt_effort(body: Value, model: Value) -> Result<Value, String> {
     Ok(json!(
-        effort_path(&model) == Some("reasoning") && effort(&body).is_some()
+        effort_path(&model) == Some("reasoning") && gpt_effort(&body).is_some()
     ))
 }
 pub fn build_kiro_additional_model_request_fields_for_model(

@@ -7,7 +7,7 @@
 // Scenario data is fake (no credential, no real id). Paths are normalized to <ROOT>, UUIDs to
 // <uuid-N> by order of first appearance.
 //
-// Usage: node rust/testkit/a3-diff.mjs [--selftest] [--only <scenario>] [--keep] [--list]
+// Usage: node rust/testkit/a3-diff.mjs [--selftest] [--only <scenario>] [--runtime production] [--keep] [--list]
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -24,6 +24,7 @@ const selftest = args.includes("--selftest");
 const keep = args.includes("--keep");
 const only = args.includes("--only") ? args[args.indexOf("--only") + 1] : null;
 const listOnly = args.includes("--list");
+const production = args.includes("--runtime") && args[args.indexOf("--runtime") + 1] === "production";
 
 // ---------------------------------------------------------------- op lists
 const MIGRATION_OPS = [{ call: "init" }, { call: "advance", args: [6000] }, { call: "dump" }];
@@ -306,6 +307,7 @@ function runNode(root, ops) {
 
 function runRust(root, ops) {
   const config = { ops, trace: path.join(root, "trace.jsonl"), results: path.join(root, "results.jsonl") };
+  if (production) config.runtime = "production";
   const cfgFile = path.join(root, "probe-config.json");
   fs.writeFileSync(cfgFile, JSON.stringify(config));
   return spawnSync(probeBin, [cfgFile], {
@@ -322,6 +324,9 @@ function runSide(scn, root, side, ops) {
   }
   const r = side === "rust" ? runRust(root, ops) : runNode(root, ops);
   if (r.status !== 0) throw new Error(`${side} probe exited ${r.status} in ${scn.name}: ${String(r.stderr).slice(0, 400)}`);
+  if (side === "rust" && production && !String(r.stderr).includes("A3_PROBE runtime=production")) {
+    throw new Error(`Rust probe did not install production runtime in ${scn.name}`);
+  }
   const read = (f) => (fs.existsSync(path.join(root, f)) ? fs.readFileSync(path.join(root, f), "utf8") : "");
   return { trace: read("trace.jsonl"), results: read("results.jsonl"), root };
 }

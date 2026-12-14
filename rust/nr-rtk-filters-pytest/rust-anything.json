@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/rtk/filters/pytest.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-rtk-filters-pytest",
+  "exports": [
+    {
+      "name": "pytest",
+      "file": "open-sse/rtk/filters/pytest.js",
+      "line": 7,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

@@ -1,0 +1,33 @@
+{
+  "unit": "open-sse/rtk/filters/find.js",
+  "files": 2,
+  "fingerprint": "3c38922b1cbb3328",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 14,
+  "cases_hash": "045981e5522bf4a0",
+  "coverage": {
+    "lines": 110,
+    "reached": 108,
+    "files": [
+      {
+        "file": "open-sse/rtk/constants.js",
+        "lines": 67,
+        "reached": 67,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/rtk/filters/find.js",
+        "lines": 43,
+        "reached": 41,
+        "missed": "44-45"
+      }
+    ]
+  },
+  "generated": 14,
+  "dropped": 0,
+  "inapplicable": 0
+}

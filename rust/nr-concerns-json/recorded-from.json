@@ -1,0 +1,27 @@
+{
+  "unit": "open-sse/translator/concerns/json.js",
+  "files": 1,
+  "fingerprint": "d44671bba360bc2b",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 255,
+  "cases_hash": "a78e4df9cb61b737",
+  "coverage": {
+    "lines": 5,
+    "reached": 5,
+    "files": [
+      {
+        "file": "open-sse/translator/concerns/json.js",
+        "lines": 5,
+        "reached": 5,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 255,
+  "dropped": 0,
+  "inapplicable": 0
+}

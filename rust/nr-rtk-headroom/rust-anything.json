@@ -1,0 +1,106 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/rtk/headroom.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-rtk-headroom",
+  "exports": [
+    {
+      "name": "compressWithHeadroom",
+      "file": "open-sse/rtk/headroom.js",
+      "line": 404,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg1",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "mutates": [
+        "body"
+      ]
+    },
+    {
+      "name": "formatHeadroomLog",
+      "file": "open-sse/rtk/headroom.js",
+      "line": 526,
+      "params": [
+        {
+          "name": "stats",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "formatHeadroomSizeLog",
+      "file": "open-sse/rtk/headroom.js",
+      "line": 535,
+      "params": [
+        {
+          "name": "diagnostics",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isHeadroomPhantomSavings",
+      "file": "open-sse/rtk/headroom.js",
+      "line": 545,
+      "params": [
+        {
+          "name": "stats",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "diagnostics",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "minShrinkRatio",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

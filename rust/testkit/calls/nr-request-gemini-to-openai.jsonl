@@ -1,0 +1,10 @@
+{"fn":"geminiToOpenAIRequest","args":["test-model",{"contents":[{"role":"user","parts":[{"functionResponse":{"name":"read","response":{"result":"file contents"}}}]}]},false]}
+{"fn":"geminiToOpenAIRequest","args":["test-model",{"contents":[{"role":"user","parts":[{"functionResponse":{"name":"read","response":{"result":"first"},"id":"c1"}},{"functionResponse":{"name":"search","response":{"result":"second"},"id":"c2"}}]}]},false]}
+{"fn":"geminiToOpenAIRequest","args":["test-model",{"contents":[{"role":"user","parts":[{"text":"before"},{"functionResponse":{"name":"read","response":{"result":"done"}}},{"text":"after"}]}]},false]}
+{"fn":"geminiToOpenAIRequest","args":["test-model",{"contents":[{"role":"model","parts":[{"text":"before"},{"functionResponse":{"name":"read","response":{"result":"done"}}},{"text":"after"}]}]},false]}
+{"fn":"geminiToOpenAIRequest","args":["test-model",{"contents":[{"role":"model","parts":[{"functionCall":{"id":"c2","name":"next","args":{"path":"a.txt"}}},{"functionResponse":{"name":"previous","response":{"result":"done"},"id":"c1"}},{"text":"continuing"},{"functionCall":{"name":"last","args":{}}}]}]},false]}
+{"fn":"geminiToOpenAIRequest","args":["test-model",{"contents":[{"role":"user","parts":[{"functionResponse":{"name":"one","response":{"result":"1"}}},{"functionResponse":{"name":"two","response":{"result":"2"}}}]},{"role":"user","parts":[{"text":"follow up"}]}]},true]}
+{"fn":"geminiToOpenAIRequest","args":["test-model",{"contents":[{"role":"user","parts":[{"text":"hello"}]}]},false]}
+{"fn":"geminiToOpenAIRequest","args":["test-model",{"contents":[{"role":"user","parts":[]}]},false]}
+{"fn":"geminiToOpenAIRequest","args":["claude-sonnet-4-5",{"contents":[{"role":"user","parts":[{"text":"hi"}]},{"role":"model","parts":[{"text":"The answer is"}]}]},false,null,{"preserveCacheControl":false}]}
+{"fn":"geminiToOpenAIRequest","args":["claude-sonnet-4-5",{"contents":[{"role":"user","parts":[{"text":"hi"}]},{"role":"model","parts":[{"text":"hello"}]},{"role":"user","parts":[]}]},false,null,{"preserveCacheControl":false}]}

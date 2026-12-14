@@ -1,0 +1,27 @@
+{
+  "unit": "open-sse/utils/ollamaTransform.js",
+  "files": 1,
+  "fingerprint": "ad5d78fa0a4d6636",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 88,
+  "cases_hash": "b89dd686c764d5eb",
+  "coverage": {
+    "lines": 76,
+    "reached": 11,
+    "files": [
+      {
+        "file": "open-sse/utils/ollamaTransform.js",
+        "lines": 76,
+        "reached": 11,
+        "missed": "7-11, 13-15, 17-21, 23-27, 29-38, 40-43, 45-70, 72-75, 81-83"
+      }
+    ]
+  },
+  "generated": 88,
+  "dropped": 0,
+  "inapplicable": 0
+}

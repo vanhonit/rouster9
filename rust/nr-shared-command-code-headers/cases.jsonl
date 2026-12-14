@@ -1,0 +1,60 @@
+{"fn":"slugifyPath","args":[["a",1]],"ok":"a-1","post":true}
+{"fn":"slugifyPath","args":[{"a":{"b":"c"}}],"ok":"object-object","post":true}
+{"fn":"slugifyPath","args":[{}],"ok":"object-object","post":true}
+{"fn":"slugifyPath","args":[true],"ok":"true","post":true}
+{"fn":"slugifyPath","args":[0],"ok":"0","post":true}
+{"fn":"slugifyPath","args":["x"],"ok":"x","post":true}
+{"fn":"slugifyPath","args":[{"a":"b"}],"ok":"object-object","post":true}
+{"fn":"slugifyPath","args":[null],"ok":"","post":true}
+{"fn":"slugifyPath","args":[[]],"ok":"","post":true}
+{"fn":"slugifyPath","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"object-object","post":true}
+{"fn":"slugifyPath","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"object-object","post":true}
+{"fn":"slugifyPath","args":[[3,1,2]],"ok":"3-1-2","post":true}
+{"fn":"toCommandCodeSessionUuid","args":[["a",1]],"ok":"0fa95152-8f20-46c5-9e84-056f96dce80c","post":true}
+{"fn":"toCommandCodeSessionUuid","args":[{}],"ok":"b28c94b2-195c-4ed2-99f0-b415aaee3f39","post":true}
+{"fn":"toCommandCodeSessionUuid","args":[0],"ok":"a00087fb-f747-4cb8-adfe-747d23673f27","post":true}
+{"fn":"toCommandCodeSessionUuid","args":[{"a":"b"}],"ok":"b28c94b2-195c-4ed2-99f0-b415aaee3f39","post":true}
+{"fn":"toCommandCodeSessionUuid","args":[[]],"ok":"e3b0c442-98fc-4c14-9afb-f4c8996fb924","post":true}
+{"fn":"toCommandCodeSessionUuid","args":[null],"ok":"a00087fb-f747-4cb8-adfe-747d23673f27","post":true}
+{"fn":"toCommandCodeSessionUuid","args":[true],"ok":"b5bea41b-6c62-4f7c-89f1-bf24dcae58eb","post":true}
+{"fn":"toCommandCodeSessionUuid","args":["x"],"ok":"2d711642-b726-4044-8162-7ca9fbac32f5","post":true}
+{"fn":"toCommandCodeSessionUuid","args":[{"a":{"b":"c"}}],"ok":"b28c94b2-195c-4ed2-99f0-b415aaee3f39","post":true}
+{"fn":"toCommandCodeSessionUuid","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"b28c94b2-195c-4ed2-99f0-b415aaee3f39","post":true}
+{"fn":"toCommandCodeSessionUuid","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"b28c94b2-195c-4ed2-99f0-b415aaee3f39","post":true}
+{"fn":"toCommandCodeSessionUuid","args":[[3,1,2]],"ok":"edb794d6-15a6-4f5e-ac43-6d83bed7299d","post":true}
+{"fn":"buildCommandCodeHeaders","args":[0],"ok":{"Content-Type":"application/json","User-Agent":"cli","x-command-code-version":"1.88.5","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false","x-project-slug":"9router-pin-cwd","x-session-id":"a00087fb-f747-4cb8-adfe-747d23673f27"},"post":true}
+{"fn":"buildCommandCodeHeaders","args":[[]],"ok":{"Content-Type":"application/json","User-Agent":"cli","x-command-code-version":"1.88.5","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false","x-project-slug":"9router-pin-cwd","x-session-id":"a00087fb-f747-4cb8-adfe-747d23673f27"},"post":true}
+{"fn":"buildCommandCodeHeaders","args":[{"a":{"b":"c"}}],"ok":{"Content-Type":"application/json","User-Agent":"cli","x-command-code-version":"1.88.5","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false","x-project-slug":"9router-pin-cwd","x-session-id":"a00087fb-f747-4cb8-adfe-747d23673f27"},"post":true}
+{"fn":"buildCommandCodeHeaders","args":[{"$undefined":true}],"ok":{"Content-Type":"application/json","User-Agent":"cli","x-command-code-version":"1.88.5","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false","x-project-slug":"9router-pin-cwd","x-session-id":"a00087fb-f747-4cb8-adfe-747d23673f27"},"post":true}
+{"fn":"buildCommandCodeHeaders","args":[null],"error":"Cannot destructure property 'apiKey' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildCommandCodeHeaders","args":[true],"ok":{"Content-Type":"application/json","User-Agent":"cli","x-command-code-version":"1.88.5","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false","x-project-slug":"9router-pin-cwd","x-session-id":"a00087fb-f747-4cb8-adfe-747d23673f27"},"post":true}
+{"fn":"buildCommandCodeHeaders","args":[],"ok":{"Content-Type":"application/json","User-Agent":"cli","x-command-code-version":"1.88.5","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false","x-project-slug":"9router-pin-cwd","x-session-id":"a00087fb-f747-4cb8-adfe-747d23673f27"},"post":true}
+{"fn":"buildCommandCodeHeaders","args":[["a",1]],"ok":{"Content-Type":"application/json","User-Agent":"cli","x-command-code-version":"1.88.5","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false","x-project-slug":"9router-pin-cwd","x-session-id":"a00087fb-f747-4cb8-adfe-747d23673f27"},"post":true}
+{"fn":"buildCommandCodeHeaders","args":["x"],"ok":{"Content-Type":"application/json","User-Agent":"cli","x-command-code-version":"1.88.5","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false","x-project-slug":"9router-pin-cwd","x-session-id":"a00087fb-f747-4cb8-adfe-747d23673f27"},"post":true}
+{"fn":"buildCommandCodeHeaders","args":[{}],"ok":{"Content-Type":"application/json","User-Agent":"cli","x-command-code-version":"1.88.5","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false","x-project-slug":"9router-pin-cwd","x-session-id":"a00087fb-f747-4cb8-adfe-747d23673f27"},"post":true}
+{"fn":"buildCommandCodeHeaders","args":[{"a":"b"}],"ok":{"Content-Type":"application/json","User-Agent":"cli","x-command-code-version":"1.88.5","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false","x-project-slug":"9router-pin-cwd","x-session-id":"a00087fb-f747-4cb8-adfe-747d23673f27"},"post":true}
+{"fn":"buildCommandCodeHeaders","args":[{"apiKey":"k","accept":"application/json"}],"ok":{"Content-Type":"application/json","User-Agent":"cli","x-command-code-version":"1.88.5","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false","x-project-slug":"9router-pin-cwd","x-session-id":"a00087fb-f747-4cb8-adfe-747d23673f27","Authorization":"Bearer k","Accept":"application/json"},"post":true}
+{"fn":"buildCommandCodeHeaders","args":[{"apiKey":"user_test","accept":"application/json"}],"ok":{"Content-Type":"application/json","User-Agent":"cli","x-command-code-version":"1.88.5","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false","x-project-slug":"9router-pin-cwd","x-session-id":"a00087fb-f747-4cb8-adfe-747d23673f27","Authorization":"Bearer user_test","Accept":"application/json"},"post":true}
+{"fn":"buildCommandCodeHeaders","args":[{"apiKey":"bad","accept":"application/json"}],"ok":{"Content-Type":"application/json","User-Agent":"cli","x-command-code-version":"1.88.5","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false","x-project-slug":"9router-pin-cwd","x-session-id":"a00087fb-f747-4cb8-adfe-747d23673f27","Authorization":"Bearer bad","Accept":"application/json"},"post":true}
+{"fn":"buildCommandCodeHeaders","args":[{"apiKey":"user_test","sessionId":"sid-1","accept":"text/event-stream"}],"ok":{"Content-Type":"application/json","User-Agent":"cli","x-command-code-version":"1.88.5","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false","x-project-slug":"9router-pin-cwd","x-session-id":"sid-1","Authorization":"Bearer user_test","Accept":"text/event-stream"},"post":true}
+{"fn":"buildCommandCodeHeaders","args":[{"apiKey":"k"}],"ok":{"Content-Type":"application/json","User-Agent":"cli","x-command-code-version":"1.88.5","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false","x-project-slug":"9router-pin-cwd","x-session-id":"a00087fb-f747-4cb8-adfe-747d23673f27","Authorization":"Bearer k"},"post":true}
+{"fn":"buildCommandCodeHeaders","args":[{"apiKey":"user_test","sessionId":"1eef1854-fea7-488b-9e49-ca0ec811fb0c","accept":"text/event-stream"}],"ok":{"Content-Type":"application/json","User-Agent":"cli","x-command-code-version":"1.88.5","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false","x-project-slug":"9router-pin-cwd","x-session-id":"1eef1854-fea7-488b-9e49-ca0ec811fb0c","Authorization":"Bearer user_test","Accept":"text/event-stream"},"post":true}
+{"fn":"slugifyPath","args":["/home/bertho/proyek-web"],"ok":"home-bertho-proyek-web","post":true}
+{"fn":"slugifyPath","args":["/opt/data/tools/commandcode"],"ok":"opt-data-tools-commandcode","post":true}
+{"fn":"slugifyPath","args":["/home/user/Proyek Saya (2026)"],"ok":"home-user-proyek-saya-2026","post":true}
+{"fn":"slugifyPath","args":["/mnt/c/Users/Budi/My Project"],"ok":"mnt-c-users-budi-my-project","post":true}
+{"fn":"slugifyPath","args":["/root"],"ok":"root","post":true}
+{"fn":"slugifyPath","args":[""],"ok":"","post":true}
+{"fn":"slugifyPath","args":["útflækur"],"ok":"utflaekur","post":true}
+{"fn":"slugifyPath","args":["C:\\DEKSTOP\\9router"],"ok":"c-dekstop-9router","post":true}
+{"fn":"slugifyPath","args":["/home/u/MyProject"],"ok":"home-u-my-project","post":true}
+{"fn":"slugifyPath","args":["Déjà Vu!"],"ok":"deja-vu","post":true}
+{"fn":"slugifyPath","args":["I ♥ Dogs & Cats"],"ok":"i-love-dogs-and-cats","post":true}
+{"fn":"slugifyPath","args":["/Users/honnguyen/Workspace/9router"],"ok":"users-honnguyen-workspace-9router","post":true}
+{"fn":"toCommandCodeSessionUuid","args":[{"$undefined":true}],"ok":"a00087fb-f747-4cb8-adfe-747d23673f27","post":true}
+{"fn":"toCommandCodeSessionUuid","args":["4a5aec71-5fa4-4782-9280-2f191692b01f1797183355247"],"ok":"e54d3fd4-113b-4f68-9394-068411761481","post":true}
+{"fn":"toCommandCodeSessionUuid","args":["session-abc"],"ok":"df98a854-4084-4ba1-bfbc-f00faea193bf","post":true}
+{"fn":"toCommandCodeSessionUuid","args":["session-xyz"],"ok":"090d29dd-6bd2-4e05-9190-8ee267ab0c47","post":true}
+{"fn":"toCommandCodeSessionUuid","args":[null],"ok":"a00087fb-f747-4cb8-adfe-747d23673f27","post":true}
+{"fn":"toCommandCodeSessionUuid","args":["conv-1"],"ok":"36524fd8-f674-4fc2-b125-06d01fee0e18","post":true}
+{"fn":"toCommandCodeSessionUuid","args":["conv-2"],"ok":"1eef1854-fea7-488b-9e49-ca0ec811fb0c","post":true}

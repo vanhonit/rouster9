@@ -1,0 +1,13 @@
+{"fn":"getWebLoginConfig","args":["grok-web"]}
+{"fn":"getWebLoginConfig","args":["chatgpt-web"]}
+{"fn":"getWebLoginConfig","args":["gemini-web"]}
+{"fn":"getWebLoginConfig","args":["muse-web"]}
+{"fn":"getWebLoginConfig","args":["deepseek-web"]}
+{"fn":"getWebLoginConfig","args":["uc-web"]}
+{"fn":"getWebLoginConfig","args":["nope"]}
+{"fn":"getWebLoginConfig","args":[""]}
+{"fn":"getWebLoginConfig","args":[null]}
+{"fn":"getWebLoginConfig","args":[0]}
+{"fn":"getWebLoginConfig","args":[{"a":"b"}]}
+{"fn":"listWebLoginProviders","args":[]}
+{"fn":"listWebLoginProviders","args":[null]}

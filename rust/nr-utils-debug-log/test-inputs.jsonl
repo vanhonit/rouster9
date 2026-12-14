@@ -1,0 +1,241 @@
+{"fn":"dbg","args":["FETCH","stale keep-alive socket (UND_ERR_SOCKET), retrying on fresh socket: https://integrate.api.nvidia.com/v1/chat/completions"]}
+{"fn":"dbg","args":["FETCH","stale keep-alive socket (UND_ERR_SOCKET), retrying on fresh socket: https://api.anthropic.com/v1/messages"]}
+{"fn":"dbg","args":["FETCH","NVIDIA → https://integrate.api.nvidia.com/v1/chat/completions | body=15B | connectTimeout=15ms"]}
+{"fn":"dbg","args":["FETCH","NVIDIA ✖ Error: Upstream did not send response headers within 15 ms (connect timeout)"]}
+{"fn":"dbg","args":["FETCH","NVIDIA ← 200 | ttft=0ms | ct=application/json | cl=application/json"]}
+{"fn":"dbg","args":["FETCH","OPENCODE → https://opencode.ai/inference/v1/chat/completions | body=3182B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["PROXY","PROXY ROUTING VERIFIED | opencode.ai | transport=adapter | proxy=socks5://127.0.0.1:9050 | status=200"]}
+{"fn":"dbg","args":["FETCH","OPENCODE ← 200 | ttft=17ms | ct=text/plain;charset=UTF-8 | cl=?"]}
+{"fn":"dbg","args":["FETCH","CLAUDE → http://127.0.0.1:52468/v1/messages | body=88B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","stale keep-alive socket (ECONNRESET), retrying on fresh socket: http://127.0.0.1:52468/v1/messages"]}
+{"fn":"dbg","args":["FETCH","CLAUDE ✖ TypeError: fetch failed"]}
+{"fn":"dbg","args":["FETCH","CLAUDE → http://127.0.0.1:52469/v1/messages | body=88B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","CLAUDE ← 200 | ttft=5ms | ct=text/event-stream | cl=?"]}
+{"fn":"dbg","args":["FETCH","stale keep-alive socket (EPIPE), retrying on fresh socket: http://127.0.0.1:52470/v1/messages"]}
+{"fn":"dbg","args":["FETCH","MINIMAX-CODE → https://agent.minimax.cn/mavis/api/v1/llm/v1/messages | body=2B | connectTimeout=180000ms"]}
+{"fn":"dbg","args":["FETCH","MINIMAX-CODE ← 200 | ttft=90000ms | ct= | cl=?"]}
+{"fn":"dbg","args":["FETCH","MINIMAX-CODE ✖ Error: Upstream did not send response headers within 180000 ms (connect timeout)"]}
+{"fn":"dbg","args":["FETCH","MINIMAX-CODE-GLOBAL → https://agent.minimax.io/mavis/api/v1/llm/v1/messages | body=2B | connectTimeout=180000ms"]}
+{"fn":"dbg","args":["FETCH","MINIMAX-CODE-GLOBAL ← 200 | ttft=90000ms | ct= | cl=?"]}
+{"fn":"dbg","args":["FETCH","MINIMAX-CODE-GLOBAL ✖ Error: Upstream did not send response headers within 180000 ms (connect timeout)"]}
+{"fn":"dbg","args":["FETCH","TEST → https://x/api | body=2B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","TEST ← 502 | ttft=1ms | ct= | cl=?"]}
+{"fn":"dbg","args":["FETCH","KIRO → https://q.us-east-1.amazonaws.com/generateAssistantResponse | body=94B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","TEST ← 502 | ttft=0ms | ct= | cl=?"]}
+{"fn":"dbg","args":["FETCH","TEST ← 200 | ttft=0ms | ct= | cl=?"]}
+{"fn":"dbg","args":["FETCH","TEST → https://a/api | body=2B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","TEST ← 429 | ttft=1ms | ct= | cl=?"]}
+{"fn":"dbg","args":["FETCH","TEST → https://b/api | body=2B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","TEST ✖ Error: ECONNRESET"]}
+{"fn":"dbg","args":["FETCH","TEST ✖ Error: boom"]}
+{"fn":"dbg","args":["FETCH","TEST ← 500 | ttft=0ms | ct= | cl=?"]}
+{"fn":"dbg","args":["FETCH","TEST ← 429 | ttft=0ms | ct= | cl=?"]}
+{"fn":"dbg","args":["FETCH","KIRO ← 200 | ttft=21ms | ct= | cl=?"]}
+{"fn":"dbg","args":["FETCH","KIRO ← 200 | ttft=0ms | ct= | cl=?"]}
+{"fn":"dbg","args":["FETCH","KIRO ← 200 | ttft=1ms | ct= | cl=?"]}
+{"fn":"dbg","args":["FETCH","KIRO → https://q.us-east-1.amazonaws.com/generateAssistantResponse | body=218B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","KIRO → https://q.us-east-1.amazonaws.com/generateAssistantResponse | body=243B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","KIRO ← 200 | ttft=5ms | ct= | cl=?"]}
+{"fn":"dbg","args":["FETCH","KIRO ← 200 | ttft=4ms | ct= | cl=?"]}
+{"fn":"dbg","args":["FETCH","KIRO → https://q.us-east-1.amazonaws.com/generateAssistantResponse | body=284B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","KIRO ← 401 | ttft=1ms | ct=text/plain;charset=UTF-8 | cl=?"]}
+{"fn":"dbg","args":["FETCH","KIRO → https://codewhisperer.us-east-1.amazonaws.com/generateAssistantResponse | body=94B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","KIRO ← 401 | ttft=0ms | ct=text/plain;charset=UTF-8 | cl=?"]}
+{"fn":"dbg","args":["FETCH","KIRO → https://runtime.us-east-1.kiro.dev/generateAssistantResponse | body=94B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["STREAM","pipe start | stallTimeout=360000ms"]}
+{"fn":"dbg","args":["STREAM","chunk #1 | size=92B | gap=45ms | total=92B"]}
+{"fn":"dbg","args":["STREAM","chunk #2 | size=93B | gap=1ms | total=185B"]}
+{"fn":"dbg","args":["STREAM","chunk #3 | size=76B | gap=1ms | total=261B"]}
+{"fn":"dbg","args":["STREAM","chunk #4 | size=14B | gap=1ms | total=275B"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=4 | bytes=275 | dur=48ms"]}
+{"fn":"dbg","args":["SSE","flush | provider=openai | model=openai/m0 | recvLines=4 | emitted=0 | events=[none]"]}
+{"fn":"dbg","args":["STREAM","complete | chunks=4 | bytes=275 | dur=61ms"]}
+{"fn":"dbg","args":["STREAM","chunk #1 | size=92B | gap=1ms | total=92B"]}
+{"fn":"dbg","args":["STREAM","chunk #2 | size=76B | gap=1ms | total=168B"]}
+{"fn":"dbg","args":["STREAM","chunk #3 | size=14B | gap=0ms | total=182B"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=3 | bytes=182 | dur=3ms"]}
+{"fn":"dbg","args":["SSE","flush | provider=openai | model=openai/m0 | recvLines=3 | emitted=0 | events=[none]"]}
+{"fn":"dbg","args":["STREAM","complete | chunks=3 | bytes=182 | dur=3ms"]}
+{"fn":"dbg","args":["STREAM","chunk #2 | size=93B | gap=0ms | total=185B"]}
+{"fn":"dbg","args":["STREAM","chunk #3 | size=76B | gap=0ms | total=261B"]}
+{"fn":"dbg","args":["STREAM","chunk #4 | size=14B | gap=0ms | total=275B"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=4 | bytes=275 | dur=1ms"]}
+{"fn":"dbg","args":["SSE","flush | provider=openai | model=openai/m1 | recvLines=4 | emitted=0 | events=[none]"]}
+{"fn":"dbg","args":["STREAM","complete | chunks=4 | bytes=275 | dur=2ms"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=0 | bytes=0 | dur=0ms"]}
+{"fn":"dbg","args":["SSE","flush | provider=openai | model=openai/m0 | recvLines=0 | emitted=0 | events=[none]"]}
+{"fn":"dbg","args":["STREAM","complete | chunks=0 | bytes=0 | dur=0ms"]}
+{"fn":"dbg","args":["STREAM","chunk #1 | size=92B | gap=0ms | total=92B"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=4 | bytes=275 | dur=0ms"]}
+{"fn":"dbg","args":["STREAM","complete | chunks=4 | bytes=275 | dur=1ms"]}
+{"fn":"dbg","args":["STREAM","chunk #2 | size=76B | gap=0ms | total=168B"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=3 | bytes=182 | dur=0ms"]}
+{"fn":"dbg","args":["STREAM","complete | chunks=3 | bytes=182 | dur=1ms"]}
+{"fn":"dbg","args":["SSE","flush | provider=openai | model=openai/m1 | recvLines=3 | emitted=0 | events=[none]"]}
+{"fn":"dbg","args":["STREAM","complete | chunks=3 | bytes=182 | dur=0ms"]}
+{"fn":"dbg","args":["STREAM","chunk #2 | size=182B | gap=0ms | total=274B"]}
+{"fn":"dbg","args":["STREAM","chunk #3 | size=14B | gap=1ms | total=288B"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=3 | bytes=288 | dur=1ms"]}
+{"fn":"dbg","args":["STREAM","complete | chunks=3 | bytes=288 | dur=1ms"]}
+{"fn":"dbg","args":["STREAM","chunk #2 | size=107B | gap=0ms | total=199B"]}
+{"fn":"dbg","args":["STREAM","chunk #3 | size=76B | gap=0ms | total=275B"]}
+{"fn":"dbg","args":["STREAM","chunk #4 | size=14B | gap=0ms | total=289B"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=4 | bytes=289 | dur=1ms"]}
+{"fn":"dbg","args":["STREAM","complete | chunks=4 | bytes=289 | dur=1ms"]}
+{"fn":"dbg","args":["STREAM","chunk #2 | size=93B | gap=6ms | total=185B"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=4 | bytes=275 | dur=9ms"]}
+{"fn":"dbg","args":["SSE","flush | provider=openai | model=openai/m0 | recvLines=4 | emitted=6 | events=[none]"]}
+{"fn":"dbg","args":["STREAM","complete | chunks=4 | bytes=275 | dur=9ms"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=3 | bytes=182 | dur=1ms"]}
+{"fn":"dbg","args":["SSE","flush | provider=openai | model=openai/m0 | recvLines=3 | emitted=3 | events=[none]"]}
+{"fn":"dbg","args":["STREAM","complete | chunks=3 | bytes=182 | dur=2ms"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=4 | bytes=275 | dur=2ms"]}
+{"fn":"dbg","args":["SSE","flush | provider=openai | model=openai/m1 | recvLines=4 | emitted=6 | events=[none]"]}
+{"fn":"dbg","args":["STREAM","chunk #3 | size=14B | gap=1ms | total=182B"]}
+{"fn":"dbg","args":["SSE","flush | provider=openai | model=openai/m1 | recvLines=3 | emitted=3 | events=[none]"]}
+{"fn":"dbg","args":["STREAM","chunk #3 | size=14B | gap=0ms | total=288B"]}
+{"fn":"dbg","args":["SSE","flush | provider=openai | model=openai/m0 | recvLines=3 | emitted=2 | events=[none]"]}
+{"fn":"dbg","args":["STREAM","complete | chunks=4 | bytes=275 | dur=0ms"]}
+{"fn":"dbg","args":["SSE","flush | provider=openai | model=openai/m0 | recvLines=4 | emitted=9 | events=[none]"]}
+{"fn":"dbg","args":["SSE","flush | provider=openai | model=openai/m1 | recvLines=4 | emitted=9 | events=[none]"]}
+{"fn":"dbg","args":["SSE","flush | provider=openai | model=openai/m0 | recvLines=3 | emitted=4 | events=[none]"]}
+{"fn":"dbg","args":["STREAM","chunk #2 | size=86B | gap=0ms | total=178B"]}
+{"fn":"dbg","args":["STREAM","chunk #3 | size=14B | gap=0ms | total=192B"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=3 | bytes=192 | dur=0ms"]}
+{"fn":"dbg","args":["STREAM","complete | chunks=3 | bytes=192 | dur=0ms"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=3 | bytes=192 | dur=1ms"]}
+{"fn":"dbg","args":["STREAM","complete | chunks=3 | bytes=192 | dur=1ms"]}
+{"fn":"dbg","args":["STREAM","chunk #1 | size=121B | gap=0ms | total=121B"]}
+{"fn":"dbg","args":["STREAM","chunk #2 | size=150B | gap=1ms | total=271B"]}
+{"fn":"dbg","args":["STREAM","chunk #3 | size=111B | gap=0ms | total=382B"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=3 | bytes=382 | dur=1ms"]}
+{"fn":"dbg","args":["SSE","flush | provider=openai | model=openai/m0 | recvLines=6 | emitted=0 | events=[response.created=1,response.output_text.delta=1,response.completed=1]"]}
+{"fn":"dbg","args":["STREAM","complete | chunks=3 | bytes=382 | dur=1ms"]}
+{"fn":"dbg","args":["STREAM","chunk #1 | size=121B | gap=1ms | total=121B"]}
+{"fn":"dbg","args":["STREAM","chunk #2 | size=111B | gap=0ms | total=232B"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=2 | bytes=232 | dur=1ms"]}
+{"fn":"dbg","args":["SSE","flush | provider=openai | model=openai/m0 | recvLines=4 | emitted=0 | events=[response.created=1,response.completed=1]"]}
+{"fn":"dbg","args":["STREAM","complete | chunks=2 | bytes=232 | dur=1ms"]}
+{"fn":"dbg","args":["STREAM","chunk #2 | size=150B | gap=0ms | total=271B"]}
+{"fn":"dbg","args":["STREAM","chunk #3 | size=111B | gap=1ms | total=382B"]}
+{"fn":"dbg","args":["SSE","flush | provider=openai | model=openai/m1 | recvLines=6 | emitted=0 | events=[response.created=1,response.output_text.delta=1,response.completed=1]"]}
+{"fn":"dbg","args":["STREAM","complete | chunks=3 | bytes=382 | dur=2ms"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=0 | bytes=0 | dur=1ms"]}
+{"fn":"dbg","args":["STREAM","complete | chunks=0 | bytes=0 | dur=1ms"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=3 | bytes=382 | dur=0ms"]}
+{"fn":"dbg","args":["STREAM","chunk #2 | size=190B | gap=0ms | total=311B"]}
+{"fn":"dbg","args":["STREAM","chunk #3 | size=111B | gap=0ms | total=422B"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=3 | bytes=422 | dur=0ms"]}
+{"fn":"dbg","args":["SSE","flush | provider=openai | model=openai/m0 | recvLines=6 | emitted=0 | events=[response.created=1,response.output_item.added=1,response.completed=1]"]}
+{"fn":"dbg","args":["STREAM","complete | chunks=3 | bytes=422 | dur=1ms"]}
+{"fn":"dbg","args":["SSE","flush | provider=openai | model=openai/m0 | recvLines=6 | emitted=0 | events=[response.created=1,response.reasoning_summary_text.delta=1,response.completed=1]"]}
+{"fn":"dbg","args":["STREAM","complete | chunks=3 | bytes=382 | dur=0ms"]}
+{"fn":"dbg","args":["STREAM","chunk #2 | size=163B | gap=0ms | total=284B"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=2 | bytes=284 | dur=1ms"]}
+{"fn":"dbg","args":["SSE","flush | provider=openai | model=openai/m0 | recvLines=4 | emitted=0 | events=[response.created=1,response.incomplete=1]"]}
+{"fn":"dbg","args":["STREAM","complete | chunks=2 | bytes=284 | dur=1ms"]}
+{"fn":"dbg","args":["FETCH","CODEBUDDY-CN → https://copilot.tencent.com/v2/chat/completions | body=29B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","CODEBUDDY-CN ← 200 | ttft=16ms | ct=text/event-stream | cl=999"]}
+{"fn":"dbg","args":["FETCH","CODEBUDDY-CN ← 200 | ttft=1ms | ct=text/event-stream | cl=999"]}
+{"fn":"dbg","args":["SSE","flush | provider=test | model=gpt-test | recvLines=1 | emitted=8 | events=[none]"]}
+{"fn":"dbg","args":["SSE","flush | provider=test | model=gpt-test | recvLines=2 | emitted=9 | events=[none]"]}
+{"fn":"dbg","args":["STREAM","pipe start | stallTimeout=50ms"]}
+{"fn":"dbg","args":["STREAM","chunk #1 | size=10B | gap=15ms | total=10B"]}
+{"fn":"dbg","args":["STREAM","STALL TIMEOUT 50ms | chunks=1 | bytes=10 | sinceLast=50ms"]}
+{"fn":"dbg","args":["STREAM","error: aborted | chunks=1 | bytes=10 | dur=136ms"]}
+{"fn":"dbg","args":["STREAM","chunk #1 | size=142B | gap=38ms | total=142B"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=1 | bytes=142 | dur=46ms"]}
+{"fn":"dbg","args":["STREAM","chunk #1 | size=142B | gap=1ms | total=142B"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=1 | bytes=142 | dur=3ms"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=1 | bytes=142 | dur=1ms"]}
+{"fn":"dbg","args":["STREAM","chunk #1 | size=142B | gap=0ms | total=142B"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=1 | bytes=142 | dur=2ms"]}
+{"fn":"dbg","args":["FETCH","OPENCODE-GO → https://opencode.ai/inference/go/openai/v1/chat/completions | body=48B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","OPENCODE-GO ← 200 | ttft=14ms | ct=application/json | cl=?"]}
+{"fn":"dbg","args":["CODEX","execute start | inputItems=1 | images=1 | sessionId=pending"]}
+{"fn":"dbg","args":["CODEX","prefetchImages done | 2ms"]}
+{"fn":"dbg","args":["FETCH","CODEX → https://chatgpt.com/backend-api/codex/responses | body=1410278B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","CODEX ← 200 | ttft=1ms | ct= | cl=?"]}
+{"fn":"dbg","args":["FETCH","OPENCODE → https://opencode.ai/inference/v1/responses | body=3272B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","OPENCODE ← 200 | ttft=18ms | ct=application/json | cl=?"]}
+{"fn":"dbg","args":["STREAM","chunk #1 | size=409B | gap=48ms | total=409B"]}
+{"fn":"dbg","args":["STREAM","upstream EOF | chunks=1 | bytes=409 | dur=53ms"]}
+{"fn":"dbg","args":["SSE","flush | provider=ollama | model=deepseek-v4.1-flash:1017-cloud | recvLines=3 | emitted=6 | events=[none]"]}
+{"fn":"dbg","args":["STREAM","complete | chunks=1 | bytes=409 | dur=59ms"]}
+{"fn":"dbg","args":["SSE","flush | provider=opencode | model=m | recvLines=2 | emitted=0 | events=[none]"]}
+{"fn":"dbg","args":["FETCH","OPENAI-COMPATIBLE-CHAT-NOUS-TEST → https://inference-api.nousresearch.com/v1/chat/completions | body=145B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","OPENAI-COMPATIBLE-CHAT-NOUS-TEST ← 200 | ttft=39ms | ct=text/plain;charset=UTF-8 | cl=?"]}
+{"fn":"dbg","args":["SSE","flush | provider=openai | model=null | recvLines=1 | emitted=0 | events=[none]"]}
+{"fn":"dbg","args":["SSE","flush | provider=openai | model=null | recvLines=2 | emitted=0 | events=[none]"]}
+{"fn":"dbg","args":["CODEX","execute start | inputItems=0 | images=0 | sessionId=pending"]}
+{"fn":"dbg","args":["FETCH","KIRO → https://q.us-east-1.amazonaws.com/generateAssistantResponse | body=46B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","KIRO ← 200 | ttft=14ms | ct= | cl=?"]}
+{"fn":"dbg","args":["SSE","flush | provider=ollama | model=gpt-oss:120b | recvLines=1 | emitted=1 | events=[none]"]}
+{"fn":"dbg","args":["SSE","flush | provider=ollama | model=gpt-oss:120b | recvLines=3 | emitted=3 | events=[none]"]}
+{"fn":"dbg","args":["SSE","flush | provider=openai | model=gpt-4o | recvLines=1 | emitted=1 | events=[none]"]}
+{"fn":"dbg","args":["FETCH","ANTIGRAVITY → https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse | body=938B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["SSE","flush | provider=deepseek | model=deepseek-flash | recvLines=2 | emitted=9 | events=[none]"]}
+{"fn":"dbg","args":["FETCH","ANTIGRAVITY ← 429 | ttft=13ms | ct=application/json | cl=?"]}
+{"fn":"dbg","args":["FETCH","ANTIGRAVITY ← 429 | ttft=0ms | ct=application/json | cl=?"]}
+{"fn":"dbg","args":["FETCH","ANTIGRAVITY → https://daily-cloudcode-pa.googleapis.com/v1internal:generateContent | body=973B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","ANTIGRAVITY ← 200 | ttft=0ms | ct=application/json | cl=?"]}
+{"fn":"dbg","args":["FETCH","ANTIGRAVITY ← 429 | ttft=1ms | ct=application/json | cl=?"]}
+{"fn":"dbg","args":["FETCH","ANTIGRAVITY → https://daily-cloudcode-pa.googleapis.com/v1internal:generateContent | body=605B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","ANTIGRAVITY → https://daily-cloudcode-pa.googleapis.com/v1internal:generateContent | body=997B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","ANTIGRAVITY ← 200 | ttft=1ms | ct=application/json | cl=?"]}
+{"fn":"dbg","args":["FETCH","ANTIGRAVITY → https://daily-cloudcode-pa.googleapis.com/v1internal:generateContent | body=1024B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["SSE","flush | provider=deepseek | model=deepseek-flash | recvLines=3 | emitted=9 | events=[none]"]}
+{"fn":"dbg","args":["SSE","flush | provider=deepseek | model=deepseek-flash | recvLines=2 | emitted=8 | events=[none]"]}
+{"fn":"dbg","args":["SSE","flush | provider=deepseek | model=deepseek-flash | recvLines=6 | emitted=9 | events=[none]"]}
+{"fn":"dbg","args":["FETCH","ANTIGRAVITY → https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse | body=1221B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","ANTIGRAVITY ← 200 | ttft=16ms | ct=text/plain;charset=UTF-8 | cl=?"]}
+{"fn":"dbg","args":["SSE","flush | provider=opencode | model=mimo-v2.6-flash-free | recvLines=3 | emitted=0 | events=[none]"]}
+{"fn":"dbg","args":["SSE","flush | provider=groq | model=mimo-v2.6-flash-free | recvLines=2 | emitted=0 | events=[none]"]}
+{"fn":"dbg","args":["FETCH","GEMINI → https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent | body=106B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","GEMINI ← 200 | ttft=18ms | ct=application/json | cl=?"]}
+{"fn":"dbg","args":["FETCH","GEMINI → https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent | body=133B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","GEMINI ← 200 | ttft=0ms | ct=application/json | cl=?"]}
+{"fn":"dbg","args":["FETCH","GEMINI ← 400 | ttft=0ms | ct=application/json | cl=?"]}
+{"fn":"dbg","args":["FETCH","GEMINI → https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:streamGenerateContent?alt=sse | body=106B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","GEMINI ← 200 | ttft=0ms | ct=text/event-stream | cl=?"]}
+{"fn":"dbg","args":["FETCH","GEMINI → https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:streamGenerateContent?alt=sse | body=133B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","GEMINI → https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent | body=104B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","GEMINI → https://generativelanguage.googleapis.com/v1beta/models/gemini-4-argon:generateContent | body=106B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","GEMINI ← 200 | ttft=1ms | ct=application/json | cl=?"]}
+{"fn":"dbg","args":["FETCH","ANTIGRAVITY → https://daily-cloudcode-pa.googleapis.com/v1internal:generateContent | body=974B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","ANTIGRAVITY → https://daily-cloudcode-pa.googleapis.com/v1internal:generateContent | body=1001B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","ANTIGRAVITY → https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse | body=975B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","ANTIGRAVITY ← 200 | ttft=0ms | ct=text/event-stream | cl=?"]}
+{"fn":"dbg","args":["FETCH","ANTIGRAVITY → https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse | body=1002B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","ANTIGRAVITY → https://daily-cloudcode-pa.googleapis.com/v1internal:generateContent | body=970B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["SSE","flush | provider=codex | model=gpt-5.5 | recvLines=4 | emitted=2 | events=[response.created=1,response.output_text.delta=1]"]}
+{"fn":"dbg","args":["SSE","flush | provider=codex | model=gpt-5.5 | recvLines=2 | emitted=1 | events=[response.completed=1]"]}
+{"fn":"dbg","args":["SSE","flush | provider=codex | model=gpt-5.5 | recvLines=2 | emitted=1 | events=[response.done=1]"]}
+{"fn":"dbg","args":["SSE","flush | provider=codex | model=gpt-5.5 | recvLines=3 | emitted=2 | events=[response.created=1]"]}
+{"fn":"dbg","args":["SSE","flush | provider=sensenova | model=sensenova-6.8-flash | recvLines=3 | emitted=0 | events=[none]"]}
+{"fn":"dbg","args":["SSE","flush | provider=sensenova-intl | model=sensenova-6.8-flash | recvLines=3 | emitted=0 | events=[none]"]}
+{"fn":"dbg","args":["CODEX","stripped 2 unsupported tool schema pattern(s)"]}
+{"fn":"dbg","args":["CODEX","stripped 1 unsupported tool schema pattern(s)"]}
+{"fn":"dbg","args":["CODEX","stripped 7 unsupported tool schema pattern(s)"]}
+{"fn":"dbg","args":["SSE","flush | provider=claude | model=claude-opus-5 | recvLines=11 | emitted=15 | events=[none]"]}
+{"fn":"dbg","args":["SSE","flush | provider=deepseek | model=deepseek-flash | recvLines=4 | emitted=15 | events=[none]"]}
+{"fn":"dbg","args":["SSE","flush | provider=deepseek | model=deepseek-flash | recvLines=4 | emitted=13 | events=[none]"]}
+{"fn":"dbg","args":["SSE","flush | provider=claude | model=claude-sonnet-5 | recvLines=6 | emitted=9 | events=[none]"]}
+{"fn":"dbg","args":["FETCH","CODEX → https://chatgpt.com/backend-api/codex/responses | body=12289B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","CODEX ← 200 | ttft=2ms | ct= | cl=?"]}
+{"fn":"dbg","args":["FETCH","CODEX → https://chatgpt.com/backend-api/codex/responses | body=12290B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","CODEX ← 200 | ttft=0ms | ct= | cl=?"]}
+{"fn":"dbg","args":["FETCH","CODEX → https://chatgpt.com/backend-api/codex/responses | body=12188B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","CODEX → https://chatgpt.com/backend-api/codex/responses | body=12189B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["CODEX","execute start | inputItems=2 | images=0 | sessionId=pending"]}
+{"fn":"dbg","args":["FETCH","CODEX → https://chatgpt.com/backend-api/codex/responses | body=434B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["CODEX","execute start | inputItems=3 | images=0 | sessionId=pending"]}
+{"fn":"dbg","args":["FETCH","CODEX → https://chatgpt.com/backend-api/codex/responses | body=454B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","CODEX → https://chatgpt.com/backend-api/codex/responses | body=413B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","CODEX → https://chatgpt.com/backend-api/codex/responses | body=540B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["SSE","flush | provider=test | model=test-model | recvLines=12 | emitted=9 | events=[message_start=1,content_block_start=1,content_block_delta=1,content_block_stop=1,message_delta=1,message_stop=1]"]}
+{"fn":"dbg","args":["SSE","flush | provider=test | model=test-model | recvLines=4 | emitted=9 | events=[none]"]}
+{"fn":"dbg","args":["SSE","flush | provider=test | model=test-model | recvLines=3 | emitted=9 | events=[none]"]}
+{"fn":"dbg","args":["SSE","flush | provider=opencode-go | model=null | recvLines=4 | emitted=0 | events=[none]"]}
+{"fn":"dbg","args":["FETCH","OPENCODE → https://opencode.ai/inference/v1/responses | body=3375B | connectTimeout=60000ms"]}
+{"fn":"dbg","args":["FETCH","OPENCODE ← 200 | ttft=39ms | ct= | cl=?"]}

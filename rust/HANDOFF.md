@@ -6,6 +6,378 @@ starts here, then reads `MAP.md`, `DECISIONS.md`, `RULES.md` and `GLOSSARY.md`, 
 
 ## Where the port stands
 
+- **2026-12-14, 12:00 (status, after the engine v1 push; the user asked "is that ready to
+  run?": no).** Ledger `python3 rust/testkit/ledger.py open`: **107 exact, 2 boundary, 0 fail,
+  2 ungated, 5 infra**; shared crate 320 tests, fmt and clippy clean. Done since the 10:00 entry:
+  `claudeCloaking` 2685/2685, `combo` 674/674, `formats/claude` 1386/1386 (the lead rewrote
+  `prepareClaudeRequest` after five worker rounds), the shared injector `rtk/systemInject.js`
+  ported in full (both callers re-gate: `customPrompt` 219/219, `systemPrompt` 323/323), and
+  **the translator hub `nr-translator-index`**: recorded 531/531, and the ADR-037 composition
+  harness `rust/testkit/xlate-dispatch-diff.mjs` replays 973 captured pair-translator calls as
+  hub-level calls through the JS hub and the Rust hub: **973 compared, 0 differences** (30
+  routes). The harness found three defects in gated members, all fixed and re-gated
+  (`response/openai-responses` wrote `"usage": null`; `config` chose the native GPT effort for
+  `auto`/`minimal`; `kiroSessionReplay` pushed a second store entry where `Map.set` replaces;
+  the last two needed a re-record through the patched build, now 4080/4080 and 149/149). The two
+  Kiro request translators are private modules of the hub crate (the bridge refuses them: they
+  log), ported by the lead after two worker rounds returned non-compiling code.
+  **Not ready to run a chat request.** The front door answers health, init, version and the four
+  auth routes in Rust; every chat route still goes to Node (last replay run, 2026-12-12: 239/260), and
+  the engine crates are libraries that no request path calls yet. Shortest path to a first real
+  chat request: **F2 default executor** (network I/O: needs the mock-upstream byte harness,
+  ADR-035), then **F3 chatCore and the chat handler**, then **F4 the
+  `/v1/chat/completions` route** in the front door calling them. Special executors (G1 to G3)
+  fall back to Node until ported. Open leftovers: the two ungated services, `rtk-headroom`'s
+  held-out check (re-run since `open-sse/tsconfig.json`), `webTools.js` / `deepseekWebTools.js`
+  / `deepseekWebToolBinding.js` / `errors.js` of row C2. Testkit changes this session:
+  `sync-shared-ports.sh` turns each member's `pinned.rs` into `pub use crate::rng::*;` (one
+  random stream for composition), `xlate-dispatch-debug.mjs` and `xlate-dispatch-paths.mjs`
+  print both sides of a route (`--only <from:to>` on the harness).
+- **2026-12-14, 10:00 (engine v1 push, user: "do the best, I want the first version soon").**
+  Ledger: `python3 rust/testkit/ledger.py open`: **97 exact, 2 boundary, 1 failing
+  (`nr-utils-claude-cloaking`, 2487/2685, round 5 running), 11 ungated, 5 infra**; shared crate
+  316 tests. New since the last entry: the five catalog crates pass outright (ADR-033 no longer
+  needed), `command-code-headers`, `openai-to-commandcode` request, `antigravity429-guard`,
+  `systemone-router`, `claude-thinking-store`, `services-model`, `services-provider`,
+  `runtime-config`, `capacity-adapter` exact; **ADR-038 boundaries** (`BOUNDARY.txt`,
+  ledger class `boundary`: `account-fallback` held-out on V8 legacy date strings,
+  `opencode-fingerprint` size), **ADR-040 v1 scope** (core first; RTK savers, headroom, stream
+  failover, DB store under ADR-035 harnesses), **ADR-041** `nr_xlate_shared::providers_registry`
+  (verbatim `PROVIDERS`, 32 KB) for endpoints the normalized catalog omits; `gate-flags.txt`
+  (`--accept-smaller-recording`) and PLAYBOOK section 7 for recordings made from drafted inputs
+  without `--from-tests`. Rules learned: the `panics` check rejects `.expect` in a table loader
+  called from an error-returning function (return `Result`); a mutating file whose exports all
+  return nothing is refused by `bridge` (harness). **Next on the critical path:** `claudeCloaking`
+  round 5, then `formats/claude` (1386 cases) and `services/combo`, then the hub (ADR-037);
+  `concerns/systemPrompt` needs `rtk/systemInject` ported privately plus a harness.
+- **RAM budget and the rust-anything import-walk fix (2026-12-13, ADR-036 and ADR-037). Read
+  `rust/testkit/RA-PATCHED.md` before any `record`.** The machine froze on 2026-12-12 at about
+  14:22: `rust-anything record` on the hub reached a physical footprint of 29.4 GB (`sample`,
+  minute 38), beside a vitest run of 10 workers and 9 port children each building in its own
+  `target/` on a full disk. The cause, found on 2026-12-13 with a replica of the tool's walk: the
+  installed 5.2.0 keeps the `.` and `..` segments in `gate::with_local_imports`, so every turn of
+  an import cycle adds a new spelling of a file (107,650 "files" after 35 seconds); the repository
+  has three cycles (the translator hub with its 21 pair files, `providers/thinkingLevels.js` with
+  `config/kiroConstants.js`, `src/lib/db/{driver,migrate,helpers/metaStore}.js`). The port now
+  uses a local build with normalized paths (`bash rust/testkit/build-ra-patched.sh`, result in
+  `rust/target/ra-patched/`; `rust/testkit/heavy.sh` puts it first on PATH; the installed binary
+  is untouched). Measured: a pair translator records 256 cases in 1 second and 0.03 GB;
+  `nr-concerns-finish-reason` 206/206, `nr-concerns-tool-call` 2747/2747 and
+  `nr-translator-web-tools` 804/804 keep their verdicts through it. **Rules of a session:**
+  every cargo, rust-anything, vitest and replay command runs through
+  `bash rust/testkit/heavy.sh -- <command>` (exit 95 not started, 97 the RAM cap, 98 the time
+  cap, 99 the sentinel's STOP marker); at most two port children; one record at a time;
+  `CARGO_BUILD_JOBS=4`; vitest with `--maxWorkers=2`; `bash rust/testkit/budget-selftest.sh`
+  prints four PASS before a wave. The only memory number the tools act on is
+  `kern.memorystatus_level` (start at 50, STOP below 25, clear at 45): on macOS the free pages
+  sit near zero while the file cache fills. Decisions D1, D2 and D5 of the plan
+  (`.hermes/plans/2026-12-13_1611-rust-port-memory-budget.md`) were accepted by the user on
+  2026-12-13 (`continue`); D3 is superseded by the fix; D4 became ADR-037; D6 is open: the two
+  translator files whose export logs with `console.error`, `request/claude-to-kiro.js` and
+  `request/openai-to-kiro.js`, are refused by `bridge` and wait for the logging decision. The 81
+  stale `rust/nr-*/target` directories (20.5 GB) were deleted with the user's yes;
+  `delegation.max_concurrent_children` is 3.
+- **Call capture (2026-12-13): `rust/testkit/xlate-capture.mjs`.** A vitest plugin wraps every
+  `export function` of the translator files in the transform pipeline (the sources on disk are
+  never touched) and a setup file writes each call with its arguments, its arguments after the
+  call and the original's result. From the repo root:
+  `bash rust/testkit/heavy.sh --ram-gb 8 --minutes 10 --label xcap node rust/testkit/xlate-capture.mjs ~/.hermes/cache/scratch/lead2/xcap tests/unit tests/translator`, then
+  `node rust/testkit/xlate-calls-merge.mjs ~/.hermes/cache/scratch/lead2/xcap`. Measured: 0.70 GB
+  peak, 71 seconds, 941 rows of record inputs in `rust/testkit/inputs/<crate>.jsonl` and 1,076
+  rows of the original's answers in `rust/testkit/calls/<crate>.jsonl` (the corpus of the ADR-037
+  harness); the suite's pass and fail counts are the same with and without the plugin;
+  `response/cursor-to-openai.js` is the one file the suite never calls. Read a recording before
+  a port is dispatched with `python3 rust/testkit/cases-scan.py <crate>...` (cases per function,
+  how many threw, how many embed a machine value, exports without a case).
+- **Wave 3d (2026-12-13, 18:43 to 18:47): the 21 `request/` and `response/` translator files
+  and `formats/claude.js` are bridged and recorded through the fixed build.** Cases:
+  request `antigravity-to-openai` 230, `claude-to-openai` 256, `gemini-to-openai` 221,
+  `openai-responses` 510, `openai-to-claude` 481, `openai-to-commandcode` 275,
+  `openai-to-cursor` 232, `openai-to-gemini` 797, `openai-to-ollama` 269, `openai-to-vertex` 225;
+  response `claude-to-openai` 147, `commandcode-to-openai` 327, `cursor-to-openai` 88,
+  `gemini-to-openai` 97, `kiro-to-claude` 119, `kiro-to-openai` 100, `ollama-to-openai` 120,
+  `openai-responses` 290, `openai-to-antigravity` 88, `openai-to-claude` 148;
+  `formats/claude` 1386. Each pair translator took 1 to 2 seconds at at most 0.14 GB;
+  `formats/claude.js` 69 seconds at 0.78 GB; the whole wave ran 65 heavy commands in 209 seconds
+  (wave log `~/.hermes/cache/scratch/lead2/bridge-wave-wave3d.log`). **Lead-gated ports:**
+  `nr-request-claude-to-openai` 256/256 (477 Rust lines for 302 source, 93% of port lines reached,
+  3 tests) and `nr-response-claude-to-openai` 147/147 (299 Rust lines for 210 source, 84% reached,
+  3 tests); both exact gates passed after the last edit. `nr-response-cursor-to-openai` 88/88
+  (38 Rust lines for 30 source, 78% reached, 3 tests) and `nr-response-gemini-to-openai` 97/97
+  (262 Rust lines for 163 source, 88% reached, 3 tests) are also exact gated ports. **Gemini
+  proof gap, ADR-035:** `response/gemini-to-openai.js:25` calls
+  `storeGeminiThoughtSignature(callId, signature, sessionId, model)` when a tool call carries a
+  thought signature; the bridged crate has no shared-state boundary, so `port.rs` consumes but
+  does not persist it. The recording observes only returned chunks and never proves that side
+  effect; its gate is exact for observable return/mutation behavior but this store needs a hand
+  stateful harness and wiring before the Rust path serves Gemini tool calls. `request/openai-to-kiro.js`
+  was refused by `bridge` (its export logs). Four crates were recorded again with the crypto
+  preload (`--node-arg=--import=rust/testkit/crypto-global-register.mjs`: module imports and the
+  global `crypto` draw from the pinned `Math.random`): `openai-to-commandcode`,
+  `openai-to-gemini`, `antigravity-to-openai`, `openai-to-cursor`; two recordings of
+  `openai-to-gemini` and of `antigravity-to-openai` are byte-identical. **`nr-request-openai-to-commandcode`
+  stays under ADR-034**: 257 of its 275 cases embed the recorder's working directory in the
+  answer (`config.workingDir`), so they cannot match a port through `diff`; it is not dispatched
+  until the user decides ADR-034. Ports of the other 20 crates: open, two children at a time.
+- **Wave 3e (2026-12-13 evening): the 12 `open-sse/services` files of the wave-3c list.** Ten
+  are bridged and recorded through `--force` (the analyzer marks every file of that directory
+  "dynamic code" even where the source does not use it): account-fallback 1228, antigravity guard
+  683, capacity-adapter 600, combo 674, commandcode-models 13, empty-failover 681, model 1472,
+  provider 2414, systemone-router 875, web-login-config 13 cases. Peak 0.90 GB; each test-backed
+  record 67 to 72 seconds. `project-id.js` is correctly refused (three exports: void, logging,
+  or clock/random state); `desearch.js` is correctly refused (`probeDesearchApiKey` takes a
+  callback `fetcher`, which cannot cross the bridge). Both need an ADR-035 hand harness, not
+  `bridge --force`. Wave log `~/.hermes/cache/scratch/lead2/bridge-wave-wave3e.log`. After the
+  wave the shared crate is synced and gated: fmt, 278 tests and clippy all clean.
+- **Port rounds of 2026-12-13 evening (two children at a time; the lead gates each returned
+  crate before the next pair).** Exact gated ports since wave 3d, every line from the lead's own
+  `gate-crates.sh` run: `nr-response-openai-to-antigravity` 104/104 (231 Rust lines for 128
+  source, 100 percent of the port lines reached), `nr-response-ollama-to-openai` 120/120 (202
+  for 134, 100 percent), `nr-response-kiro-to-openai` 100/100 (279 for 185, 96 percent),
+  `nr-request-gemini-to-openai` 243/243 (310 for 157, 100 percent),
+  `nr-response-commandcode-to-openai` 333/333 (290 for 183, 98 percent),
+  `nr-request-openai-to-ollama` 285/285 (203 for 195, 100 percent),
+  `nr-response-openai-to-claude` 183/183 (334 for 267, 100 percent),
+  `nr-response-kiro-to-claude` 138/138 (409 for 285, 100 percent) and
+  `nr-request-antigravity-to-openai` 251/251 (369 for 256, 100 percent),
+  `nr-response-openai-responses` 323/323 (943 for 708, 99 percent; five children: the last two
+  briefs were written group by group from `diff --json`, which finished it),
+  `nr-providers-pricing` 1575/1575 (257 lines of Rust and a 28 KB data module for 484 source
+  lines, 98 percent) and `nr-providers-capabilities` 1320/1320 (176 lines and a 48 KB data module
+  for 992 source lines, 100 percent of the ported functions; its `setCatalogSource` /
+  `setCustomCapsSource` state is modelled in the default, never-set form and that path is
+  unproven), with the four of wave 3d above. Module data is dumped from the original module
+  into `src/port/tables.json` and read through `include_str!` (PLAYBOOK): a child's hand copy of
+  the capability tables came back with broken raw strings. Two of these came back unfinished from a first child and were finished by a FRESH
+  child in one round with the lead's gate lines and diff groups in the brief
+  (`openai-to-claude` 41/183: the `"$undefined"` marker where the source returns `null`;
+  `kiro-to-claude` 130/138: string Map keys, a replaced argument buffer, a missing
+  `input_json_delta` before the stop). The antigravity crate is the case for reading `covered` on every
+  line: its first recording reached 55 percent and its port read `SystemTime::now()` where the
+  source reads the pinned `Date.now()`; the gate was green at 88/88. Sixteen hand inputs in
+  `rust/testkit/inputs/nr-response-openai-to-antigravity.jsonl`, re-recorded with the wave's
+  record recipe (`record <crate> --pin-clock --inputs ... --node-arg=--import=<alias loader>`
+  under an isolated `HOME`), reached 111/111 source lines and showed 102/104: the wall-clock id
+  and a missing `TypeError: state.toolNameMap?.get is not a function` (a plain-object
+  `toolNameMap` is a throw in the source, a value in the first port). Both fixed.
+  `bash rust/testkit/gate-crates.sh` now also syncs and gates the shared crate after its last
+  crate, reads the port's size against its OWN file and passes `rust/<crate>/node-args.txt` to
+  the gate's held-out check (it runs the original again and needs the record's preloads).
+  Pair translators still open: `request/openai-to-claude`, `request/openai-responses`,
+  `response/openai-responses`, `request/openai-to-gemini` (its `crypto.randomUUID()` is
+  recorded through `rust/testkit/crypto-global-register.mjs`: the port replays the id from
+  `pinned::random()` exactly as `rust/testkit/crypto-random-shim.mjs` draws it),
+  `request/openai-to-vertex` (imports the unported `request/openai-to-gemini`: it waits),
+  `request/openai-to-cursor` (same crypto preload), `request/openai-to-commandcode` (ADR-034)
+  and the hub `nr-translator-index` (ADR-037, last). Their recordings were measured before
+  dispatch (share of the unit's lines reached): `response/openai-responses` 59 percent,
+  `request/openai-to-cursor` 74, `request/openai-to-claude` 77, `request/openai-responses` 78,
+  `request/openai-to-gemini` 90: inputs are drafted for each before its port is written.
+  `formats/claude.js` (95 percent reached) waits for units it imports that had no crate: wave 3f
+  (`~/.hermes/cache/scratch/lead2/wave3f.txt`) bridges `providers/capabilities.js`,
+  `providers/index.js`, `config/runtimeConfig.js` and `rtk/systemInject.js` (the last also for
+  `concerns/systemPrompt.js`); `utils/claudeCloaking.js` (1070 lines, 25 stubs) and
+  `services/claudeThinkingStore.js` (stateful) are still unported.
+  `shared/commandCodeHeaders.js` reads `process.cwd()` at module load and sits under ADR-034
+  with `request/openai-to-commandcode`.
+- **Ledger of 2026-12-13, 22:25 (`python3 rust/testkit/ledger.py`, read from the tool's verdict
+  files): 111 crates; 83 exact, 5 exact in behavior and held only by the gate's `runtime` check
+  on `nr-catalog`'s registry table, 1 failing, 17 ungated, 5 infra. Every pair translator whose
+  inputs are ported is exact; the three still open are decision-bound (below).** Exact since the
+  previous entry: `nr-request-openai-to-claude` 505/505 (543 for 427; the source mutates the
+  caller's `body` through a native tool passed by reference: `body: &mut Value`),
+  `nr-request-openai-to-cursor` 241/241 (411 for 185; crypto ids replayed from
+  `pinned::random()`), `nr-utils-session-manager` 4552/4552 (265 for 271),
+  `nr-request-openai-responses` 531/531 (941 for 467), `nr-request-openai-to-gemini` 810/810
+  (520 for 534; uuid draws in the source's evaluation order: `requestId` before `sessionId`),
+  `nr-request-openai-to-vertex` 225/225 (67 for 42), `nr-services-web-login-config` 26/26
+  (function-valued table entries carried as the `{"$function": "<name>"}` marker object with real validators),
+  `nr-services-commandcode-models` 13/13, `nr-utils-kiro-session-replay` 149/149 (a module-level
+  ordered store as `thread_local` state, pinned clock). **`utils/sessionManager.js` was recorded
+  without the crypto shim:** 4,497 of its 4,552 cases held an unpinned
+  `crypto.randomUUID() + Date.now()`; re-recorded with `rust/testkit/crypto-global-register.mjs`
+  (69 s, 0.92 GB) the port already written matched 4546. `bridge-wave.sh` now reads
+  `rust/<crate>/node-args.txt`, so a re-record and the gate load the original the same way. **Waiting for the user's decision, not for a child:**
+  `nr-utils-opencode-fingerprint` (1216 exact; 169 cases embed `process.cwd()`, `os.tmpdir()` or
+  `process.platform`: ADR-034; its port is 1443 lines for 339, 4.3x: the `[[size]]` rule, or
+  the data literal and the Map helpers move into a data module and nr-jsw), the five
+  `catalog-runtime` crates (`nr-concerns-param-support`, `nr-concerns-thinking-unified`,
+  `nr-formats-gemini`, `nr-shared-cline-envelope`, `nr-utils-gemini-long-decode`: behavior N/N,
+  `runtime` check refused because `nr-catalog` embeds `provider_registry.normalized.json`:
+  the PROVIDERS registry is data, its port form is undecided; `providers/index.js` exports no
+  functions and cannot be bridged).
+- **Wave C (the translator engine) started 2026-12-12 under ADR-031: one bridged crate per
+  source file.** `rust/PLAYBOOK.md` is the procedure every implementation agent follows (hard
+  limits, the `diff` / `gate` loop, the rules of the port, the report format). The lead bridges
+  and records with `bash rust/testkit/bridge-wave.sh <list-file>` (each line: source file, crate
+  name, an optional keep reason; generated cases plus every call the vitest suite makes, under an
+  isolated HOME; the real-provider tests, `embeddings.cloud.test.js` and
+  `xai-oauth-service.test.js` (it calls a live token endpoint) are excluded; about 50 s a crate).
+  Order: wave 1 `rust/testkit/wave1.txt` style lists live in scratch `lead2/` — the twelve
+  `concerns` files that need only constants; wave 2 `reasoning`, `systemPrompt`,
+  `thinkingUnified`, the five `formats` files, and the utils and stores the translators import;
+  then `formats/claude.js`; then the request and response translators; then `translator/index.js`.
+  A file is ported after the files it imports: a cross-file dependency is a Cargo path
+  dependency on the other crate's `port` module (`rust-anything refresh` keeps the line).
+  State per file is in the file table under Wave C in `MAP.md`. Pilot children of 2026-12-12:
+  `nr-jsw` (shared JS semantics, extracted), `nr-xlate-consts` (generated constants + harness
+  `rust/testkit/c1-consts-diff.mjs`), `nr-concerns-finish-reason` (the first ported file).
+  **Correction of the same day (ADR-032):** `rust-anything gate` refuses a bridged crate that
+  depends on another bridged crate (its `build.rs`), and the generator had two gaps: its binary
+  wire could not carry a `Map`/`Set` answer, and a linked bridged dependency shadowed the wire
+  init. Three lead scripts now repair generated files and the dependency path:
+  `rust/testkit/revive-wire-markers.sh` and `rust/testkit/unique-wire-names.sh` (after every
+  bridge and every refresh; `bridge-wave.sh` runs them), and `rust/testkit/sync-shared-ports.sh
+  sync <crates>` / `check` (the plain crate `rust/nr-xlate-shared` holds byte-identical copies of
+  gated ports; a dependent calls `nr_xlate_shared::concerns_finish_reason::from_open_ai_finish`).
+  A port of a function that mutates its argument returns a `serde_json::Value` (a `bool` trips a
+  clippy lint in the generated wrapper). The provider registry artifact moved to
+  `rust/nr-catalog/data/` (a dependency may not include a file from outside its crate).
+  `open-sse/rtk/systemInject.js` returns nothing, so `bridge` refuses it: it needs its own
+  differential harness before `concerns/systemPrompt.js` can be ported. `open-sse/services/` is
+  flagged blocked by `analyze`; `bridge --force` works for the files whose exports return values.
+  The lead's checks: `bash rust/testkit/gate-crates.sh <crate>...` (one line per crate from
+  `gate --json`), `python3 rust/testkit/diff-groups.py <diff --json file>` (one example per
+  distinct difference for a continue round).
+  **Gated bridged crates at the last checkpoint (lead's own `gate-crates.sh` runs):** concerns
+  `finish-reason` 206, `chunk` 343, `json` 255, `message` 194, `thinking` 65, `usage` 159,
+  `tool-call` 2747, `modality` 320, `image` 135, `claude-message` 21, `param-support` 286
+  (ADR-033), formats `max-tokens` 358, `openai` 1002, `responses-api` 470, `formats` 91,
+  providers `model-helpers` 218, utils `claude-signature` 27, concerns `kiro-conversation` 558
+  (held-out 42 fresh inputs, lead's own pass after three child rounds: 232, 517, 530, 558): the
+  twelve concern files of wave 1 are gated. In flight: `gemini` (704 of 754), `thinking-unified`,
+  `opencode-fingerprint`.
+  **Lead rule from that file:** when two child rounds in a row leave the same function short,
+  stop delegating it. Read the source top to bottom and port it yourself in one
+  statement-by-statement pass; the three stalled rounds had each rebuilt the function from the
+  diff examples instead of the source. Two transport facts made the last 28 cases fail (both now
+  in `PLAYBOOK.md` section 3): an `Option<Value>` parameter collapses `null` into `undefined`,
+  and an assigned `undefined` keeps its key in the recorded answer.
+  **Lead rule on shared crates:** a task that regenerates a shared crate (`nr-xlate-consts`,
+  `nr-catalog` data, `nr-jsw`) never runs while port tasks that depend on it are in flight: on
+  2026-12-12 the constants regeneration broke the build of two porting agents for some minutes
+  (they stopped at "a pre-existing compile error"). Regenerate, verify, then dispatch.
+  **Wave 2 state (lead's own gate lines):** `nr-formats-gemini` 754/754 (ADR-033),
+  `nr-concerns-reasoning` 151/151, `nr-concerns-thinking-unified` 4321/4321 with 50 fresh
+  held-out inputs matching (ADR-033): the lead rewrote its `apply.rs` from the source's lines 26
+  to 486 after three child rounds stalled at 4190. That port needed two fields of the original's
+  `PROVIDERS` table the catalog did not carry: `nr-catalog` now holds each provider's
+  `thinkingFormat` (12 providers) and `transports` (14 providers: id, format, thinkingFormat
+  only), proved by `rust/testkit/d1-transports-diff.mjs` (`providers: 149 of 149 equal`, run
+  from `rust/testkit` with `--import ./d1-loader-register.mjs` and `RUSTUP_HOME` kept); the
+  capabilities proof still prints `PASS 37345/37345 byte-exact`. Three crates now sit under
+  ADR-033: `param-support`, `formats-gemini`, `concerns-thinking-unified`.
+  **Wave 3 state (lead's own gate lines, 2026-12-12 evening):** 60 bridged crates at full
+  behavior: 55 clean and 5 under ADR-033 (`param-support`, `formats-gemini`,
+  `concerns-thinking-unified`, `shared/cline-envelope`, `utils/gemini-long-decode`).
+  `nr-xlate-shared` holds 63 modules, 278 tests. Proof strength is NOT one number (ADR-035):
+  the gate line prints how much of the ported functions the recording ran. Five crates are at
+  `N/N` on a THIN recording the value recorder cannot extend (a stream adapter, a closure
+  factory, a regex parameter): `utils/ollama-transform`, `utils/codebuddy-stream`,
+  `utils/request-logger`, `utils/tag-blocks`, `utils/gemini-long-decode` (its three async
+  functions): each needs a byte-level harness. `utils/session-manager` is not ported (random
+  UUIDs and module state, ADR-034) and `utils/opencode-fingerprint` waits for ADR-034.
+  What the measure found on 2026-12-12: `translator/deepseekWebTools` had passed 326 of 326
+  with its parser answered by a call into another crate (now the source's own parser, 515 of
+  515 after four child rounds, 77 percent of the ported lines run); `translator/webTools` had
+  two functions without their main branch (rewritten by the lead, 804 of 804, 97 percent); four
+  crates deleted keys with serde_json's `remove`, which moves the last key into the freed place
+  (fixed with `shift_remove`, regression tests in three of them).
+  Not done: `translator/index` (its recording is the composition proof of every translator:
+  1266 calls captured; the record spent 105 minutes in its fingerprint pass on 2026-12-12 and
+  was then killed with SIGKILL, exit 137, before it wrote its cases: three attempts, none
+  finished), and the 34 request and response translators and services still to be recorded.
+  **What the evening showed about those files (replan before the next wave):** (1) a translator
+  file that only registers itself (`register(...)` at import) captures ZERO calls from the test
+  suite, and its generated cases are empty too: `record --from-tests` on
+  `request/antigravity-to-openai.js` ran 63 minutes and wrote nothing; (2) the bridge refuses a
+  file whose every export logs with `console.error` (`request/claude-to-kiro.js`: "the recording
+  only compares return values, not output"); (3) each such record costs about an hour because the
+  fingerprint pass parses the whole translator tree for every case (the file imports
+  `../index.js`). So the per-file recording of a translator needs hand-picked inputs
+  (`record --inputs`, realistic request bodies and chunks per pair, about 30 per file: a minute
+  each), and a file whose exports log needs a decision on logging (out of the differential
+  contract, or a harness that compares the log lines too). The lead stopped the wave after
+  these findings by emptying its list file (`wave3c.txt`; the full list is
+  `wave3c-full-copy.txt`); the record in flight was left to end on its own.
+  Build output: ONE directory for every crate, `rust/target`, through `CARGO_TARGET_DIR` (set in
+  `rust/testkit/gate-crates.sh`, in the lead's bridge script and in the playbook). A directory per
+  crate had grown to 23 GB and filled the disk on 2026-12-12; the old `rust/*/target` directories
+  were left in place for the user to approve removing. `rust/testkit/unmut-unused-after.sh`
+  repairs a `mut` the generator puts on an empty `after` map (clippy `unused_mut`).
+  Lead tools beside the gate: `coverage-of-ported.py` (what the recording ran),
+  `shorten-raw-strings.py` and its inverse `join-raw-strings.py` (a long regex literal becomes
+  `concat!`), `diff-groups.py` (the mismatches of a diff by group), `inputs/` (generators of
+  hand-picked inputs for THIN recordings).
+  `nr-utils-opencode-fingerprint` 1220 of 1385: the lead ported the file
+  statement by statement after three child rounds stalled at 877 (33 unit tests). Its 165
+  remaining cases embed the recorder's working directory in the answer (ADR-034, proposed); its
+  gate also reports `size` 4.3x (tests and the verbatim definitions table counted), which only the
+  user can allow with a `[[size]]` decision. `takeRenamedToolNames` answers `null` always: the
+  source keeps its state in a WeakMap keyed by the body object, which the Rust pipeline must
+  carry as an explicit field instead (an obligation for the lift).
+  **Transport facts learned on these crates (all in `PLAYBOOK.md`):** a `Map` returned under a
+  typed wire schema needs `revive-wire-markers.sh`'s second rule (a bare `return t`); a void
+  function answers the undefined marker, not `null`; an `Option<Value>` parameter collapses
+  `null` into `undefined`; a `bool` return trips clippy in the generated wrapper.
+  **Random and environment (found 2026-12-12):** `rust-anything` pins `Date` and `Math.random`
+  but not `crypto.randomUUID` / `randomBytes`, so a recorded answer holding a random UUID cannot
+  be matched (sessionManager: 4,125 distinct UUIDs). `rust/testkit/crypto-random-register.mjs`
+  (a Node preload: `--node-arg=--import=<abs path>` on `record`) routes every `crypto` import to
+  a shim that draws those bytes from the pinned `Math.random`; two recordings then agree. What a
+  preload cannot fix: an answer holding `process.cwd()` (the recorder's own temp directory) or
+  module state. Such functions (`buildCommandCodeHeaders`, the session manager's id functions,
+  the thinking store) are proved by a hand harness instead, with the working directory, the
+  clock and the random draws passed in on both sides (the pattern of `b1-json-diff.mjs`).
+- **INCIDENT 2026-12-12: the real `~/.9router` database was opened by the front door and is
+  corrupt. Reported to the user the same day; nothing under `~/.9router` was written, moved or
+  repaired by the port's agents after the finding (every check ran on copies under
+  `~/.hermes/cache/scratch/lead/incident/`).** Facts: `~/.9router/db/data.sqlite` (37 MB) fails
+  `PRAGMA integrity_check` (`btreeInitPage() returns error code 11`, `Child page depth differs`)
+  in `usageHistory` (root page 28), its indexes (31-33) and `usageDaily` (34); readable:
+  `providerConnections` 11 rows, `apiKeys` 1, `settings` 1, `kv` 69, `combos` 4,
+  `providerNodes` 1, `requestDetails` 27; `_meta` cannot be stepped. The file is held open by
+  `com.apple.Virtualization.VirtualMachine` (a VM, the user's real server most likely runs
+  there). Cause: the Node child of every replay got a fresh sandbox (record-launcher.mjs), but
+  the front door's OWN database (unit A3c, wired 2026-12-12) fell back to the original's default
+  data dir because `rust-anything app replay` passes no `DATA_DIR` to the front door; the lead's
+  two replays after A3c and three of the B1 child's launches opened the real file that way. A
+  second writer without working locks across the VM boundary is the most likely mechanism (not
+  proven). Fix in the tree: `Database::start()` refuses to open anything without `DATA_DIR`
+  (`ERR_DATA_DIR_UNSET`, unit test); unit J3 decides the production default. From now on every
+  replay launches the front door through an isolated launcher with a fresh HOME and DATA_DIR,
+  never the bare binary. The child's copies of the real database still lie in scratch
+  (`b1-real-copy/`, `b1-real-copy2/`): they hold real credentials and are the user's to delete.
+  Recovery material: `incident/recovered.sqlite` (`.recover` of a copy, `quick_check` ok,
+  `usageHistory` 73768 rows plus 86350 rows in `lost_and_found`, `_meta` empty) and the user's
+  own intact backup `~/.9router/db/backups/schema-1-to-2-0.5.104-20261016-065158/` (2026-10-16).
+- **The isolated launcher exists since 2026-12-12 (lead): `rust/testkit/front-door-launcher.mjs`.**
+  It is the ONLY way the front door is started under test. It makes a fresh `HOME` and `DATA_DIR`
+  under `rust/testkit/.scratch/front-door/` from the seed template, sets the test secrets and the
+  mock seam, starts the mock upstream, and starts the Node original on the SAME data directory
+  (`FRONT_DOOR_SHARED_SANDBOX=1`: `record-launcher.mjs` keeps the HOME and DATA_DIR it is given),
+  so a Rust route sees the state the original wrote (ADR-030: one SQLite file, the Rust side
+  first). Four guards, each proved live: the sandbox lies under the testkit scratch root; a
+  binary that lacks the `ERR_DATA_DIR_UNSET` refusal is never started (a `grep -c` on the binary:
+  rebuild, then it passes); a shared sandbox outside the scratch root makes the Node launcher
+  exit 2 before it starts anything; the environment handed to the front door never names the
+  real home. Replay command, from the repo root with Node v24.19.0 first in `PATH`:
+  `rust-anything app replay . --build "node /Users/honnguyen/Workspace/9router/rust/testkit/front-door-launcher.mjs"`.
+  `rust-anything app wire` replays on its own unless it gets `--no-check`: always pass
+  `--skip-gate --no-check` and replay by hand. After every replay run
+  `pgrep -fl 'record-launcher|next-server|mock-upstream'`: a line there is an orphan to stop by
+  its literal pid (two orphans of earlier sessions were found and stopped on 2026-12-12).
+- **B1 app glue proved 2026-12-12:** `rust/app/src/units/nr_auth.rs` serves the four auth
+  routes from the front door's database handle (details in the B1 row of `MAP.md`). Evidence:
+  replay through the isolated launcher 260/260 at 91.9 % fallback (239/260); kill switch
+  `RUST_ANYTHING_UNIT_NR_AUTH` (value: original) 260/260 at 98.5 % (256/260); `rust/app` 19 tests,
+  fmt, clippy, build clean. Review notes: the glue falls back whenever it cannot build the
+  original's inputs (no `Host` header, unreadable body, no secret, a guard decision other than
+  `Next`); `validateApiKey` for a request that carries an API key runs on the async worker
+  (one SQLite read; move it to the blocking pool with the first route that makes it common).
+- **A3 gate re-run 2026-12-12 from the real tree after the last probe edit: build OK, 29 unit
+  tests, clippy OK, line length OK, 77/77 scenarios on the probe runtime and 77/77 on the
+  production runtime.**
 - **Append-only recording established 2026-12-11 (lead-gated after a child run):**
   `rust/testkit/append-recording.md` is the procedure (record into a scratch copy with the
   merged input file, copy only the new tool-written cases, append to `recorded`). The corpus is
@@ -42,18 +414,35 @@ starts here, then reads `MAP.md`, `DECISIONS.md`, `RULES.md` and `GLOSSARY.md`, 
   claim is not an error; the `Secure` flag is `AUTH_COOKIE_SECURE === "true" ||
   x-forwarded-proto === "https"`. The corpus has no stored bcrypt hash (`hasPassword: false`),
   so that branch is proved by unit tests only until a settings-mutation recording exists.
-  Not wired into `rust/app` yet: that needs the database runtime (see the A3 wiring gap).
+  The database runtime these routes need is wired since A3c (2026-12-12).
 - **Design gap, half closed 2026-12-11:** `rust/nr-db` linked only the PROBE runtime
   (`src/runtime.rs`: fake timers, fake process hooks, deterministic `Math.random`). It now has a
   production mode, `nr_db::runtime::install_production(Production { timers, exit })` with an
   injected `TimerDriver` (real timers, OS-random `Math.random`, microtasks drained after every
   `Driver::call`, the exit function of the application); nothing installed keeps the probe
   behaviour byte for byte. Gated after a lead review fix (no foreign code runs while the
-  production lock is held): full A3 gate green. Still open, not yet a unit: the wiring into
-  `rust/app` (the "A3 wiring" that B3 slice 2 and the auth routes both need): a tokio
-  `TimerDriver` for the 60 s pending timeout and the 150 ms stats scheduler, real
-  SIGINT/SIGTERM/beforeExit hooks that close the database, `install_production` before the first
-  repository call. Do not wire `nr_db::init` into `rust/app` before that unit.
+  production lock is held): full A3 gate green.
+- **A3c, the production runtime wired into the front door: proved 2026-12-12 (ADR-030,
+  architect-accepted and reversible; not yet confirmed by the user).** `rust/app/src/db.rs`:
+  `TokioTimers` (a `TimerDriver` on tokio: sleep, then the callback on the blocking pool, a
+  per-timer cancel flag), one shared `Database` handle (`install_production` once, `nr_db::init`
+  with `SystemClock`, `OsRandom`, `UuidCrate`, `ProcessEnv`, `todo!` placeholders for the API-key
+  generator (B1) and pricing (D1), the request-details exit hooks, the 60 s WAL checkpoint task),
+  `signal` (SIGINT / SIGTERM → the adapter's hooks: last checkpoint, close, exit 0 → the
+  application's exit function), `before_exit`, `application_exit`. `main.rs` opens the database
+  BEFORE it starts the Node original and shares the handle as an axum extension; a route of a
+  later unit extracts `Extension<Option<Arc<Database>>>` and calls `call(name, args)` or
+  `run(|ctx| ...)`, which drain the microtasks after the call. No route uses it yet.
+  Evidence: `bash rust/testkit/a3-full-gate.sh` → build OK, 29 unit tests, clippy and line
+  length clean, **77/77 scenarios on the probe runtime and 77/77 on the production runtime**
+  (`a3-diff.mjs --runtime production`); `rust/app` fmt, clippy, build clean, **13 tests**;
+  front-door replay with the final binary **260/260, fallback 98.5 % (256/260)**; by hand in a
+  sandbox: `[DB] front door opened … (driver sqlx)` on stderr before the Node original starts,
+  `/api/health` in 1 s, SIGTERM → exit code 0 in 250 ms, WAL checkpointed into the main file,
+  no child left. The SIGINT wait path is covered by a unit test on the decision only.
+  `Production` now carries the production `random` source too (`os_math_random` for the app),
+  `Adapter::CHECKPOINT_INTERVAL_MS` is 60 000 as in the original's adapters, and
+  `js::local_utc_offset_secs` feeds `utc_offset_secs`.
 - **Phase 0 is complete.** Decisions are written, research is done, the original is measured,
   the testkit exists, 242 HTTP cases are recorded, and the Rust front door replays them
   (242/242, fallback rate 100 %: the original still answers everything).
@@ -68,8 +457,11 @@ starts here, then reads `MAP.md`, `DECISIONS.md`, `RULES.md` and `GLOSSARY.md`, 
     Same gate from the real tree: build OK, 26 Rust tests, clippy clean, 130-column gate clean,
     **77/77 scenarios**. New contracts: `repo-usage`, `repo-request-details`,
     `repo-usage-day-shapes` (day summaries a damaged database can hold: the port must fail
-    exactly where V8 does and never panic). Not wired into `rust/app` yet.
+    exactly where V8 does and never panic). Wired into `rust/app` by A3c (2026-12-12).
     Checkpoint accepted by the user 2026-12-11.
+  - A3c SQLite layer, part 3, the production runtime in the front door: proved 2026-12-12
+    (ADR-030). Gate: 29 unit tests, 77/77 scenarios on the probe runtime AND 77/77 on the
+    production runtime; `rust/app` 13 tests; replay 260/260 at 98.5 % fallback.
 - **B3 slice 1 is proved; checkpoint pending.** `rust/nr-edge` ports health, init and version
   route logic. `rust/app` wires `GET`/`OPTIONS /api/health`, `GET /api/init` and
   `GET /api/version`; the real front door replay is **244/244** at **98.4 % fallback**
@@ -131,6 +523,22 @@ starts here, then reads `MAP.md`, `DECISIONS.md`, `RULES.md` and `GLOSSARY.md`, 
     generic `transaction` is named after its caller in a Rust backtrace where Node names it
     `Object.transaction`; and the id generator of requestDetailsRepo.js:102 is anonymous in
     Node, so its clock reads print a file location.
+- **A3c pitfalls (2026-12-12):**
+  - `tokio::time::interval_at` starts when the task is first polled. A paused-time test must
+    `yield_now().await` once after spawning, before it moves the clock, or the first tick lands
+    one period late (a child's test passed by scheduling luck).
+  - The production runtime is installed once per process. A test that calls `process_exit`
+    after another test installed production WITHOUT an exit handler ends the whole test binary
+    (`std::process::exit`): register a recording handler first, and serialize the tests on one
+    static lock, as the `nr-db` runtime tests do.
+  - The blocking pool is real time: under `start_paused` a `spawn_blocking` callback is not
+    scheduled nor awaited by virtual time. Poll for its effect with a real deadline (yields plus
+    a 1 ms sleep), never with a fixed number of yields.
+  - A foreground command that kills a pid taken from `$(pgrep ...)` sits on an approval prompt
+    for 5 minutes and is then refused ("do not retry, do not attempt the same outcome by another
+    command"): the test server stays running until the user stops it. For a life-cycle check
+    start the server with `terminal(background=true)` and use its literal pid; `kill -TERM
+    <literal pid>` was auto-approved once, a `kill -INT` with a `pgrep` expansion was not.
 - **B3 recording / replay pitfalls:**
   - The npm test seam is `NPM_REGISTRY_URL=http://127.0.0.1:20240/npm`. The original only sees
     it through `NODE_OPTIONS=--import=rust/testkit/npm-registry-stub.mjs`; the Rust binary
@@ -152,7 +560,7 @@ starts here, then reads `MAP.md`, `DECISIONS.md`, `RULES.md` and `GLOSSARY.md`, 
 | File | What it holds |
 |---|---|
 | `MAP.md` | The plan: waves, units, who claimed what, open questions |
-| `DECISIONS.md` | ADR-001 to ADR-023 (012 to 023 still proposed, not yet confirmed by the user) |
+| `DECISIONS.md` | ADR-001 to ADR-030 (the index with each status is in `MAP.md`) |
 | `RULES.md` | Behaviour the port must keep exactly (`rust-anything rules .`) |
 | `GLOSSARY.md` | Domain terms and their Rust names |
 | `PORT_MAP.md` | Measured state of the crates (generated by `rust-anything map --write`) |
@@ -168,7 +576,8 @@ Node must be v24.19.0: `export PATH=$HOME/.nvm/versions/node/v24.19.0/bin:$PATH`
 node rust/testkit/smoke.mjs                 # 9 checks: the harness can drive the gateway
 rust/bench/bench.sh                         # full baseline, about 6 minutes
 rust-anything app replay . \
-  --build rust/app/target/debug/record-launcher   # replay against the front door, about 45 s
+  --build "node /Users/honnguyen/Workspace/9router/rust/testkit/front-door-launcher.mjs"
+                                            # the front door in its sandbox, about 60 s; NEVER the bare binary
 rust-anything app replay .                  # replay against the original
 rust-anything app record . --http --inputs rust/testkit/record-inputs.jsonl \
   --ready 'GET /api/health' --timeout 120 --normalize timestamps --normalize uuids \

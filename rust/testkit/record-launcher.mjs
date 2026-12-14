@@ -8,8 +8,22 @@ const node = "/Users/honnguyen/.nvm/versions/node/v24.19.0/bin/node";
 const scratch = `${root}/rust/testkit/.scratch/record`;
 const template = `${root}/rust/testkit/.scratch/seed-template`;
 const port = process.env.PORT || "20231";
-const data = `${scratch}/data-${process.pid}`;
-const home = `${scratch}/home-${process.pid}`;
+// The Rust front door (front-door-launcher.mjs) starts with its own isolated sandbox and opens
+// the data directory itself before this server boots (ADR-030: one SQLite file, the Rust side
+// first). With FRONT_DOOR_SHARED_SANDBOX=1 this launcher keeps the HOME and DATA_DIR it was
+// given instead of making its own, so both servers see one state. The paths are checked: a
+// shared sandbox outside the testkit scratch root is refused before anything is started.
+const shared = process.env.FRONT_DOOR_SHARED_SANDBOX === "1";
+const scratchRoot = `${root}/rust/testkit/.scratch`;
+if (shared) {
+  const inside = value => typeof value === "string" && value.startsWith(`${scratchRoot}/`);
+  if (!inside(process.env.DATA_DIR) || !inside(process.env.HOME)) {
+    console.error("record-launcher: a shared sandbox must lie under the testkit scratch root");
+    process.exit(2);
+  }
+}
+const data = shared ? process.env.DATA_DIR : `${scratch}/data-${process.pid}`;
+const home = shared ? process.env.HOME : `${scratch}/home-${process.pid}`;
 const mockUrl = "http://127.0.0.1:20240/health";
 
 async function cleanOldRuns() {
@@ -64,11 +78,13 @@ async function ensureMock() {
   await wait(mockUrl);
 }
 
-await cleanOldRuns();
-await ensureTemplate();
-await rm(data, { recursive: true, force: true });
-await mkdir(home, { recursive: true });
-await cp(template, data, { recursive: true });
+if (!shared) {
+  await cleanOldRuns();
+  await ensureTemplate();
+  await rm(data, { recursive: true, force: true });
+  await mkdir(home, { recursive: true });
+  await cp(template, data, { recursive: true });
+}
 await ensureMock();
 await mkdir(`${scratch}`, { recursive: true });
 await writeFile(`${scratch}/current.json`, JSON.stringify({ data, home, port }));

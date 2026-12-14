@@ -1,0 +1,33 @@
+{
+  "unit": "open-sse/utils/error.js",
+  "files": 2,
+  "fingerprint": "12201f0a1cb0f466",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 592,
+  "cases_hash": "b5d68acb1e7c4c7f",
+  "coverage": {
+    "lines": 237,
+    "reached": 174,
+    "files": [
+      {
+        "file": "open-sse/config/errorConfig.js",
+        "lines": 99,
+        "reached": 99,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/utils/error.js",
+        "lines": 138,
+        "reached": 75,
+        "missed": "31-39, 48-51, 60-65, 67-76, 78-84, 86-87, 89-90, 100-107, 118-132"
+      }
+    ]
+  },
+  "generated": 592,
+  "dropped": 0,
+  "inapplicable": 0
+}

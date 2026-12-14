@@ -1,0 +1,17 @@
+{"fn":"budgetToLevel","args":[2048]}
+{"fn":"budgetToLevel","args":[98304]}
+{"fn":"budgetToLevel","args":[512]}
+{"fn":"budgetToLevel","args":[8000]}
+{"fn":"budgetToLevel","args":[128000]}
+{"fn":"budgetToLevel","args":[80385]}
+{"fn":"budgetToLevel","args":[80384]}
+{"fn":"budgetToLevel","args":[31999]}
+{"fn":"budgetToLevel","args":[10000]}
+{"fn":"effortToBudget","args":["high"]}
+{"fn":"effortToBudget","args":["low"]}
+{"fn":"effortToBudget","args":["minimal"]}
+{"fn":"effortToBudget","args":["ultra"]}
+{"fn":"effortToBudget","args":["medium"]}
+{"fn":"effortToBudget","args":["xhigh"]}
+{"fn":"effortToBudget","args":["max"]}
+{"fn":"effortToThinkingLevel","args":["minimal"]}

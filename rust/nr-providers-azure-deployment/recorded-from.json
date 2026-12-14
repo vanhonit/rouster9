@@ -1,0 +1,27 @@
+{
+  "unit": "open-sse/providers/azureDeployment.js",
+  "files": 1,
+  "fingerprint": "d8494eb4a8a6ee34",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 28,
+  "cases_hash": "d47bb2aa19af5660",
+  "coverage": {
+    "lines": 8,
+    "reached": 8,
+    "files": [
+      {
+        "file": "open-sse/providers/azureDeployment.js",
+        "lines": 8,
+        "reached": 8,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 28,
+  "dropped": 0,
+  "inapplicable": 0
+}

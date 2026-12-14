@@ -24,6 +24,7 @@
 set -u
 
 export PATH=/Users/honnguyen/.nvm/versions/node/v24.19.0/bin:$PATH
+export CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-4}"
 
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 SCRATCH="${HERMES_SCRATCH:-/Users/honnguyen/.hermes/cache/scratch}"

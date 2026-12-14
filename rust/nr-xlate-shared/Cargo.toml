@@ -1,0 +1,46 @@
+[package]
+name = "nr-xlate-shared"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "Shared port modules of the open-sse engine, assembled from the gated per-file crates by rust/testkit/sync-shared-ports.sh (ADR-032)"
+
+[dependencies]
+serde = "1"
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }
+regex = "1"
+# The `url` crate: formats/gemini.js parses an image URL with the WHATWG parser.
+url = "2"
+hostname = "0.4"
+# SHA-256 hex digests: shared/kiroIdentity.js hashes the credential seed.
+sha2 = "0.11"
+hex = "0.4"
+# Unicode NFD normalization and combining-mark removal of shared/commandCodeHeaders.js transliterate.
+unicode-normalization = "0.1"
+# ISO-8601 dates of services/accountFallback.js (a boundary member, ADR-038).
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+# JSON Schema validation for translator/deepseekWebToolBinding.js (ajv 8 in the source, its
+# 2020-12 draft). Default features are off: they pull an HTTP client in to resolve `$ref`.
+jsonschema = { version = "0.65", default-features = false }
+# The DSML patterns of translator/webTools.js: a named backreference and a lookahead.
+fancy-regex = "0.20"
+# JSON.parse with V8's rules for the members that parse JSON text (the B1 unit's parser).
+nr-auth = { path = "../nr-auth" }
+nr-jsw = { path = "../nr-jsw" }
+nr-xlate-consts = { path = "../nr-xlate-consts" }
+# nr-catalog is added when the first member that calls the capability resolver is synced.
+# (formats/gemini.js calls isGemini4Model: the first such member.)
+nr-catalog = { path = "../nr-catalog" }
+
+# The unit tests of the members whose port is async (rtk/pxpipe.js, utils/claudeCliVersion.js,
+# utils/geminiLongDecode.js) block on the port's future.
+[dev-dependencies]
+futures = "0.3"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"

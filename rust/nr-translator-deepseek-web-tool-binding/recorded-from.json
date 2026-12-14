@@ -1,0 +1,39 @@
+{
+  "unit": "open-sse/translator/deepseekWebToolBinding.js",
+  "files": 3,
+  "fingerprint": "b79b97876189df85",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 789,
+  "cases_hash": "0ce0a7e2c7b6725c",
+  "coverage": {
+    "lines": 659,
+    "reached": 287,
+    "files": [
+      {
+        "file": "open-sse/translator/deepseekWebToolBinding.js",
+        "lines": 118,
+        "reached": 107,
+        "missed": "75-80, 113-114, 125-127"
+      },
+      {
+        "file": "open-sse/translator/webTools.js",
+        "lines": 507,
+        "reached": 171,
+        "missed": "24-53, 77-89, 91-93, 95-112, 114-118, 120-126, 128-131, 134, 136-146, 148-152, 170-173, 176-179, 183, 192-195, 219-223, 226-230, 270-275, 277-278, 280-282, 284-287, 289-296, 298-301, 303-307, 309-322, 324-325, 328-347, 350-360, 373, 375-376, 378-392, 394, 396-410, 428-435, 437-438, 440-452, 454, 456-466, 468-473, 475-486, 488-490, 492-494, 503-512, 529-531, 533-534, 536-553, 562-572"
+      },
+      {
+        "file": "open-sse/utils/tagBlocks.js",
+        "lines": 34,
+        "reached": 9,
+        "missed": "1-3, 14-35"
+      }
+    ]
+  },
+  "generated": 789,
+  "dropped": 0,
+  "inapplicable": 0
+}

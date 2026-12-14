@@ -1,0 +1,1575 @@
+{"fn":"isFreeModel","args":[["a",1]],"ok":false,"post":true}
+{"fn":"isFreeModel","args":[0],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["x"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":[{}],"ok":false,"post":true}
+{"fn":"isFreeModel","args":[{"a":"b"}],"ok":false,"post":true}
+{"fn":"isFreeModel","args":[null],"ok":false,"post":true}
+{"fn":"isFreeModel","args":[[]],"ok":false,"post":true}
+{"fn":"isFreeModel","args":[true],"ok":false,"post":true}
+{"fn":"isFreeModel","args":[{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"isFreeModel","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false,"post":true}
+{"fn":"isFreeModel","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false,"post":true}
+{"fn":"isFreeModel","args":[[3,1,2]],"ok":false,"post":true}
+{"fn":"matchPattern","args":["x",{"a":"b"}],"ok":false,"post":true}
+{"fn":"matchPattern","args":[0,{}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[true,null],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":["x",{}],"ok":false,"post":true}
+{"fn":"matchPattern","args":[{},{"a":{"b":"c"}}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[[],0],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{},"x"],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[[],"x"],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[["a",1],true],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[["a",1],{}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[0,true],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":["x",true],"ok":false,"post":true}
+{"fn":"matchPattern","args":[["a",1],null],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[[],[]],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[true,"x"],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{},null],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[0,[]],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[0,{"a":{"b":"c"}}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[[],true],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{"a":"b"},["a",1]],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[["a",1],0],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[0,{"a":"b"}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[null,"x"],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{"a":"b"},null],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{"a":{"b":"c"}},null],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[null,null],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[[],{"a":"b"}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":["x","X"],"ok":true,"post":true}
+{"fn":"matchPattern","args":[[],{"a":{"b":"c"}}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":["x",null],"ok":false,"post":true}
+{"fn":"matchPattern","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":["x",{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"matchPattern","args":[{},[]],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{"a":{"b":"c"}},0],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[0,0],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[["a",1],{"a":"b"}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{},{}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[0,["a",1]],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{"a":"b"},"x"],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[true,{"a":"b"}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[null,["a",1]],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{"a":"b"},true],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[["a",1],["a",1]],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{"a":{"b":"c"}},[]],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[["a",1],{"a":{"b":"c"}}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[0,null],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[[],null],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{"a":{"b":"c"}},["a",1]],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[true,true],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{"a":"b"},[]],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[true,["a",1]],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[null,{"a":"b"}],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{"a":{"b":"c"}},true],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[0,"x"],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":["x",[]],"ok":false,"post":true}
+{"fn":"matchPattern","args":[{},true],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":["x","x"],"ok":true,"post":true}
+{"fn":"matchPattern","args":[true,0],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[true,[]],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{"a":{"b":"c"}},"x"],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[[],["a",1]],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[null,0],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[["a",1],[]],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":["x",["a",1]],"ok":false,"post":true}
+{"fn":"matchPattern","args":[{},["a",1]],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{"a":"b"},{}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":["x",0],"ok":false,"post":true}
+{"fn":"matchPattern","args":[null,true],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[null,{}],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{"a":"b"},0],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[null,[]],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[true,{}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[true,{"a":{"b":"c"}}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{"a":{"b":"c"}},{}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{"a":"b"},{"a":"b"}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{},{"a":"b"}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[[],{}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{},0],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[["a",1],"x"],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":"b"}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":"b"}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":[[3,1,2],{"a":"b"}],"error":"pattern.split is not a function","error_type":"TypeError","post":true}
+{"fn":"matchPattern","args":["x",{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false,"post":true}
+{"fn":"matchPattern","args":["x",{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false,"post":true}
+{"fn":"matchPattern","args":["x",[3,1,2]],"ok":false,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["key_name-1","a.b.c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a😀b😀c","日本語のテキストsrc/a/b.ts"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ab","b"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a:b:c","é"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["mix","emoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["straße","日本語のテキスト"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ans:key.path","abc"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["hello worlda","abc"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["c","abc"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a..b",".leading"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ms","{name} has {count} items"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","abc"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["helloa😀b😀c","lloa😀b😀"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["abctab\tseparated","rat"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["hello","  padded  ﻿bom"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["hello world","ns:key.path"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["straße",".leading"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["c","a😀b😀c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["é","́"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["Hello World","d"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["tab\tseparatedhello world",""],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":[".leading","😀"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a😀b😀c","trailing."],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["hello","hello"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["straße","aß"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ünïcödé","nï"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","a😀b😀c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["Hello World"," Worl"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a","key_name-1"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["﻿bom","{name} has {count} items"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["aHELLO","aHELL"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["src/a","src/a/b.ts"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["Hello World","a😀b😀cstraße"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["日本語のテキスト","のテキス"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["c",".leadingabc"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["LINE","line1\nline2"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["b","tab\tseparated"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["key_name-1:","ab"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["BA:","a..ba:b:c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a.b.c","hello world{name} has {count} items"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["{name} has {count} items","s {count} "],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["İstanbul  padded  "," "],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["straße","line1\nline2İstanbul"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ns:key.path","Hello World😀"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["straß","straße"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","line1\nline2"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":[".leading","./x/**/*.jsonab"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["hello","trailing.a:b:c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ße","straße"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":[":",""],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["Hello World","a😀b😀c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["abc","  padded  "],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["straße","a😀b😀c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["hello ","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["n","./x/**/*.json"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["{name} has {count} items","te"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ΣΊΣΥΦΟΣ","trailing."],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["emoji 👍🏽 mix",".leading  padded  "],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a:b:c","a"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2.leading","src/a/b.ts"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["\tse","tab\tseparated"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["😀","a.b.c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["/","src/a/b.ts"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ünïcödé","{name} has {count} itemsHello World"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ab","abcé"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["hello world","a..b"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["İstanbul",".leading"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ünïcödé","HELLO"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["OUN","{name} has {count} items"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["hello","e"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["key_name-1","a:b:c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["İstanbul",""],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["key_name-1","😀"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["i 👍🏽 ","emoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a..b","straßehello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["helloHello World",".leading"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["﻿bom","日本語のテキスト"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ΣΥΦ","ΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a.b.c","."],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":[".leading",".leading"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a:b:c","日本語のテキスト"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["😀c","a😀b😀c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["abc","ünïcödé"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a😀b😀c","abc"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","ünïcödé"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["👍🏽 mixa:b:","emoji 👍🏽 mixa:b:c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["﻿bom","﻿bom"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":[" Worl","key_name-1Hello World"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["abc","ΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a.b.ca..b","日本語のテキストünïcödé"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ns:key.path","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["src/a/b.ts﻿bom","abc"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a:b:c","{name} has {count} items"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["key_name-1","line1\nline2"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ns:key.path","KEY.PAT"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["emoji 👍🏽 mix","ünïcödé"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["HELLO","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["trailing.","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["﻿bomline1\nline2","İstanbul"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["{name} has {count} items","abc"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["straße","İstanbul"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["日","日本語のテキスト"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["İstanbul","a"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["key_name-1","trailing.line1\nline2"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["o","Hello World"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a😀b😀c","😀"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["hello","ünïcödé"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["abc","line1\nline2a😀b😀c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["Hello World","aHELLO"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["😀","﻿bom"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2İstanbul","é"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":[".leading.leading","i"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["HELLO","src/a/b.ts"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","ab"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["src/a/b.tsabc","ΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["  padded  ","日本語のテキストkey_name-1"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["key_name-1","😀  padded  "],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["日本語のテキスト",""],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["😀",""],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["{name} has {count} items","trailing."],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ab日本語のテキスト","ΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ab","a"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a","hello"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["emoji 👍🏽 mix","src/a/b.ts"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["./x/**/*.json","ns:key.path"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["","straße"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["HELLO","日本語のテキスト"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ab","ΣΊΣΥΦΟΣ:"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["src/a/b.tsa.b.c","/b.tsa.b"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ab","a😀b😀c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["😀",".leading"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["./x/**/*.json","İstanbul"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["hello world","key_name-1"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["abc","ékey_name-1"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["key_name-1","abc"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["src/a/b.ts",".leading"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["HELLO","abc"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["﻿bom","😀"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["日本語のテキスト","key_name-1"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["hello",".leading"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a😀b😀c","helloa😀b😀c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ELLO","HELLO"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["﻿bom","ünïcödé"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["trailing.key_name-1","﻿bom"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["","key_name-1"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a😀b😀c",":"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["hello","trailing."],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["﻿bom","./x/**/*.json"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["  padded  "," "],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a:b:c","a:b:c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["tab\tseparated","a:b:c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["{name} has {count} itemsab","a😀b😀c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["{name} has {count} items","ünïcödé.leading"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["emoji 👍🏽 mix","a.b.cab"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["llo Wor","Hello World"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["./x/**/*.json😀","a.b.c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":[" 👍🏽 mix","emoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["  padded  ",""],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a😀b😀c","a😀b😀c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["straße","ab"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["tab\tseparated","EPAR"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["b.c","a.b.c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a😀b😀c","ΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ns:key.pathtrailing.","g"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a.b.c",".leading.leading"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["﻿bom","abc"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["trailing.ab","ünïcödé"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["  padded  ",".leading﻿bom"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["straße","a"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["é","HELLO"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["abc","  padded  line1\nline2"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["DING日本語の",".leading日本語のテキスト"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["NÏ","ünïcödé"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["éé","e"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["tab\tseparated","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ab","abc"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ME-","a..bkey_name-1"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["  padded  ","﻿bomkey_name-1"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["o wo","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":[":trailing.","key_name-1"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ünïcödé  padded  ","{name} has {count} items"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["straße","key_name-1"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2",""],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a.b.c","ns:key.pathkey_name-1"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["HELLO","a😀b😀c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["hello","src/a/b.ts:"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["😀","hello"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a:b:c","a.b.c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a","a"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["helloa",".leading﻿bom"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a..b{name} has {count} items","  padded  "],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["Hello World","Hello Worldns:key.path"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["Hello World","asrc/a/b.ts"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["é","src/a/b.ts"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["src/a/b.ts","src/a/b"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["日本語のテキスト","./x/**/*.json"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["","tab\tseparatedHello World"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a:b:c","  padded  a😀b😀c"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["héllo wörld","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["👍🏽 thumbs","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["日本語","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["é","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["İstanbul","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["straße","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ılık ırmak","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["👨‍👩‍👧 family","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a b","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ΣΊΣΥΦΟΣ","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a😀b","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["﻿bom","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a²b x½ y①","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["aⅠb Ⅻ","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a𐐀b 𝐀bc","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["कि ٣٤","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["Iı İi","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["K K k","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ſ s S","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["x‍y 👨‍👩‍👧","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["a b c　d","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["١٢٣ ٤٥","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["𝟘𝟙 ²³","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["snake_case foo-bar o'neil","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ǅungla Ǆ","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["one\r\ntwo threefour","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["café café","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["ΣΑΣ σας ς","hello world"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","héllo wörld"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","👍🏽 thumbs"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","日本語"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","é"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","İstanbul"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","straße"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","ılık ırmak"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","👨‍👩‍👧 family"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","a b"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","ΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","a😀b"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","﻿bom"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","a²b x½ y①"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","aⅠb Ⅻ"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","a𐐀b 𝐀bc"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","कि ٣٤"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","Iı İi"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","K K k"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","ſ s S"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","x‍y 👨‍👩‍👧"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","a b c　d"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","١٢٣ ٤٥"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","𝟘𝟙 ²³"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","snake_case foo-bar o'neil"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","ǅungla Ǆ"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","one\r\ntwo threefour"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","café café"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["line1\nline2","ΣΑΣ σας ς"],"ok":null,"post":true}
+{"fn":"getDefaultPricing","args":[],"ok":{"gh":{"gpt-5.3-codex":{"input":1.75,"output":14,"cached":0.175,"reasoning":14,"cache_creation":1.75}},"tokenrouter":{"MiniMax-M3":{"input":0.3,"output":1.2,"cached":0.06,"reasoning":1.2},"anthropic/claude-fable-5":{"input":10,"output":50,"cached":1,"cache_creation":12.5,"reasoning":50},"anthropic/claude-haiku-4.5":{"input":1,"output":5,"cached":0.1,"cache_creation":1.25,"reasoning":5},"anthropic/claude-opus-4.5":{"input":5,"output":25,"cached":0.5,"cache_creation":6.25,"reasoning":25},"anthropic/claude-opus-4.6":{"input":5,"output":25,"cached":0.5,"cache_creation":6.25,"reasoning":25},"anthropic/claude-opus-4.7":{"input":5,"output":25,"cached":0.5,"cache_creation":6.25,"reasoning":25},"anthropic/claude-opus-4.7-fast":{"input":30,"output":150,"cached":3,"reasoning":150},"anthropic/claude-opus-4.8":{"input":5,"output":25,"cached":0.5,"cache_creation":6.25,"reasoning":25},"anthropic/claude-opus-4.8-fast":{"input":10,"output":50,"cached":1,"cache_creation":12.5,"reasoning":50},"anthropic/claude-opus-5":{"input":5,"output":25,"cached":0.5,"cache_creation":6.25,"reasoning":25},"anthropic/claude-opus-5-fast":{"input":10,"output":50,"cached":1,"cache_creation":12.5,"reasoning":50},"anthropic/claude-sonnet-4":{"input":3,"output":15,"cached":0.3,"cache_creation":3.75,"reasoning":15},"anthropic/claude-sonnet-4.5":{"input":3,"output":15,"cached":0.3,"cache_creation":3.75,"reasoning":15},"anthropic/claude-sonnet-4.6":{"input":3,"output":15,"cached":0.3,"cache_creation":3.75,"reasoning":15},"anthropic/claude-sonnet-5":{"input":2,"output":10,"cached":0.2,"reasoning":10},"claude-opus-4-8-m-aws":{"input":5,"output":25,"cached":0.5,"cache_creation":6.25,"reasoning":25},"deepseek/deepseek-v3.2":{"input":0.26,"output":0.38,"cached":0.13,"reasoning":0.38},"deepseek/deepseek-v4-flash":{"input":0.14,"output":0.28,"cached":0.0028,"reasoning":0.28},"deepseek/deepseek-v4-flash-0731":{"input":0.14,"output":0.28,"cached":0.0028,"reasoning":0.28},"deepseek/deepseek-v4-pro":{"input":0.435,"output":0.87,"cached":0.003625,"reasoning":0.87},"ex/gpt-5.4":{"input":2.5,"output":15,"cached":0.25,"reasoning":15},"google/gemini-2.5-flash-image":{"input":0.3,"output":2.5,"reasoning":2.5},"google/gemini-3-flash-preview":{"input":0.5,"output":3,"cached":0.05,"cache_creation":0.08333,"reasoning":3},"google/gemini-3-pro-image-preview":{"input":2,"output":12,"reasoning":12},"google/gemini-3.1-flash-image-preview":{"input":0.5,"output":3,"reasoning":3},"google/gemini-3.1-flash-lite-image":{"input":0.25,"output":1.5,"reasoning":1.5},"google/gemini-3.1-pro-preview":{"input":2,"output":12,"cached":0.2,"cache_creation":0.375,"reasoning":12},"google/gemini-3.5-flash":{"input":1.5,"output":9,"cached":0.15,"cache_creation":0.08333,"reasoning":9},"google/gemini-3.5-flash-lite":{"input":0.3,"output":2.5,"cached":0.03,"cache_creation":0.08333,"reasoning":2.5},"google/gemini-3.6-flash":{"input":1.5,"output":7.5,"cached":0.15,"cache_creation":0.08333,"reasoning":7.5},"google/gemini-embedding-2":{"input":1,"output":6,"cached":0.1,"reasoning":6},"google/gemma-4-26b-a4b-it":{"input":0.06,"output":0.33,"reasoning":0.33},"kling-3.0-turbo":{"input":2.1,"output":2.1,"reasoning":2.1},"microsoft/mai-image-2.5":{"input":5,"output":47,"reasoning":47},"minimax/minimax-m2-her":{"input":0.3,"output":1.2,"cached":0.03,"reasoning":1.2},"minimax/minimax-m2.1":{"input":0.3,"output":1.2,"cached":0.03,"reasoning":1.2},"minimax/minimax-m2.1-highspeed":{"input":0.6,"output":2.4,"cached":0.06,"reasoning":2.4},"minimax/minimax-m2.5":{"input":0.3,"output":1.2,"cached":0.03,"reasoning":1.2},"minimax/minimax-m2.7":{"input":0.3,"output":1.2,"cached":0.06,"reasoning":1.2},"minimax/minimax-m2.7-highspeed":{"input":0.6,"output":2.4,"cached":0.06,"reasoning":2.4},"miromind/mirothinker-1-7-deepresearch":{"input":4,"output":25,"reasoning":25},"miromind/mirothinker-1-7-deepresearch-mini":{"input":1.25,"output":10,"reasoning":10},"mistralai/devstral-2512":{"input":0.4,"output":2,"cached":0.04,"reasoning":2},"mistralai/mistral-medium-3-5":{"input":1.5,"output":7.5,"reasoning":7.5},"mistralai/mistral-small-2603":{"input":0.15,"output":0.6,"cached":0.015,"reasoning":0.6},"mistralai/voxtral-small-24b-2507":{"input":0.1,"output":0.3,"cached":0.01,"reasoning":0.3},"moonshotai/kimi-k2.5":{"input":0.6,"output":3,"cached":0.1,"reasoning":3},"moonshotai/kimi-k2.6":{"input":0.95,"output":4,"cached":0.16,"reasoning":4},"moonshotai/kimi-k2.7-code":{"input":0.9286,"output":3.8571,"cached":0.1857,"reasoning":3.8571},"moonshotai/kimi-k3":{"input":3,"output":15,"cached":0.3,"reasoning":15},"nvidia/nemotron-3-super-120b-a12b":{"input":0.3,"output":0.9,"cached":0.1,"reasoning":0.9},"openai/gpt-4o-mini":{"input":0.15,"output":0.6,"cached":0.075,"reasoning":0.6},"openai/gpt-5":{"input":1.25,"output":10,"cached":0.125,"reasoning":10},"openai/gpt-5-image":{"input":10,"output":40,"cached":2.5,"reasoning":40},"openai/gpt-5-image-mini":{"input":2.5,"output":8,"cached":0.25,"reasoning":8},"openai/gpt-5-mini":{"input":0.25,"output":2,"cached":0.025,"reasoning":2},"openai/gpt-5.2":{"input":1.75,"output":14,"cached":0.175,"reasoning":14},"openai/gpt-5.3-codex":{"input":1.75,"output":14,"cached":0.175,"reasoning":14},"openai/gpt-5.4":{"input":2.5,"output":15,"cached":0.25,"reasoning":15},"openai/gpt-5.4-image-2":{"input":8,"output":30,"cached":2,"reasoning":30},"openai/gpt-5.4-mini":{"input":0.75,"output":4.5,"cached":0.075,"reasoning":4.5},"openai/gpt-5.4-nano":{"input":0.2,"output":1.25,"cached":0.02,"reasoning":1.25},"openai/gpt-5.4-pro":{"input":30,"output":180,"reasoning":180},"openai/gpt-5.5":{"input":5,"output":30,"cached":0.5,"reasoning":30},"openai/gpt-5.5-pro":{"input":30,"output":180,"reasoning":180},"openai/gpt-5.6-luna":{"input":0.2,"output":1.2,"cached":0.02,"cache_creation":0.25,"reasoning":1.2},"openai/gpt-5.6-sol":{"input":5,"output":30,"cached":0.5,"cache_creation":6.25,"reasoning":30},"openai/gpt-5.6-terra":{"input":2,"output":12,"cached":0.2,"cache_creation":2.5,"reasoning":12},"openai/gpt-audio":{"input":2.5,"output":10,"reasoning":10},"openai/gpt-audio-mini":{"input":0.6,"output":2.4,"reasoning":2.4},"openai/gpt-oss-120b":{"input":0.039,"output":0.18,"reasoning":0.18},"qwen/qwen3-coder-next":{"input":0.12,"output":0.75,"cached":0.06,"reasoning":0.75},"qwen/qwen3.5-122b-a10b":{"input":0.26,"output":2.08,"reasoning":2.08},"qwen/qwen3.5-35b-a3b":{"input":0.1625,"output":1.3,"reasoning":1.3},"qwen/qwen3.5-397b-a17b":{"input":0.39,"output":2.34,"reasoning":2.34},"qwen/qwen3.5-9b":{"input":0.1,"output":0.15,"reasoning":0.15},"qwen/qwen3.5-flash":{"input":0.1048,"output":0.4194,"reasoning":0.4194},"qwen/qwen3.5-plus-02-15":{"input":0.26,"output":1.56,"reasoning":1.56},"qwen/qwen3.6-plus":{"input":0.54,"output":3.21,"reasoning":3.21},"qwen/qwen3.7-max":{"input":1.25,"output":3.75,"cached":0.25,"reasoning":3.75},"qwen/qwen3.7-plus":{"input":0.4,"output":1.6,"cached":0.08,"reasoning":1.6},"qwen/qwen3.8-max":{"input":2,"output":6,"cached":0.25,"cache_creation":2.5,"reasoning":6},"qwen3.5-omni-plus":{"input":1,"output":5.7143,"reasoning":5.7143},"qwen3.6-flash":{"input":0.171,"output":1.029,"cached":0.017,"cache_creation":0.214,"reasoning":1.029},"sakana/fugu-ultra":{"input":5,"output":30,"cached":0.5,"reasoning":30},"seed-2-0-code-preview-260328":{"input":1,"output":6,"cached":0.2,"cache_creation":0.008333,"reasoning":6},"seed-2-0-lite-260428":{"input":0.5,"output":4,"cached":0.1,"cache_creation":0.008333,"reasoning":4},"seed-2-0-mini-260428":{"input":0.2,"output":0.8,"cached":0.04,"cache_creation":0.00833,"reasoning":0.8},"seed-2-0-pro-260328":{"input":1,"output":6,"cached":0.2,"cache_creation":0.008333,"reasoning":6},"stepfun/step-3.5-flash":{"input":0.1,"output":0.3,"cached":0.02,"reasoning":0.3},"stepfun/step-3.7-flash":{"input":0.2,"output":1.15,"cached":0.04,"reasoning":1.15},"tencent/hy3-preview":{"input":0.066,"output":0.26,"cached":0.029,"reasoning":0.26},"x-ai/grok-4.1-fast":{"input":0.2,"output":0.5,"cached":0.05,"reasoning":0.5},"x-ai/grok-4.20-beta":{"input":2,"output":6,"cached":0.2,"reasoning":6},"x-ai/grok-4.3":{"input":1.25,"output":2.5,"cached":0.2,"reasoning":2.5},"x-ai/grok-4.5":{"input":2,"output":6,"cached":0.5,"reasoning":6},"x-ai/grok-build-0.1":{"input":1,"output":2,"cached":0.2,"reasoning":2},"xiaomi/mimo-v2-flash":{"input":0.1,"output":0.3,"cached":0.01,"reasoning":0.3},"xiaomi/mimo-v2-omni":{"input":0.4,"output":2,"cached":0.08,"reasoning":2},"xiaomi/mimo-v2-pro":{"input":1,"output":3,"cached":0.2,"reasoning":3},"xiaomi/mimo-v2.5":{"input":0.4,"output":2,"cached":0.08,"reasoning":2},"xiaomi/mimo-v2.5-pro":{"input":1,"output":3,"cached":0.2,"reasoning":3},"z-ai/glm-4.5-air":{"input":0.13,"output":0.85,"cached":0.025,"reasoning":0.85},"z-ai/glm-4.6":{"input":0.6,"output":2.2,"cached":0.11,"reasoning":2.2},"z-ai/glm-4.6v":{"input":0.3,"output":0.9,"reasoning":0.9},"z-ai/glm-4.7":{"input":0.6,"output":2.2,"cached":0.11,"reasoning":2.2},"z-ai/glm-5":{"input":1,"output":3.2,"cached":0.2,"reasoning":3.2},"z-ai/glm-5-turbo":{"input":1.2,"output":4,"cached":0.24,"reasoning":4},"z-ai/glm-5.1":{"input":1.05,"output":3.5,"cached":0.525,"reasoning":3.5},"z-ai/glm-5.2":{"input":1.4,"output":4.4,"cached":0.26,"reasoning":4.4},"z-ai/glm-5.3-free":{"input":0,"output":0,"cached":0,"reasoning":0}}},"post":true}
+{"fn":"formatCost","args":[100],"ok":"$100.00","post":true}
+{"fn":"formatCost","args":[-2.5],"ok":"$-2.50","post":true}
+{"fn":"formatCost","args":[3],"ok":"$3.00","post":true}
+{"fn":"formatCost","args":[2],"ok":"$2.00","post":true}
+{"fn":"formatCost","args":[{"$num":"Infinity"}],"ok":"$Infinity","post":true}
+{"fn":"formatCost","args":[{"$num":"-Infinity"}],"ok":"$-Infinity","post":true}
+{"fn":"formatCost","args":[{"$num":"-0"}],"ok":"$0.00","post":true}
+{"fn":"formatCost","args":[{"$num":"NaN"}],"ok":"$0.00","post":true}
+{"fn":"formatCost","args":[9007199254740992],"ok":"$9007199254740992.00","post":true}
+{"fn":"formatCost","args":[1000000],"ok":"$1000000.00","post":true}
+{"fn":"formatCost","args":[0],"ok":"$0.00","post":true}
+{"fn":"formatCost","args":[1],"ok":"$1.00","post":true}
+{"fn":"formatCost","args":[-1],"ok":"$-1.00","post":true}
+{"fn":"formatCost","args":[42],"ok":"$42.00","post":true}
+{"fn":"formatCost","args":[1000],"ok":"$1000.00","post":true}
+{"fn":"formatCost","args":[10],"ok":"$10.00","post":true}
+{"fn":"formatCost","args":[0.5],"ok":"$0.50","post":true}
+{"fn":"formatCost","args":[2147483648],"ok":"$2147483648.00","post":true}
+{"fn":"formatCost","args":[-7.5],"ok":"$-7.50","post":true}
+{"fn":"formatCost","args":[0.1],"ok":"$0.10","post":true}
+{"fn":"formatCost","args":[0.30000000000000004],"ok":"$0.30","post":true}
+{"fn":"formatCost","args":[1e+21],"ok":"$1e+21","post":true}
+{"fn":"formatCost","args":[1e-7],"ok":"$0.00","post":true}
+{"fn":"formatCost","args":[5e-324],"ok":"$0.00","post":true}
+{"fn":"formatCost","args":[1.7976931348623157e+308],"ok":"$1.7976931348623157e+308","post":true}
+{"fn":"calculateCostFromTokens","args":[null,{"a":"b"}],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":["x",{"a":"b"}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[0,{"a":{"b":"c"}}],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[[],{"a":{"b":"c"}}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[{},0],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[{},[]],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[{"a":{"b":"c"}},0],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[{"a":"b"},true],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[null,0],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[0,{"a":"b"}],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":["x",["a",1]],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[true,null],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":["x",true],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[{"a":"b"},0],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[["a",1],"x"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[[],[]],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[null,true],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[["a",1],{}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[{"a":{"b":"c"}},{}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[{},{"a":"b"}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[["a",1],0],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[null,[]],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[null,["a",1]],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[{},null],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[{"a":"b"},null],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[true,{"a":"b"}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[true,"x"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[0,[]],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[{"a":"b"},"x"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[0,{}],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[0,null],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":["x",{}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[[],["a",1]],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[["a",1],null],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":["x",null],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":["x",[]],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[["a",1],{"a":"b"}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[true,{}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":["x",{"a":{"b":"c"}}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[["a",1],["a",1]],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[[],"x"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[{},{"a":{"b":"c"}}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[[],{}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[{"a":{"b":"c"}},true],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[{"a":"b"},["a",1]],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[true,["a",1]],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[0,true],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[[],null],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[null,"x"],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[0,"x"],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[[],true],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[true,true],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[{"a":{"b":"c"}},["a",1]],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[{"a":"b"},[]],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[{},"x"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[0,0],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[null,{}],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[["a",1],[]],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[true,0],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[{"a":{"b":"c"}},null],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[0,["a",1]],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[true,{"a":{"b":"c"}}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":["x",0],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[{},true],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[null,null],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[null,{"a":{"b":"c"}}],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[{"a":{"b":"c"}},[]],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[true,[]],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[{},{}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[[],{"a":"b"}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":["x","x"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[["a",1],true],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[{},["a",1]],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[[],0],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[{"a":"b"},{"a":"b"}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[{"a":"b"},{}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[["a",1],{"a":{"b":"c"}}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[{"a":{"b":"c"}},"x"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":["X","x"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":"b"}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":"b"}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[[3,1,2],{"a":"b"}],"ok":{"$num":"NaN"},"post":true}
+{"fn":"calculateCostFromTokens","args":[null,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[null,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[null,[3,1,2]],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[{"prompt_tokens":10,"completion_tokens":5},{"input":2.5,"output":10,"cached":1.25,"reasoning":15,"cache_creation":2.5}],"ok":0.00007500000000000001,"post":true}
+{"fn":"calculateCostFromTokens","args":[{"prompt_tokens":100,"completion_tokens":50},{"input":0.5,"output":3,"cached":0.03,"reasoning":4.5,"cache_creation":0.5}],"ok":0.0002,"post":true}
+{"fn":"calculateCostFromTokens","args":[{"prompt_tokens":100,"completion_tokens":50},{"input":2.5,"output":10,"cached":1.25,"reasoning":15,"cache_creation":2.5}],"ok":0.00075,"post":true}
+{"fn":"calculateCostFromTokens","args":[{"prompt_tokens":200,"completion_tokens":100},{"input":2.5,"output":10,"cached":1.25,"reasoning":15,"cache_creation":2.5}],"ok":0.0015,"post":true}
+{"fn":"calculateCostFromTokens","args":[{"prompt_tokens":20,"completion_tokens":10},{"input":2.5,"output":10,"cached":1.25,"reasoning":15,"cache_creation":2.5}],"ok":0.00015000000000000001,"post":true}
+{"fn":"calculateCostFromTokens","args":[{"prompt_tokens":330,"completion_tokens":50,"total_tokens":380,"cached_tokens":200,"cache_creation_input_tokens":30},{"input":3,"output":15,"cached":0.3,"reasoning":15,"cache_creation":3.75}],"ok":0.0012225,"post":true}
+{"fn":"calculateCostFromTokens","args":[{"prompt_tokens":1000,"completion_tokens":200,"total_tokens":1200,"cached_tokens":600,"cache_creation_input_tokens":0},{"input":2.5,"output":10,"cached":1.25,"reasoning":15,"cache_creation":2.5}],"ok":0.00375,"post":true}
+{"fn":"calculateCostFromTokens","args":[{"prompt_tokens":110000,"cached_tokens":90000,"cache_creation_input_tokens":0,"completion_tokens":1000},{"input":0.1,"output":0.5,"cached":0.01,"reasoning":0.5,"cache_creation":0.125,"long_context":{"threshold":100000,"input":0.5,"output":2.5,"cached":0.05,"reasoning":2.5,"cache_creation":0.625}}],"ok":0.017,"post":true}
+{"fn":"calculateCostFromTokens","args":[{"prompt_tokens":100000,"cached_tokens":0,"completion_tokens":0},{"input":0.1,"output":0.5,"cached":0.01,"reasoning":0.5,"cache_creation":0.125,"long_context":{"threshold":100000,"input":0.5,"output":2.5,"cached":0.05,"reasoning":2.5,"cache_creation":0.625}}],"ok":0.01,"post":true}
+{"fn":"calculateCostFromTokens","args":[{"prompt_tokens":10000,"cached_tokens":0,"completion_tokens":0,"cache_creation_input_tokens":10000,"cache_creation_1h_input_tokens":4000},{"input":2,"output":10,"cached":0.1,"reasoning":10,"cache_creation":2.5}],"ok":0.031,"post":true}
+{"fn":"calculateCostFromTokens","args":[{"prompt_tokens":10000,"cached_tokens":0,"completion_tokens":0,"cache_creation_input_tokens":10000},{"input":2,"output":10,"cached":0.1,"reasoning":10,"cache_creation":2.5}],"ok":0.025,"post":true}
+{"fn":"calculateCostFromTokens","args":[{"prompt_tokens":1000000,"completion_tokens":1000000,"reasoning_tokens":500000},{"input":0,"output":0,"cached":0,"reasoning":0,"cache_creation":0}],"ok":0,"post":true}
+{"fn":"calculateCostFromTokens","args":[{"prompt_tokens":330,"completion_tokens":50,"cached_tokens":200,"cache_creation_input_tokens":30},{"input":3,"output":15,"cached":0.3,"cache_creation":3.75}],"ok":0.0012225,"post":true}
+{"fn":"calculateCostFromTokens","args":[{"prompt_tokens":100,"completion_tokens":0,"cached_tokens":80,"cache_creation_input_tokens":40},{"input":3,"output":15,"cached":0.3,"cache_creation":3.75}],"ok":0.000174,"post":true}
+{"fn":"calculateCostFromTokens","args":[{"prompt_tokens":100,"completion_tokens":50},{"input":3,"output":15,"cached":0.3,"cache_creation":3.75}],"ok":0.0010500000000000002,"post":true}
+{"fn":"getPricingForModel","args":["openai","gpt-4"],"ok":{"input":2.5,"output":10,"cached":1.25,"reasoning":15,"cache_creation":2.5},"post":true}
+{"fn":"getPricingForModel","args":["anthropic","m-0"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["anthropic","m-1"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["anthropic","m-2"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["google","gemini-pro"],"ok":{"input":0.5,"output":3,"cached":0.03,"reasoning":4.5,"cache_creation":0.5},"post":true}
+{"fn":"getPricingForModel","args":["mistral","dup-model"],"ok":null,"post":true}
+{"fn":"getPricingForModel","args":["anthropic","claude-sonnet-4-6"],"ok":{"input":3,"output":15,"cached":0.3,"reasoning":15,"cache_creation":3.75},"post":true}
+{"fn":"getPricingForModel","args":["openai","gpt-4o"],"ok":{"input":2.5,"output":10,"cached":1.25,"reasoning":15,"cache_creation":2.5},"post":true}
+{"fn":"getPricingForModel","args":["codex","gpt-6.1-terra"],"ok":{"input":1,"output":5,"cached":0.05,"reasoning":5,"cache_creation":1.25},"post":true}
+{"fn":"getPricingForModel","args":["codex","gpt-6-astra"],"ok":{"input":10,"output":50,"cached":1,"reasoning":50,"cache_creation":12.5},"post":true}
+{"fn":"getPricingForModel","args":["codex","gpt-6-sol"],"ok":{"input":2,"output":10,"cached":0.2,"reasoning":10,"cache_creation":2.5},"post":true}
+{"fn":"getPricingForModel","args":["codex","gpt-6-luna"],"ok":{"input":0.1,"output":0.5,"cached":0.01,"reasoning":0.5,"cache_creation":0.125},"post":true}
+{"fn":"getPricingForModel","args":["anthropic","claude-sonnet-5-5"],"ok":{"input":2,"output":10,"cached":0.1,"reasoning":10,"cache_creation":2.5},"post":true}
+{"fn":"getPricingForModel","args":["anthropic","claude-sonnet-5-5-medium"],"ok":{"input":2,"output":10,"cached":0.1,"reasoning":10,"cache_creation":2.5},"post":true}
+{"fn":"getPricingForModel","args":["anthropic","claude-sonnet-5-5-max"],"ok":{"input":2,"output":10,"cached":0.1,"reasoning":10,"cache_creation":2.5},"post":true}
+{"fn":"getPricingForModel","args":["anthropic","claude-sonnet-5"],"ok":{"input":2,"output":10,"cached":0.2,"reasoning":10,"cache_creation":2.5},"post":true}
+{"fn":"getPricingForModel","args":["anthropic","claude-fable-5-1"],"ok":{"input":10,"output":50,"cached":0.25,"reasoning":50,"cache_creation":12.5},"post":true}
+{"fn":"getPricingForModel","args":["anthropic","claude-opus-5"],"ok":{"input":5,"output":25,"cached":0.5,"reasoning":25,"cache_creation":6.25},"post":true}
+{"fn":"getPricingForModel","args":["anthropic","claude-opus-4-8"],"ok":{"input":5,"output":25,"cached":0.5,"reasoning":25,"cache_creation":6.25},"post":true}
+{"fn":"getPricingForModel","args":["anthropic","claude-mythos-5-2"],"ok":{"input":8,"output":40,"cached":0.2,"reasoning":40,"cache_creation":10},"post":true}
+{"fn":"getPricingForModel","args":["anthropic","claude-haiku-5-5"],"ok":{"input":0.1,"output":0.5,"cached":0.01,"reasoning":0.5,"cache_creation":0.125,"long_context":{"threshold":100000,"input":0.5,"output":2.5,"cached":0.05,"reasoning":2.5,"cache_creation":0.625}},"post":true}
+{"fn":"getPricingForModel","args":["antigravity","gemini-4-hydrogen"],"ok":{"input":1.5,"output":7.5,"cached":0.075,"reasoning":7.5,"cache_creation":1.5},"post":true}
+{"fn":"getPricingForModel","args":["antigravity","gemini-4-hydrogen-xhigh"],"ok":{"input":1.5,"output":7.5,"cached":0.075,"reasoning":7.5,"cache_creation":1.5},"post":true}
+{"fn":"getPricingForModel","args":["antigravity","gemini-4-hydrogen-high"],"ok":{"input":1.5,"output":7.5,"cached":0.075,"reasoning":7.5,"cache_creation":1.5},"post":true}
+{"fn":"getPricingForModel","args":["antigravity","gemini-4-hydrogen-medium"],"ok":{"input":1.5,"output":7.5,"cached":0.075,"reasoning":7.5,"cache_creation":1.5},"post":true}
+{"fn":"getPricingForModel","args":["antigravity","gemini-4-hydrogen-low"],"ok":{"input":1.5,"output":7.5,"cached":0.075,"reasoning":7.5,"cache_creation":1.5},"post":true}
+{"fn":"getPricingForModel","args":["cline","cline-free/deepseek-v4.1-flash"],"ok":{"input":0,"output":0,"cached":0,"reasoning":0,"cache_creation":0},"post":true}
+{"fn":"getPricingForModel","args":["cline","cline-free/muse-spark-1.3-contributor"],"ok":{"input":0,"output":0,"cached":0,"reasoning":0,"cache_creation":0},"post":true}
+{"fn":"getPricingForModel","args":["cline","deepseek/deepseek-v4.1-flash"],"ok":{"input":0.14,"output":0.28,"cached":0.0028,"reasoning":0.28,"cache_creation":0.14},"post":true}
+{"fn":"getPricingForModel","args":["cline","meta/muse-spark-1.3-contributor"],"ok":{"input":0.1,"output":0.2,"cached":0.002,"reasoning":0.2,"cache_creation":0},"post":true}
+{"fn":"getPricingForModel","args":["ag","claude-sonnet-5-5"],"ok":{"input":2,"output":10,"cached":0.1,"reasoning":10,"cache_creation":2.5},"post":true}
+{"fn":"getPricingForModel","args":["ag","claude-sonnet-5-5-max"],"ok":{"input":2,"output":10,"cached":0.1,"reasoning":10,"cache_creation":2.5},"post":true}
+{"fn":"getPricingForModel","args":["ag","claude-opus-5-5"],"ok":{"input":4,"output":20,"cached":0.2,"reasoning":20,"cache_creation":5},"post":true}
+{"fn":"getPricingForModel","args":["ag","claude-opus-5-5-max"],"ok":{"input":4,"output":20,"cached":0.2,"reasoning":20,"cache_creation":5},"post":true}
+{"fn":"getPricingForModel","args":["claude","claude-opus-5-5"],"ok":{"input":4,"output":20,"cached":0.2,"reasoning":20,"cache_creation":5},"post":true}
+{"fn":"getPricingForModel","args":["claude","claude-opus-5-5-high"],"ok":{"input":4,"output":20,"cached":0.2,"reasoning":20,"cache_creation":5},"post":true}
+{"fn":"getPricingForModel","args":["claude","claude-opus-5-5-medium"],"ok":{"input":4,"output":20,"cached":0.2,"reasoning":20,"cache_creation":5},"post":true}
+{"fn":"getPricingForModel","args":["claude","claude-opus-5-5-low"],"ok":{"input":4,"output":20,"cached":0.2,"reasoning":20,"cache_creation":5},"post":true}
+{"fn":"getPricingForModel","args":["claude","claude-sonnet-5-5"],"ok":{"input":2,"output":10,"cached":0.1,"reasoning":10,"cache_creation":2.5},"post":true}
+{"fn":"getPricingForModel","args":["claude","claude-sonnet-5"],"ok":{"input":2,"output":10,"cached":0.2,"reasoning":10,"cache_creation":2.5},"post":true}
+{"fn":"getPricingForModel","args":["commandcode","google/gemini-4-carbon"],"ok":{"input":2,"output":10,"cached":0.1,"reasoning":10,"cache_creation":0.1875},"post":true}
+{"fn":"getPricingForModel","args":["antigravity","gemini-4-carbon-medium"],"ok":{"input":2,"output":10,"cached":0.1,"reasoning":10,"cache_creation":0.1875},"post":true}
+{"fn":"getPricingForModel","args":["vertex","gemini-4-argon"],"ok":{"input":2,"output":10,"cached":0.1,"reasoning":10,"cache_creation":0.1875},"post":true}
+{"fn":"getPricingForModel","args":["commandcode","claude-fable-5-2"],"ok":{"input":8,"output":40,"cached":0.2,"reasoning":40,"cache_creation":10},"post":true}
+{"fn":"getPricingForModel","args":["commandcode","moonshotai/Kimi-K3.1-Pro"],"ok":{"input":3,"output":15,"cached":0.3,"reasoning":15,"cache_creation":3},"post":true}
+{"fn":"getPricingForModel","args":["opencode-go","kimi-k3.1-pro"],"ok":{"input":2,"output":10,"cached":0.2,"reasoning":10,"cache_creation":2},"post":true}
+{"fn":"getPricingForModel","args":["claude","claude-fable-5-2"],"ok":{"input":8,"output":40,"cached":0.2,"reasoning":40,"cache_creation":10},"post":true}
+{"fn":"getPricingForModel","args":["claude","claude-fable-5-1"],"ok":{"input":10,"output":50,"cached":0.25,"reasoning":50,"cache_creation":12.5},"post":true}
+{"fn":"isFreeModel","args":["gpt-4"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["m-0"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["m-1"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["m-2"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["gemini-pro"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["dup-model"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["claude-sonnet-4-6"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["gpt-4o"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["gpt-6.1-terra"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["gpt-6-astra"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["gpt-6-sol"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["gpt-6-luna"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["claude-sonnet-5-5"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["claude-sonnet-5-5-medium"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["claude-sonnet-5-5-max"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["claude-sonnet-5"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["claude-fable-5-1"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["claude-opus-5"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["claude-opus-4-8"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["claude-mythos-5-2"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["claude-haiku-5-5"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["gemini-4-hydrogen"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["gemini-4-hydrogen-xhigh"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["gemini-4-hydrogen-high"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["gemini-4-hydrogen-medium"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["gemini-4-hydrogen-low"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["cline-free/deepseek-v4.1-flash"],"ok":true,"post":true}
+{"fn":"isFreeModel","args":["cline-free/muse-spark-1.3-contributor"],"ok":true,"post":true}
+{"fn":"isFreeModel","args":["deepseek/deepseek-v4.1-flash"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["meta/muse-spark-1.3-contributor"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["claude-opus-5-5"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["claude-opus-5-5-max"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["claude-opus-5-5-high"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["claude-opus-5-5-medium"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["claude-opus-5-5-low"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["google/gemini-4-carbon"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["gemini-4-carbon-medium"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["gemini-4-argon"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["claude-fable-5-2"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["moonshotai/Kimi-K3.1-Pro"],"ok":false,"post":true}
+{"fn":"isFreeModel","args":["kimi-k3.1-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.5*","qwen3.8-max"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini*","performance"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*codex*","granite-embedding:latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-5*","sage"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4*","Qwen/QwQ-32B"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*codestral*","phonon:40m-es"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o1*","nemotron-3-embed-1b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.6*","clef-omni"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*ling-*","tr"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2.5*","cline-pass/qwen3.7-plus"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-5*","stabilityai/stable-diffusion-3.5-large"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*codestral*","ideogram-4-fp8"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok*","Morwenna of the Deep"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.6*","hu"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku*","xiaomi/mimo-v2.5-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2*","gpt-image-2.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k2*","stable-diffusion-xl-base-1.0"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.7*","us.xai.grok-4.6"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4*","gpt-5.6-sol[1m]"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-5*","qwen3.8-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*pplx*","snowflake-arctic-embed:137m"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-5*","Puck"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax*","speech-2.6-turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-3*","snowflake-arctic-embed:33m-s-fp16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*omni*","venice-sd35"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.5*","Doubao-Seed-2.0-lite"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*laguna-s-2.1*free*","The Thing Under the Stairs"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4-hydrogen*","gpt-5.1-codex"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.8*","gemini-3.1-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o1-mini*","av-gen-v2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-4.7*","FLUX.1-Kontext-dev"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemma*","gpt-oss-120b-250805"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*step-*","gfmodel"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.4*","sonar-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*laguna-s-2.1*free*","fi"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-4*","speech-02-hd"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.8*","anthropic/claude-opus-4-20250514"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5.3*","verse"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.4-nano*","flux-2-klein-4b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5.4*","agnes-2.5-pro-beta"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4-turbo*","gpt-oss-20b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4.1*","accounts/fireworks/models/deepseek-v3p1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*vl*","mimo-v2-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4.6*","Grub the Ogre"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o1-mini*","a"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5.4*","nemotron-3-super-120b-a12b:free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3*pro*","@cf/black-forest-labs/flux-2-klein-4b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemma*","hf:deepseek-ai/DeepSeek-V4.1-Flash-1017"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5.2*","minimax-m3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*sonar*","ideogram-4-fp8"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["deepseek-v*","m-1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.6*","google/imagen-3.0-generate-002"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4*","cline-pass/minimax-m3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k2*","nemotron-3-super-120b-a12b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-oss*","MiniMax-M2.7-highspeed"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*perplexity*","snowflake-arctic-embed:110m"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4*","Qwen/Qwen-Image-Edit"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4*","imagen-3.0-generate-002"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4*","sk"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*fable*","grok-3-thinking"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4*","accounts/fireworks/models/llama-v3p3-70b-instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mistral*","nv-embedqa-mistral-7b-v2"],"ok":true,"post":true}
+{"fn":"matchPattern","args":["*mistral-large*","Sulafat"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*omni*","seed-2-0-mini-260215"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.7*","bytedance/seedance-2.0"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4.6*","FLUX.1-Kontext-dev"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4.*","Despina"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-4*","sq"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4*","uk"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen3.6*","dfmodel"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*step-*","all-minilm:22m-l6-v2-fp16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku*","Pulcherrima"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-6*image*","qwen3-embedding-8b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.6*","1.0"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*","glm-5.4"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3.7*","gemini-3.7-flash-low"],"ok":true,"post":true}
+{"fn":"matchPattern","args":["*muse*spark*","ballad"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemma*","model-b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2.5*","gpt-5-6-thinking"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-5*","Doubao-Seed-2.0-lite"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemma*","gpt-4.1-nano"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4*","claude-sonnet-5-5-low"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus*","hunyuan-t1-latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*step-*","fal-ai/flux/dev"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm*","Sir Bramwell"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*","fable"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4.1*","bge-large:335m"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4*","la"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*hunyuan*","Umbriel"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemma*","glm-5-turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-4*","DeepSeek-V4-Flash-0731"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-5*","perplexity/sonar"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-code*","nvclip"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*v2.6*","zai-org/GLM-5.3-Flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4*","@cf/black-forest-labs/flux-2-klein-9b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.7*","meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*llama-4*","Sir Bramwell"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*v2.6*","muse-spark-open-816b-a42b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok*","lv"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet*","Kimi-K2.7-Code"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*omni*","FLUX.2-klein-9B"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4.*","gpt-5.6-terra[1m]"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-oss*","laya:421m-typed-decisions-bf16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*omni*","snowflake-arctic-embed:137m"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k2*","ru"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-oss*","hy4-preview"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-4*","pplx-opus"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*omni*","seedance-2.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3*","embeddinggemma:300m-bf16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*","auto:free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4.7*","opencode-go/deepseek-v4-pro(max)"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-6*image*","flux-2-klein-4b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*codex*","universal-2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax*image*","snowflake-arctic-embed:335m"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*step-*","universal-2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*image*","Qwen/Qwen2.5-72B-Instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3.7*","glm-5.3-free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4*","qwen3-embedding:4b-q4_K_M"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*v2.6*","qwen3-235b-a22b-instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*laguna-s-2.1*","granite-embedding:278m-fp16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-code*","nomic-embed-text-v2-moe"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.8*","meta-llama/llama-4-maverick-17b-128e-instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.6*","whisper-large"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*laguna-s-2.1*","flux-2-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2*","black-forest-labs/FLUX.1-Kontext-dev"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemma*","whisper-large-v3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-oss*","glm-5.3-prime"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3.8*","embeddinggemma-2:440m"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4*","sensenova-u1-fast"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*image*","Qwen3-235B-A22B"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax-m2.5*","all-minilm:22m"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*235b*","seed-2-0-pro-260328"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-4*","accounts/fireworks/models/deepseek-v3p1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-oss*","DeepSeek-Search"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*step-*","phonon:40m-pt"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen3.5*","meta-llama/Llama-3.3-70B-Instruct-Turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*","th"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*vl*","seedream-v5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5.4*","Russell"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*muse*spark*","nova-2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3.8*","nomic-embed-text-v2-moe"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-4*","@cf/qwen/qwen3.8-27b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok*","glm-5.3-prime"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-5*","accounts/fireworks/models/qwen3-235b-a22b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4*","Qwen/Qwen-Image-Edit"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.6*","mistral-small-3-2-24b-instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4*","Sir Bramwell"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-3.5*","@cf/meta/llama-4-scout-17b-16e-instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen3.7*","fr"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-6*image*","hf:deepseek-ai/DeepSeek-V4.1-Flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*v2.6*","gu"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok*image*","deepseek-v4-flash-0731"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5.4*","laguna-9-preview"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-code*","cline-pass/minimax-m3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.4-mini*","realism-2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-4*","Grub the Ogre"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-3.5*","hf:Qwen/Qwen3.8-27B"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*","Llama-3.3-70B-Instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5.2*","llama-3.3-70b-versatile"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*nanobanana*","opencode-go/minimax-m3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-r*","scribe_v3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax-m2.7*","phonon:de"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.6*","phonon:40m-en"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-5*","recraftv3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*laguna-s-2.1*","veo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3*","inclusionAI/Ling-flash-2.0"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax*","laguna-9-preview"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen3.5*","marin"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-5*","Doubao-Seed-2.0-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.7*","Orus"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini*","Delia"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.4-nano*","meta-llama/llama-4-maverick-17b-128e-instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4.6*","qwen3.5-27b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o3*","Micah"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*nanobanana*","gpt-image-2.5-flare"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*sonar*","mk"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok*image*","Zoey"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4*","Delia"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*v2.5*","snowflake-arctic-embed:137m"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-5*","morph-v3-fast"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*nemotron*","vi"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*","Morwenna of the Deep"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-5*","grok-2-image-1212"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*","stabilityai/stable-diffusion-xl-base-1.0"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3*pro*","Llama-3.3-70B-Instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen3.7*","Despina"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-4*","Qwen/Qwen-Image-Edit"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemma*","embedding"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax*","gpt-image-2.6-sunburst"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.7*","qwen3-embedding:0.6b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3.7*","Lottie"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku*","mimo-v2.6-pro-ultraspeed"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o1-mini*","opencode-go/deepseek-v4.1-flash(high)"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3*pro*","Qwen3-Embedding-8B"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3.7*","grok-2-image-1212"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4*","deepseek-v4-flash-think-search"],"ok":true,"post":true}
+{"fn":"matchPattern","args":["*glm*","bge-m3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3*pro*","gpt-6-sol-image"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-code*","minimax-m2.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.5*","kwaipilot/kat-coder-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4.*","perplexity/pplx-embed-v1-4b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*omni*","nvidia/nvclip"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mistral-large*","kat-coder-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k3*","et"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*","free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4*","mxbai-embed-large:335m"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-6*","it"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*nemotron*","paraphrase-multilingual:latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-5*","paraphrase-multilingual"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-3*","ultimate"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet*","@cf/moonshotai/kimi-k2.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4-turbo*","kat-coder-pro-v2.5:free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*plus*","nvidia/parakeet-ctc-1.1b-asr"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o3*","@cf/cloudflare/clef-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.4-mini*","Qwen2.5-72B-Instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek*","mxbai-embed-large:v1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3.8*","llama-nemotron-embed-vl-1b-v2:free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*laguna-s-2.1*free*","kilo-auto/balanced"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k2.7*code*","Hermes-3-Llama-3.1-70B"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*4.6*","Qwen/Qwen3.6-Plus"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*","auto"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.5*","qwen3.6-plus"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*laguna-s-2.1*","Leda"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok*image*","black-forest-labs/FLUX.2-klein-base-4B"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*hunyuan*","ling-3.0-flash-fin-free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*mythos*","seedream-v5-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax-m3*","nvclip"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*","best"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus*","qwen3-embedding"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4.7*","wan-3.0-uncensored-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4.7*","HiDream-ai/HiDream-I1-Fast"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5.3*","DeepSeek-R1-Search"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*v2.5-pro*","Qwen/Qwen3.5-122B-A10B"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-6*image*","@cf/moonshotai/kimi-k2.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*omni*","stable-diffusion-3.5-large"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o1*","glm-5v-turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-5*","mistral-small-3-2-24b-instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*nanobanana*","Alfie"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini*image*","all-minilm"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*perplexity*","snowflake-arctic-embed:33m"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4-turbo*","mimo-v2-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*vl*","qwen3.8-max"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.4-mini*","qwen-3-32b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*pplx*","ideogram-ai/ideogram-4-fp8"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-4*","gemini-4-hydrogen"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*nanobanana*","Hadley"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4*","Qwen3.8-27B"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4.1*","gpt-x"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4*","vi-VN-NamMinhNeural"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*image*","Zoey"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-4.7*","drex-v2.0"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku*","grok-4.1-thinking"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2*","seedance-2.0-mini-turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek*","turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*codex*","veo-3.1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3.7*","gpt-4o-transcribe"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude-3*","sdxl-base-1.0"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*pplx*","alloy"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-4.7*","Hadley"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*v2.5*","Imogen"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus*","paraphrase-multilingual"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*codex*","sd3.5-large-turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.6*","jev-1.13"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*coder*","@cf/zai-org/glm-4.7-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*max*","openai/dall-e-3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4*","Z-Image-Turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*4.6*","Kimi-K2.6"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2*","pplx-embed-v1-0.6b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4*","gpt-live"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*","ideogram-ai/ideogram-4-fp8"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-6*image*","Miles"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-4*","flux-kontext-max"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4.6*","mxbai-embed-large:335m-v1-fp16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2*","granite-embedding:30m-en-fp16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4*","FLUX.1-dev"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.4-nano*","gpt-oss-120b-medium"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4-hydrogen*","flint-v1.1-free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus*","llama-4-scout-17b-16e-instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-5*","snowflake-arctic-embed"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.4*","mxbai-embed-large:v1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-5*","gpt-5.5-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4*","stable-diffusion-xl-base-1.0"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4-hydrogen*","Qwen-Image-Edit-2511"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*vl*","voyage-law-2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.7*","Alnilam"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o1*","flux-2-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["hy3*","Russell"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4-turbo*","ko-KR-SunHiNeural"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*","Bryony"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*vl*","gmodel"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o1*","marin"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-5*","qwen2.5-coder-32b-instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*nanobanana*","@cf/mistralai/mistral-small-3.1-24b-instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*v2.5*","wan-2.6-image"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*nanobanana*","gpt-5.6-sol-thinking"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*reasoner*","nemotron-3-super-120b-a12b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*laguna-s-2.1*free*","v1.1-ultra"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.8*","black-forest-labs/FLUX.1-dev"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*max*","snowflake-arctic-embed:110m-m-fp16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-6*","gpt-4o-transcribe"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*max*","da"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax-m2.5*","sensenova-u1-fast"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mistral-large*","bg"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*","zh-CN-YunxiNeural"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3.7*","snowflake-arctic-embed:137m-m-long-fp16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4*","shimmer"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4-hydrogen*","snowflake-arctic-embed:m"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.6*","speech-01-turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3.8*","wan-2.7"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.4-nano*","Everly"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2.5*","llama-nemotron-embed-vl-1b-v2:free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4.6*","fastpitch"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen3.5*","mimo-v2.6-flash-free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-3*","qwen3-embedding:8b-fp16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemma*","assistant-b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*","bs"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k3*","hf:deepseek-ai/DeepSeek-V4.1-Flash-1017"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4.7*","qwen3-235b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4o*","lite"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*v2.6*","snowflake-arctic-embed2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*","venice-sd35"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k2*","Callirrhoe"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-oss*","eo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-3.5*","glm-5.3-free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4.*","seedance-2.0-fast-uncensored"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*laguna*","no"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*omni*","phonon:40m-multilingual"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini*","sd3.5-medium"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*","deepseek-v4.1-flash-free(max)"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.5*","eleven_v3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*for-coding*","qmodel"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*perplexity*","my-local-model"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4*","openai/sora-2-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus*","qwen3-235b-a22b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*codestral*","phonon:es"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemma*","hf:deepseek-ai/DeepSeek-V4.1-Flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*omni*","pplx-nemotron"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4.6*","perplexity/pplx-embed-v1-4b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4.6*","qwen/qwen3-coder-next"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3*pro*","Qwen/Qwen-Image"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4-neon*","grok-4-thinking"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4*","qwen3-embedding:latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*omni*","nvidia/nemotron-3-super-120b-a12b:free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-chat*","Pippa"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*","black-forest-labs/FLUX.2-klein-base-4B"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4*","wan-2.7-text-to-image-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*laguna-s-2.1*free*","voyage-3.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*","FLUX.1-Kontext-dev"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k3*","nemotron-3-ultra-fp4"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4-turbo*","gpt-oss-120b-medium"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*","kilo-auto/frontier"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-4*","opencode-go/deepseek-v4-flash(max)"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*llama-4*","laya:421m-english-bf16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*4-6*","minimax-h3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*muse*spark*","gu"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4*","minimax-m3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*coder*","GLM-5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4*","bge-large"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude-3*","Leda"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-6*","@cf/black-forest-labs/flux-2-dev"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-5*","claude-4.5-opus-high-thinking"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-4*","cs"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*codex*","zai-org/GLM-5.3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*","deepseek-v4-pro-none"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini*image*","deepseek-ai/DeepSeek-V4-Pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3*","qwen3-next-80b-a3b-thinking-maas"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4*","Qwen-Image-Edit-2509"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4-hydrogen*","deepseek-ai/DeepSeek-V3.1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k2*","openai/whisper-large-v3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4*","grok-4.2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4-turbo*","nvidia/nemotron-3.5-embed-1b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4-turbo*","Elodie-Rose"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-4*","Kimi-K2.7-Code"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*mythos*","v1m-decision-engine"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3.8*","id"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*","lite"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*4-6*","openai/gpt-5.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-5*","glm-5.3-flashx"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*","flux-pro-1.1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-5*","qmodel"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4.*","hi"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4*","mimo-v2.5-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4.*","deepseek-reasoner"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-4*","embed-qa-4"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok*","eleven_v4"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*perplexity*","fal-ai/stable-diffusion-v35-large"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-6*","mmodel"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-6*","dall-e-2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["hy3*","Achernar"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o4*","qwen3-max-2026-01-23"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-chat*","speech-01-turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwq*","tts-1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-5*","hu"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*","tts-1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.7*","zai-org/glm-5-maas"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3.7*","@cf/moonshotai/kimi-k2.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus*","gpt-4.1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*fable*","gpt-5.3-codex"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus*","llama-4-maverick-17b-128e-instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen3.7*","llama-3.3-70b-versatile"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet*","deepseek-v3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-5*","mxbai-embed-large:v1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-4*","claude-sonnet-4-5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-6*image*","all-minilm:33m-l12-v2-fp16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax-m3*","fastpitch"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2.5*","accounts/fireworks/models/qwen3-235b-a22b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4*","meta-llama/Llama-3.3-70B-Instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.4*","stable-image-ultra"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-chat*","Llama-3.2-3B-Instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*command*","Algenib"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4.1-flash-free*","nvidia/nemotron-3-super-120b-a12b:free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4o*","stabilityai/stable-diffusion-3.5-large-turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-chat*","eleven_flash_v2_5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mistral-large*","granite-embedding:latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-chat*","mxbai-embed-large"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax*","nvidia/nemotron-3.5-embed-1b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*","deepseek/deepseek-reasoner"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4-hydrogen*","FLUX.2-klein-base-4B"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*fable*","gemini-4-carbon-low"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4.6*","smodel"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.7*","sd3.5-medium"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemma*","bge-large:latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-5*","meta-llama/llama-4-maverick-17b-128e-instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o4*","veo-3.1-generate-preview"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*coder*","dfmodel"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4-neon*","z-ai/glm-5.3-free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini*","vi-VN-HoaiMyNeural"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*-codex","gemini-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-4*","ballad"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet*","nova-3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*","transcribe"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*reasoner*","flint-v1.1-free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*","de-DE-KatjaNeural"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*4-6*","grok-build"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3*pro*","gpt-daybreak-blue-latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-5*","nomic-embed-text:v1.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku*","gpt-5.6-luna-thinking"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*for-coding*","deepseek-ai/DeepSeek-R1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*","ja"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*v2.6*","gpt-6-luna"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*omni*","phonon:es"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen3.7*","glm-5-maas"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*llama-4*","phoenix-1.0"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2*","gpt-5.2-codex"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*max*","Qwen/Qwen-Image"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*4.6*","grok-imagine-video"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5*","deepseek-v4-pro-max"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*laguna*","snowflake-arctic-embed:110m-m-fp16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*laguna-s-2.1*","nvidia/nemotron-3-ultra-550b-a55b:free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku*","gemini-3.1-flash-image"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*fable*","grok-3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mistral-large*","@cf/cloudflare/clef-omni"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4.6*","et"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mistral-large*","fable"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen3.7*","hf:zai-org/GLM-4.7-Flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-4*","Easton"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwq*","DeepSeek-V3.1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4*","gemini-2.5-flash-lite"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax-m2.5*","iflow-rome-30ba3b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.7*","The Snow Queen"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-r*","seedance-2.0-fast"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwq*","deepseek-v3.2-maas"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*laguna-s-2.1*","muse-spark-open-816b-a42b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4*","openai/text-embedding-ada-002"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*llama*","scribe_v1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2.5*","grok-4.5-high"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k2.7*code*","phonon:de"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4.*","kimi-k3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4*","glm-4.7-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-4*","gpt-6-sol"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*step-*","@cf/cloudflare/clef-omni"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen3.6*","pl"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4.1*","assistant-a"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3.7*","deepseek/deepseek-reasoner"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.6*","gemini-3.8-flash-low"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*nanobanana*","gpt-5.6-luna-thinking"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4o*","Grub the Ogre"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.6*","Qwen/QwQ-32B"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.7*","snowflake-arctic-embed:33m-s-fp16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3*pro*","fable"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek*","qmodel_latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*","gpt-image"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen3.6*","paraphrase-multilingual:latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*mythos*","phonon:40m-multilingual"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*codestral*","Despina"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-5*","grok-4.1-expert"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude-3*","openai/o3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4o*","qwen3-embedding:4b-q8_0"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4*","deepseek-v4-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*command-a-vision*","text-embedding-bge-m3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k2*","agnes-3.0-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*","no-such-model-xyz"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*command-a-vision*","venice-sd35"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*mythos*","deepseek-v4-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k2*","snowflake-arctic-embed:110m-m-fp16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5.2*","hunyuan-t1-latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.5*","snowflake-arctic-embed:m-long"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-3.5*","Grub the Ogre"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*reasoner*","bge-large-en-v1.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*4.6*","claude-opus-4-5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*for-coding*","deepseek-ai/DeepSeek-V4-Flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*","bytedance/seedance-2.0"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*codex*","nomic-embed-text:137m-v1.5-fp16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus*","fal-ai/flux-pro/v1.1-ultra"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4o*","phonon:multilingual"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*ling-*","gen4_image_turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-5*","pplx-opus"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2*","it"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*vl*","qwen3-embedding:8b-q8_0"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-5*","wan-2.7-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*-codex","google/gemini-4-carbon"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5*","tl"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.4*","flux-kontext-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*laguna*","Atria-Dawn-Preview"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3*","openai/dall-e-3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*max*","pt"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.6*","glm-5.0-turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o1-mini*","Qwen/Qwen-Image"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*v2.5*","bge-m3:567m-fp16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-code*","clef-omni"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*command-a-vision*","@cf/black-forest-labs/flux-1-schnell"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mistral*","auto"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.5*","el"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*ling-*","clef-omni"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-4.7*","hy"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2*","@cf/leonardo/lucid-origin"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.6*","gpt-5.6-luna-free-thinking"],"ok":true,"post":true}
+{"fn":"matchPattern","args":["*claude*fable*","Spencer"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*nanobanana*","kilo-auto/free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*mythos*","flux-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-3*","Miles"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*","nvidia/llama-3.2-nv-embedqa-1b-v1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*codex*","claude-opus-4.8-agentic"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4.6*","openai/gpt-5.4"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*laguna-s-2.1*","Sadachbia"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet*","vi-VN-HoaiMyNeural"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-3.5*","seedance-2.5-uncensored"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax-m2.5*","realism-2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.4*","mimo-v2-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*","codestral-latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen3.6*","snowflake-arctic-embed2:568m-l-fp16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4o*","mimo-v2.5-asr"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*nanobanana*","llama-3.1-8b-instruct-awq"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*step-*","ash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-r*","@cf/cloudflare/clef-omni"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.7*","grok-4-fast-reasoning"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude-3*","embeddinggemma:300m-bf16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-3*","MiniMax-M2.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k2*","mmodel"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*image*","qwen3-embedding:4b-fp16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek*","Maeve"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k3*","qfmodel"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-5*","my-local-model"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*omni*","snowflake-arctic-embed:137m"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*max*","nvidia/embed-qa-4"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k3*","deepseek-ai/DeepSeek-V4-Flash-0731"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*plus*","FLUX.1-dev"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-r*","ro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4*","nvclip"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-5*","kilo-auto/free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4-turbo*","o3-mini"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3.8*","deepseek-v4-pro-max"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-oss*","cline-pass/qwen3.7-plus"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*omni*","nvidia/nemotron-3.5-embed-1b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*235b*","typesafe/jev-1.13"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*for-coding*","voyage-law-2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*sonar*","all-minilm"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*coder*","vi"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k2.7*code*","bge-m3:latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-chat*","ling-3.0-flash-fin-free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4*","gemini-2.5-pro-preview-tts"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.4-nano*","grok-4.3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax*image*","llama-3.3-70b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*","wan-2.7"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*command-a-vision*","scribe_v3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4.*","muse-video"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*","z-ai/glm-5-turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3.7*","zh-CN"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini*image*","gpt-4o-mini"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-3.5*","Qwen/Qwen-Image-Edit-2509"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus*","deepseek-v4-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3*pro*","assistant-b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet*","clef-omni"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4.6*","sv"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen3.7*","clef:cloud"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.6*","embeddinggemma-2:570m"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k2.7*code*","agnes-3.0-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3.7*","nemotron-3-super-120b-a12b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-5*","text-embedding-ada-002"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku*","kilo-auto/free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-5*","qwen3-235b-a22b-instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus*","ultimate"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax-m3*","speech-01-hd"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*","paraphrase-multilingual:latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mistral*","Aoede"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*max*","speech-2.6-hd"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*nanobanana*","nemotron-3-super-120b-a12b:free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-6*","wan-3.0"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2*","deepseek-ai/deepseek-v3.2-maas"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen3.6*","nomic-embed-text:v1.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax*","nano-banana-2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemma*","nemotron-3.5-embed-1b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*nanobanana*","mxbai-embed-large:v1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*codex*","hf:zai-org/GLM-4.7-Flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwq*","mimo-v2.5-asr"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen3.7*","mimo-v2-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.6*","glm-5.2(max)"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*omni*","Fenrir"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3.8*","agnes-2.5-pro-beta"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok*image*","ling-3.0-flash-fin-free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*llama-4*","gpt-image-2.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*muse*spark*","2.0"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2.5*","sensenova-6.8-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*pplx*","gpt-image-2.6-flare"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*fable*","openai/gpt-5.6-sol"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*reasoner*","llama-3.2-nv-embedqa-1b-v1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*laguna-s-2.1*free*","coral"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*v2.6*","sq"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude-3*","qwen3-next-80b-a3b-instruct-maas"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*llama*","all-minilm:latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o1-mini*","stabilityai/stable-diffusion-3.5-large-turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4.1-flash-free*","meituan/longcat-2.0:free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4*","Despina"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4.*","Sadachbia"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*sonar*","nova-2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*","mxbai-embed-large:v1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-5*","agnes-2.5-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-5*","qwq-32b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude-3*","MiniMaxAI/MiniMax-M2.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3*","clef-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.7*","deepseek/deepseek-v4-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok*","assistant-b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-4*","deepseek-v4-pro-think-search"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4*","phonon:40m-es"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*pplx*","gen4_image"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-3.5*","v1m-decision-engine"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet*","phonon:40m-en"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.7*","o1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*command-a-vision*","dmodel"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwq*","ur"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*","Vindemiatrix"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*image*","fal-ai/flux/dev"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-5*","deepseek-reasoner"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-4*","xiaomi/mimo-v2.5-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax-m3*","snowflake-arctic-embed:latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*","Sulafat"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-code*","grok-4-thinking"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4*","subq-savant-1.4-free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*","cy"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*perplexity*","la"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.7*","llama-3.1-8b-instruct-awq"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4-hydrogen*","veo-3.1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4-turbo*","openai/gpt-oss-120b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4-turbo*","DeepSeek-V4.1-Flash-1017"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5.4*","deepseek-v4-flash-0731"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-6*","phonon:40m-en"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4*","ash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o1-mini*","GLM-5.3-Flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemma*","z-image-turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*4-6*","gemini-3.7-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4.1-flash-free*","meituan/longcat-2.5-preview:free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*muse*spark*","mr"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.4-mini*","km"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4-hydrogen*","glm-4.7-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.6*","hunyuan-t1-latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k2.7*code*","speech-02-hd"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*","phonon:es"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.7*","gpt-live"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet*","embed-qa-4"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-4*","phonon"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax-m2.5*","model-a"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-oss*","granite-embedding:latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.6*","moonshotai/Kimi-K2.7-Code"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*fable*","speech-02-turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5.4*","granite-embedding:30m"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-code*","deepseek-ai/DeepSeek-V3.2-Exp"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*max*","Sir Bramwell"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*plus*","assistant-a"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek*","FLUX.1-Krea-dev"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4.1*","deepseek-v4-flash(max)"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4-turbo*","hu"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2*","eleven_flash_v2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm*","bge-m3:567m-fp16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*laguna-s-2.1*free*","qmodel_latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemma*","shimmer"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*omni*","inclusionAI/Ling-flash-2.0"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen3.6*","@cf/zai-org/glm-5.3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.5*","minimax-m2.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4.*","meituan/longcat-2.5-preview:free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini*","bge-m3:567m"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.7*","mistral-small-3-2-24b-instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini*image*","morph-v3-large"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5.3*","bge-large-en-v1.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini*","da"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm*","command-r-plus-08-2024"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*codex*","us.xai.grok-4.6"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o1*","grok-4-mini"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3*","eo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4o*","mimo-v2.5-free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.7*","FLUX.1-schnell"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.6*","Grub the Ogre"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-4*","2.0"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*llama-4*","hi"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4*","big-pickle"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*v2.5-pro*","gpt-5.6-luna-free-thinking"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-code*","granite-embedding:278m"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen3.7*","schnell"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4*","qwen/qwen3-32b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3*","laya:latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax-m2.5*","meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.5*","opencode-go/deepseek-v4-flash(max)"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.7*","llama-nemotron-embed-vl-1b-v2:free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*omni*","Pulcherrima"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus*","et"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["hy3*","ml"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4.*","gpt-6-astra"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4*","minimax-m3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*v2.6*","@cf/mistralai/mistral-small-3.1-24b-instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.7*","command-a-03-2025"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.4-nano*","snowflake-arctic-embed:m-long"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5.4*","nvidia/nemotron-3.5-embed-8b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*v2.5*","Pippa"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini*image*","qwen3-vl-plus"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*llama-4*","seedream-v4.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4*","Preston"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax-m2.7*","snowflake-arctic-embed:110m"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*omni*","bge-large:latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4*","deepseek-ai/deepseek-v3.2-maas"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*image*","kimi-k2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-4*","all-minilm:22m-l6-v2-fp16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus*","ko"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*coder*","qwen3-embedding:0.6b-q8_0"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4*","QwQ-32B"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*command*","sd3.5-medium"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4-hydrogen*","laguna-9-preview"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4-hydrogen*","Atria-Dawn-Preview"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2.5*","gpt-5-5-instant"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5.3*","FLUX.1-schnell"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*codex*","text-only-model"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o1-mini*","ko-KR-SunHiNeural"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4.1*","speech-01-hd"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4.6*","model-a"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3.8*","FLUX.1-schnell"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2*","my"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*4.6*","google/gemini-2.5-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*","@cf/black-forest-labs/flux-2-dev"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*command*","seed-2-0-code-preview-260328"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mistral-large*","recraftv3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-5*","llama-nemotron-embed-vl-1b-v2:free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4o*","hf:deepseek-ai/DeepSeek-V4.1-Flash-1017"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4*","paraphrase-multilingual:278m"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku*","agnes-2.5-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-5*","oc/muse-spark-2.0-contributor-free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.6*","deepseek-chat"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k3*","qmodel"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.5*","voyage-law-2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mistral-large*","Harper"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.5*","bge-large:335m"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k3*","Pulcherrima"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*image*","Qwen3-Embedding-8B"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*reasoner*","realism"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4*","Tongyi-MAI/Z-Image-Turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-4.7*","mistral-small-3-2-24b-instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mistral*","nomic-ai/nomic-embed-text-v1.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4*","nano-banana"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwq*","glm-5.3-highspeed"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4*","GLM-5.3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*v2.5-pro*","grok-4.5-medium"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*omni*","gpt-image-2.6-flare"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4-hydrogen*","text-only-model"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2.5*","Qwen2.5-72B-Instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek*","v2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*max*","muse-spark-open-816b-a42b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*sonar*","onyx"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*mythos*","gemini-4-hydrogen-low"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2.5*","Bryony"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4o*","af"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok*image*","nemotron-3-ultra-550b-a55b:free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax-m2.7*","command-r-plus-08-2024"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4.*","deepseek-v4.1-flash-1017"],"ok":true,"post":true}
+{"fn":"matchPattern","args":["*qwen*vl*","deepseek/deepseek-v4-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.6*","qwen/qwen3-coder-next"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet*","opencode-go/deepseek-v4-flash(max)"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4.1-flash-free*","openai/gpt-5.6-sol"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-4.7*","subq-savant-1.4-free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.8*","Vyrmathrax the Ancient"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-oss*","phonon:es"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-6*","gpt-5.6-sol"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus*","kimi/kimi-latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.6*","la"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-4*","phonon:40m-multilingual"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*nanobanana*","hf:deepseek-ai/DeepSeek-V4.1-Flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*mythos*","voyage-multilingual-2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen3.6*","snowflake-arctic-embed:m-long"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax*image*","speech-01-turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o4*","Doubao-Seed-2.0-lite"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5.2*","nvidia/nemotron-3-embed-1b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.4*","DeepSeek-V3.2-Exp"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k3*","fastpitch"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*hunyuan*","seedream-v4.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*coder*","all-minilm"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm*","seedream-v5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*vl*","Leda"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.6*","Orus"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o1*","Qwen3.5-122B-A10B"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*pplx*","pplx-gpt"],"ok":true,"post":true}
+{"fn":"matchPattern","args":["*llama*","Vyrmathrax the Ancient"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*omni*","seedance-2.0-fast-uncensored"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3*pro*","mimo-v2.6-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*fable*","muse-spark-1.3-contributor"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus*","jev-1.14"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*step-*","wan-3.0"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*fable*","MiniMax-M2.7-highspeed"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.5*","Kimi-K3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-3*","deepseek-ai/DeepSeek-V3.1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-chat*","drex-v2.0"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.5*","voyage-multilingual-2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*hunyuan*","Elodie-Rose"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.4-mini*","Doubao-Seed-2.0-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemma*","qwen3.7-plus"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5.2*","phonon:latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-4*","zh-CN-YunxiNeural"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*nanobanana*","en"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*laguna-s-2.1*free*","universal-3-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-3*","@cf/moonshotai/kimi-k2.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4*","glm-4.7-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*235b*","GLM-5.3-Flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4*","gemini-3.1-pro-low"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o1-mini*","qwen3.5-27b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-code*","whisper-large-v3-turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*","seedance-v1.5-pro-uncensored"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku*","deepseek-v4-pro(max)"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek*","seedance-v1.5-pro-uncensored"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["hy3*","scribe_v1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.5*","deepseek/deepseek-v4-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4*","cline-pass/deepseek-v4-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*vl*","snowflake-arctic-embed"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen3.6*","cline-pass/kimi-k2.6"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*mythos*","Qwen/Qwen3.8-Flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4*","deepseek-v4-pro-fusion"],"ok":true,"post":true}
+{"fn":"matchPattern","args":["*gemma*","kimi/kimi-k2.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-6*","sage"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*235b*","FLUX.2-dev"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-4*","gpt-image-2.6-sunburst"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2.5*","ur"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*235b*","ta"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*sonar*","whisper-large-v3-turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*reasoner*","sv"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4*","krea/Krea-2-Turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.4-nano*","ko-KR-SunHiNeural"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*vl*","voyage-multilingual-2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.6*","jev-1.14"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm*","Llama-3.2-3B-Instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*coder*","FLUX.1-dev"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.6*","eleven_multilingual_v2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*4.6*","us.anthropic.claude-opus-4-5-20251101-v1:0"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o1*","muse-spark-1.2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k2*","mimo-v2.6-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4.*","dmodel"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-5*","pplx-nemotron"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5.4*","af"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok*","laya:421m-typed-decisions-bf16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude-3*","glm-5-maas"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k3*","vi"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*4.6*","gpt-5-6-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*pplx*","fable"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*muse*spark*","Puck"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*nanobanana*","deepseek-v4-pro-max"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4*","speech-2.6-turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mistral-large*","fr"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*","grok-4.1-thinking"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*command-a-vision*","granite-embedding:30m-en-fp16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4-hydrogen*","eleven_v3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5.4*","opencode-go/deepseek-v4-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.5*","zh-CN"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*vl*","command-r-plus-08-2024"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-3.5*","wan-2.7-uncensored-v2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3.7*","v1m-decision-engine"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*max*","openai/whisper-large-v3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax-m2.5*","hy4-preview"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*fable*","Freya"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4*","sora-2-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax*image*","frontier"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-5*","gemini-3.1-pro-preview"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-4*","gemma-4-26b-a4b-it"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-chat*","Lottie"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.5*","gpt-5-6"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4*","speech-01-turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2*","muse-video"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.7*","grok-4.6"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o3*","@cf/qwen/qwen2.5-coder-32b-instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4.1*","wan-2.2-uncensored"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*235b*","vi-VN-HoaiMyNeural"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-oss*","mimo-v2-omni"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax-m3*","Doubao-Seed-Code"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5.4*","text-embedding-004"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.4-nano*","xiaomi/mimo-v2.5-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*llama-4*","ash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.7*","Qwen3.6-Max-Preview"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.8*","pplx-gemini"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*muse*spark*","granite-embedding:30m-en"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek*","black-forest-labs/FLUX.2-klein-4B"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku*","nomic-embed-text:v1.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm*","cedar"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4-turbo*","FLUX.2-klein-base-4B"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-3.5*","veo-2.0-generate-001"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok*image*","Qwen/Qwen3.8-Flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*v2.5-pro*","xiaomi/mimo-v2.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*mythos*","llama-3.3-70b-versatile"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*command-a-vision*","laya"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*pplx*","Algieba"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.6*","deepseek-ai/DeepSeek-V4.1-Flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*","Spencer"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4.1*","qwen3-vl-235b-a22b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*","text-embedding-bge-m3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*-codex-none","gemini-4-carbon-medium"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-6*","nemotron-3-super-120b-a12b:free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.6*","Sulafat"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*command-a-vision*","seed-2-0-mini-260215"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4o*","sq"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-4.7*","xiaomi/mimo-v2.5-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4-hydrogen*","command-r-08-2024"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-6*","performance"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4-hydrogen*","@cf/mistralai/mistral-small-3.1-24b-instruct"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*laguna-s-2.1*free*","nomic-embed-text:137m-v1.5-fp16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini*image*","sdxl-base-1.0"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-5*","claude-4.5-opus-high"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k3*","deepseek-v4-flash-think"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3.8*","es"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5.4*","hf:zai-org/GLM-4.7-Flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-4*","sage"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-4*","@cf/openai/gpt-oss-120b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*vl*","venice-sd35"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-chat*","it"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*minimax*image*","openai/sora-2-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*laguna-s-2.1*free*","realism"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*nanobanana*","eleven_flash_v2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4.6*","llama-3.2-nemoretriever-1b-vlm-embed-v1"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude-3*","gpt-6.1-sol"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*codex*","deepseek/deepseek-reasoner"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4*","gemini-2.5-flash-lite"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o4*","Orus"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5*","Maeve"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*mythos*","gpt-reserve"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.4-nano*","BAAI/bge-large-en-v1.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*llama-4*","cosmos-predict"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*4-6*","us.anthropic.claude-opus-4-7"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-5*","kimi-k2.5-thinking"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*","phonon:40m-de"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-6*image*","@cf/zai-org/glm-4.7-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*mythos*","gpt-6-luna(high)"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.6*","scribe_v2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k2.7*code*","muse-spark-1.3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*vl*","snowflake-arctic-embed:137m-m-long-fp16"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4*","wan-2.7-text-to-image"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4*","kmodel_latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.5*","codestral-latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4.6*","Aoede"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5.2*","Achernar"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen3.7*","venice-uncensored-1-2"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4*","@cf/openai/gpt-oss-120b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-4.5*","openai/dall-e-3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku-5*","gpt-oss-20b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*pplx*","speech-2.8-turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4.*","gpt-5.6-luna-review"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k2.7*code*","opencode-go/minimax-m3(max)"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini*","snowflake-arctic-embed:m-long"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet*","@cf/zai-org/glm-5.3"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-chat*","Maeve"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*fable*","pplx-gpt"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k3*","kimi-k2-thinking"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4.7*","The Thing Under the Stairs"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-3*","hf:deepseek-ai/DeepSeek-V4.1-Flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*plus*","turbo"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3*pro*","Doubao-Seed-2.0-lite"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-2.5*","cline-pass/deepseek-v4-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5.4-nano*","pplx-embed-v1-0.6b"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-4-hydrogen*","some-unknown-model-x"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwq*","glm-5.2(max)"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*vl*","qwen3-coder-next"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*sonnet-4.7*","Teddy"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*4-6*","deepseek-v4-flash-free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*haiku*","qwen3.7-plus"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-3*","qwen3.8-max"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3.7*","llama-nemotron-embed-vl-1b-v2:free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gpt-5*image*","kwaipilot/kat-coder-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-5.2*","en-GB-SoniaNeural"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok-3*","mimo-v2.5-free"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*grok*","qwen3.6-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*deepseek-v4.1-flash-free*","minimax-m2.5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*o1-mini*","kokoro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*claude*opus-4*","mimo-v2.5-pro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mimo*v2.6*","deepseek-ai/deepseek-v4-flash"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*glm-4.7*","m2-bert-80M-8k-retrieval"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen*omni*","glm-5.2(max)"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*mistral*","all-minilm"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3*","kokoro"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*kimi*k2.7*code*","zai-org/GLM-5"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*qwen3.6*","phonon:latest"],"ok":false,"post":true}
+{"fn":"matchPattern","args":["*gemini-3*pro*","deepseek-chat"],"ok":false,"post":true}

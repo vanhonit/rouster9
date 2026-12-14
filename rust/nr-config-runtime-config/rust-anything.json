@@ -1,0 +1,49 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/config/runtimeConfig.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-config-runtime-config",
+  "exports": [
+    {
+      "name": "resolveKeepAliveTimeouts",
+      "file": "open-sse/config/runtimeConfig.js",
+      "line": 82,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resolveRetryEntry",
+      "file": "open-sse/config/runtimeConfig.js",
+      "line": 145,
+      "params": [
+        {
+          "name": "entry",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "isFreshSocketReplayEnabled",
+      "file": "open-sse/config/runtimeConfig.js",
+      "line": 89,
+      "reason": "reads the environment (`process.env`): the recording would hold this machine's value"
+    }
+  ],
+  "end_state": "scaffold"
+}

@@ -15,6 +15,19 @@
         "GET /api/version"
       ],
       "switch": "RUST_ANYTHING_UNIT_NR_EDGE"
+    },
+    {
+      "name": "nr-auth",
+      "crate": "nr-auth",
+      "path": "../nr-auth",
+      "commands": [],
+      "routes": [
+        "POST /api/auth/login",
+        "POST /api/auth/logout",
+        "GET /api/auth/status",
+        "GET /api/settings/require-login"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_NR_AUTH"
     }
   ],
   "kind": "http",

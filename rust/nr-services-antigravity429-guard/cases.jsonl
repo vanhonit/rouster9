@@ -1,0 +1,683 @@
+{"fn":"getAntigravity429RequestBudget","args":[{"a":"b"}],"ok":{"max":2,"count":0},"post":true}
+{"fn":"getAntigravity429RequestBudget","args":[true],"ok":{"max":2,"count":0},"post":true}
+{"fn":"getAntigravity429RequestBudget","args":[0],"ok":{"max":2,"count":0},"post":true}
+{"fn":"getAntigravity429RequestBudget","args":[[]],"ok":{"max":2,"count":0},"post":true}
+{"fn":"getAntigravity429RequestBudget","args":["x"],"ok":{"max":2,"count":0},"post":true}
+{"fn":"getAntigravity429RequestBudget","args":[["a",1]],"ok":{"max":2,"count":0},"post":true}
+{"fn":"getAntigravity429RequestBudget","args":[{"a":{"b":"c"}}],"ok":{"max":2,"count":0},"post":true}
+{"fn":"getAntigravity429RequestBudget","args":[null],"ok":{"max":2,"count":0},"post":true}
+{"fn":"getAntigravity429RequestBudget","args":[{}],"ok":{"max":2,"count":0},"post":true}
+{"fn":"getAntigravity429RequestBudget","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{"max":2,"count":0},"post":true}
+{"fn":"getAntigravity429RequestBudget","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{"max":2,"count":0},"post":true}
+{"fn":"getAntigravity429RequestBudget","args":[[3,1,2]],"ok":{"max":2,"count":0},"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[null,0],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[null,{"a":{"b":"c"}}],"ok":"37a06e5154de9ef5fdb08ede626ffb29630db236bda6cc9bd2f7868b61a9c25b","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{"a":"b"},"x"],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[[],"x"],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":["x",{}],"ok":"64319f2a48e4c88cd64a4a21c21a8293f44b9d86478a4fb2ab934c50a393d785","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[null,null],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{"a":"b"},{"a":"b"}],"ok":"9ccda3cd3c4367db792089c4b0d8e15ce5ce02a11cbd5d0ef60d27e6051828e9","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[true,[]],"ok":"ffcc9ca8a8d805565e02a88f295f3956d23134a7968d54796c5181b96014eec8","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[["a",1],"x"],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[[],[]],"ok":"f4353ed25668fb5eeb074f6d210f29ff7a386eb4fce6ec3be6a15e5c70a2b4c0","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["x",{"a":{"b":"c"}}],"ok":"64319f2a48e4c88cd64a4a21c21a8293f44b9d86478a4fb2ab934c50a393d785","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{"a":"b"},0],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":"584c56cd16d91a175e8a2c11483b4cfa1ceb0c4cea5b7dc14ba579ac9a67f574","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["x","x"],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{},null],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[[],["a",1]],"ok":"f4353ed25668fb5eeb074f6d210f29ff7a386eb4fce6ec3be6a15e5c70a2b4c0","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[["a",1],0],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[true,null],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{"a":{"b":"c"}},0],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":["x",true],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[true,{"a":"b"}],"ok":"ffcc9ca8a8d805565e02a88f295f3956d23134a7968d54796c5181b96014eec8","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[[],true],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[0,[]],"ok":"37a06e5154de9ef5fdb08ede626ffb29630db236bda6cc9bd2f7868b61a9c25b","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[0,{"a":{"b":"c"}}],"ok":"37a06e5154de9ef5fdb08ede626ffb29630db236bda6cc9bd2f7868b61a9c25b","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[null,{"a":"b"}],"ok":"37a06e5154de9ef5fdb08ede626ffb29630db236bda6cc9bd2f7868b61a9c25b","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[0,null],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[null,[]],"ok":"37a06e5154de9ef5fdb08ede626ffb29630db236bda6cc9bd2f7868b61a9c25b","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["x",{"a":"b"}],"ok":"64319f2a48e4c88cd64a4a21c21a8293f44b9d86478a4fb2ab934c50a393d785","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[0,"x"],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{"a":"b"},["a",1]],"ok":"9ccda3cd3c4367db792089c4b0d8e15ce5ce02a11cbd5d0ef60d27e6051828e9","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[true,"x"],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[["a",1],{"a":"b"}],"ok":"1658b6cf6505882d4b13790e69361db4e9b79ef126acd5adc43bad1ddc6203df","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[["a",1],["a",1]],"ok":"1658b6cf6505882d4b13790e69361db4e9b79ef126acd5adc43bad1ddc6203df","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[0,0],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[0,["a",1]],"ok":"37a06e5154de9ef5fdb08ede626ffb29630db236bda6cc9bd2f7868b61a9c25b","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{},"x"],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{},[]],"ok":"2adea7992b7c9167891e144a2954fc1976ed96c815d64abbf2942e28f66246c8","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[0,{}],"ok":"37a06e5154de9ef5fdb08ede626ffb29630db236bda6cc9bd2f7868b61a9c25b","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{"a":"b"},null],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":"584c56cd16d91a175e8a2c11483b4cfa1ceb0c4cea5b7dc14ba579ac9a67f574","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[null,true],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":["x",["a",1]],"ok":"64319f2a48e4c88cd64a4a21c21a8293f44b9d86478a4fb2ab934c50a393d785","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{"a":{"b":"c"}},[]],"ok":"584c56cd16d91a175e8a2c11483b4cfa1ceb0c4cea5b7dc14ba579ac9a67f574","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[true,["a",1]],"ok":"ffcc9ca8a8d805565e02a88f295f3956d23134a7968d54796c5181b96014eec8","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{"a":"b"},[]],"ok":"9ccda3cd3c4367db792089c4b0d8e15ce5ce02a11cbd5d0ef60d27e6051828e9","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[[],null],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":["x",[]],"ok":"64319f2a48e4c88cd64a4a21c21a8293f44b9d86478a4fb2ab934c50a393d785","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[0,{"a":"b"}],"ok":"37a06e5154de9ef5fdb08ede626ffb29630db236bda6cc9bd2f7868b61a9c25b","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[["a",1],null],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{},0],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{"a":{"b":"c"}},{}],"ok":"584c56cd16d91a175e8a2c11483b4cfa1ceb0c4cea5b7dc14ba579ac9a67f574","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[true,0],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{},["a",1]],"ok":"2adea7992b7c9167891e144a2954fc1976ed96c815d64abbf2942e28f66246c8","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[null,"x"],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[["a",1],{"a":{"b":"c"}}],"ok":"1658b6cf6505882d4b13790e69361db4e9b79ef126acd5adc43bad1ddc6203df","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{"a":{"b":"c"}},["a",1]],"ok":"584c56cd16d91a175e8a2c11483b4cfa1ceb0c4cea5b7dc14ba579ac9a67f574","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{"a":{"b":"c"}},"x"],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{},{"a":"b"}],"ok":"2adea7992b7c9167891e144a2954fc1976ed96c815d64abbf2942e28f66246c8","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["x",0],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[0,true],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[null,{}],"ok":"37a06e5154de9ef5fdb08ede626ffb29630db236bda6cc9bd2f7868b61a9c25b","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[[],{"a":{"b":"c"}}],"ok":"f4353ed25668fb5eeb074f6d210f29ff7a386eb4fce6ec3be6a15e5c70a2b4c0","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[true,{}],"ok":"ffcc9ca8a8d805565e02a88f295f3956d23134a7968d54796c5181b96014eec8","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{"a":"b"},true],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{},{}],"ok":"2adea7992b7c9167891e144a2954fc1976ed96c815d64abbf2942e28f66246c8","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[null,["a",1]],"ok":"37a06e5154de9ef5fdb08ede626ffb29630db236bda6cc9bd2f7868b61a9c25b","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[["a",1],true],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{"a":{"b":"c"}},null],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[[],{}],"ok":"f4353ed25668fb5eeb074f6d210f29ff7a386eb4fce6ec3be6a15e5c70a2b4c0","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{"a":"b"},{}],"ok":"9ccda3cd3c4367db792089c4b0d8e15ce5ce02a11cbd5d0ef60d27e6051828e9","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{"a":{"b":"c"}},true],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[[],{"a":"b"}],"ok":"f4353ed25668fb5eeb074f6d210f29ff7a386eb4fce6ec3be6a15e5c70a2b4c0","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[["a",1],{}],"ok":"1658b6cf6505882d4b13790e69361db4e9b79ef126acd5adc43bad1ddc6203df","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[["a",1],[]],"ok":"1658b6cf6505882d4b13790e69361db4e9b79ef126acd5adc43bad1ddc6203df","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[true,{"a":{"b":"c"}}],"ok":"ffcc9ca8a8d805565e02a88f295f3956d23134a7968d54796c5181b96014eec8","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":"9ccda3cd3c4367db792089c4b0d8e15ce5ce02a11cbd5d0ef60d27e6051828e9","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[[],0],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[true,true],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":["x",null],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{},{"a":{"b":"c"}}],"ok":"2adea7992b7c9167891e144a2954fc1976ed96c815d64abbf2942e28f66246c8","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{},true],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":["x","X"],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":["X","x"],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},0],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},0],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[[3,1,2],0],"ok":null,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":[null,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"37a06e5154de9ef5fdb08ede626ffb29630db236bda6cc9bd2f7868b61a9c25b","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[null,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"37a06e5154de9ef5fdb08ede626ffb29630db236bda6cc9bd2f7868b61a9c25b","post":true}
+{"fn":"fingerprintAntigravityRequest","args":[null,[3,1,2]],"ok":"37a06e5154de9ef5fdb08ede626ffb29630db236bda6cc9bd2f7868b61a9c25b","post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},{"a":{"b":"c"}},{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,"x",null],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},["a",1],[]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[["a",1],{},[]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[[],["a",1],{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,[],"x"],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[["a",1],["a",1],{}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":["x",true,{}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[0,null,{"a":"b"}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{},["a",1],{"a":{"b":"c"}}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[[],true,0],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,{"a":"b"},["a",1]],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[[],true,{"$undefined":true}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[0,null,true],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,0,{}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[0,true,null],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":["x",0,[]],"ok":{"blockMs":240000,"strikes":2},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[0,[],{}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{},["a",1],{}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},0],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[["a",1],"x",0],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[[],["a",1],true],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[[],0,[]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},0,"x"],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,null],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,0,[]],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,null,{"a":{"b":"c"}}],"ok":{"blockMs":240000,"strikes":2},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[[],{"a":{"b":"c"}},{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[["a",1],[],{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,[],{"$undefined":true}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{},true,["a",1]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":["x",{"a":"b"},"x"],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,true,{"a":{"b":"c"}}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[0,{},{}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},null,["a",1]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[[],{"a":"b"},{}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},"x",{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[["a",1],[],{"$undefined":true}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":["x",[],0],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},[],{}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[0,0,0],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[0,"x",0],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},true,{}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,{"a":"b"},"x"],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},[],{"a":{"b":"c"}}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[0,{"a":{"b":"c"}},{"$undefined":true}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":["x",{},{"a":{"b":"c"}}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[["a",1],true,{"$undefined":true}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{},["a",1],0],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[["a",1],"x",{"a":{"b":"c"}}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,null,{"$undefined":true}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},["a",1]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":["x",true,null],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,{"a":"b"},{"$undefined":true}],"ok":{"blockMs":240000,"strikes":2},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,{"a":"b"}],"ok":{"blockMs":480000,"strikes":3},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[[],[],"x"],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[0,null,{}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[["a",1],["a",1],"x"],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,true,null],"ok":{"blockMs":960000,"strikes":4},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[[],{"a":{"b":"c"}},true],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},true,["a",1]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,{},["a",1]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[0,{"a":"b"},{}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,[],{"a":"b"}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{},0],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,{},{"a":"b"}],"ok":{"blockMs":240000,"strikes":2},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},{"a":"b"},0],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{},["a",1],{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},{"a":{"b":"c"}},["a",1]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,["a",1],{"$undefined":true}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},"x",{"a":{"b":"c"}}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{},{"a":"b"},{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},"x",0],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,null,0],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[0,true,{}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":["x",0,{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":["x",{"a":"b"},{"a":{"b":"c"}}],"ok":{"blockMs":240000,"strikes":2},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[["a",1],"x",{}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[0,{"a":"b"},[]],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},true,{"$undefined":true}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[["a",1],{"a":{"b":"c"}},0],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[0,[],["a",1]],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":["x",[],{"$undefined":true}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},null,"x"],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,"x"],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{},{"a":"b"},["a",1]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,["a",1],{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[[],0,{}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},{"a":"b"},[]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,{}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,{},0],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,true,0],"ok":{"blockMs":240000,"strikes":2},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[0,true,0],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},[]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},{"a":"b"},null],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},0,{}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},0,{"a":{"b":"c"}}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},["a",1],{"$undefined":true}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,[],{"$undefined":true}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[[],"x",[]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},"x",null],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},{"a":"b"},[]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[["a",1],null,{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[0,0,{}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},{"a":"b"},{"a":{"b":"c"}}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[[],{},["a",1]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,true],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},{"a":{"b":"c"}},"x"],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{},["a",1]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[0,{"a":"b"}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,[],null],"ok":{"blockMs":240000,"strikes":2},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},{"a":"b"},0],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[["a",1],[],[]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},{}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[0,0,{"$undefined":true}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,{},{"a":"b"}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,null,"x"],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[["a",1],true,null],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,{},"x"],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},"x",["a",1]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{},[],{}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[[],null,null],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,{"a":{"b":"c"}},true],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,["a",1],{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":["x",["a",1],{}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,"x",{}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[0,[],true],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[["a",1],{"a":{"b":"c"}},null],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,{},null],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},true,[]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[[],null,{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{},null,{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[0,["a",1],{"a":"b"}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},["a",1],["a",1]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{},"x","x"],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,true,{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},{},{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[0,"x",["a",1]],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},"x",true],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[[],{"a":"b"},true],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,true,[]],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,[],["a",1]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{},{"a":{"b":"c"}},"x"],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,null,{"a":"b"}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[[],"x"],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,0,{"$undefined":true}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},"x",0],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},{"a":"b"},null],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":["x",["a",1],[]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,true,"x"],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":["x",["a",1],{"a":{"b":"c"}}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[["a",1],{"a":"b"},{"$undefined":true}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,["a",1],{"a":"b"}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":["x",{"a":"b"},0],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,["a",1],null],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},null,[]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[["a",1],{"a":"b"},{}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},{"$undefined":true}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,{"a":"b"},{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[[],true],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,{},"x"],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[["a",1],"x",[]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,{"a":"b"},0],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},null,0],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,{"a":{"b":"c"}},{"$undefined":true}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},true,null],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":["x",{"a":"b"},[]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},null],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},[],"x"],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":["x","x",null],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{},{"a":{"b":"c"}},{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[0,["a",1],{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},null,"x"],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},null],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{},true,true],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[[],null,["a",1]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":["x",null,{}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[["a",1],["a",1],{"$undefined":true}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{},0,"x"],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,{"a":{"b":"c"}},{}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,["a",1],[]],"ok":{"blockMs":240000,"strikes":2},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},null,{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[["a",1],[]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[["a",1],0,{"$undefined":true}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[true,"x",[]],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{},["a",1],true],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":["x","x",{"a":{"b":"c"}}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{},0,true],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},true,{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{},null,{}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{},{"a":{"b":"c"}},{}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":{"b":"c"}},["a",1],true],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{},{},null],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[null,["a",1],{"$undefined":true}],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[0,"x",[]],"ok":null,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},null,{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[["a",1],{"a":{"b":"c"}},"x"],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":{"b":"c"}},{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":{"b":"c"}},{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[[3,1,2],{"a":{"b":"c"}},{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},[3,1,2],{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":[{"a":"b"},{},{"a":"b"}],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[0,null],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[true,null],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"a":"b"},{"a":"b"}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[0,{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[["a",1],{"a":"b"}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":["x",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[["a",1],[]],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{},{"a":"b"}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[null,{"$undefined":true}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":["x",0],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"a":"b"},true],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"a":"b"},[]],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"a":"b"}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[true,{"a":"b"}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[0,true],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[[],true],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[[],{"a":"b"}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":["x",{}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[[],{"$undefined":true}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"a":{"b":"c"}},null],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[["a",1],true],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"a":{"b":"c"}},0],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[null],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{},null],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[["a",1]],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"a":{"b":"c"}},true],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{},{}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[null,0],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[[],[]],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"a":{"b":"c"}},{"$undefined":true}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[true,"x"],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[null,{"a":"b"}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[null,[]],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":["x",[]],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"a":{"b":"c"}},[]],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[0,{"a":"b"}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[0,[]],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":["x",true],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[true,0],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"a":"b"},"x"],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{},{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[["a",1],0],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"a":{"b":"c"}},["a",1]],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"a":"b"},{}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[null,{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[["a",1],"x"],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[true,[]],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[0,"x"],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[0],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[null,null],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"a":"b"},["a",1]],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":["x",null],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[true,{}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[null,true],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[[],0],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[true,true],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{},true],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[["a",1],null],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[["a",1],{}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"a":"b"},0],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{},0],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{},["a",1]],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[[]],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[[],{}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"a":"b"},{"$undefined":true}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[true,{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[[],["a",1]],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[null,"x"],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":["x",{"a":"b"}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[[],null],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{},{"$undefined":true}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":["x",{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[true,{"$undefined":true}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[["a",1],{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":["x"],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[[],{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[["a",1],{"$undefined":true}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[["a",1],["a",1]],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":["x",["a",1]],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"a":{"b":"c"}},{}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[0,["a",1]],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{},"x"],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[null,{}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[null,["a",1]],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"a":{"b":"c"}},"x"],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":["x","x"],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"a":"b"},null],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[0,{}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[[],"x"],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[true],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[0,{"$undefined":true}],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":["X","x"],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[0,0],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[true,["a",1]],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{},[]],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":["x","X"],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},null],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},null],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":[[3,1,2],null],"ok":null,"post":true}
+{"fn":"buildAntigravityRefusalReplayResponse","args":[{"a":{"b":"c"}}],"ok":{},"post":true}
+{"fn":"buildAntigravityRefusalReplayResponse","args":[true],"ok":{},"post":true}
+{"fn":"buildAntigravityRefusalReplayResponse","args":[{"a":"b"}],"ok":{},"post":true}
+{"fn":"buildAntigravityRefusalReplayResponse","args":[null],"error":"Cannot read properties of null (reading 'remainingMs')","error_type":"TypeError","post":true}
+{"fn":"buildAntigravityRefusalReplayResponse","args":[0],"ok":{},"post":true}
+{"fn":"buildAntigravityRefusalReplayResponse","args":[[]],"ok":{},"post":true}
+{"fn":"buildAntigravityRefusalReplayResponse","args":[["a",1]],"ok":{},"post":true}
+{"fn":"buildAntigravityRefusalReplayResponse","args":[{}],"ok":{},"post":true}
+{"fn":"buildAntigravityRefusalReplayResponse","args":["x"],"ok":{},"post":true}
+{"fn":"buildAntigravityRefusalReplayResponse","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{},"post":true}
+{"fn":"buildAntigravityRefusalReplayResponse","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{},"post":true}
+{"fn":"buildAntigravityRefusalReplayResponse","args":[[3,1,2]],"ok":{},"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[0,{"a":"b"}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[[],"x"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[[],["a",1]],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{},{}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[true,true],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{"a":{"b":"c"}},[]],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[["a",1],[]],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{"a":"b"},0],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[0,null],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[null,["a",1]],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":["x",["a",1]],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":["x",{}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[["a",1],true],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[true,{"a":"b"}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{"a":{"b":"c"}},null],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[null,{}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[["a",1],"x"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{"a":"b"},"x"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{},[]],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{"a":"b"},["a",1]],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":["x",[]],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[true,[]],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[0,{}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[0,true],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[["a",1],{"a":"b"}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[["a",1],["a",1]],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{"a":{"b":"c"}},0],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[null,null],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[null,true],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[["a",1],0],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[null,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[true,"x"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[0,[]],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":["x",null],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[[],[]],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{"a":{"b":"c"}},["a",1]],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[["a",1],{}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[0,"x"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{"a":"b"},{}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[0,0],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[true,{}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{"a":{"b":"c"}},{}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{"a":"b"},null],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[true,["a",1]],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{"a":"b"},{"a":"b"}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{},true],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[[],{}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[[],true],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[0,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{},0],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[[],null],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[null,0],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[true,0],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{"a":"b"},[]],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{"a":"b"},true],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[null,[]],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{},{"a":"b"}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":["x",true],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":["x",0],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{},"x"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[[],{"a":"b"}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[null,"x"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":["x",{"a":"b"}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[["a",1],{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[[],{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[null,{"a":"b"}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{"a":{"b":"c"}},true],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{},null],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[true,{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{},["a",1]],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[true,null],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":["x","X"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[0,["a",1]],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{"a":{"b":"c"}},"x"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":["x","x"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[[],0],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[["a",1],null],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":["x",{"a":{"b":"c"}}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":["X","x"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":"b"}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":"b"}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[[3,1,2],{"a":"b"}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[0,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[0,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[0,[3,1,2]],"ok":false,"post":true}
+{"fn":"fingerprintAntigravityRequest","args":["c",{"model":"gemini-4-hydrogen-high","request":{"contents":[{"role":"user","parts":[{"text":"hi"}]}],"generationConfig":{},"systemInstruction":{"role":"user","parts":[{"text":"You are Antigravity Agent, a powerful agentic AI coding assistant designed by the Google engineering team.\nYou are pair programming with a USER to solve their coding task. The task may require creating a new codebase, modifying or debugging an existing codebase, or simply answering a question.\nThe USER will send you requests, which you must always prioritize addressing. User requests are enclosed within <USER_REQUEST> tags."}]},"sessionId":"-8113563697900092557","safetySettings":{"$undefined":true},"labels":{"last_step_index":"0","trajectory_id":"bcafd3c7-702f-523c-b2c7-08673ca28614","used_claude":"false","used_claude_conservative":"false"}},"project":"p","userAgent":"antigravity","requestId":"agent/8ee2aabb-a0c5-56ea-b044-5f5df807b24c/1797162708895/bcafd3c7-702f-523c-b2c7-08673ca28614/1"}],"ok":"0a04ca8024a4906794663966dcee16fceeb3c08e273006f19876026ecbfd2e17","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["c",{"model":"gemini-4-hydrogen-high","request":{"contents":[{"role":"user","parts":[{"text":"hi"}]}],"generationConfig":{},"systemInstruction":{"role":"user","parts":[{"text":"You are Antigravity Agent, a powerful agentic AI coding assistant designed by the Google engineering team.\nYou are pair programming with a USER to solve their coding task. The task may require creating a new codebase, modifying or debugging an existing codebase, or simply answering a question.\nThe USER will send you requests, which you must always prioritize addressing. User requests are enclosed within <USER_REQUEST> tags."}]},"sessionId":"-8113563697900092557","safetySettings":{"$undefined":true},"labels":{"last_step_index":"0","trajectory_id":"bcafd3c7-702f-523c-b2c7-08673ca28614","used_claude":"false","used_claude_conservative":"false"}},"project":"p","userAgent":"antigravity","requestId":"agent/8ee2aabb-a0c5-56ea-b044-5f5df807b24c/1797162708910/bcafd3c7-702f-523c-b2c7-08673ca28614/1"}],"ok":"0a04ca8024a4906794663966dcee16fceeb3c08e273006f19876026ecbfd2e17","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["c",{"model":"gemini-4-hydrogen-high","request":{"systemInstruction":{"role":"user","parts":[{"text":"You are Antigravity Agent, a powerful agentic AI coding assistant designed by the Google engineering team.\nYou are pair programming with a USER to solve their coding task. The task may require creating a new codebase, modifying or debugging an existing codebase, or simply answering a question.\nThe USER will send you requests, which you must always prioritize addressing. User requests are enclosed within <USER_REQUEST> tags."},{"text":"Follow the house rules."}]},"contents":[{"role":"user","parts":[{"text":"hi"}]}],"generationConfig":{},"sessionId":"-8113563697900092557","safetySettings":{"$undefined":true},"labels":{"last_step_index":"0","trajectory_id":"bcafd3c7-702f-523c-b2c7-08673ca28614","used_claude":"false","used_claude_conservative":"false"}},"project":"p","userAgent":"antigravity","requestId":"agent/8ee2aabb-a0c5-56ea-b044-5f5df807b24c/1797162708911/bcafd3c7-702f-523c-b2c7-08673ca28614/1"}],"ok":"318d366a2305075339105be203576b824b8101c8fb8dc6c1925f6b649dc52ba6","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["c",{"model":"gemini-4-hydrogen-high","request":{"contents":[{"role":"user","parts":[{"text":"Follow the house rules."},{"text":"hi"}]}],"generationConfig":{},"systemInstruction":{"role":"user","parts":[{"text":"You are Antigravity Agent, a powerful agentic AI coding assistant designed by the Google engineering team.\nYou are pair programming with a USER to solve their coding task. The task may require creating a new codebase, modifying or debugging an existing codebase, or simply answering a question.\nThe USER will send you requests, which you must always prioritize addressing. User requests are enclosed within <USER_REQUEST> tags."}]},"sessionId":"-8113563697900092557","safetySettings":{"$undefined":true},"labels":{"last_step_index":"0","trajectory_id":"bcafd3c7-702f-523c-b2c7-08673ca28614","used_claude":"false","used_claude_conservative":"false"}},"project":"p","userAgent":"antigravity","requestId":"agent/8ee2aabb-a0c5-56ea-b044-5f5df807b24c/1797162708912/bcafd3c7-702f-523c-b2c7-08673ca28614/1"}],"ok":"4d792b7351e95be6913ed4d05da8586326a50aba1579878d704f597f97a7d9e0","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["c",{"model":"gemini-4-hydrogen-high","request":{"systemInstruction":{"role":"user","parts":[{"text":"You are Antigravity Agent, a powerful agentic AI coding assistant designed by the Google engineering team.\nYou are pair programming with a USER to solve their coding task. The task may require creating a new codebase, modifying or debugging an existing codebase, or simply answering a question.\nThe USER will send you requests, which you must always prioritize addressing. User requests are enclosed within <USER_REQUEST> tags."},{"text":"Follow the house rules."}]},"contents":[{"role":"user","parts":[{"text":"hi"}]}],"generationConfig":{},"sessionId":"-8113563697900092557","safetySettings":{"$undefined":true},"labels":{"last_step_index":"0","trajectory_id":"bcafd3c7-702f-523c-b2c7-08673ca28614","used_claude":"false","used_claude_conservative":"false"}},"project":"p","userAgent":"antigravity","requestId":"agent/8ee2aabb-a0c5-56ea-b044-5f5df807b24c/1797162708913/bcafd3c7-702f-523c-b2c7-08673ca28614/1"}],"ok":"318d366a2305075339105be203576b824b8101c8fb8dc6c1925f6b649dc52ba6","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["c",{"model":"gemini-4-hydrogen-high","request":{"contents":[{"role":"user","parts":[{"text":"Follow the house rules."},{"text":"hi"}]}],"generationConfig":{},"systemInstruction":{"role":"user","parts":[{"text":"You are Antigravity Agent, a powerful agentic AI coding assistant designed by the Google engineering team.\nYou are pair programming with a USER to solve their coding task. The task may require creating a new codebase, modifying or debugging an existing codebase, or simply answering a question.\nThe USER will send you requests, which you must always prioritize addressing. User requests are enclosed within <USER_REQUEST> tags."}]},"sessionId":"-8113563697900092557","safetySettings":{"$undefined":true},"labels":{"last_step_index":"0","trajectory_id":"bcafd3c7-702f-523c-b2c7-08673ca28614","used_claude":"false","used_claude_conservative":"false"}},"project":"p","userAgent":"antigravity","requestId":"agent/8ee2aabb-a0c5-56ea-b044-5f5df807b24c/1797162708914/bcafd3c7-702f-523c-b2c7-08673ca28614/1"}],"ok":"4d792b7351e95be6913ed4d05da8586326a50aba1579878d704f597f97a7d9e0","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["c",{"model":"gemini-4-hydrogen-high","request":{"systemInstruction":{"role":"user","parts":[{"text":"You are Antigravity Agent, a powerful agentic AI coding assistant designed by the Google engineering team.\nYou are pair programming with a USER to solve their coding task. The task may require creating a new codebase, modifying or debugging an existing codebase, or simply answering a question.\nThe USER will send you requests, which you must always prioritize addressing. User requests are enclosed within <USER_REQUEST> tags."},{"text":"Follow the house rules."}]},"contents":[{"role":"user","parts":[{"text":"hi"}]}],"generationConfig":{},"sessionId":"-8113563697900092557","safetySettings":{"$undefined":true},"labels":{"last_step_index":"0","trajectory_id":"bcafd3c7-702f-523c-b2c7-08673ca28614","used_claude":"false","used_claude_conservative":"false"}},"project":"p","userAgent":"antigravity","requestId":"agent/8ee2aabb-a0c5-56ea-b044-5f5df807b24c/1797162708915/bcafd3c7-702f-523c-b2c7-08673ca28614/1"}],"ok":"318d366a2305075339105be203576b824b8101c8fb8dc6c1925f6b649dc52ba6","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["c",{"model":"gemini-4-hydrogen-high","request":{"contents":[{"role":"user","parts":[{"text":"Follow the house rules."},{"text":"hi"}]}],"generationConfig":{},"systemInstruction":{"role":"user","parts":[{"text":"You are Antigravity Agent, a powerful agentic AI coding assistant designed by the Google engineering team.\nYou are pair programming with a USER to solve their coding task. The task may require creating a new codebase, modifying or debugging an existing codebase, or simply answering a question.\nThe USER will send you requests, which you must always prioritize addressing. User requests are enclosed within <USER_REQUEST> tags."}]},"sessionId":"-8113563697900092557","safetySettings":{"$undefined":true},"labels":{"last_step_index":"0","trajectory_id":"bcafd3c7-702f-523c-b2c7-08673ca28614","used_claude":"false","used_claude_conservative":"false"}},"project":"p","userAgent":"antigravity","requestId":"agent/8ee2aabb-a0c5-56ea-b044-5f5df807b24c/1797162708915/bcafd3c7-702f-523c-b2c7-08673ca28614/1"}],"ok":"4d792b7351e95be6913ed4d05da8586326a50aba1579878d704f597f97a7d9e0","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["c",{"model":"gemini-4-hydrogen-high","request":{"systemInstruction":{"role":"user","parts":[{"text":"You are Antigravity Agent, a powerful agentic AI coding assistant designed by the Google engineering team.\nYou are pair programming with a USER to solve their coding task. The task may require creating a new codebase, modifying or debugging an existing codebase, or simply answering a question.\nThe USER will send you requests, which you must always prioritize addressing. User requests are enclosed within <USER_REQUEST> tags."},{"text":"Follow the house rules."}]},"contents":[{"role":"user","parts":[{"text":"hi"}]}],"generationConfig":{},"sessionId":"-8113563697900092557","safetySettings":{"$undefined":true},"labels":{"last_step_index":"0","trajectory_id":"bcafd3c7-702f-523c-b2c7-08673ca28614","used_claude":"false","used_claude_conservative":"false"}},"project":"p","userAgent":"antigravity","requestId":"agent/8ee2aabb-a0c5-56ea-b044-5f5df807b24c/1797162708916/bcafd3c7-702f-523c-b2c7-08673ca28614/1"}],"ok":"318d366a2305075339105be203576b824b8101c8fb8dc6c1925f6b649dc52ba6","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["c",{"model":"gemini-4-hydrogen-high","request":{"contents":[{"role":"user","parts":[{"text":"Follow the house rules."},{"text":"hi"}]}],"generationConfig":{},"systemInstruction":{"role":"user","parts":[{"text":"You are Antigravity Agent, a powerful agentic AI coding assistant designed by the Google engineering team.\nYou are pair programming with a USER to solve their coding task. The task may require creating a new codebase, modifying or debugging an existing codebase, or simply answering a question.\nThe USER will send you requests, which you must always prioritize addressing. User requests are enclosed within <USER_REQUEST> tags."}]},"sessionId":"-8113563697900092557","safetySettings":{"$undefined":true},"labels":{"last_step_index":"0","trajectory_id":"bcafd3c7-702f-523c-b2c7-08673ca28614","used_claude":"false","used_claude_conservative":"false"}},"project":"p","userAgent":"antigravity","requestId":"agent/8ee2aabb-a0c5-56ea-b044-5f5df807b24c/1797162708916/bcafd3c7-702f-523c-b2c7-08673ca28614/1"}],"ok":"4d792b7351e95be6913ed4d05da8586326a50aba1579878d704f597f97a7d9e0","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["c",{"model":"gemini-4-hydrogen-high","request":{"systemInstruction":{"role":"user","parts":[{"text":"You are Antigravity Agent, a powerful agentic AI coding assistant designed by the Google engineering team.\nYou are pair programming with a USER to solve their coding task. The task may require creating a new codebase, modifying or debugging an existing codebase, or simply answering a question.\nThe USER will send you requests, which you must always prioritize addressing. User requests are enclosed within <USER_REQUEST> tags."},{"text":"Follow the house rules."}]},"contents":[{"role":"user","parts":[{"text":"hi"}]}],"generationConfig":{},"sessionId":"-8113563697900092557","safetySettings":{"$undefined":true},"labels":{"last_step_index":"0","trajectory_id":"bcafd3c7-702f-523c-b2c7-08673ca28614","used_claude":"false","used_claude_conservative":"false"}},"project":"p","userAgent":"antigravity","requestId":"agent/8ee2aabb-a0c5-56ea-b044-5f5df807b24c/1797162708917/bcafd3c7-702f-523c-b2c7-08673ca28614/1"}],"ok":"318d366a2305075339105be203576b824b8101c8fb8dc6c1925f6b649dc52ba6","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["c",{"project":"p","model":"gemini-3.1-flash-image","userAgent":"antigravity","requestType":"image_gen","requestId":"agent/86331c73-a584-5129-bd1b-144c5d24e5a5/1797162708917/4d2619d7-9779-5660-aff4-78b431003b53/1","request":{"contents":[{"role":"user","parts":[{"text":"a cat"}]}],"generationConfig":{"temperature":1,"topP":0.95,"topK":40,"maxOutputTokens":8192,"imageConfig":{"aspectRatio":"1:1"}},"sessionId":"dd027649-0262-441b-9f75-50fe16c974261797162708894","labels":{"last_step_index":"0","trajectory_id":"4d2619d7-9779-5660-aff4-78b431003b53","used_claude":"false","used_claude_conservative":"false"}}}],"ok":"ac6dad6d28801aac75d9585a58815b00a2e67b82380e7553860a1eeee6b42265","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["c",{"model":"gemini-4-hydrogen-high","request":{"systemInstruction":{"role":"user","parts":[{"text":"You are Antigravity Agent, a powerful agentic AI coding assistant designed by the Google engineering team.\nYou are pair programming with a USER to solve their coding task. The task may require creating a new codebase, modifying or debugging an existing codebase, or simply answering a question.\nThe USER will send you requests, which you must always prioritize addressing. User requests are enclosed within <USER_REQUEST> tags."},{"text":"Follow the house rules."}]},"contents":[{"role":"user","parts":[{"text":"hi"}]}],"generationConfig":{"maxOutputTokens":262144},"sessionId":"-8113563697900092557","safetySettings":{"$undefined":true},"labels":{"last_step_index":"0","trajectory_id":"bcafd3c7-702f-523c-b2c7-08673ca28614","used_claude":"false","used_claude_conservative":"false"}},"project":"p","userAgent":"antigravity","requestId":"agent/8ee2aabb-a0c5-56ea-b044-5f5df807b24c/1797162708918/bcafd3c7-702f-523c-b2c7-08673ca28614/1"}],"ok":"5e167fda5ea91a088c1b5246b598f1f7edc02a9f8f5665aa66a689585ae9c9f3","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["c",{"model":"gemini-4-hydrogen-high","request":{"contents":[{"role":"user","parts":[{"text":"Follow the house rules."},{"text":"hi"}]}],"generationConfig":{"maxOutputTokens":262144},"systemInstruction":{"role":"user","parts":[{"text":"You are Antigravity Agent, a powerful agentic AI coding assistant designed by the Google engineering team.\nYou are pair programming with a USER to solve their coding task. The task may require creating a new codebase, modifying or debugging an existing codebase, or simply answering a question.\nThe USER will send you requests, which you must always prioritize addressing. User requests are enclosed within <USER_REQUEST> tags."}]},"sessionId":"-8113563697900092557","safetySettings":{"$undefined":true},"labels":{"last_step_index":"0","trajectory_id":"bcafd3c7-702f-523c-b2c7-08673ca28614","used_claude":"false","used_claude_conservative":"false"}},"project":"p","userAgent":"antigravity","requestId":"agent/8ee2aabb-a0c5-56ea-b044-5f5df807b24c/1797162708919/bcafd3c7-702f-523c-b2c7-08673ca28614/1"}],"ok":"f40839c742fdc02c1efe01dbe0bc6890c9b15861f73fd35c841969857b5d5ddc","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["c",{"model":"gemini-4-hydrogen-high","request":{"contents":[{"role":"user","parts":[{"text":"Follow the house rules."},{"text":"hi"}]}],"generationConfig":{"maxOutputTokens":262144},"continuationToken":"tok1","systemInstruction":{"role":"user","parts":[{"text":"You are Antigravity Agent, a powerful agentic AI coding assistant designed by the Google engineering team.\nYou are pair programming with a USER to solve their coding task. The task may require creating a new codebase, modifying or debugging an existing codebase, or simply answering a question.\nThe USER will send you requests, which you must always prioritize addressing. User requests are enclosed within <USER_REQUEST> tags."}]},"sessionId":"-8113563697900092557","safetySettings":{"$undefined":true},"labels":{"last_step_index":"0","trajectory_id":"bcafd3c7-702f-523c-b2c7-08673ca28614","used_claude":"false","used_claude_conservative":"false"}},"project":"p","userAgent":"antigravity","requestId":"agent/8ee2aabb-a0c5-56ea-b044-5f5df807b24c/1797162708919/bcafd3c7-702f-523c-b2c7-08673ca28614/1"}],"ok":"f40839c742fdc02c1efe01dbe0bc6890c9b15861f73fd35c841969857b5d5ddc","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["connection",{"model":"gemini-4-hydrogen-high","request":{"contents":[{"role":"user","parts":[{"text":"prove it"}]}],"generationConfig":{"maxOutputTokens":300000},"systemInstruction":{"role":"user","parts":[{"text":"You are Antigravity Agent, a powerful agentic AI coding assistant designed by the Google engineering team.\nYou are pair programming with a USER to solve their coding task. The task may require creating a new codebase, modifying or debugging an existing codebase, or simply answering a question.\nThe USER will send you requests, which you must always prioritize addressing. User requests are enclosed within <USER_REQUEST> tags."}]},"sessionId":"-3383500053041173442","safetySettings":{"$undefined":true},"labels":{"last_step_index":"0","trajectory_id":"28d0598f-5ca7-5893-8ea3-a3fcacd454e6","used_claude":"false","used_claude_conservative":"false"}},"project":"project","userAgent":"antigravity","requestId":"agent/c7298d7f-bbe6-5456-8e56-95b2234db984/1797162710532/28d0598f-5ca7-5893-8ea3-a3fcacd454e6/1"}],"ok":"521e0d07c71e1bf2e28787eac11592ce05491836ecde43989a595cef614dd752","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["connection",{"model":"gemini-4-hydrogen-high","request":{"contents":[{"role":"user","parts":[{"text":"prove it"}]}],"generationConfig":{"maxOutputTokens":300000},"continuationToken":"tok1","systemInstruction":{"role":"user","parts":[{"text":"You are Antigravity Agent, a powerful agentic AI coding assistant designed by the Google engineering team.\nYou are pair programming with a USER to solve their coding task. The task may require creating a new codebase, modifying or debugging an existing codebase, or simply answering a question.\nThe USER will send you requests, which you must always prioritize addressing. User requests are enclosed within <USER_REQUEST> tags."}]},"sessionId":"-3383500053041173442","safetySettings":{"$undefined":true},"labels":{"last_step_index":"0","trajectory_id":"28d0598f-5ca7-5893-8ea3-a3fcacd454e6","used_claude":"false","used_claude_conservative":"false"}},"project":"project","userAgent":"antigravity","requestId":"agent/c7298d7f-bbe6-5456-8e56-95b2234db984/1797162710534/28d0598f-5ca7-5893-8ea3-a3fcacd454e6/1"}],"ok":"521e0d07c71e1bf2e28787eac11592ce05491836ecde43989a595cef614dd752","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["connection",{"model":"gemini-4-hydrogen-xhigh","request":{"contents":[{"role":"user","parts":[{"text":"prove it"}]}],"generationConfig":{"maxOutputTokens":262144},"systemInstruction":{"role":"user","parts":[{"text":"You are Antigravity Agent, a powerful agentic AI coding assistant designed by the Google engineering team.\nYou are pair programming with a USER to solve their coding task. The task may require creating a new codebase, modifying or debugging an existing codebase, or simply answering a question.\nThe USER will send you requests, which you must always prioritize addressing. User requests are enclosed within <USER_REQUEST> tags."}]},"sessionId":"-3383500053041173442","safetySettings":{"$undefined":true},"labels":{"last_step_index":"0","trajectory_id":"8046cf0e-5c87-5161-9fb3-f188b6c589d8","used_claude":"false","used_claude_conservative":"false"}},"project":"project","userAgent":"antigravity","requestId":"agent/c7298d7f-bbe6-5456-8e56-95b2234db984/1797162710535/8046cf0e-5c87-5161-9fb3-f188b6c589d8/1"}],"ok":"bc626ba00e35fa6e6275d2aa5216a346b4d77edc0af2241cffe74fecf9909e8a","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["connection",{"model":"gemini-4-hydrogen-xhigh","request":{"contents":[{"role":"user","parts":[{"text":"prove it"}]}],"generationConfig":{"maxOutputTokens":262144},"continuationToken":"tok1","systemInstruction":{"role":"user","parts":[{"text":"You are Antigravity Agent, a powerful agentic AI coding assistant designed by the Google engineering team.\nYou are pair programming with a USER to solve their coding task. The task may require creating a new codebase, modifying or debugging an existing codebase, or simply answering a question.\nThe USER will send you requests, which you must always prioritize addressing. User requests are enclosed within <USER_REQUEST> tags."}]},"sessionId":"-3383500053041173442","safetySettings":{"$undefined":true},"labels":{"last_step_index":"0","trajectory_id":"8046cf0e-5c87-5161-9fb3-f188b6c589d8","used_claude":"false","used_claude_conservative":"false"}},"project":"project","userAgent":"antigravity","requestId":"agent/c7298d7f-bbe6-5456-8e56-95b2234db984/1797162710536/8046cf0e-5c87-5161-9fb3-f188b6c589d8/1"}],"ok":"bc626ba00e35fa6e6275d2aa5216a346b4d77edc0af2241cffe74fecf9909e8a","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["connection",{"model":"gemini-4-argon-high","request":{"contents":[{"role":"user","parts":[{"text":"prove it"}]}],"generationConfig":{"maxOutputTokens":64000},"systemInstruction":{"role":"user","parts":[{"text":"You are Antigravity Agent, a powerful agentic AI coding assistant designed by the Google engineering team.\nYou are pair programming with a USER to solve their coding task. The task may require creating a new codebase, modifying or debugging an existing codebase, or simply answering a question.\nThe USER will send you requests, which you must always prioritize addressing. User requests are enclosed within <USER_REQUEST> tags."}]},"sessionId":"-3383500053041173442","safetySettings":{"$undefined":true},"labels":{"last_step_index":"0","trajectory_id":"b2005859-13dd-575a-9267-a04f20e569ac","used_claude":"false","used_claude_conservative":"false"}},"project":"project","userAgent":"antigravity","requestId":"agent/c7298d7f-bbe6-5456-8e56-95b2234db984/1797162710537/b2005859-13dd-575a-9267-a04f20e569ac/1"}],"ok":"4170e9a81e0ee31a5b02561581b6a820205fede5ace46e87953278be4529b99a","post":true}
+{"fn":"fingerprintAntigravityRequest","args":["unknown",{"project":"demo-project","model":"gemini-4-hydrogen","userAgent":"antigravity","requestId":"agent/b828679b-1909-58f0-b317-70063bc609c2/1797162713195/a14aa2c4-5e57-536d-8dfc-78a2bdff5c0d/5","request":{"sessionId":"-2565506910590359796","contents":[{"role":"user","parts":[{"text":"list files"}]},{"role":"model","parts":[{"functionCall":{"id":"cold_1797162713194_16","name":"ls","args":{}},"thoughtSignature":"PERSISTED_SIGNATURE"}]},{"role":"user","parts":[{"functionResponse":{"id":"cold_1797162713194_16","name":"ls","response":{"result":{"result":"a.txt"}}}}]}],"systemInstruction":{"role":"user","parts":[{"text":"You are Antigravity Agent, a powerful agentic AI coding assistant designed by the Google engineering team.\nYou are pair programming with a USER to solve their coding task. The task may require creating a new codebase, modifying or debugging an existing codebase, or simply answering a question.\nThe USER will send you requests, which you must always prioritize addressing. User requests are enclosed within <USER_REQUEST> tags."}]},"generationConfig":{},"safetySettings":{"$undefined":true},"labels":{"last_step_index":"4","trajectory_id":"a14aa2c4-5e57-536d-8dfc-78a2bdff5c0d","used_claude":"false","used_claude_conservative":"false"}}}],"ok":"e6e504b55228ba60281bd74f12e3ac5e93760069a7059ace3168877222f414ed","post":true}
+{"fn":"getActiveAntigravityRefusal","args":["0a04ca8024a4906794663966dcee16fceeb3c08e273006f19876026ecbfd2e17"],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":["318d366a2305075339105be203576b824b8101c8fb8dc6c1925f6b649dc52ba6"],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":["4d792b7351e95be6913ed4d05da8586326a50aba1579878d704f597f97a7d9e0"],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":["ac6dad6d28801aac75d9585a58815b00a2e67b82380e7553860a1eeee6b42265"],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":["5e167fda5ea91a088c1b5246b598f1f7edc02a9f8f5665aa66a689585ae9c9f3"],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":["f40839c742fdc02c1efe01dbe0bc6890c9b15861f73fd35c841969857b5d5ddc"],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":["521e0d07c71e1bf2e28787eac11592ce05491836ecde43989a595cef614dd752"],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":["bc626ba00e35fa6e6275d2aa5216a346b4d77edc0af2241cffe74fecf9909e8a"],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":["4170e9a81e0ee31a5b02561581b6a820205fede5ace46e87953278be4529b99a"],"ok":null,"post":true}
+{"fn":"getActiveAntigravityRefusal","args":["e6e504b55228ba60281bd74f12e3ac5e93760069a7059ace3168877222f414ed"],"ok":null,"post":true}
+{"fn":"getAntigravity429RequestBudget","args":[{"model":"gemini-4-hydrogen-high","request":{"contents":[{"role":"user","parts":[{"text":"hi"}]}],"generationConfig":{}}}],"ok":{"max":2,"count":0},"post":true}
+{"fn":"getAntigravity429RequestBudget","args":[{"model":"gemini-4-hydrogen-high","request":{"systemInstruction":{"role":"user","parts":[{"text":"Follow the house rules."}]},"contents":[{"role":"user","parts":[{"text":"hi"}]}],"generationConfig":{}}}],"ok":{"max":2,"count":0},"post":true}
+{"fn":"getAntigravity429RequestBudget","args":[{"model":"gemini-4-hydrogen-high","request":{"contents":[{"role":"user","parts":[{"text":"Follow the house rules."}]},{"role":"user","parts":[{"text":"hi"}]}],"generationConfig":{}}}],"ok":{"max":2,"count":0},"post":true}
+{"fn":"getAntigravity429RequestBudget","args":[{"model":"gemini-3.1-flash-image","request":{"systemInstruction":{"role":"user","parts":[{"text":"Follow the house rules."}]},"contents":[{"role":"user","parts":[{"text":"a cat"}]}]}}],"ok":{"max":2,"count":0},"post":true}
+{"fn":"getAntigravity429RequestBudget","args":[{"model":"gemini-4-hydrogen-high","request":{"systemInstruction":{"role":"user","parts":[{"text":"Follow the house rules."}]},"contents":[{"role":"user","parts":[{"text":"hi"}]}],"generationConfig":{"maxOutputTokens":262144}}}],"ok":{"max":2,"count":0},"post":true}
+{"fn":"getAntigravity429RequestBudget","args":[{"model":"gemini-4-hydrogen-high","request":{"contents":[{"role":"user","parts":[{"text":"Follow the house rules."}]},{"role":"user","parts":[{"text":"hi"}]}],"generationConfig":{"maxOutputTokens":262144}}}],"ok":{"max":2,"count":0},"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"rememberAntigravity429Refusal","args":["0a04ca8024a4906794663966dcee16fceeb3c08e273006f19876026ecbfd2e17",null],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":["318d366a2305075339105be203576b824b8101c8fb8dc6c1925f6b649dc52ba6",null],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":["4d792b7351e95be6913ed4d05da8586326a50aba1579878d704f597f97a7d9e0",null],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"rememberAntigravity429Refusal","args":["5e167fda5ea91a088c1b5246b598f1f7edc02a9f8f5665aa66a689585ae9c9f3",null],"ok":{"blockMs":120000,"strikes":1},"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":-7,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"héllo wörld\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"héllo wörld\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"héllo wörld\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"héllo wörld\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":-1,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"👍🏽 thumbs\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"👍🏽 thumbs\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"👍🏽 thumbs\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"👍🏽 thumbs\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48+05:30\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":0,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"日本語\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"日本語\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"日本語\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"日本語\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874-08:00\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":2147483648,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":-2147483649,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"é\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"é\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"é\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"é\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":9007199254740993,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"İstanbul\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"İstanbul\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"İstanbul\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"İstanbul\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":9223372036854775807,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"straße\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"straße\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"straße\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"straße\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":-9223372036854775808,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"ılık ırmak\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"ılık ırmak\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"ılık ırmak\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"ılık ırmak\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874123Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":-7.5,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"👨‍👩‍👧 family\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"👨‍👩‍👧 family\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"👨‍👩‍👧 family\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"👨‍👩‍👧 family\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13 12:51:48Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":0.1,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"a b\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"a b\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"a b\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"a b\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13t12:51:48z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":0.30000000000000004,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"ΣΊΣΥΦΟΣ\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"ΣΊΣΥΦΟΣ\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"ΣΊΣΥΦΟΣ\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"ΣΊΣΥΦΟΣ\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48+0530\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":1e+21,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"a😀b\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"a😀b\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"a😀b\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"a😀b\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"+002026-12-13T12:51:48Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":1e-7,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"﻿bom\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"﻿bom\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"﻿bom\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"﻿bom\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"Sun, 13 Dec 2026 12:51:48 GMT\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":5e-324,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"a²b x½ y①\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"a²b x½ y①\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"a²b x½ y①\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"a²b x½ y①\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"Sun Dec 13 2026 12:51:48 GMT+0000 (Coordinated Universal Time)\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":1.7976931348623157e+308,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"aⅠb Ⅻ\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"aⅠb Ⅻ\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"aⅠb Ⅻ\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"aⅠb Ⅻ\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"Dec 13, 2026 12:51:48 UTC\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":9007199254740992.0,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"a𐐀b 𝐀bc\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"a𐐀b 𝐀bc\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"a𐐀b 𝐀bc\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"a𐐀b 𝐀bc\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"December 13, 2026 12:51 GMT\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":null,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"कि ٣٤\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"कि ٣٤\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"कि ٣٤\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"कि ٣٤\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"13 Dec 2026 12:51:48 +0000\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":null,\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":null,\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":null,\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":null,\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48.874Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"Dec 13, 26 12:51 GMT\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026/12/13 12:51:48 GMT\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13T12:51:48\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-12-13 12:51:48\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"Dec 13, 2026\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026/12/13\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"12/13/2026\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"December 13, 26\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"Sun Dec 13 2026 12:51:48 (Coordinated Universal Time)\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-02-29\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2024-02-29T12:00:00Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-13-01T00:00:00Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-11-31T00:00:00Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-11-25T24:00:00Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"2026-11-25T23:59:60Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"1969-12-31T23:59:59.999Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"0000-01-01T00:00:00Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"-000001-01-01T00:00:00Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"+275760-09-13T00:00:00.000Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"+275760-09-13T00:00:00.001Z\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":\"not a date\"}}]}}"],"ok":false,"post":true}
+{"fn":"isAntigravityRefusalReplay","args":[429,"{\"error\":{\"code\":429,\"message\":\"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h56m48s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"QUOTA_EXHAUSTED\",\"metadata\":{\"quotaResetTimeStamp\":null}}]}}"],"ok":false,"post":true}

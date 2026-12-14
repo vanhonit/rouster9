@@ -1,0 +1,88 @@
+{"fn":"transformToOllama","args":[0,{}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":["x",{}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{"a":{"b":"c"}},null],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[null,true],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"transformToOllama","args":[[],[]],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[0,{"a":"b"}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[["a",1],["a",1]],"ok":{},"post":true}
+{"fn":"transformToOllama","args":["x",["a",1]],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[["a",1],[]],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{"a":"b"},true],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{},["a",1]],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[null,["a",1]],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"transformToOllama","args":[[],"x"],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{},[]],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[true,{"a":"b"}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":["x",null],"ok":{},"post":true}
+{"fn":"transformToOllama","args":["x",{"a":{"b":"c"}}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[null,{"a":"b"}],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"transformToOllama","args":[null,null],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"transformToOllama","args":[{"a":{"b":"c"}},{}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":["x",{"a":"b"}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":["x",true],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[true,[]],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{},{"a":{"b":"c"}}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[true,null],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[[],0],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{"a":"b"},"x"],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{},null],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[[],true],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[null,[]],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"transformToOllama","args":[0,["a",1]],"ok":{},"post":true}
+{"fn":"transformToOllama","args":["x",0],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[["a",1],"x"],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{},"x"],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{"a":"b"},[]],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[["a",1],{"a":{"b":"c"}}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[null,0],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"transformToOllama","args":[{},{"a":"b"}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[true,["a",1]],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[[],{}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[["a",1],{}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{"a":{"b":"c"}},["a",1]],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{"a":"b"},null],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[["a",1],null],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{"a":"b"},{"a":"b"}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[null,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"transformToOllama","args":[true,{"a":{"b":"c"}}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[0,{"a":{"b":"c"}}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[[],["a",1]],"ok":{},"post":true}
+{"fn":"transformToOllama","args":["x","x"],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[0,"x"],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[true,0],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[[],{"a":"b"}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[0,true],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{"a":{"b":"c"}},true],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[true,"x"],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{},{}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[[],null],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[null,{}],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"transformToOllama","args":[{"a":"b"},{}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[0,0],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[true,{}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{"a":{"b":"c"}},[]],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[null,"x"],"error":"Cannot read properties of null (reading 'body')","error_type":"TypeError","post":true}
+{"fn":"transformToOllama","args":[{"a":"b"},0],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{"a":{"b":"c"}},0],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[["a",1],true],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{"a":{"b":"c"}},"x"],"ok":{},"post":true}
+{"fn":"transformToOllama","args":["x",[]],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{},0],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[0,[]],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{},true],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[[],{"a":{"b":"c"}}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{"a":"b"},["a",1]],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[["a",1],{"a":"b"}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[0,null],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[true,true],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[["a",1],0],"ok":{},"post":true}
+{"fn":"transformToOllama","args":["x","X"],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[[3,1,2],{}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[0,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[0,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":{},"post":true}
+{"fn":"transformToOllama","args":[0,[3,1,2]],"ok":{},"post":true}

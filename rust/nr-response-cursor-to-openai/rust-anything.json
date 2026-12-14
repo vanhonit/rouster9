@@ -1,0 +1,37 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/translator/response/cursor-to-openai.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-response-cursor-to-openai",
+  "exports": [
+    {
+      "name": "cursorToOpenAIResponse",
+      "file": "open-sse/translator/response/cursor-to-openai.js",
+      "line": 13,
+      "params": [
+        {
+          "name": "chunk",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "state",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

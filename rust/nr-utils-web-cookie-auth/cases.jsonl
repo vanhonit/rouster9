@@ -1,0 +1,860 @@
+{"fn":"stripCookieInputPrefix","args":[[]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"stripCookieInputPrefix","args":[null],"ok":"","post":true}
+{"fn":"stripCookieInputPrefix","args":[true],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"stripCookieInputPrefix","args":[{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"stripCookieInputPrefix","args":[{}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"stripCookieInputPrefix","args":["x"],"ok":"x","post":true}
+{"fn":"stripCookieInputPrefix","args":[{"a":"b"}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"stripCookieInputPrefix","args":[["a",1]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"stripCookieInputPrefix","args":[0],"ok":"","post":true}
+{"fn":"stripCookieInputPrefix","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"stripCookieInputPrefix","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"stripCookieInputPrefix","args":[[3,1,2]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"parseJsonCookiesToHeader","args":[true],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"parseJsonCookiesToHeader","args":[null],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":[{}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"parseJsonCookiesToHeader","args":[[]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["x"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":[{"a":"b"}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"parseJsonCookiesToHeader","args":[0],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":[["a",1]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"parseJsonCookiesToHeader","args":[{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"parseJsonCookiesToHeader","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"parseJsonCookiesToHeader","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"parseJsonCookiesToHeader","args":[[3,1,2]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeCookieHeaderInput","args":[{}],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["x"],"ok":"x","post":true}
+{"fn":"normalizeCookieHeaderInput","args":[[]],"ok":"","post":true}
+{"fn":"normalizeCookieHeaderInput","args":[null],"ok":"","post":true}
+{"fn":"normalizeCookieHeaderInput","args":[["a",1]],"ok":"a,1","post":true}
+{"fn":"normalizeCookieHeaderInput","args":[{"a":{"b":"c"}}],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":[0],"ok":"0","post":true}
+{"fn":"normalizeCookieHeaderInput","args":[true],"ok":"true","post":true}
+{"fn":"normalizeCookieHeaderInput","args":[{"a":"b"}],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":[[3,1,2]],"ok":"3,1,2","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[null,null],"ok":"","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["x",{}],"ok":"[object Object]=x","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{},true],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[["a",1],true],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{},{}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[[],null],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":"b"},{"a":"b"}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["x",{"a":{"b":"c"}}],"ok":"[object Object]=x","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[0,"x"],"ok":"","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[[],["a",1]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":"b"},[]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[true,{"a":"b"}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{},null],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[["a",1],["a",1]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[[],{}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[["a",1],[]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["x",true],"ok":"true=x","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[0,{"a":{"b":"c"}}],"ok":"","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":"b"},["a",1]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":{"b":"c"}},["a",1]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[[],[]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[0,null],"ok":"","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["x",null],"ok":"null=x","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[[],true],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[null,["a",1]],"ok":"","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[true,["a",1]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[true,"x"],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[0,{}],"ok":"","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":{"b":"c"}},0],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[["a",1],null],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[true,null],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[true,{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[true,{}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[null,{}],"ok":"","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[null,{"a":{"b":"c"}}],"ok":"","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[null,0],"ok":"","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":"b"},{}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[["a",1],{}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[0,{"a":"b"}],"ok":"","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":"b"},0],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["x",{"a":"b"}],"ok":"[object Object]=x","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[true,[]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{},{"a":"b"}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":"b"},null],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":{"b":"c"}},{}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{},[]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["x",0],"ok":"0=x","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[0,[]],"ok":"","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{},"x"],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[[],"x"],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[true,true],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{},["a",1]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{},{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[null,[]],"ok":"","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["x",["a",1]],"ok":"a,1=x","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":{"b":"c"}},[]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[["a",1],"x"],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[["a",1],{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[null,{"a":"b"}],"ok":"","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{},0],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":"b"},true],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[[],{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[0,["a",1]],"ok":"","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["x",[]],"ok":"=x","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[[],0],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[null,true],"ok":"","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[[],{"a":"b"}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[["a",1],0],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[0,true],"ok":"","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":{"b":"c"}},null],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":{"b":"c"}},"x"],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[0,0],"ok":"","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[["a",1],{"a":"b"}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":{"b":"c"}},true],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[null,"x"],"ok":"","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[true,0],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{"a":"b"},"x"],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["x","x"],"ok":"x=x","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["X","x"],"ok":"x=X","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},null],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},null],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[[3,1,2],null],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[null,{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[null,{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"","post":true}
+{"fn":"normalizeSessionCookieHeader","args":[null,[3,1,2]],"ok":"","post":true}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},[]],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[0,"x"],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{},["a",1]],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":["x",{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[null,true],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[0,{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},null],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[[],true],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":["x",[]],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[true,{"a":"b"}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[["a",1],null],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[["a",1],{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{},{}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":["x",{"a":"b"}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[["a",1],"x"],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":["x",0],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[[],"x"],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{},true],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{"a":"b"},"x"],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{"a":"b"},["a",1]],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":["x","x"],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[0,true],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[null,"x"],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},["a",1]],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{"a":"b"},true],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{},{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[[],{}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[true,null],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[null,{}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[true,{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},{}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[[],{"a":"b"}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},0],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[["a",1],["a",1]],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":["x",["a",1]],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{"a":"b"},{"a":"b"}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[null,["a",1]],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},true],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[0,[]],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{},"x"],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[[],0],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[["a",1],true],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[[],{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[["a",1],[]],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[null,0],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{},[]],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[true,{}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[0,["a",1]],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[true,[]],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[["a",1],0],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[0,0],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},"x"],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[[],[]],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[true,true],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{"a":"b"},{}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{},0],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":["x",{}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{"a":"b"},[]],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":["x",true],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[true,"x"],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[null,[]],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":["x",null],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[0,{"a":"b"}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{"a":"b"},null],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{},null],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[null,null],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[[],null],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[true,0],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[null,{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[true,["a",1]],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[0,{}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[0,null],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[["a",1],{"a":"b"}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[null,{"a":"b"}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[["a",1],{}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{},{"a":"b"}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{"a":"b"},0],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[[],["a",1]],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":["X","x"],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":["x","X"],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},[]],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},[]],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[[3,1,2],[]],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":[],"post":true}
+{"fn":"toPlaywrightCookies","args":[{"a":{"b":"c"}},[3,1,2]],"ok":[],"post":true}
+{"fn":"extractCookieValue","args":[{"a":"b"},null],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{"a":"b"},[]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[["a",1],["a",1]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[0,true],"ok":"","post":true}
+{"fn":"extractCookieValue","args":[null,{"a":"b"}],"ok":"","post":true}
+{"fn":"extractCookieValue","args":[{},0],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[true,true],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":["x",null],"ok":"x","post":true}
+{"fn":"extractCookieValue","args":["x","x"],"ok":"x","post":true}
+{"fn":"extractCookieValue","args":[{"a":{"b":"c"}},[]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[true,{"a":"b"}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":["x",["a",1]],"ok":"x","post":true}
+{"fn":"extractCookieValue","args":[["a",1],{"a":"b"}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[true,[]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[["a",1],[]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{"a":"b"},0],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[null,null],"ok":"","post":true}
+{"fn":"extractCookieValue","args":[["a",1],0],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{"a":{"b":"c"}},["a",1]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{"a":{"b":"c"}},0],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":["x",{"a":"b"}],"ok":"x","post":true}
+{"fn":"extractCookieValue","args":[[],["a",1]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[0,{}],"ok":"","post":true}
+{"fn":"extractCookieValue","args":["x",0],"ok":"x","post":true}
+{"fn":"extractCookieValue","args":[["a",1],null],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[0,[]],"ok":"","post":true}
+{"fn":"extractCookieValue","args":[{"a":{"b":"c"}},"x"],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{"a":"b"},["a",1]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[null,"x"],"ok":"","post":true}
+{"fn":"extractCookieValue","args":[true,{}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{"a":"b"},{"a":"b"}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{},{}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[0,"x"],"ok":"","post":true}
+{"fn":"extractCookieValue","args":[true,{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[null,0],"ok":"","post":true}
+{"fn":"extractCookieValue","args":["x",true],"ok":"x","post":true}
+{"fn":"extractCookieValue","args":[null,["a",1]],"ok":"","post":true}
+{"fn":"extractCookieValue","args":[null,[]],"ok":"","post":true}
+{"fn":"extractCookieValue","args":[null,true],"ok":"","post":true}
+{"fn":"extractCookieValue","args":[true,0],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[["a",1],{}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[null,{"a":{"b":"c"}}],"ok":"","post":true}
+{"fn":"extractCookieValue","args":[[],{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[[],0],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[null,{}],"ok":"","post":true}
+{"fn":"extractCookieValue","args":["x",[]],"ok":"x","post":true}
+{"fn":"extractCookieValue","args":[{"a":{"b":"c"}},true],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[[],true],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[[],{"a":"b"}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[[],[]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{"a":{"b":"c"}},{}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{},"x"],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{},{"a":"b"}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[[],"x"],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{"a":"b"},{}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{"a":"b"},true],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[["a",1],"x"],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":["x",{}],"ok":"x","post":true}
+{"fn":"extractCookieValue","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[["a",1],{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{},true],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{"a":"b"},"x"],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":["X","x"],"ok":"X","post":true}
+{"fn":"extractCookieValue","args":[true,null],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[true,"x"],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[0,{"a":{"b":"c"}}],"ok":"","post":true}
+{"fn":"extractCookieValue","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{},{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{},null],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[["a",1],true],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":["x",{"a":{"b":"c"}}],"ok":"x","post":true}
+{"fn":"extractCookieValue","args":[true,["a",1]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[[],null],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{},["a",1]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{"a":{"b":"c"}},null],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[0,null],"ok":"","post":true}
+{"fn":"extractCookieValue","args":[0,0],"ok":"","post":true}
+{"fn":"extractCookieValue","args":[0,["a",1]],"ok":"","post":true}
+{"fn":"extractCookieValue","args":[0,{"a":"b"}],"ok":"","post":true}
+{"fn":"extractCookieValue","args":[[],{}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{},[]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},null],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},null],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[[3,1,2],null],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{"a":"b"},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{"a":"b"},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"extractCookieValue","args":[{"a":"b"},[3,1,2]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"buildGrokCookieHeader","args":[{}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"buildGrokCookieHeader","args":[["a",1]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"buildGrokCookieHeader","args":[null],"ok":"","post":true}
+{"fn":"buildGrokCookieHeader","args":[{"a":"b"}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"buildGrokCookieHeader","args":[{"a":{"b":"c"}}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"buildGrokCookieHeader","args":[true],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"buildGrokCookieHeader","args":[[]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"buildGrokCookieHeader","args":[0],"ok":"","post":true}
+{"fn":"buildGrokCookieHeader","args":["x"],"ok":"sso=x","post":true}
+{"fn":"buildGrokCookieHeader","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"buildGrokCookieHeader","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"buildGrokCookieHeader","args":[[3,1,2]],"error":"(rawValue || \"\").trim is not a function","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[[],[]],"ok":[],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{},[]],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[0,"x"],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[["a",1],{"a":{"b":"c"}}],"ok":["[object Object]=a"],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":["x",{"a":"b"}],"ok":["[object Object]=x"],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":"b"},["a",1]],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":"b"},{"a":{"b":"c"}}],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[["a",1],{}],"ok":["[object Object]=a"],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[[],true],"ok":[],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{},{}],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":["x",[]],"ok":["=x"],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[true,[]],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[true,true],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":{"b":"c"}},["a",1]],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":["x",{"a":{"b":"c"}}],"ok":["[object Object]=x"],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":{"b":"c"}},true],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":"b"},0],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[null,"x"],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[[],"x"],"ok":[],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":{"b":"c"}},{"a":"b"}],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":["x",0],"ok":["0=x"],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":{"b":"c"}},{}],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{},true],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[["a",1],["a",1]],"ok":["a,1=a"],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[null,{}],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[true,0],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[["a",1],[]],"ok":["=a"],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[null,null],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{},"x"],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[null,0],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[0,true],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{},["a",1]],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[["a",1],null],"ok":["null=a"],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":{"b":"c"}},"x"],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[["a",1],0],"ok":["0=a"],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":"b"},{"a":"b"}],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[null,["a",1]],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":["x",["a",1]],"ok":["a,1=x"],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":"b"},{}],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[null,{"a":"b"}],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[0,null],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{},0],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[[],0],"ok":[],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{},null],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[true,["a",1]],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":"b"},"x"],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[[],{"a":"b"}],"ok":[],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[null,[]],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":["x",{}],"ok":["[object Object]=x"],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[true,{"a":"b"}],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[true,"x"],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":"b"},[]],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[0,{}],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[[],{}],"ok":[],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[true,{}],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":"b"},null],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":"b"},true],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[["a",1],{"a":"b"}],"ok":["[object Object]=a"],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[0,0],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":{"b":"c"}},0],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":["x",true],"ok":["true=x"],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":["x","x"],"ok":["x=x"],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[0,{"a":{"b":"c"}}],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":{"b":"c"}},null],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{"a":{"b":"c"}},[]],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[null,true],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[[],{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[true,null],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[["a",1],true],"ok":["true=a"],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[0,["a",1]],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{},{"a":"b"}],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":["x",null],"ok":["null=x"],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{},{"a":{"b":"c"}}],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[[],null],"ok":[],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[true,{"a":{"b":"c"}}],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[0,{"a":"b"}],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[[],["a",1]],"ok":[],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[0,[]],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[["a",1],"x"],"ok":["x=a"],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[null,{"a":{"b":"c"}}],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":["X","x"],"ok":["x=X"],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":["x","X"],"ok":["X=x"],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},[]],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},[]],"error":"rawValues is not iterable","error_type":"TypeError","post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[[3,1,2],[]],"ok":[],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[[],{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":[],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[[],{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":[],"post":true}
+{"fn":"normalizeSessionCookieHeaders","args":[[],[3,1,2]],"ok":[],"post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["hatch_sess=session==; hatch_gw=gateway"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":"],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":\"not an array\"}"],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[]"],"ok":"","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["bare-token","sso"],"ok":"sso=bare-token","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["Cookie: sso=token==","sso"],"ok":"sso=token==","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"sso\",\"value\":\"token==\"}]","sso"],"ok":"sso=token==","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["hatch_sess=session==; hatch_gw=gateway"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":\"not an array\"}"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[]"],"ok":"","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["bare-token"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["sso=token=="],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"sso\",\"value\":\"token==\"}]"],"ok":"sso=token==","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["hatch_sess=session==; hatch_gw=gateway"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":"],"ok":"[{\"name\":\"hatch_sess\",\"value\":","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":\"not an array\"}"],"ok":"{\"cookies\":\"not an array\"}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\"}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\"}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[]"],"ok":"[]","post":true}
+{"fn":"stripCookieInputPrefix","args":["bare-token"],"ok":"bare-token","post":true}
+{"fn":"stripCookieInputPrefix","args":["Cookie: sso=token=="],"ok":"sso=token==","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"sso\",\"value\":\"token==\"}]"],"ok":"[{\"name\":\"sso\",\"value\":\"token==\"}]","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"héllo wörld\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"héllo wörld=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"héllo wörld\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"héllo wörld=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":\"héllo wörld\"}"],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"héllo wörld\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"héllo wörld\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=héllo wörld; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"héllo wörld\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=héllo wörld; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":\"👍🏽 thumbs\"}"],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"👍🏽 thumbs\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"héllo wörld\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"héllo wörld\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":\"日本語\"}"],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"日本語\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"héllo wörld\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"héllo wörld\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":\"\"}"],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'name'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":false},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":false},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":\"é\"}"],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"é\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"héllo wörld\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; héllo wörld=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"héllo wörld\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; héllo wörld=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":\"İstanbul\"}"],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"İstanbul\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"héllo wörld\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=héllo wörld","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"héllo wörld\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=héllo wörld","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":\"straße\"}"],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"straße\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"héllo wörld\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"héllo wörld\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":\"ılık ırmak\"}"],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"ılık ırmak\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":-7}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":-7}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":\"👨‍👩‍👧 family\"}"],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"👨‍👩‍👧 family\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"👍🏽 thumbs\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"👍🏽 thumbs=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"👍🏽 thumbs\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"👍🏽 thumbs=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":\"a b\"}"],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"a b\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"👍🏽 thumbs\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=👍🏽 thumbs; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"👍🏽 thumbs\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=👍🏽 thumbs; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":\"ΣΊΣΥΦΟΣ\"}"],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"ΣΊΣΥΦΟΣ\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"👍🏽 thumbs\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"👍🏽 thumbs\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":\"a😀b\"}"],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"a😀b\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"👍🏽 thumbs\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"👍🏽 thumbs\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":\"﻿bom\"}"],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"﻿bom\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":null},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":null},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":\"a²b x½ y①\"}"],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"a²b x½ y①\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"👍🏽 thumbs\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; 👍🏽 thumbs=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"👍🏽 thumbs\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; 👍🏽 thumbs=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":\"aⅠb Ⅻ\"}"],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"aⅠb Ⅻ\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"👍🏽 thumbs\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=👍🏽 thumbs","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"👍🏽 thumbs\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=👍🏽 thumbs","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":\"a𐐀b 𝐀bc\"}"],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"a𐐀b 𝐀bc\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"👍🏽 thumbs\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"👍🏽 thumbs\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":\"कि ٣٤\"}"],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"कि ٣٤\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":-1}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":-1}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":null}"],"error":"Invalid cookie JSON: expected an array of cookie objects or an object with a cookies array","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":null}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'name'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"日本語\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"日本語=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"日本語\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"日本語=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"日本語\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=日本語; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"日本語\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=日本語; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"日本語\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"日本語\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"日本語\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"日本語\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"日本語\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; 日本語=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"日本語\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; 日本語=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"日本語\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=日本語","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"日本語\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=日本語","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"日本語\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"日本語\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":0}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":0}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"error":"Invalid cookie JSON at index 0: missing required field 'name'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'name'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"error":"Invalid cookie JSON at index 1: missing required field 'name'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"error":"Invalid cookie JSON at index 1: missing required field 'name'","error_type":"Error","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":2147483648}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":2147483648}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"é\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"é=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"é\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"é=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"é\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=é; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"é\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=é; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"é\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"é\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"é\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"é\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"é\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; é=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"é\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; é=gateway","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"é\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=é","post":true}
+{"fn":"normalizeCookieHeaderInput","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"é\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=é","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"héllo wörld\",\"value\":\"token==\"}]","sso"],"ok":"héllo wörld=token==","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"sso\",\"value\":\"héllo wörld\"}]","sso"],"ok":"sso=héllo wörld","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"👍🏽 thumbs\",\"value\":\"token==\"}]","sso"],"ok":"👍🏽 thumbs=token==","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"sso\",\"value\":\"👍🏽 thumbs\"}]","sso"],"ok":"sso=👍🏽 thumbs","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"日本語\",\"value\":\"token==\"}]","sso"],"ok":"日本語=token==","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"sso\",\"value\":\"日本語\"}]","sso"],"ok":"sso=日本語","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"\",\"value\":\"token==\"}]","sso"],"error":"Invalid cookie JSON at index 0: missing required field 'name'","error_type":"Error","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"sso\",\"value\":\"\"}]","sso"],"ok":"sso=","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"é\",\"value\":\"token==\"}]","sso"],"ok":"é=token==","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"sso\",\"value\":\"é\"}]","sso"],"ok":"sso=é","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"İstanbul\",\"value\":\"token==\"}]","sso"],"ok":"İstanbul=token==","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"sso\",\"value\":\"İstanbul\"}]","sso"],"ok":"sso=İstanbul","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"straße\",\"value\":\"token==\"}]","sso"],"ok":"straße=token==","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"sso\",\"value\":\"straße\"}]","sso"],"ok":"sso=straße","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"ılık ırmak\",\"value\":\"token==\"}]","sso"],"ok":"ılık ırmak=token==","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"sso\",\"value\":\"ılık ırmak\"}]","sso"],"ok":"sso=ılık ırmak","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"👨‍👩‍👧 family\",\"value\":\"token==\"}]","sso"],"ok":"👨‍👩‍👧 family=token==","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"sso\",\"value\":\"👨‍👩‍👧 family\"}]","sso"],"ok":"sso=👨‍👩‍👧 family","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"a b\",\"value\":\"token==\"}]","sso"],"ok":"a b=token==","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"sso\",\"value\":\"a b\"}]","sso"],"ok":"sso=a b","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"ΣΊΣΥΦΟΣ\",\"value\":\"token==\"}]","sso"],"ok":"ΣΊΣΥΦΟΣ=token==","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"sso\",\"value\":\"ΣΊΣΥΦΟΣ\"}]","sso"],"ok":"sso=ΣΊΣΥΦΟΣ","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"a😀b\",\"value\":\"token==\"}]","sso"],"ok":"a😀b=token==","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"sso\",\"value\":\"a😀b\"}]","sso"],"ok":"sso=a😀b","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"﻿bom\",\"value\":\"token==\"}]","sso"],"ok":"﻿bom=token==","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"sso\",\"value\":\"﻿bom\"}]","sso"],"ok":"sso=﻿bom","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"a²b x½ y①\",\"value\":\"token==\"}]","sso"],"ok":"a²b x½ y①=token==","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"sso\",\"value\":\"a²b x½ y①\"}]","sso"],"ok":"sso=a²b x½ y①","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"aⅠb Ⅻ\",\"value\":\"token==\"}]","sso"],"ok":"aⅠb Ⅻ=token==","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"sso\",\"value\":\"aⅠb Ⅻ\"}]","sso"],"ok":"sso=aⅠb Ⅻ","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"a𐐀b 𝐀bc\",\"value\":\"token==\"}]","sso"],"ok":"a𐐀b 𝐀bc=token==","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"sso\",\"value\":\"a𐐀b 𝐀bc\"}]","sso"],"ok":"sso=a𐐀b 𝐀bc","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"कि ٣٤\",\"value\":\"token==\"}]","sso"],"ok":"कि ٣٤=token==","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"sso\",\"value\":\"कि ٣٤\"}]","sso"],"ok":"sso=कि ٣٤","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":null,\"value\":\"token==\"}]","sso"],"error":"Invalid cookie JSON at index 0: missing required field 'name'","error_type":"Error","post":true}
+{"fn":"normalizeSessionCookieHeader","args":["[{\"name\":\"sso\",\"value\":null}]","sso"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"héllo wörld\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"héllo wörld=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"héllo wörld\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"héllo wörld=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":\"héllo wörld\"}"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"héllo wörld\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"héllo wörld\",\"value\":\"token==\"}]"],"ok":"héllo wörld=token==","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"héllo wörld\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=héllo wörld; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"héllo wörld\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=héllo wörld; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":\"👍🏽 thumbs\"}"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"👍🏽 thumbs\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"sso\",\"value\":\"héllo wörld\"}]"],"ok":"sso=héllo wörld","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"héllo wörld\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"héllo wörld\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":\"日本語\"}"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"日本語\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"👍🏽 thumbs\",\"value\":\"token==\"}]"],"ok":"👍🏽 thumbs=token==","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"héllo wörld\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"héllo wörld\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":\"\"}"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'name'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"sso\",\"value\":\"👍🏽 thumbs\"}]"],"ok":"sso=👍🏽 thumbs","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":false},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":false},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":\"é\"}"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"é\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"日本語\",\"value\":\"token==\"}]"],"ok":"日本語=token==","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"héllo wörld\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; héllo wörld=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"héllo wörld\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; héllo wörld=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":\"İstanbul\"}"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"İstanbul\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"sso\",\"value\":\"日本語\"}]"],"ok":"sso=日本語","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"héllo wörld\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=héllo wörld","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"héllo wörld\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=héllo wörld","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":\"straße\"}"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"straße\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"\",\"value\":\"token==\"}]"],"error":"Invalid cookie JSON at index 0: missing required field 'name'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"héllo wörld\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"héllo wörld\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":\"ılık ırmak\"}"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"ılık ırmak\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"sso\",\"value\":\"\"}]"],"ok":"sso=","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":-7}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":-7}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":\"👨‍👩‍👧 family\"}"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"👨‍👩‍👧 family\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"é\",\"value\":\"token==\"}]"],"ok":"é=token==","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"👍🏽 thumbs\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"👍🏽 thumbs=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"👍🏽 thumbs\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"👍🏽 thumbs=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":\"a b\"}"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"a b\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"sso\",\"value\":\"é\"}]"],"ok":"sso=é","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"👍🏽 thumbs\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=👍🏽 thumbs; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"👍🏽 thumbs\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=👍🏽 thumbs; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":\"ΣΊΣΥΦΟΣ\"}"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"ΣΊΣΥΦΟΣ\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"İstanbul\",\"value\":\"token==\"}]"],"ok":"İstanbul=token==","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"👍🏽 thumbs\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"👍🏽 thumbs\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":\"a😀b\"}"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"a😀b\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"sso\",\"value\":\"İstanbul\"}]"],"ok":"sso=İstanbul","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"👍🏽 thumbs\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"👍🏽 thumbs\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":\"﻿bom\"}"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"﻿bom\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"straße\",\"value\":\"token==\"}]"],"ok":"straße=token==","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":null},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":null},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":\"a²b x½ y①\"}"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"a²b x½ y①\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"sso\",\"value\":\"straße\"}]"],"ok":"sso=straße","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"👍🏽 thumbs\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; 👍🏽 thumbs=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"👍🏽 thumbs\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; 👍🏽 thumbs=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":\"aⅠb Ⅻ\"}"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"aⅠb Ⅻ\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"ılık ırmak\",\"value\":\"token==\"}]"],"ok":"ılık ırmak=token==","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"👍🏽 thumbs\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=👍🏽 thumbs","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"👍🏽 thumbs\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=👍🏽 thumbs","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":\"a𐐀b 𝐀bc\"}"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"a𐐀b 𝐀bc\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"sso\",\"value\":\"ılık ırmak\"}]"],"ok":"sso=ılık ırmak","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"👍🏽 thumbs\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"👍🏽 thumbs\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":\"कि ٣٤\"}"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"कि ٣٤\"}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'value'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"👨‍👩‍👧 family\",\"value\":\"token==\"}]"],"ok":"👨‍👩‍👧 family=token==","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":-1}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":-1}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":null}"],"ok":null,"post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":null}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'name'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"sso\",\"value\":\"👨‍👩‍👧 family\"}]"],"ok":"sso=👨‍👩‍👧 family","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"日本語\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"日本語=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"日本語\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"日本語=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"a b\",\"value\":\"token==\"}]"],"ok":"a b=token==","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"日本語\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=日本語; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"日本語\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=日本語; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"sso\",\"value\":\"a b\"}]"],"ok":"sso=a b","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"日本語\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"日本語\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"ΣΊΣΥΦΟΣ\",\"value\":\"token==\"}]"],"ok":"ΣΊΣΥΦΟΣ=token==","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"日本語\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"日本語\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"sso\",\"value\":\"ΣΊΣΥΦΟΣ\"}]"],"ok":"sso=ΣΊΣΥΦΟΣ","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"日本語\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; 日本語=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"日本語\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; 日本語=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"a😀b\",\"value\":\"token==\"}]"],"ok":"a😀b=token==","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"日本語\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=日本語","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"日本語\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=日本語","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"sso\",\"value\":\"a😀b\"}]"],"ok":"sso=a😀b","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"日本語\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"日本語\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"﻿bom\",\"value\":\"token==\"}]"],"ok":"﻿bom=token==","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":0}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":0}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"sso\",\"value\":\"﻿bom\"}]"],"ok":"sso=﻿bom","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"error":"Invalid cookie JSON at index 0: missing required field 'name'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"error":"Invalid cookie JSON at index 0: missing required field 'name'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"a²b x½ y①\",\"value\":\"token==\"}]"],"ok":"a²b x½ y①=token==","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"sso\",\"value\":\"a²b x½ y①\"}]"],"ok":"sso=a²b x½ y①","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"aⅠb Ⅻ\",\"value\":\"token==\"}]"],"ok":"aⅠb Ⅻ=token==","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"sso\",\"value\":\"aⅠb Ⅻ\"}]"],"ok":"sso=aⅠb Ⅻ","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"error":"Invalid cookie JSON at index 1: missing required field 'name'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"error":"Invalid cookie JSON at index 1: missing required field 'name'","error_type":"Error","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"a𐐀b 𝐀bc\",\"value\":\"token==\"}]"],"ok":"a𐐀b 𝐀bc=token==","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"sso\",\"value\":\"a𐐀b 𝐀bc\"}]"],"ok":"sso=a𐐀b 𝐀bc","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"\",\"expirationDate\":1900000000}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"\",\"expirationDate\":1900000000}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"कि ٣٤\",\"value\":\"token==\"}]"],"ok":"कि ٣٤=token==","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":2147483648}]"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":2147483648}]}"],"ok":"hatch_sess=session==; hatch_gw=gateway","post":true}
+{"fn":"parseJsonCookiesToHeader","args":["[{\"name\":\"sso\",\"value\":\"कि ٣٤\"}]"],"ok":"sso=कि ٣٤","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"héllo wörld\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"héllo wörld\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"héllo wörld\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"héllo wörld\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":\"héllo wörld\"}"],"ok":"{\"cookies\":\"héllo wörld\"}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"héllo wörld\"}]}"],"ok":"{\"cookies\":[{\"name\":\"héllo wörld\"}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"héllo wörld\",\"value\":\"token==\"}]"],"ok":"[{\"name\":\"héllo wörld\",\"value\":\"token==\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"héllo wörld\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"héllo wörld\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"héllo wörld\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"héllo wörld\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":\"👍🏽 thumbs\"}"],"ok":"{\"cookies\":\"👍🏽 thumbs\"}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"👍🏽 thumbs\"}]}"],"ok":"{\"cookies\":[{\"name\":\"👍🏽 thumbs\"}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"sso\",\"value\":\"héllo wörld\"}]"],"ok":"[{\"name\":\"sso\",\"value\":\"héllo wörld\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"héllo wörld\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"héllo wörld\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"héllo wörld\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"héllo wörld\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":\"日本語\"}"],"ok":"{\"cookies\":\"日本語\"}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"日本語\"}]}"],"ok":"{\"cookies\":[{\"name\":\"日本語\"}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"👍🏽 thumbs\",\"value\":\"token==\"}]"],"ok":"[{\"name\":\"👍🏽 thumbs\",\"value\":\"token==\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"héllo wörld\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"héllo wörld\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"héllo wörld\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"héllo wörld\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":\"\"}"],"ok":"{\"cookies\":\"\"}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"\"}]}"],"ok":"{\"cookies\":[{\"name\":\"\"}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"sso\",\"value\":\"👍🏽 thumbs\"}]"],"ok":"[{\"name\":\"sso\",\"value\":\"👍🏽 thumbs\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":false},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":false},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":false},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":false},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":\"é\"}"],"ok":"{\"cookies\":\"é\"}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"é\"}]}"],"ok":"{\"cookies\":[{\"name\":\"é\"}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"日本語\",\"value\":\"token==\"}]"],"ok":"[{\"name\":\"日本語\",\"value\":\"token==\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"héllo wörld\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"héllo wörld\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"héllo wörld\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"héllo wörld\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":\"İstanbul\"}"],"ok":"{\"cookies\":\"İstanbul\"}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"İstanbul\"}]}"],"ok":"{\"cookies\":[{\"name\":\"İstanbul\"}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"sso\",\"value\":\"日本語\"}]"],"ok":"[{\"name\":\"sso\",\"value\":\"日本語\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"héllo wörld\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"héllo wörld\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"héllo wörld\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"héllo wörld\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":\"straße\"}"],"ok":"{\"cookies\":\"straße\"}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"straße\"}]}"],"ok":"{\"cookies\":[{\"name\":\"straße\"}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"\",\"value\":\"token==\"}]"],"ok":"[{\"name\":\"\",\"value\":\"token==\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"héllo wörld\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"héllo wörld\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"héllo wörld\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"héllo wörld\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":\"ılık ırmak\"}"],"ok":"{\"cookies\":\"ılık ırmak\"}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"ılık ırmak\"}]}"],"ok":"{\"cookies\":[{\"name\":\"ılık ırmak\"}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"sso\",\"value\":\"\"}]"],"ok":"[{\"name\":\"sso\",\"value\":\"\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":-7}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":-7}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":-7}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":-7}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":\"👨‍👩‍👧 family\"}"],"ok":"{\"cookies\":\"👨‍👩‍👧 family\"}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"👨‍👩‍👧 family\"}]}"],"ok":"{\"cookies\":[{\"name\":\"👨‍👩‍👧 family\"}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"é\",\"value\":\"token==\"}]"],"ok":"[{\"name\":\"é\",\"value\":\"token==\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"👍🏽 thumbs\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"👍🏽 thumbs\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"👍🏽 thumbs\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"👍🏽 thumbs\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":\"a b\"}"],"ok":"{\"cookies\":\"a b\"}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"a b\"}]}"],"ok":"{\"cookies\":[{\"name\":\"a b\"}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"sso\",\"value\":\"é\"}]"],"ok":"[{\"name\":\"sso\",\"value\":\"é\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"👍🏽 thumbs\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"👍🏽 thumbs\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"👍🏽 thumbs\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"👍🏽 thumbs\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":\"ΣΊΣΥΦΟΣ\"}"],"ok":"{\"cookies\":\"ΣΊΣΥΦΟΣ\"}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"ΣΊΣΥΦΟΣ\"}]}"],"ok":"{\"cookies\":[{\"name\":\"ΣΊΣΥΦΟΣ\"}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"İstanbul\",\"value\":\"token==\"}]"],"ok":"[{\"name\":\"İstanbul\",\"value\":\"token==\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"👍🏽 thumbs\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"👍🏽 thumbs\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"👍🏽 thumbs\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"👍🏽 thumbs\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":\"a😀b\"}"],"ok":"{\"cookies\":\"a😀b\"}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"a😀b\"}]}"],"ok":"{\"cookies\":[{\"name\":\"a😀b\"}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"sso\",\"value\":\"İstanbul\"}]"],"ok":"[{\"name\":\"sso\",\"value\":\"İstanbul\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"👍🏽 thumbs\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"👍🏽 thumbs\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"👍🏽 thumbs\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"👍🏽 thumbs\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":\"﻿bom\"}"],"ok":"{\"cookies\":\"﻿bom\"}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"﻿bom\"}]}"],"ok":"{\"cookies\":[{\"name\":\"﻿bom\"}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"straße\",\"value\":\"token==\"}]"],"ok":"[{\"name\":\"straße\",\"value\":\"token==\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":null},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":null},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":null},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":null},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":\"a²b x½ y①\"}"],"ok":"{\"cookies\":\"a²b x½ y①\"}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"a²b x½ y①\"}]}"],"ok":"{\"cookies\":[{\"name\":\"a²b x½ y①\"}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"sso\",\"value\":\"straße\"}]"],"ok":"[{\"name\":\"sso\",\"value\":\"straße\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"👍🏽 thumbs\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"👍🏽 thumbs\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"👍🏽 thumbs\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"👍🏽 thumbs\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":\"aⅠb Ⅻ\"}"],"ok":"{\"cookies\":\"aⅠb Ⅻ\"}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"aⅠb Ⅻ\"}]}"],"ok":"{\"cookies\":[{\"name\":\"aⅠb Ⅻ\"}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"ılık ırmak\",\"value\":\"token==\"}]"],"ok":"[{\"name\":\"ılık ırmak\",\"value\":\"token==\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"👍🏽 thumbs\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"👍🏽 thumbs\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"👍🏽 thumbs\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"👍🏽 thumbs\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":\"a𐐀b 𝐀bc\"}"],"ok":"{\"cookies\":\"a𐐀b 𝐀bc\"}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"a𐐀b 𝐀bc\"}]}"],"ok":"{\"cookies\":[{\"name\":\"a𐐀b 𝐀bc\"}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"sso\",\"value\":\"ılık ırmak\"}]"],"ok":"[{\"name\":\"sso\",\"value\":\"ılık ırmak\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"👍🏽 thumbs\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"👍🏽 thumbs\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"👍🏽 thumbs\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"👍🏽 thumbs\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":\"कि ٣٤\"}"],"ok":"{\"cookies\":\"कि ٣٤\"}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"कि ٣٤\"}]}"],"ok":"{\"cookies\":[{\"name\":\"कि ٣٤\"}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"👨‍👩‍👧 family\",\"value\":\"token==\"}]"],"ok":"[{\"name\":\"👨‍👩‍👧 family\",\"value\":\"token==\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":-1}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":-1}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":-1}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":-1}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":null}"],"ok":"{\"cookies\":null}","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":null}]}"],"ok":"{\"cookies\":[{\"name\":null}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"sso\",\"value\":\"👨‍👩‍👧 family\"}]"],"ok":"[{\"name\":\"sso\",\"value\":\"👨‍👩‍👧 family\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"日本語\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"日本語\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"日本語\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"日本語\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"a b\",\"value\":\"token==\"}]"],"ok":"[{\"name\":\"a b\",\"value\":\"token==\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"日本語\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"日本語\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"日本語\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"日本語\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"sso\",\"value\":\"a b\"}]"],"ok":"[{\"name\":\"sso\",\"value\":\"a b\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"日本語\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"日本語\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"日本語\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"日本語\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"ΣΊΣΥΦΟΣ\",\"value\":\"token==\"}]"],"ok":"[{\"name\":\"ΣΊΣΥΦΟΣ\",\"value\":\"token==\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"日本語\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"日本語\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"日本語\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"日本語\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"sso\",\"value\":\"ΣΊΣΥΦΟΣ\"}]"],"ok":"[{\"name\":\"sso\",\"value\":\"ΣΊΣΥΦΟΣ\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"日本語\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"日本語\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"日本語\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"日本語\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"a😀b\",\"value\":\"token==\"}]"],"ok":"[{\"name\":\"a😀b\",\"value\":\"token==\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"日本語\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"日本語\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"日本語\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"日本語\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"sso\",\"value\":\"a😀b\"}]"],"ok":"[{\"name\":\"sso\",\"value\":\"a😀b\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"日本語\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"日本語\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"日本語\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"日本語\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"﻿bom\",\"value\":\"token==\"}]"],"ok":"[{\"name\":\"﻿bom\",\"value\":\"token==\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":0}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":0}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":0}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":0}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"sso\",\"value\":\"﻿bom\"}]"],"ok":"[{\"name\":\"sso\",\"value\":\"﻿bom\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"a²b x½ y①\",\"value\":\"token==\"}]"],"ok":"[{\"name\":\"a²b x½ y①\",\"value\":\"token==\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"sso\",\"value\":\"a²b x½ y①\"}]"],"ok":"[{\"name\":\"sso\",\"value\":\"a²b x½ y①\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\"\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"aⅠb Ⅻ\",\"value\":\"token==\"}]"],"ok":"[{\"name\":\"aⅠb Ⅻ\",\"value\":\"token==\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"sso\",\"value\":\"aⅠb Ⅻ\"}]"],"ok":"[{\"name\":\"sso\",\"value\":\"aⅠb Ⅻ\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"a𐐀b 𝐀bc\",\"value\":\"token==\"}]"],"ok":"[{\"name\":\"a𐐀b 𝐀bc\",\"value\":\"token==\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"\",\"domain\":\".muse.ai\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"sso\",\"value\":\"a𐐀b 𝐀bc\"}]"],"ok":"[{\"name\":\"sso\",\"value\":\"a𐐀b 𝐀bc\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"\",\"expirationDate\":1900000000}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"\",\"expirationDate\":1900000000}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"\",\"expirationDate\":1900000000}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\"\",\"expirationDate\":1900000000}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"कि ٣٤\",\"value\":\"token==\"}]"],"ok":"[{\"name\":\"कि ٣٤\",\"value\":\"token==\"}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":2147483648}]"],"ok":"[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":2147483648}]","post":true}
+{"fn":"stripCookieInputPrefix","args":["{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":2147483648}]}"],"ok":"{\"cookies\":[{\"name\":\"hatch_sess\",\"value\":\"session==\",\"domain\":\".muse.ai\",\"path\":\"/\",\"httpOnly\":true},{\"name\":\"hatch_gw\",\"value\":\"gateway\",\"domain\":\".muse.ai\",\"expirationDate\":2147483648}]}","post":true}
+{"fn":"stripCookieInputPrefix","args":["[{\"name\":\"sso\",\"value\":\"कि ٣٤\"}]"],"ok":"[{\"name\":\"sso\",\"value\":\"कि ٣٤\"}]","post":true}

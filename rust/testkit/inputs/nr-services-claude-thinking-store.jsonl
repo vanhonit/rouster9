@@ -1,0 +1,13 @@
+{"fn":"storeClaudeThinking","args":[{"content":[{"type":"thinking","thinking":"Plan tool call","signature":"c2lnLXBsYW4="},{"type":"tool_use","id":"tool-1","name":"search","input":{}}],"provider":"anthropic","model":"claude-sonnet-4-20250514","connectionId":"conn-a"}]}
+{"fn":"restoreClaudeThinking","args":[{"toolUseIds":["tool-1"],"provider":"anthropic","model":"claude-sonnet-4 (thinking)","connectionId":"conn-a"}]}
+{"fn":"restoreClaudeThinking","args":[{"toolUseIds":["tool-1"],"provider":"anthropic","model":"claude-opus-4","connectionId":"conn-a"}]}
+{"fn":"storeClaudeThinking","args":[{"content":[{"type":"redacted_thinking","data":"cmVkYWN0ZWQ="},{"type":"tool_use","id":"tool-2","name":"read","input":{}}],"provider":"anthropic","model":"claude-sonnet-4-20250514","connectionId":"conn-a"}]}
+{"fn":"restoreClaudeThinking","args":[{"toolUseIds":["missing","tool-2"],"provider":"anthropic","model":"claude-sonnet-4-20250514","connectionId":"conn-a"}]}
+{"fn":"storeClaudeThinking","args":[{"content":[{"type":"thinking","thinking":"bad","signature":""},{"type":"tool_use","id":"tool-bad","name":"x","input":{}}],"provider":"anthropic","model":"claude-sonnet-4-20250514","connectionId":"conn-a"}]}
+{"fn":"storeClaudeThinking","args":[{"content":[{"type":"thinking","thinking":"after tool","signature":"c2ln"},{"type":"tool_use","id":"tool-3","name":"x","input":{}},{"type":"thinking","thinking":"unattached","signature":"c2lnMg=="}],"provider":"anthropic","model":"claude-sonnet-4-20250514","connectionId":"conn-a"}]}
+{"fn":"storeClaudeThinking","args":[{"content":[{"type":"thinking","thinking":"Keep this","signature":"c2lnLWtlZXA="},{"type":"tool_use","id":"tool-4","name":"search","input":{}}],"provider":"anthropic","model":"anthropic/claude-sonnet-4-20250514 [1m]","connectionId":"conn-b"}]}
+{"fn":"isKnownClaudeSignature","args":[{"signature":"c2lnLW9uZQ==","provider":"anthropic","model":"claude-sonnet-4-20250514"}]}
+{"fn":"isKnownClaudeSignature","args":[{"signature":"unknown-signature","provider":"anthropic","model":"claude-sonnet-4-20250514"}]}
+{"fn":"storeClaudeThinking","args":[{"content":[{"type":"thinking","thinking":"bound","signature":"c2lnLWJvdW5k"},{"type":"tool_use","id":"tool-bound","name":"x","input":{}}],"provider":"anthropic","model":"claude-sonnet-4-20250514","connectionId":"conn-c"}]}
+{"fn":"restoreClaudeThinking","args":[{"toolUseIds":["tool-bound"],"provider":"anthropic","model":"claude-sonnet-4-20250514","connectionId":"conn-wrong"}]}
+{"fn":"getClaudeThinkingStoreSize","args":[]}

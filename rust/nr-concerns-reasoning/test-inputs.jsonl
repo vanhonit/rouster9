@@ -1,0 +1,88 @@
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_read","function":{"name":"Read","arguments":"{\"file_path\":\"/tmp/example.txt\",\"offset\":0,\"limit\":120,\"pages\":\"\"}"}}]}]}
+{"fn":"extractReasoningText","args":[{"role":"assistant"}]}
+{"fn":"extractReasoningText","args":[{"content":"from-m0"}]}
+{"fn":"extractReasoningText","args":[{}]}
+{"fn":"extractReasoningText","args":[{"content":"from-m1"}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"f","arguments":"{}"}}]}]}
+{"fn":"extractReasoningText","args":[{"reasoning_content":"thinking..."}]}
+{"fn":"extractReasoningText","args":[{"role":"assistant","content":"好"}]}
+{"fn":"extractReasoningText","args":[{"content":"hi"}]}
+{"fn":"extractReasoningText","args":[{"content":"OK"}]}
+{"fn":"extractReasoningText","args":[{"reasoning":"abc"}]}
+{"fn":"extractReasoningText","args":[{"reasoning_details":[{"text":"ab"},{"content":"c"}]}]}
+{"fn":"extractReasoningText","args":[{"content":"no thinking"}]}
+{"fn":"extractReasoningText","args":[{"role":"assistant","content":"","reasoning":"17*23 = 391","reasoning_details":[{"type":"reasoning.text","text":"17*23 = 391","index":0}]}]}
+{"fn":"extractReasoningText","args":[{"role":"assistant","content":"391"}]}
+{"fn":"extractReasoningText","args":[{"content":"partial"}]}
+{"fn":"extractReasoningText","args":[{"reasoning_content":"abc"}]}
+{"fn":"extractReasoningText","args":[{"reasoning":"xyz"}]}
+{"fn":"extractReasoningText","args":[{"reasoning_details":[{"text":"a"},{"content":"b"},"c"]}]}
+{"fn":"extractReasoningText","args":[{"content":"hello"}]}
+{"fn":"extractReasoningText","args":[{"content":"Hello"}]}
+{"fn":"extractReasoningText","args":[{"role":"assistant","content":"Hi"}]}
+{"fn":"extractReasoningText","args":[{"reasoning_content":"391 factors as 17 times 23, so it's not prime."}]}
+{"fn":"extractReasoningText","args":[{"content":"No — 391 = 17 × 23."}]}
+{"fn":"extractReasoningText","args":[{"role":"assistant","reasoning_content":"391 factors as 17 times 23, so it's not prime."}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"lookup","arguments":"{}"}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"read","arguments":"{\"filePath\":\"a.txt\"}"}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"read_client","arguments":"{\"filePath\":\"a.txt\"}"}}]}]}
+{"fn":"extractReasoningText","args":[{"role":"assistant","reasoning":"think"}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"id":"bash-1797051318241-0","index":0,"type":"function","function":{"name":"bash","arguments":"{\"command\":\"git status\"}"}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_9","type":"function","function":{"name":"shell","arguments":""}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"function":{"arguments":"{\"cmd\":\"pwd\"}"}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_0","type":"function","function":{"name":"read_file","arguments":""}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":1,"id":"call_1","type":"function","function":{"name":"read_file","arguments":""}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":2,"id":"call_2","type":"function","function":{"name":"read_file","arguments":""}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":3,"id":"call_3","type":"function","function":{"name":"read_file","arguments":""}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"function":{"arguments":"{\"file_path\":\"/docs/"}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"function":{"arguments":"PRODUCT.md\"}"}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":1,"function":{"arguments":"{\"file_path\":\"/docs/"}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":1,"function":{"arguments":"ROADMAP.md\"}"}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":2,"function":{"arguments":"{\"file_path\":\"/docs/"}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":2,"function":{"arguments":"openapi.custom.yaml\"}"}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":3,"function":{"arguments":"{\"file_path\":\"/docs/"}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":3,"function":{"arguments":".gitignore\"}"}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_exec_2","type":"function","function":{"name":"exec","arguments":""}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"function":{"arguments":"{\"input\":\"const x = await tools.shell({command: 'pwd'});\"}"}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_split","type":"function","function":{"arguments":""}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"function":{"name":"exec","arguments":"{\"input\":\"return 1;\"}"}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_search","type":"function","function":{"name":"search","arguments":"{\"q\":\"x\"}"}}]}]}
+{"fn":"extractReasoningText","args":[{"content":"O"}]}
+{"fn":"extractReasoningText","args":[{"content":"K"}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_1","function":{"name":"get_weather","arguments":"{\"city\":\"Paris\"}"}}]}]}
+{"fn":"extractReasoningText","args":[{"reasoning_content":"thinking"}]}
+{"fn":"extractReasoningText","args":[{"content":"answer"}]}
+{"fn":"extractReasoningText","args":[{"content":"once"}]}
+{"fn":"extractReasoningText","args":[{"role":"assistant","content":"","reasoning_content":"","tool_calls":[]}]}
+{"fn":"extractReasoningText","args":[{"content":"","reasoning_content":"thinking","tool_calls":[]}]}
+{"fn":"extractReasoningText","args":[{"content":"cod","reasoning_content":"","tool_calls":[]}]}
+{"fn":"extractReasoningText","args":[{"content":"ex","reasoning_content":"","tool_calls":[]}]}
+{"fn":"extractReasoningText","args":[{"content":"-ok","reasoning_content":"","tool_calls":[]}]}
+{"fn":"extractReasoningText","args":[{"content":"","reasoning_content":"","tool_calls":[]}]}
+{"fn":"extractReasoningText","args":[{"content":"Let me run that.","tool_calls":[]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"exec","arguments":""}}]}]}
+{"fn":"extractReasoningText","args":[{"content":[{"type":"thinking","thinking":[{"type":"text","text":"Check the fixture."}],"closed":true}]}]}
+{"fn":"extractReasoningText","args":[{"content":[{"type":"text","text":"Reading."}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"call_read","function":{"name":"Read","arguments":"{\"file_path\":\"/fixture/test.ts\"}"}}]}]}
+{"fn":"extractReasoningText","args":[{"content":"DONE"}]}
+{"fn":"extractReasoningText","args":[{"content":[{"type":"text","text":"DO"},{"type":"text","text":"NE"},{"type":"image_url","image_url":{}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"toolu_read","function":{"name":"Read"}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"function":{"arguments":"{\"file_path\":\"F:/repo/file.js\",\"offset\":-5,\"limit\":999999999,\"pages\":\"\"}"}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"id":"toolu_pdf","function":{"name":"proxy_Read"}}]}]}
+{"fn":"extractReasoningText","args":[{"tool_calls":[{"index":0,"function":{"arguments":"{\"file_path\":\"F:/repo/doc.pdf\",\"pages\":\"1-3\"}"}}]}]}
+{"fn":"liftReasoningAliases","args":[{"reasoning":"abc"}]}
+{"fn":"liftReasoningAliases","args":[{"reasoning_details":[{"text":"ab"},{"content":"c"}]}]}
+{"fn":"liftReasoningAliases","args":[{"reasoning_content":"kept","reasoning":"other"}]}
+{"fn":"liftReasoningAliases","args":[{"content":"no thinking"}]}
+{"fn":"liftReasoningAliases","args":[{"role":"assistant","content":"","reasoning":"17*23 = 391","reasoning_details":[{"type":"reasoning.text","text":"17*23 = 391","index":0}]}]}
+{"fn":"liftReasoningAliases","args":[{"role":"assistant","content":"391"}]}
+{"fn":"liftReasoningAliases","args":[{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"read","arguments":"{\"filePath\":\"a.txt\"}"}}]}]}
+{"fn":"liftReasoningAliases","args":[{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"read_client","arguments":"{\"filePath\":\"a.txt\"}"}}]}]}
+{"fn":"liftReasoningAliases","args":[{"role":"assistant","reasoning":"think"}]}
+{"fn":"liftReasoningAliases","args":[{"content":"hi"}]}
+{"fn":"reasoningDelta","args":["391 factors as 17 times 23, so it's not prime."]}
+{"fn":"reasoningDelta","args":["thinking",false]}
+{"fn":"reasoningDelta","args":["thinking...",true]}
+{"fn":"reasoningDelta","args":["let me think"]}
+{"fn":"reasoningDelta","args":["thinking part"]}
+{"fn":"reasoningDelta","args":["thinking"]}

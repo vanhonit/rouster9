@@ -1,0 +1,152 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/services/combo.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-services-combo",
+  "exports": [
+    {
+      "name": "reorderByCapabilities",
+      "file": "open-sse/services/combo.js",
+      "line": 87,
+      "params": [
+        {
+          "name": "models",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "required",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "detectRequiredCapabilities",
+      "file": "open-sse/services/combo.js",
+      "line": 129,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getRotatedModels",
+      "file": "open-sse/services/combo.js",
+      "line": 232,
+      "params": [
+        {
+          "name": "models",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "comboName",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "strategy",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "stickyLimit",
+          "ts_type": "number|string",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getComboModelsFromData",
+      "file": "open-sse/services/combo.js",
+      "line": 283,
+      "params": [
+        {
+          "name": "modelStr",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "combosData",
+          "ts_type": "Array|object",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string[]|null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isZeroContentResponse",
+      "file": "open-sse/services/combo.js",
+      "line": 302,
+      "params": [
+        {
+          "name": "data",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "resetComboRotation",
+      "file": "open-sse/services/combo.js",
+      "line": 267,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "handleComboChat",
+      "file": "open-sse/services/combo.js",
+      "line": 355,
+      "reason": "uses `Response`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "handleFusionChat",
+      "file": "open-sse/services/combo.js",
+      "line": 830,
+      "reason": "uses `Response`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    }
+  ],
+  "end_state": "scaffold"
+}

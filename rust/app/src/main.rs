@@ -3,12 +3,14 @@
     reason = "the generated units/mod.rs imports `options` without calling it"
 )]
 
+pub mod db;
 mod original;
 mod peer;
 mod units;
 
 use std::net::SocketAddr;
 
+use axum::Extension;
 use axum::middleware;
 use axum::serve::ListenerExt;
 use original::shutdown_signal;
@@ -16,10 +18,20 @@ use original::shutdown_signal;
 #[tokio::main]
 async fn main() {
     original::report_fallbacks();
+    let database = db::Database::start().ok().map(std::sync::Arc::new);
     let original = original::Original::start().await;
+    if let Some(database) = database.as_ref() {
+        let child = original.clone();
+        database.set_exit_handler(std::sync::Arc::new(move |code| {
+            db::application_exit(&child, db::was_interrupted(), code);
+        }));
+        let _signals = db::forward_signals(std::sync::Arc::clone(database));
+    }
     let app = units::router()
         .with_state(original.clone())
-        .layer(middleware::from_fn_with_state((), peer::normalize_request));
+        .layer(middleware::from_fn_with_state((), peer::normalize_request))
+        .layer(Extension(database.clone()))
+        .layer(Extension(original.clone()));
     let port = std::env::var("PORT")
         .ok()
         .and_then(|p| p.parse().ok())
@@ -47,6 +59,9 @@ async fn main() {
             shutdown_signal().await;
             tokio::time::sleep(std::time::Duration::from_secs(10)).await;
         } => {}
+    }
+    if let Some(database) = database.as_ref() {
+        db::before_exit(database);
     }
     original.stop();
 }

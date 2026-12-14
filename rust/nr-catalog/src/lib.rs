@@ -5,7 +5,7 @@ use serde_json::{Map, Value};
 use std::collections::{BTreeMap, HashSet};
 use std::fmt;
 
-const ARTIFACT: &str = include_str!("../../nr-config/data/provider_registry.normalized.json");
+const ARTIFACT: &str = include_str!("../data/provider_registry.normalized.json");
 
 pub mod capabilities;
 pub mod connection;
@@ -40,6 +40,24 @@ pub struct Provider {
     #[serde(rename = "noAuth")]
     pub no_auth: bool,
     pub models: Vec<Model>,
+    #[serde(
+        rename = "thinkingFormat",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub thinking_format: Option<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub transports: Vec<Transport>,
+}
+
+#[derive(Clone, Debug, Deserialize, Serialize)]
+pub struct Transport {
+    #[serde(default)]
+    pub id: Option<String>,
+    #[serde(default)]
+    pub format: Option<String>,
+    #[serde(rename = "thinkingFormat", default)]
+    pub thinking_format: Option<String>,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -133,10 +151,28 @@ impl Catalog {
     }
 
     pub fn provider_by_id_or_alias(&self, value: &str) -> Option<&Provider> {
-        self.aliases
-            .get(value)
-            .and_then(Value::as_str)
-            .and_then(|id| self.providers.iter().find(|provider| provider.id == id))
+        self.providers
+            .iter()
+            .find(|provider| provider.id == value)
+            .or_else(|| {
+                self.aliases
+                    .get(value)
+                    .and_then(Value::as_str)
+                    .and_then(|id| self.providers.iter().find(|provider| provider.id == id))
+            })
+    }
+
+    pub fn provider_thinking_format(&self, provider: &str) -> Option<&str> {
+        self.provider_by_id_or_alias(provider)
+            .and_then(|entry| entry.thinking_format.as_deref())
+    }
+
+    pub fn transport_thinking_format(&self, provider: &str, target_format: &str) -> Option<&str> {
+        self.provider_by_id_or_alias(provider)?
+            .transports
+            .iter()
+            .find(|transport| transport.format.as_deref() == Some(target_format))
+            .and_then(|transport| transport.thinking_format.as_deref())
     }
 
     /// Registry entry by exact provider id (`PROVIDER_MODELS[staticAlias]` resolves to the

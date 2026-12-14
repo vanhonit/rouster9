@@ -1,0 +1,14 @@
+{"fn":"getClaudeCliVersion","args":[],"ok":"2.1.322","post":true}
+{"fn":"ensureClaudeCliVersion","args":["x"],"ok":"2.1.322","post":true}
+{"fn":"ensureClaudeCliVersion","args":[0],"ok":"2.1.322","post":true}
+{"fn":"ensureClaudeCliVersion","args":[[]],"ok":"2.1.322","post":true}
+{"fn":"ensureClaudeCliVersion","args":[null],"ok":"2.1.322","post":true}
+{"fn":"ensureClaudeCliVersion","args":[{}],"ok":"2.1.322","post":true}
+{"fn":"ensureClaudeCliVersion","args":[true],"ok":"2.1.322","post":true}
+{"fn":"ensureClaudeCliVersion","args":[{"a":"b"}],"ok":"2.1.322","post":true}
+{"fn":"ensureClaudeCliVersion","args":[{"a":{"b":"c"}}],"ok":"2.1.322","post":true}
+{"fn":"ensureClaudeCliVersion","args":[["a",1]],"ok":"2.1.322","post":true}
+{"fn":"ensureClaudeCliVersion","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"2.1.322","post":true}
+{"fn":"ensureClaudeCliVersion","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"2.1.322","post":true}
+{"fn":"ensureClaudeCliVersion","args":[[3,1,2]],"ok":"2.1.322","post":true}
+{"fn":"getClaudeCliVersion","args":[],"ok":"2.1.322","post":true}

@@ -1,0 +1,51 @@
+{
+  "unit": "open-sse/translator/concerns/systemPrompt.js",
+  "files": 5,
+  "fingerprint": "c683fd3650c15e34",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 323,
+  "cases_hash": "967fbddb5ffe95b2",
+  "coverage": {
+    "lines": 534,
+    "reached": 372,
+    "files": [
+      {
+        "file": "open-sse/rtk/systemInject.js",
+        "lines": 272,
+        "reached": 131,
+        "missed": "18-20, 31-34, 39-41, 47-50, 52-54, 58-59, 66-68, 88-96, 110-112, 123-126, 143-151, 156-174, 176-191, 193-210, 237-238, 243-261, 273-286, 288-293"
+      },
+      {
+        "file": "open-sse/translator/concerns/systemPrompt.js",
+        "lines": 166,
+        "reached": 155,
+        "missed": "30-32, 83-85, 114-116, 166-167"
+      },
+      {
+        "file": "open-sse/translator/formats.js",
+        "lines": 31,
+        "reached": 21,
+        "missed": "23-24, 26-27, 29-32, 34-35"
+      },
+      {
+        "file": "open-sse/translator/schema/blocks.js",
+        "lines": 51,
+        "reached": 51,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/roles.js",
+        "lines": 14,
+        "reached": 14,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 323,
+  "dropped": 0,
+  "inapplicable": 0
+}

@@ -1,0 +1,79 @@
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"hi"},{"type":"text","text":"there"}],{}]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"describe"},{"type":"image_url","image_url":{"url":"data:image/png;base64,ZmFrZQ=="}}],{}]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"hello"},{"type":"text","text":"world"}],{"preserveCacheControl":false}]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"[Image from tool result toolu_1]"},{"type":"image_url","image_url":{"url":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="}}],{"preserveCacheControl":false}]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"answer"}],{"preserveCacheControl":false}]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"[Image from tool result call_1]"},{"type":"image_url","image_url":{"url":"data:image/png;base64,IMG"}}],{"preserveCacheControl":false}]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"look"}],{"preserveCacheControl":false}]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"[Image from tool result call_1]"},{"type":"image_url","image_url":{"url":"data:image/png;base64,ZZZ"}}],{"preserveCacheControl":false}]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"Read this file:"},{"type":"text","text":"# Hướng dẫn 🌿\nNội dung tiếng Việt"},{"type":"text","text":"End of file."}]]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"Read:"},{"type":"text","text":"# Hướng dẫn"}]]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"Read this file:"},{"type":"image_url","image_url":{"url":"data:image/png;base64,iVBORw0KGgo="}},{"type":"text","text":"End of file."}]]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"Read this file:"},{"type":"image_url","image_url":{"url":"data:image/svg+xml;base64,PHN2Zz48L3N2Zz4="}},{"type":"text","text":"End of file."}]]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"Read this file:"},{"type":"text","text":"café"},{"type":"text","text":"End of file."}]]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"go"}],{"preserveCacheControl":false}]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"calling"}],{"preserveCacheControl":false}]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"Stable question","cache_control":{"type":"ephemeral"}}],{"preserveCacheControl":true}]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"Calling tool","cache_control":{"type":"ephemeral"}}],{"preserveCacheControl":true}]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"hi"}],{"preserveCacheControl":false}]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"hi"}],{"preserveCacheControl":true}]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"u1"}],{}]}
+{"fn":"collapseTextParts","args":[[{"type":"image_url","image_url":{"url":"data:image/png;base64,iVBORw0KGgo="}}],{}]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"hi"}]]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"The answer is"}]]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"hello"}]]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"before"},{"type":"text","text":"after"}]]}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"follow up"}]]}
+{"fn":"stripAnthropicBillingHeader","args":["You are helpful."]}
+{"fn":"stripAnthropicBillingHeader","args":["You are a helpful math tutor.",0,["You are a helpful math tutor."]]}
+{"fn":"stripAnthropicBillingHeader","args":["You are a helper.",0,["You are a helper."]]}
+{"fn":"stripAnthropicBillingHeader","args":["Describe the image.",0,["Describe the image."]]}
+{"fn":"stripAnthropicBillingHeader","args":["You are Claude Code."]}
+{"fn":"stripAnthropicBillingHeader","args":["Follow repo conventions."]}
+{"fn":"stripAnthropicBillingHeader","args":["rule1"]}
+{"fn":"stripAnthropicBillingHeader","args":["rule2"]}
+{"fn":"stripAnthropicBillingHeader","args":["USER_SYSTEM_PROMPT",0,["USER_SYSTEM_PROMPT"]]}
+{"fn":"stripAnthropicBillingHeader","args":["You are helpful.",0,["You are helpful."]]}
+{"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;\nFollow the project instructions.\nKeep answers concise.",0,["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;\nFollow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli; cc_workload=cron;\nFollow the project instructions.\nKeep answers concise.",0,["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli; cc_workload=cron;\nFollow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli; cc_is_subagent=true;\nFollow the project instructions.\nKeep answers concise.",0,["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli; cc_is_subagent=true;\nFollow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: cc_version=2.1.323; cc_entrypoint=cli;\nFollow the project instructions.\nKeep answers concise.",0,["x-anthropic-billing-header: cc_version=2.1.323; cc_entrypoint=cli;\nFollow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["X-ANTHROPIC-BILLING-HEADER: CC_VERSION=2.1.322; CC_ENTRYPOINT=CLI;\r\nFollow the project instructions.\nKeep answers concise.",0,["X-ANTHROPIC-BILLING-HEADER: CC_VERSION=2.1.322; CC_ENTRYPOINT=CLI;\r\nFollow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["X-ANTHROPIC-BILLING-HEADER: CC_VERSION=2.1.322; CC_ENTRYPOINT=CLI; CC_WORKLOAD=CRON;\r\nFollow the project instructions.\nKeep answers concise.",0,["X-ANTHROPIC-BILLING-HEADER: CC_VERSION=2.1.322; CC_ENTRYPOINT=CLI; CC_WORKLOAD=CRON;\r\nFollow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["X-ANTHROPIC-BILLING-HEADER: CC_VERSION=2.1.322; CC_ENTRYPOINT=CLI; CC_IS_SUBAGENT=TRUE;\r\nFollow the project instructions.\nKeep answers concise.",0,["X-ANTHROPIC-BILLING-HEADER: CC_VERSION=2.1.322; CC_ENTRYPOINT=CLI; CC_IS_SUBAGENT=TRUE;\r\nFollow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["X-ANTHROPIC-BILLING-HEADER: CC_VERSION=2.1.323; CC_ENTRYPOINT=CLI;\r\nFollow the project instructions.\nKeep answers concise.",0,["X-ANTHROPIC-BILLING-HEADER: CC_VERSION=2.1.323; CC_ENTRYPOINT=CLI;\r\nFollow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;",0,["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;","Follow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["Follow the project instructions.\nKeep answers concise.",1,["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;","Follow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli; cc_workload=cron;",0,["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli; cc_workload=cron;","Follow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["Follow the project instructions.\nKeep answers concise.",1,["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli; cc_workload=cron;","Follow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli; cc_is_subagent=true;",0,["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli; cc_is_subagent=true;","Follow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["Follow the project instructions.\nKeep answers concise.",1,["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli; cc_is_subagent=true;","Follow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: cc_version=2.1.323; cc_entrypoint=cli;",0,["x-anthropic-billing-header: cc_version=2.1.323; cc_entrypoint=cli;","Follow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["Follow the project instructions.\nKeep answers concise.",1,["x-anthropic-billing-header: cc_version=2.1.323; cc_entrypoint=cli;","Follow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["Stable prefix",0,["Stable prefix","x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;\nFollow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;\nFollow the project instructions.\nKeep answers concise.",1,["Stable prefix","x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;\nFollow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["Stable prefix",0,["Stable prefix","x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli; cc_workload=cron;\nFollow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli; cc_workload=cron;\nFollow the project instructions.\nKeep answers concise.",1,["Stable prefix","x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli; cc_workload=cron;\nFollow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["Stable prefix",0,["Stable prefix","x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli; cc_is_subagent=true;\nFollow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli; cc_is_subagent=true;\nFollow the project instructions.\nKeep answers concise.",1,["Stable prefix","x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli; cc_is_subagent=true;\nFollow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["Stable prefix",0,["Stable prefix","x-anthropic-billing-header: cc_version=2.1.323; cc_entrypoint=cli;\nFollow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: cc_version=2.1.323; cc_entrypoint=cli;\nFollow the project instructions.\nKeep answers concise.",1,["Stable prefix","x-anthropic-billing-header: cc_version=2.1.323; cc_entrypoint=cli;\nFollow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;",0,["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;"]]}
+{"fn":"stripAnthropicBillingHeader","args":[{"$undefined":true},0,[{"$undefined":true}]]}
+{"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;\n",0,["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;\n"]]}
+{"fn":"stripAnthropicBillingHeader","args":["Stable prefix",0,["Stable prefix"]]}
+{"fn":"stripAnthropicBillingHeader","args":["Document x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;\nx-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;\nFollow the project instructions.\nKeep answers concise.",0,["Document x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;\nx-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;\nFollow the project instructions.\nKeep answers concise."]]}
+{"fn":"stripAnthropicBillingHeader","args":["be terse"]}
+{"fn":"stripAnthropicBillingHeader","args":["You are a security monitor."]}
+{"fn":"stripAnthropicBillingHeader","args":["You are a security monitor.",0,["You are a security monitor."]]}
+{"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: transient\nStable instructions"]}
+{"fn":"stripAnthropicBillingHeader","args":["one"]}
+{"fn":"stripAnthropicBillingHeader","args":["two"]}
+{"fn":"stripAnthropicBillingHeader","args":["instructions"]}
+{"fn":"stripAnthropicBillingHeader","args":["prefix"]}
+{"fn":"stripAnthropicBillingHeader","args":["cached"]}
+{"fn":"stripAnthropicBillingHeader","args":["uncached tail"]}
+{"fn":"stripAnthropicBillingHeader","args":["Stable prefix"]}
+{"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: transient"]}
+{"fn":"stripAnthropicBillingHeader","args":["Uncached tail"]}
+{"fn":"stripAnthropicBillingHeader","args":["sys"]}

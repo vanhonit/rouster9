@@ -1,0 +1,116 @@
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/model-a\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/model-b\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/gpt-4o\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"Main\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/text-embedding-3-large\""]}
+{"fn":"buildErrorBody","args":[400,"No credentials for provider: openai"]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/text-embedding-3-small\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/gpt-image-1\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/dall-e-3\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/tts-1-hd\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/tts-1\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"groq/whisper-large-v3\""]}
+{"fn":"buildErrorBody","args":[400,"No credentials for provider: groq"]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/whisper-1\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"xai/grok-imagine-video-pro\""]}
+{"fn":"buildErrorBody","args":[400,"No credentials for provider: xai"]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"xai/grok-imagine-video\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"exa\""]}
+{"fn":"buildErrorBody","args":[400,"No credentials for provider: tavily"]}
+{"fn":"buildErrorBody","args":[400,"No credentials for provider: exa"]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"tavily\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"firecrawl\""]}
+{"fn":"buildErrorBody","args":[400,"No credentials for provider: firecrawl"]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/gpt-4.1\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"gemini-2.5-pro-preview-tts\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"gemini-2.5-flash-preview-tts\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"xai/\""]}
+{"fn":"buildErrorBody","args":[400,"live models require the streaming endpoint"]}
+{"fn":"buildErrorBody","args":[502,"Gemini Live error: Y"]}
+{"fn":"buildErrorBody","args":[504,"Gemini Live timed out waiting for setupComplete"]}
+{"fn":"buildErrorBody","args":[504,"Gemini Live transcription timed out"]}
+{"fn":"buildErrorBody","args":[502,"Gemini Live socket closed before completion (code 1000)"]}
+{"fn":"buildErrorBody","args":[400,"prompt is not supported by Codex transcription"]}
+{"fn":"buildErrorBody","args":[400,"language is not supported by Codex transcription"]}
+{"fn":"buildErrorBody","args":[400,"Only json and text response formats are supported"]}
+{"fn":"buildErrorBody","args":[400,"Unsupported or duplicate form field"]}
+{"fn":"buildErrorBody","args":[413,"Audio exceeds 25 MiB"]}
+{"fn":"buildErrorBody","args":[429,"limited"]}
+{"fn":"buildErrorBody","args":[504,"x"]}
+{"fn":"buildErrorBody","args":[504,"stream stall timeout"]}
+{"fn":"buildErrorBody","args":[400,"xAI file transcription supports json, text, and verbose_json without streaming"]}
+{"fn":"buildErrorBody","args":[400,"xAI file transcription supports word timestamps"]}
+{"fn":"buildErrorBody","args":[400,"Invalid xAI transcription parameter: redact"]}
+{"fn":"buildErrorBody","args":[503,"xAI transcription request failed"]}
+{"fn":"buildErrorBody","args":[400,"Unsupported Grok speech model"]}
+{"fn":"buildErrorBody","args":[400,"Unsupported Grok speech output format"]}
+{"fn":"buildErrorBody","args":[502,"insufficient quota"]}
+{"fn":"buildErrorBody","args":[502,"Codex Images API returned no image."]}
+{"fn":"buildErrorBody","args":[502,"Codex Images API returned invalid JSON."]}
+{"fn":"buildErrorBody","args":[400,"[400]: {\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}"]}
+{"fn":"buildErrorBody","args":[400,"[400]: {\"detail\":\"Invalid size.\"}"]}
+{"fn":"buildErrorBody","args":[400,"HuggingFace: model \"Qwen/Qwen-Image-Edit\" requires a source image. Send it as \"image\" (or \"images\") in the request body."]}
+{"fn":"buildErrorBody","args":[400,"HuggingFace: no HuggingFace router mapping for model \"some-org/unmapped-model\". Add it to imageConfig.modelMap in open-sse/providers/registry/huggingface.js, or set a custom base URL on the connection."]}
+{"fn":"buildErrorBody","args":[502,"HuggingFace: provider returned no image"]}
+{"fn":"buildErrorBody","args":[402,"[402]: You have depleted your monthly included credits."]}
+{"fn":"buildErrorBody","args":[401,"A valid Codex OAuth account is required"]}
+{"fn":"buildErrorBody","args":[400,"bad voice"]}
+{"fn":"buildErrorBody","args":[400,"voice not found"]}
+{"fn":"buildErrorBody","args":[401,"ElevenLabs TTS failed: 401"]}
+{"fn":"buildErrorBody","args":[502,"Upstream failed"]}
+{"fn":"buildErrorBody","args":[403,"Upstream failed"]}
+{"fn":"buildErrorBody","args":[429,"Upstream failed"]}
+{"fn":"buildErrorBody","args":[503,"Upstream failed"]}
+{"fn":"buildErrorBody","args":[502,"Kiro integrity gate failed"]}
+{"fn":"buildErrorBody","args":[502,"Stream interrupted"]}
+{"fn":"buildErrorBody","args":[503,"Upstream SSE stream failed"]}
+{"fn":"buildErrorBody","args":[502,"Invalid SSE response for non-streaming request"]}
+{"fn":"buildErrorBody","args":[502,"Cannot connect to Ollama at http://localhost:11434. Please ensure Ollama is running (e.g. 'ollama serve')."]}
+{"fn":"buildErrorBody","args":[400,"Missing required field: fields"]}
+{"fn":"buildErrorBody","args":[400,"Provider 'openai' does not support video generation"]}
+{"fn":"buildErrorBody","args":[401,"[xai] {\"error\":\"unauthorized\"}"]}
+{"fn":"buildErrorBody","args":[500,"[xai] {\"error\":\"boom\"}"]}
+{"fn":"buildErrorBody","args":[400,"Invalid JSON body"]}
+{"fn":"buildErrorBody","args":[429,"quota exceeded"]}
+{"fn":"buildErrorBody","args":[400,"Provider 'gemini-cli' does not support embeddings."]}
+{"fn":"buildErrorBody","args":[400,"Provider 'antigravity' does not support embeddings."]}
+{"fn":"buildErrorBody","args":[400,"Missing required field: input"]}
+{"fn":"buildErrorBody","args":[400,"input must be a string or array of strings"]}
+{"fn":"buildErrorBody","args":[500,"[500]: Server exploded"]}
+{"fn":"buildErrorBody","args":[400,"[400]: Bad model"]}
+{"fn":"buildErrorBody","args":[429,"[429]: Rate limit exceeded"]}
+{"fn":"buildErrorBody","args":[500,"[500]: Internal error"]}
+{"fn":"buildErrorBody","args":[502,"[502]: ECONNREFUSED"]}
+{"fn":"buildErrorBody","args":[502,"Invalid JSON response from openai"]}
+{"fn":"buildErrorBody","args":[401,"[401]: unauthorized"]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/model-b-plus\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"fast\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"other\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"cx/gpt-5-mini\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"openai/gpt-5\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"mock/glm-5\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"MAIN\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"main\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"cx/gpt-5\""]}
+{"fn":"buildErrorBody","args":[403,"This API key is not allowed to use model \"\""]}
+{"fn":"buildErrorBody","args":[400,"[400]: test response"]}
+{"fn":"buildErrorBody","args":[400,"Unsupported inline data media type"]}
+{"fn":"buildErrorBody","args":[400,"Invalid inline text data or charset"]}
+{"fn":"buildErrorBody","args":[401,"[xai] {\"error\":\"still expired\"}"]}
+{"fn":"buildErrorBody","args":[401,"[xai] {\"error\":\"expired\"}"]}
+{"fn":"buildErrorBody","args":[401,"[xai] {\"error\":\"bad key\"}"]}
+{"fn":"buildErrorBody","args":[502,"[xai] video upstream fetch failed: socket hang up"]}
+{"fn":"buildErrorBody","args":[403,"[xai] {\"error\":\"denied for Bearer [redacted] (token [redacted])\"}"]}
+{"fn":"buildErrorBody","args":[408,"[xai] video POST aborted: This operation was aborted"]}
+{"fn":"buildErrorBody","args":[502,"reference_id must be 1..=128 chars"]}
+{"fn":"buildErrorBody","args":[400,"[openrouter] OpenRouter video supports 'generations' only (got 'extensions')"]}
+{"fn":"buildErrorBody","args":[400,"[vertex] Vertex video requires a project_id — use Service Account JSON or set providerSpecificData.projectId"]}
+{"fn":"buildErrorBody","args":[400,"[vertex] Vertex video requires Service Account JSON or an OAuth access token (raw API keys are not supported)"]}
+{"fn":"buildErrorBody","args":[400,"[vertex] Invalid Vertex video job id"]}
+{"fn":"buildErrorBody","args":[400,"[vertex] Invalid Vertex video model id"]}
+{"fn":"buildErrorBody","args":[400,"Missing required field: prompt"]}
+{"fn":"buildErrorBody","args":[400,"Provider 'unknown-provider' does not support image generation"]}
+{"fn":"buildErrorBody","args":[502,"[502]: Network timeout"]}
+{"fn":"buildErrorBody","args":[401,"No credentials for STT provider: elevenlabs"]}
+{"fn":"buildErrorBody","args":[422,"{\"detail\":[{\"msg\":\"invalid model_id\"}]}"]}
+{"fn":"buildErrorBody","args":[502,"Kiro stream ended incompletely"]}

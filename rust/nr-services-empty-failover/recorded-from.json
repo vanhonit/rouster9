@@ -1,0 +1,93 @@
+{
+  "unit": "open-sse/services/emptyFailover.js",
+  "files": 12,
+  "fingerprint": "40c97b6cbc344b9f",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 681,
+  "cases_hash": "81d45f81327b3654",
+  "coverage": {
+    "lines": 1134,
+    "reached": 718,
+    "files": [
+      {
+        "file": "open-sse/config/errorConfig.js",
+        "lines": 99,
+        "reached": 99,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/config/runtimeConfig.js",
+        "lines": 132,
+        "reached": 118,
+        "missed": "38, 83-85, 90-92, 146-152"
+      },
+      {
+        "file": "open-sse/services/emptyFailover.js",
+        "lines": 208,
+        "reached": 177,
+        "missed": "168-196, 216-217"
+      },
+      {
+        "file": "open-sse/translator/concerns/finishReason.js",
+        "lines": 66,
+        "reached": 18,
+        "missed": "11-13, 18, 20-50, 56-68"
+      },
+      {
+        "file": "open-sse/translator/concerns/toolCall.js",
+        "lines": 153,
+        "reached": 33,
+        "missed": "10-11, 15-17, 20-24, 28, 30-48, 50-54, 56-71, 73-74, 78, 80, 82-87, 89-96, 98-99, 103, 105-108, 110-117, 119-120, 124, 126, 128-130, 132, 134-136, 138-150, 152-154, 166-168, 176-181"
+      },
+      {
+        "file": "open-sse/translator/formats.js",
+        "lines": 31,
+        "reached": 21,
+        "missed": "23-24, 26-27, 29-32, 34-35"
+      },
+      {
+        "file": "open-sse/translator/schema/blocks.js",
+        "lines": 51,
+        "reached": 51,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/finishReasons.js",
+        "lines": 48,
+        "reached": 48,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/translator/schema/streamEvents.js",
+        "lines": 26,
+        "reached": 26,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/utils/error.js",
+        "lines": 138,
+        "reached": 55,
+        "missed": "10-13, 15-22, 31-39, 48-51, 60-65, 67-76, 78-84, 86-87, 89-90, 100-107, 118-132, 143-150"
+      },
+      {
+        "file": "open-sse/utils/sseConstants.js",
+        "lines": 20,
+        "reached": 20,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/utils/streamHelpers.js",
+        "lines": 162,
+        "reached": 52,
+        "missed": "14-23, 34-38, 43-51, 53-58, 60-64, 66-67, 85-86, 88-90, 92-93, 95-98, 100-108, 110-111, 115-123, 125-128, 130, 132-140, 142-147, 149-150, 154-155, 157-161, 163, 165-168, 170-171, 185, 187-189, 191-192"
+      }
+    ]
+  },
+  "generated": 681,
+  "dropped": 0,
+  "inapplicable": 0
+}

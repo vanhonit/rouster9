@@ -1,0 +1,121 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/services/claudeThinkingStore.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-services-claude-thinking-store",
+  "exports": [
+    {
+      "name": "storeClaudeThinking",
+      "file": "open-sse/services/claudeThinkingStore.js",
+      "line": 98,
+      "params": [
+        {
+          "name": "arg0",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "restoreClaudeThinking",
+      "file": "open-sse/services/claudeThinkingStore.js",
+      "line": 118,
+      "params": [
+        {
+          "name": "arg0",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isKnownClaudeSignature",
+      "file": "open-sse/services/claudeThinkingStore.js",
+      "line": 166,
+      "params": [
+        {
+          "name": "arg0",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildThinkingRecoveryBody",
+      "file": "open-sse/services/claudeThinkingStore.js",
+      "line": 192,
+      "params": [
+        {
+          "name": "response",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getClaudeThinkingStoreSize",
+      "file": "open-sse/services/claudeThinkingStore.js",
+      "line": 219,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "forgetClaudeThinking",
+      "file": "open-sse/services/claudeThinkingStore.js",
+      "line": 132,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "rememberClaudeSignatures",
+      "file": "open-sse/services/claudeThinkingStore.js",
+      "line": 149,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "clearClaudeThinkingStore",
+      "file": "open-sse/services/claudeThinkingStore.js",
+      "line": 213,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    }
+  ],
+  "end_state": "scaffold"
+}

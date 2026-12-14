@@ -1,0 +1,27 @@
+{
+  "unit": "open-sse/utils/modelMarkers.js",
+  "files": 1,
+  "fingerprint": "091611c90b169393",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 22,
+  "cases_hash": "83d7811d44be1814",
+  "coverage": {
+    "lines": 18,
+    "reached": 18,
+    "files": [
+      {
+        "file": "open-sse/utils/modelMarkers.js",
+        "lines": 18,
+        "reached": 18,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 22,
+  "dropped": 0,
+  "inapplicable": 0
+}

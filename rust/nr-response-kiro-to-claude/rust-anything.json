@@ -1,0 +1,58 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/translator/response/kiro-to-claude.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-response-kiro-to-claude",
+  "exports": [
+    {
+      "name": "kiroToClaudeResponse",
+      "file": "open-sse/translator/response/kiro-to-claude.js",
+      "line": 57,
+      "params": [
+        {
+          "name": "chunk",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "state",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "mutates": [
+        "state"
+      ]
+    },
+    {
+      "name": "kiroToClaudeNonStreaming",
+      "file": "open-sse/translator/response/kiro-to-claude.js",
+      "line": 235,
+      "params": [
+        {
+          "name": "data",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

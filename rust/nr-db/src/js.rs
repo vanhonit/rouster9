@@ -642,6 +642,18 @@ pub fn local_ms(year: i64, month_index: u32, day: u32, hour: u32, minute: u32, s
     days_from_civil(year, month_index + 1, day) * 86_400_000 + within_day
 }
 
+/// The local zone's offset from UTC in seconds at `ms_since_epoch`: what the application passes
+/// as `utc_offset_secs`, so a backup folder's timestamp reads the local wall clock as
+/// `timestampSlug` does.
+pub fn local_utc_offset_secs(ms_since_epoch: i64) -> i64 {
+    use chrono::TimeZone;
+    chrono::Local
+        .timestamp_millis_opt(ms_since_epoch)
+        .single()
+        .map(|local| local.offset().local_minus_utc() as i64)
+        .unwrap_or(0)
+}
+
 /// The local midnight of a day counted from 1970-01-01: `new Date(year, monthIndex, day)` of a
 /// date that `setDate` moved out of its month.
 pub fn local_ms_of_days(days_since_epoch: i64) -> i64 {
@@ -1081,6 +1093,14 @@ mod local_time_tests {
         let start_of_day = local_ms(2026, 11, 10, 0, 0, 0);
         assert_eq!(local_parts(start_of_day), (2026, 11, 10, 0, 0, 0));
         assert_eq!(start_of_day % 1000, 0);
+    }
+
+    #[test]
+    fn local_utc_offset_puts_a_utc_reading_on_the_local_wall_clock() {
+        for ms in [0_i64, 951_782_400_000, 1_796_915_000_000] {
+            let shifted = local_utc_offset_secs(ms) * 1000;
+            assert_eq!(utc_parts(ms + shifted), local_parts(ms), "at {ms}");
+        }
     }
 
     #[test]

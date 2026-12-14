@@ -1,0 +1,27 @@
+{
+  "unit": "open-sse/utils/upstreamHeaders.js",
+  "files": 1,
+  "fingerprint": "103a8b951edff8d6",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 13,
+  "cases_hash": "06d8702bf0d2497e",
+  "coverage": {
+    "lines": 11,
+    "reached": 11,
+    "files": [
+      {
+        "file": "open-sse/utils/upstreamHeaders.js",
+        "lines": 11,
+        "reached": 11,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 13,
+  "dropped": 0,
+  "inapplicable": 0
+}

@@ -1,0 +1,39 @@
+{
+  "unit": "open-sse/utils/sessionManager.js",
+  "files": 3,
+  "fingerprint": "f0326857e765b004",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 4552,
+  "cases_hash": "d9566517c49ce2e3",
+  "coverage": {
+    "lines": 475,
+    "reached": 437,
+    "files": [
+      {
+        "file": "open-sse/config/errorConfig.js",
+        "lines": 99,
+        "reached": 99,
+        "missed": ""
+      },
+      {
+        "file": "open-sse/config/runtimeConfig.js",
+        "lines": 132,
+        "reached": 118,
+        "missed": "38, 83-85, 90-92, 146-152"
+      },
+      {
+        "file": "open-sse/utils/sessionManager.js",
+        "lines": 244,
+        "reached": 220,
+        "missed": "20-25, 59-61, 82-85, 193-194, 239-240, 263-269"
+      }
+    ]
+  },
+  "generated": 4552,
+  "dropped": 0,
+  "inapplicable": 0
+}

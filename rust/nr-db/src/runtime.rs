@@ -23,6 +23,9 @@ pub struct Production {
     pub timers: Arc<dyn TimerDriver>,
     /// What `process.exit(code)` does, normally `std::process::exit`.
     pub exit: Arc<dyn Fn(i32) + Send + Sync>,
+    /// `Math.random()`: normally [`os_math_random`]; the harness injects the probe's sequence,
+    /// so the same contracts run in production mode.
+    pub random: Arc<dyn Fn() -> f64 + Send + Sync>,
 }
 
 static PRODUCTION: OnceLock<Mutex<Option<Production>>> = OnceLock::new();
@@ -316,23 +319,37 @@ pub fn drain_microtasks() {
     run_microtasks();
 }
 
-/// `Math.random()`: OS-random 53-bit values in production; deterministic probe values otherwise.
+/// `Math.random()`: the installed production source (normally OS-random 53-bit values); the
+/// deterministic probe sequence when nothing is installed.
 pub fn math_random() -> f64 {
-    if production_installed_for_driver() {
-        let mut bytes = [0u8; 8];
-        let _ = getrandom::fill(&mut bytes);
-        let bits = u64::from_le_bytes(bytes) >> 11;
-        return bits as f64 / 9_007_199_254_740_992.0;
-    }
-    let value = {
-        let mut s = lock();
-        s.random = s.random % 35 + 1;
-        s.random as f64 / 36.0
+    let value = match production_random() {
+        Some(random) => random(),
+        None => {
+            let mut s = lock();
+            s.random = s.random % 35 + 1;
+            s.random as f64 / 36.0
+        }
     };
     if debug_on() {
         eprintln!("A3_RAND {value} 0: {}", debug_site());
     }
     value
+}
+
+/// `Math.random()` from the operating system: a uniformly random 53-bit fraction in `[0, 1)`.
+pub fn os_math_random() -> f64 {
+    let mut bytes = [0u8; 8];
+    let _ = getrandom::fill(&mut bytes);
+    let bits = u64::from_le_bytes(bytes) >> 11;
+    bits as f64 / 9_007_199_254_740_992.0
+}
+
+fn production_random() -> Option<Arc<dyn Fn() -> f64 + Send + Sync>> {
+    production()
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .as_ref()
+        .map(|p| Arc::clone(&p.random))
 }
 
 fn debug_on() -> bool {
@@ -649,6 +666,7 @@ mod tests {
                     let exits = exits.clone();
                     Arc::new(move |code| exits.lock().unwrap_or_else(|p| p.into_inner()).push(code))
                 },
+                random: Arc::new(os_math_random),
             })
             .is_ok(),
             "production mode installs once"
@@ -695,5 +713,41 @@ mod tests {
         assert_eq!(exit_code(), Some(23));
         assert_eq!(*exits.lock().unwrap_or_else(|p| p.into_inner()), vec![23]);
         assert_eq!(set_timeout(&Arc::new(FakeClock::new(0, 0)), 1, || {}), 0);
+    }
+
+    #[test]
+    fn production_random_is_the_injected_source() {
+        let _turn = take_turn();
+        let draws = Arc::new(AtomicUsize::new(0));
+        let counter = Arc::clone(&draws);
+        assert!(
+            install_production(Production {
+                timers: Arc::new(FakeTimers::new()),
+                exit: Arc::new(|_| {}),
+                random: Arc::new(move || {
+                    let n = counter.fetch_add(1, Ordering::SeqCst);
+                    (n % 35 + 1) as f64 / 36.0
+                }),
+            })
+            .is_ok()
+        );
+        let _guard = ProductionGuard;
+        assert_eq!(math_random(), 1.0 / 36.0);
+        assert_eq!(math_random(), 2.0 / 36.0);
+        assert!(
+            install_production(Production {
+                timers: Arc::new(FakeTimers::new()),
+                exit: Arc::new(|_| {}),
+                random: Arc::new(|| 0.5),
+            })
+            .is_err(),
+            "a second install is refused"
+        );
+        assert_eq!(
+            math_random(),
+            3.0 / 36.0,
+            "the first source stays installed"
+        );
+        assert_eq!(draws.load(Ordering::SeqCst), 3);
     }
 }

@@ -32,7 +32,7 @@ globalThis.fetch = () => Promise.reject(new Error("offline"));
 
 const load = (rel) => import(pathToFileURL(path.join(repo, rel)).href);
 const artifact = JSON.parse(
-  readFileSync(path.join(repo, "rust/nr-config/data/provider_registry.normalized.json"), "utf8"),
+  readFileSync(path.join(repo, "rust/nr-catalog/data/provider_registry.normalized.json"), "utf8"),
 );
 const modelIds = (providerId) => artifact.providers.find((p) => p.id === providerId).models.map((m) => m.id);
 

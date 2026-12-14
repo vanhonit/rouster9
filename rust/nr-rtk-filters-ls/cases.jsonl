@@ -1,0 +1,14 @@
+{"fn":"ls","args":[[]],"error":"input.split is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"ls","args":[0],"error":"input.split is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"ls","args":[{"a":"b"}],"error":"input.split is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"ls","args":[{}],"error":"input.split is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"ls","args":[true],"error":"input.split is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"ls","args":[{"a":{"b":"c"}}],"error":"input.split is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"ls","args":[null],"error":"Cannot read properties of null (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"ls","args":[["a",1]],"error":"input.split is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"ls","args":["x"],"ok":"x","post":true}
+{"fn":"ls","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"input.split is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"ls","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"input.split is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"ls","args":[[3,1,2]],"error":"input.split is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"ls","args":["total 48\ndrwxr-xr-x  2 user staff   64 Jan  1 12:00 .\ndrwxr-xr-x  2 user staff   64 Jan  1 12:00 ..\ndrwxr-xr-x  2 user staff   64 Jan  1 12:00 src\n-rw-r--r--  1 user staff 1234 Jan  1 12:00 Cargo.toml\n-rw-r--r--  1 user staff 5678 Jan  1 12:00 README.md"],"ok":"src/\nCargo.toml  1.2K\nREADME.md  5.5K\n\nSummary: 2 files, 1 dirs (1 .toml, 1 .md)","post":true}
+{"fn":"ls","args":["total 8\ndrwxr-xr-x  2 user staff 64 Jan  1 12:00 node_modules\ndrwxr-xr-x  2 user staff 64 Jan  1 12:00 .git\ndrwxr-xr-x  2 user staff 64 Jan  1 12:00 src\n-rw-r--r--  1 user staff 100 Jan  1 12:00 main.js"],"ok":"node_modules/\n.git/\nsrc/\nmain.js  100B\n\nSummary: 1 files, 3 dirs (1 .js)","post":true}

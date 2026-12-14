@@ -1,0 +1,55 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/utils/claudeCliVersion.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-utils-claude-cli-version",
+  "exports": [
+    {
+      "name": "getClaudeCliVersion",
+      "file": "open-sse/utils/claudeCliVersion.js",
+      "line": 37,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "ensureClaudeCliVersion",
+      "file": "open-sse/utils/claudeCliVersion.js",
+      "line": 61,
+      "params": [
+        {
+          "name": "fetchImpl",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "setClaudeCliFallback",
+      "file": "open-sse/utils/claudeCliVersion.js",
+      "line": 33,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "applyClaudeCliVersion",
+      "file": "open-sse/utils/claudeCliVersion.js",
+      "line": 70,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    }
+  ],
+  "end_state": "scaffold"
+}
