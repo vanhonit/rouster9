@@ -1,0 +1,141 @@
+//! ADR-042 impure chat-core seams.
+use serde_json::Value;
+
+/// Response returned by the non-streaming handler boundary.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct HandlerResponse {
+    pub status: i64,
+    pub headers: Vec<(String, String)>,
+    /// The handler response body: text for a single response or an array of passthrough chunks.
+    pub body: Value,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ChatCoreOutcome {
+    pub success: bool,
+    pub response: HandlerResponse,
+    /// Credentials after chatCore and translateRequest mutations (`rawHeaders`, `_clientSessionId`).
+    pub credentials: Value,
+}
+
+impl ChatCoreOutcome {
+    pub fn value(&self) -> Value {
+        serde_json::json!({
+            "success": self.success,
+            "response": {
+                "status": self.response.status,
+                "headers": self.response.headers.iter().map(|(name, value)| serde_json::json!([name, value])).collect::<Vec<_>>(),
+                "body": self.response.body,
+            },
+            "credentials": self.credentials,
+        })
+    }
+}
+
+pub trait UsageStore {
+    // `open-sse/handlers/chatCore.js:350-351,431-442,505-517`; usageDb calls occur in source order.
+    fn track_pending(&mut self, args: Value);
+    fn append_request_log(&mut self, args: Value);
+    fn save_request_detail(&mut self, args: Value);
+    fn save_request_usage(&mut self, args: Value);
+    fn save_usage_stats(&mut self, args: Value);
+}
+pub trait RequestTrace {
+    // `open-sse/handlers/chatCore.js:172-175,429,448-450,519-525` request logger methods.
+    fn record(&mut self, level: &str, args: Value);
+}
+/// Optional logger marker passed by the F4 handler. `chatCore.js:175,188-190,252-269,353-354`.
+pub trait Logger {
+    fn debug(&mut self, tag: &str, message: &str);
+    fn line(&mut self, req_tag: &str, icon: &str, text: &str);
+    fn error_line(&mut self, req_tag: &str, icon: &str, text: &str);
+    fn fmt_think(&self, thinking: &Value) -> String;
+    fn tag_for_session(&self, seed: &str) -> String;
+}
+pub trait CredentialRefresher {
+    fn refresh_with_retry(&mut self, refresh: &mut dyn FnMut() -> Option<Value>) -> Option<Value> {
+        crate::token_refresh::refresh_with_retry(refresh)
+    }
+}
+pub trait StreamSink {
+    fn write(&mut self, data: String);
+    fn close(&mut self);
+    fn error(&mut self, data: String);
+}
+
+/// Optional callbacks from `open-sse/handlers/chatCore.js:473-477,545`.
+pub trait Callbacks {
+    /// `credentials` is the post-call object mutated by chatCore and translateRequest.
+    fn on_request_success(&mut self, credentials: &Value);
+    fn on_credentials_refreshed(&mut self, new_credentials: &Value);
+    fn on_disconnect(&mut self);
+}
+
+pub trait SaverClients {}
+pub trait BypassPolicy {
+    fn bypass(&self) -> Option<Value>;
+}
+pub trait Hooks {
+    // `open-sse/handlers/chatCore.js:68,435,510`; every source Date.now() is one seam read.
+    fn now_ms(&mut self) -> f64;
+    // `open-sse/utils/requestDetail.js`; seeded Math.random source.
+    fn random(&mut self) -> f64;
+    // `open-sse/utils/requestDetail.js`; crypto/random UUID seam.
+    fn uuid(&mut self) -> String;
+    // `open-sse/utils/streamHandler.js`; timer seam for streaming paths.
+    fn set_timer(&mut self, _delay_ms: f64) -> u64 {
+        0
+    }
+    fn clear_timer(&mut self, _id: u64) {}
+    fn sleep(&mut self, _delay_ms: f64) {}
+}
+
+/// Executor boundary used by chatCore. The scripted F3 executor records this exact value.
+pub trait ChatExecutor {
+    // `open-sse/handlers/chatCore.js:408-424`.
+    fn execute(&mut self, args: Value) -> Result<Value, String>;
+    // `open-sse/handlers/chatCore.js:456-500`.
+    fn refresh_credentials(&mut self) -> Option<Value> {
+        None
+    }
+    fn no_auth(&self) -> bool {
+        false
+    }
+    fn parse_error(&mut self, _response: &Value) -> Option<Value> {
+        None
+    }
+    fn has_specialized_executor(&self) -> bool {
+        false
+    }
+}
+
+#[cfg(test)]
+mod outcome_tests {
+    use super::*;
+
+    #[test]
+    fn outcome_preserves_stringified_body_and_header_order() {
+        let outcome = ChatCoreOutcome {
+            success: true,
+            response: HandlerResponse {
+                status: 200,
+                headers: vec![
+                    ("access-control-allow-origin".to_owned(), "*".to_owned()),
+                    ("content-type".to_owned(), "application/json".to_owned()),
+                ],
+                body: serde_json::json!("{\"choices\":[]}"),
+            },
+            credentials: serde_json::json!({}),
+        };
+        let value = outcome.value();
+        assert_eq!(value["response"]["body"], "{\"choices\":[]}");
+        assert_eq!(
+            value["response"]["headers"][0],
+            serde_json::json!(["access-control-allow-origin", "*"])
+        );
+        assert_eq!(
+            value["response"]["headers"][1],
+            serde_json::json!(["content-type", "application/json"])
+        );
+    }
+}

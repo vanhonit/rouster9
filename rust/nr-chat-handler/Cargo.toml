@@ -1,0 +1,21 @@
+[package]
+name = "nr-chat-handler"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+
+[dependencies]
+serde_json = "1"
+nr-chat-core = { path = "../nr-chat-core" }
+nr-xlate-shared = { path = "../nr-xlate-shared" }
+nr-jsw = { path = "../nr-jsw" }
+
+[dev-dependencies]
+
+[workspace]
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+[lints.rust]
+unused_lifetimes = "warn"

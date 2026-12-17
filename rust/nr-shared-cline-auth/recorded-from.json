@@ -1,0 +1,27 @@
+{
+  "unit": "open-sse/shared/clineAuth.js",
+  "files": 2,
+  "fingerprint": "42081c10b6152b00",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 161,
+  "cases_hash": "75539e9a8f82edce",
+  "coverage": {
+    "lines": 38,
+    "reached": 38,
+    "files": [
+      {
+        "file": "open-sse/shared/clineAuth.js",
+        "lines": 38,
+        "reached": 38,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 161,
+  "dropped": 0,
+  "inapplicable": 0
+}

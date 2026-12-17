@@ -30,6 +30,12 @@ origin_of() { # module name -> crate name
   printf 'nr-%s' "$(printf '%s' "$1" | tr '_' '-')"
 }
 
+# Modules written by hand in the shared crate, with no per-file origin crate. Edit this list by
+# hand; `check` names each one and never compares it.
+#   catalog             re-export of nr-catalog (ADR-032: bridged crates reach it only here)
+#   providers_registry  verbatim PROVIDERS table of open-sse/providers/index.js (ADR-041)
+HAND_MODULES="catalog providers_registry"
+
 member_text() { # <file> <module>: the file as the shared crate holds it
   # A member's `pinned.rs` (its recorded clock and random source) becomes a re-export of the
   # crate-wide `rng` module: the original has ONE Math.random stream per process, so composed
@@ -99,6 +105,9 @@ for file in "$SHARED/src/"*.rs; do
     lib) continue ;;
     js|utf16) echo "js.rs / utf16.rs: generated transport helpers (copied from the first synced crate)"; continue ;;
     rng) echo "rng.rs: the one clock and random stream every member's pinned.rs re-exports"; continue ;;
+  esac
+  case " $HAND_MODULES " in
+    *" $name "*) echo "hand  $name: written by hand in the shared crate (HAND_MODULES)"; continue ;;
   esac
   crate=$(origin_of "$name")
   if [ ! -f "rust/$crate/src/port.rs" ]; then

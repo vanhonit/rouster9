@@ -1,0 +1,20 @@
+{
+  "name": "nonstream-compat-tool-cached",
+  "clockStart": 1700000000000,
+  "seed": 42,
+  "provider": "openai-compatible-test",
+  "model": "fixture-model",
+  "call": {
+    "body": {
+      "model": "fixture-model",
+      "messages": [{"role": "user", "content": "use tool"}],
+      "stream": false
+    },
+    "credentials": {"accessToken": "<placeholder>", "refreshToken": "<placeholder", "providerSpecificData": {}}
+  },
+  "upstream": [{
+    "status": 200,
+    "headers": {"content-type": "application/json"},
+    "body": "{\"id\":\"chatcmpl-tool\",\"model\":\"fixture-model\",\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call-1\",\"type\":\"function\",\"function\":{\"name\":\"lookup\",\"arguments\":\"{}\"}}]},\"finish_reason\":\"other\"}],\"usage\":{\"prompt_tokens\":2,\"completion_tokens\":3,\"total_tokens\":5,\"prompt_tokens_details\":{\"cached_tokens\":1},\"completion_tokens_details\":{\"reasoning_tokens\":2}}}"
+  }]
+}

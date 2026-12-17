@@ -15,6 +15,10 @@ import os from "node:os";
 const cwd = process.env.NROUTER_PIN_CWD;
 const tmpdir = process.env.NROUTER_PIN_TMPDIR;
 const platform = process.env.NROUTER_PIN_PLATFORM;
+// ADR-042: `os.arch()` and `process.version` are environment reads of the original too (the
+// Stainless fingerprint of providers/shared.js, the X-PLATFORM-VERSION of shared/clineAuth.js).
+const arch = process.env.NROUTER_PIN_ARCH;
+const nodeVersion = process.env.NROUTER_PIN_NODE_VERSION;
 
 if (cwd) {
   process.cwd = () => cwd;
@@ -27,4 +31,11 @@ if (tmpdir) {
 }
 if (platform) {
   Object.defineProperty(process, "platform", { value: platform, configurable: true, writable: true });
+}
+if (arch) {
+  os.arch = () => arch;
+  syncBuiltinESMExports();
+}
+if (nodeVersion) {
+  Object.defineProperty(process, "version", { value: nodeVersion, configurable: true, writable: true });
 }

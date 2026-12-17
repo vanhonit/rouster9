@@ -2,6 +2,10 @@
 
 #![forbid(unsafe_code)]
 
+/// `compressMessages` and its private helpers (`index.js:43-229`): a mutating export the bridge
+/// refuses, ported here so the shared crate exposes it (`crate::rtk_index::compress`).
+pub mod compress;
+
 use serde_json::Value;
 
 fn js_len(text: &str) -> usize {

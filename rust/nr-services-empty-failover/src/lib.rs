@@ -77,7 +77,7 @@ pub fn scan_sse_buffer(text: String, state: String) -> napi::Result<String> {
         after.insert(
             "1".to_string(),
             match &state {
-                Some(v) => serde_json::to_value(&(*v)).map_err(|e| e.to_string())?,
+                Some(v) => serde_json::to_value(v).map_err(|e| e.to_string())?,
                 None => crate::js::undefined(),
             },
         );

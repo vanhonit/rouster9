@@ -1,0 +1,39 @@
+{
+  "unit": "open-sse/providers/shared.js",
+  "files": 3,
+  "fingerprint": "9b8ac8a756362039",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 248,
+  "cases_hash": "6c16518445525340",
+  "coverage": {
+    "lines": 253,
+    "reached": 156,
+    "files": [
+      {
+        "file": "open-sse/providers/shared.js",
+        "lines": 104,
+        "reached": 94,
+        "missed": "11-12, 14-15, 21, 23-24, 91-93"
+      },
+      {
+        "file": "open-sse/utils/claudeCliVersion.js",
+        "lines": 76,
+        "reached": 34,
+        "missed": "23, 30, 38-40, 42-58, 62-66, 71-85"
+      },
+      {
+        "file": "src/mitm/antigravityIdeVersion.js",
+        "lines": 73,
+        "reached": 28,
+        "missed": "26-31, 35-39, 41-52, 54-59, 61-64, 66-70, 72-78"
+      }
+    ]
+  },
+  "generated": 248,
+  "dropped": 0,
+  "inapplicable": 0
+}

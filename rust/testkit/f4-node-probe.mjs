@@ -1,0 +1,6 @@
+import {readFileSync,writeFileSync} from "node:fs";
+import * as shared from "./f4-shared.mjs";
+const scenario=JSON.parse(readFileSync(process.argv[2],"utf8")), output=process.argv[3];
+shared.installFakeRuntime(); shared.resetF4(scenario); globalThis.fetch=()=>Promise.reject(new Error("f4: offline"));
+try { const {handleChat}=await import("../../src/sse/handlers/chat.js"); const body=shared.revive(scenario.body); const key=scenario.auth?.validKeys?.[0]||"<key>"; const request=new Request("http://localhost/v1/chat/completions",{method:"POST",headers:{authorization:`Bearer ${key}`,"content-type":"application/json",accept:scenario.accept||"application/json"},body:JSON.stringify(body)}); const raw={endpoint:"/v1/chat/completions",body,headers:{authorization:`Bearer ${key}`,"content-type":"application/json",accept:scenario.accept||"application/json"}}; const response=await handleChat(request,raw); const text=response?.body?await response.text():null; shared.trace({ev:"result",ok:true,status:response?.status,headers:response?[...response.headers.entries()]:[],body:text}); } catch(e){shared.trace({ev:"result",ok:false,error:shared.errorShape(e)});}
+writeFileSync(output,shared.F2.trace.map(shared.line).join("\n")+"\n");

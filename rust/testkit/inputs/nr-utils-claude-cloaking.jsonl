@@ -44,6 +44,15 @@
 {"fn":"classifyClaudeError","args":[429,"rate limited",{"anthropic-ratelimit-unified-5h-status":"rejected","anthropic-ratelimit-unified-5h-reset":"120"}]}
 {"fn":"classifyClaudeError","args":[429,"fast request rejected: usage credits are required",{}]}
 {"fn":"classifyClaudeError","args":[429,"fast request rejected",{}]}
+{"fn":"parseClaudeResetMs","args":[{"anthropic-ratelimit-unified-status":"rejected","anthropic-ratelimit-unified-5h-status":"allowed","anthropic-ratelimit-unified-5h-reset":"120"}]}
+{"fn":"parseClaudeResetMs","args":[{"anthropic-ratelimit-unified-5h-status":"rejected","anthropic-ratelimit-unified-5h-reset":"60","retry-after":"30"}]}
+{"fn":"parseClaudeResetMs","args":[{"anthropic-ratelimit-unified-7d-status":"rejected","anthropic-ratelimit-unified-7d-reset":"3600","anthropic-ratelimit-unified-5h-reset":"7200"}]}
+{"fn":"parseClaudeResetMs","args":[{"anthropic-ratelimit-unified-status":"rejected","anthropic-ratelimit-unified-7d_oi-status":"rejected","anthropic-ratelimit-unified-7d_oi-reset":"90"}]}
+{"fn":"parseClaudeResetMs","args":[{"anthropic-ratelimit-unified-5h-status":"rejected","anthropic-ratelimit-unified-5h-reset":"1000000000"}]}
+{"fn":"parseClaudeResetMs","args":[{"anthropic-ratelimit-unified-5h-status":"rejected","anthropic-ratelimit-unified-5h-reset":"Fri, 01 Jan 2100 00:00:00 GMT"}]}
+{"fn":"parseClaudeResetMs","args":[{"anthropic-ratelimit-unified-5h-status":"rejected","anthropic-ratelimit-unified-5h-reset":"soon","anthropic-ratelimit-unified-reset":"15"}]}
+{"fn":"classifyClaudeError","args":[429,"rate limited",{"anthropic-ratelimit-unified-status":"rejected","retry-after":"45"}]}
+{"fn":"classifyClaudeError","args":[429,"rate limited",{"anthropic-ratelimit-unified-status":"rejected","anthropic-ratelimit-unified-5h-status":"allowed","anthropic-ratelimit-unified-5h-reset":"120"}]}
 {"fn":"ensureBillingHeader","args":[{"system":[{"type":"text","text":"system"}],"messages":[{"role":"user","content":"hello"}]},{"entrypoint":"sdk-ts","version":"2.1.337"}]}
 {"fn":"ensureBillingHeader","args":[{"system":"system","messages":[]},{"version":"2.0.0"}]}
 {"fn":"ensureBillingHeader","args":[{"messages":[]},{"version":"2.0.0"}]}

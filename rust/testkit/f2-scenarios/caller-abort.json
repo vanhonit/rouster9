@@ -1,0 +1,19 @@
+{
+  "name": "caller-abort",
+  "exec": "base",
+  "provider": "test-provider",
+  "config": { "baseUrl": "http://abort.test/chat", "timeoutMs": 100 },
+  "args": {
+    "model": "gpt-test",
+    "body": { "model": "gpt-test", "messages": [{ "role": "user", "content": "hi" }] },
+    "stream": false,
+    "credentials": { "apiKey": "sk-test-key" },
+    "proxyOptions": null,
+    "providerOverrides": null
+  },
+  "log": true,
+  "clockStart": 1700000000000,
+  "seed": 20261214,
+  "signal": { "name": "AbortError", "message": "caller stopped", "abortAfterMs": 1 },
+  "upstream": [{ "hang": true }]
+}

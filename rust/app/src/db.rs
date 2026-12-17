@@ -80,22 +80,108 @@ impl ApiKeyGen for AppKeyGen {
     }
 }
 
-struct AppPricing;
+struct CatalogCache {
+    mtime: Option<std::time::SystemTime>,
+    prices: Value,
+}
+
+struct AppPricing {
+    data_dir: std::path::PathBuf,
+    catalog: Mutex<CatalogCache>,
+}
+
+/// `!x` and `String(x)` at the source call sites (catalogOverride.js:73-75,
+/// pricingRepo.js:51-66), including the undefined marker.
+fn js_truthy(value: &Value) -> bool {
+    nr_jsw::truthy(value)
+}
+
+fn js_string(value: &Value) -> String {
+    nr_jsw::to_string(value)
+}
+
+impl AppPricing {
+    fn new(data_dir: String) -> Self {
+        Self {
+            data_dir: data_dir.into(),
+            catalog: Mutex::new(CatalogCache {
+                mtime: None,
+                prices: Value::Object(serde_json::Map::new()),
+            }),
+        }
+    }
+
+    fn catalog_prices(&self) -> Value {
+        let path = self.data_dir.join("model-catalog.json");
+        let mtime = std::fs::metadata(&path)
+            .and_then(|metadata| metadata.modified())
+            .ok();
+        let mut cache = self
+            .catalog
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        if cache.mtime == mtime {
+            return cache.prices.clone();
+        }
+        cache.mtime = mtime;
+        cache.prices = mtime
+            .and_then(|_| std::fs::read_to_string(&path).ok())
+            .and_then(|text| serde_json::from_str::<Value>(&text).ok())
+            .and_then(|value| value.get("prices").cloned())
+            .filter(js_truthy)
+            .unwrap_or_else(|| Value::Object(serde_json::Map::new()));
+        cache.prices.clone()
+    }
+}
+
 impl PricingSource for AppPricing {
     fn provider_pricing(&self) -> Value {
-        todo!("open-sse/providers/pricing.js unit D1 is not ported")
+        nr_xlate_shared::providers_pricing::get_default_pricing().unwrap_or(Value::Null)
     }
-    fn resolve_pricing(&self, _provider: &Value, _model: &Value) -> Value {
-        todo!("open-sse/providers/pricing.js unit D1 is not ported")
+
+    fn resolve_pricing(&self, provider: &Value, model: &Value) -> Value {
+        nr_xlate_shared::providers_pricing::get_pricing_for_model(
+            js_string(provider),
+            js_string(model),
+        )
+        .ok()
+        .flatten()
+        .unwrap_or(Value::Null)
     }
-    fn is_free_model(&self, _model: &Value) -> bool {
-        todo!("open-sse/providers/pricing.js unit D1 is not ported")
+
+    fn is_free_model(&self, model: &Value) -> bool {
+        nr_xlate_shared::providers_pricing::is_free_model(model.clone())
+            .ok()
+            .and_then(|value| value.as_bool())
+            .unwrap_or(false)
     }
-    fn catalog_pricing(&self, _provider: &Value, _model: &Value) -> Option<Value> {
-        todo!("open-sse/providers/pricing.js unit D1 is not ported")
+
+    fn catalog_pricing(&self, provider: &Value, model: &Value) -> Option<Value> {
+        if !js_truthy(provider) || !js_truthy(model) {
+            return None;
+        }
+        // catalogOverride.js:25-29 baseId: last `/` segment, lowercased, cut at the first `:`.
+        let base = js_string(model)
+            .rsplit('/')
+            .next()
+            .unwrap_or("")
+            .to_lowercase()
+            .split(':')
+            .next()
+            .unwrap_or("")
+            .to_owned();
+        self.catalog_prices()
+            .get(format!("{}:{}", js_string(provider), base))
+            .filter(|value| js_truthy(value))
+            .cloned()
     }
-    fn calculate_cost_from_tokens(&self, _tokens: &Value, _pricing: &Value) -> f64 {
-        todo!("open-sse/providers/pricing.js unit D1 is not ported")
+
+    fn calculate_cost_from_tokens(&self, tokens: &Value, pricing: &Value) -> f64 {
+        nr_xlate_shared::providers_pricing::calculate_cost_from_tokens(
+            tokens.clone(),
+            pricing.clone(),
+        )
+        .unwrap_or(0.0)
     }
 }
 
@@ -200,7 +286,7 @@ impl Database {
             deps: Arc::new(Deps {
                 uuid: Box::new(UuidCrate),
                 api_key: Box::new(AppKeyGen),
-                pricing: Box::new(AppPricing),
+                pricing: Box::new(AppPricing::new(data_dir.clone())),
                 env: Box::new(ProcessEnv),
             }),
             app_version: nr_db::backup::get_app_version(),
@@ -331,6 +417,81 @@ pub(crate) fn take_turn() -> std::sync::MutexGuard<'static, ()> {
 mod tests {
     use super::*;
     use std::sync::mpsc;
+
+    fn write_catalog(dir: &std::path::Path, prices: &Value) {
+        let text = serde_json::json!({"models": {}, "providers": {}, "prices": prices});
+        std::fs::write(dir.join("model-catalog.json"), text.to_string()).unwrap();
+    }
+
+    /// catalogOverride.js:31-50, 73-76: missing file, baseId key, mtime reload, falsy args.
+    #[test]
+    fn catalog_pricing_reads_the_synced_catalog() {
+        let temp = tempfile::tempdir().unwrap();
+        let pricing = AppPricing::new(temp.path().to_string_lossy().into_owned());
+        let provider = serde_json::json!("openai");
+        let model = serde_json::json!("Vendor/GPT-X:free");
+        assert_eq!(pricing.catalog_pricing(&provider, &model), None);
+
+        write_catalog(
+            temp.path(),
+            &serde_json::json!({"openai:gpt-x": {"input": 1}}),
+        );
+        assert_eq!(
+            pricing.catalog_pricing(&provider, &model),
+            Some(serde_json::json!({"input": 1}))
+        );
+
+        let file = std::fs::File::options()
+            .write(true)
+            .open(temp.path().join("model-catalog.json"))
+            .unwrap();
+        write_catalog(
+            temp.path(),
+            &serde_json::json!({"openai:gpt-x": {"input": 2}}),
+        );
+        let later = std::time::SystemTime::now() + Duration::from_secs(5);
+        file.set_modified(later).unwrap();
+        assert_eq!(
+            pricing.catalog_pricing(&provider, &model),
+            Some(serde_json::json!({"input": 2}))
+        );
+
+        assert_eq!(
+            pricing.catalog_pricing(&serde_json::json!(""), &model),
+            None
+        );
+        assert_eq!(pricing.catalog_pricing(&Value::Null, &model), None);
+        assert_eq!(
+            pricing.catalog_pricing(&provider, &serde_json::json!("")),
+            None
+        );
+    }
+
+    /// pricing.js MODEL_PRICING `gpt-4o` and calculateCostFromTokens.
+    #[test]
+    fn static_pricing_and_cost() {
+        let temp = tempfile::tempdir().unwrap();
+        let pricing = AppPricing::new(temp.path().to_string_lossy().into_owned());
+        let resolved =
+            pricing.resolve_pricing(&serde_json::json!("openai"), &serde_json::json!("gpt-4o"));
+        assert_eq!(resolved["input"], 2.5);
+        assert_eq!(resolved["output"], 10);
+        let tokens =
+            serde_json::json!({"prompt_tokens": 1_000_000, "completion_tokens": 1_000_000});
+        let expected = nr_xlate_shared::providers_pricing::calculate_cost_from_tokens(
+            tokens.clone(),
+            resolved.clone(),
+        )
+        .unwrap();
+        assert!(expected > 0.0);
+        assert_eq!(
+            pricing.calculate_cost_from_tokens(&tokens, &resolved),
+            expected
+        );
+        assert!(!pricing.is_free_model(&serde_json::json!("gpt-4o")));
+        assert!(pricing.is_free_model(&serde_json::json!("cline-free/x")));
+        assert!(pricing.provider_pricing().get("tokenrouter").is_some());
+    }
 
     #[tokio::test(start_paused = true)]
     async fn tokio_timers_fire_in_order_and_a_cancelled_one_never_runs() {

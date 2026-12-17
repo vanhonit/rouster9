@@ -244,6 +244,39 @@ pub fn translate_request(
     connection_id: Option<serde_json::Value>,
     client_tool: Option<serde_json::Value>,
 ) -> Result<serde_json::Value, String> {
+    translate_request_tracked(
+        source_format,
+        target_format,
+        model,
+        body,
+        stream,
+        credentials,
+        provider,
+        req_logger,
+        strip_list,
+        connection_id,
+        client_tool,
+    )
+    .map(|(result, _)| result)
+}
+
+/// `translateRequest` plus whether the answer is still the caller's `body` OBJECT (no pair
+/// translator returned a new one). A caller that keeps mutating the answer (chatCore.js:242-347)
+/// mutates its own `body` too in that case, which the Rust values cannot share.
+#[allow(clippy::too_many_arguments)]
+pub fn translate_request_tracked(
+    source_format: serde_json::Value,
+    target_format: serde_json::Value,
+    model: serde_json::Value,
+    body: &mut serde_json::Value,
+    stream: Option<bool>,
+    credentials: &mut Option<serde_json::Value>,
+    provider: Option<serde_json::Value>,
+    req_logger: Option<serde_json::Value>,
+    strip_list: Option<serde_json::Value>,
+    connection_id: Option<serde_json::Value>,
+    client_tool: Option<serde_json::Value>,
+) -> Result<(serde_json::Value, bool), String> {
     let _ = client_tool;
     let stream = Value::Bool(stream.unwrap_or(true));
     let provider = or_null(provider);
@@ -365,7 +398,7 @@ pub fn translate_request(
     if aliased {
         *body = result.clone();
     }
-    Ok(result)
+    Ok((result, aliased))
 }
 
 /// `converted ? (Array.isArray(converted) ? converted : [converted]) : []`.

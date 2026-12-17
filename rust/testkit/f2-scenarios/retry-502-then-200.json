@@ -1,0 +1,21 @@
+{
+  "name": "retry-502-then-200",
+  "exec": "base",
+  "provider": "test-provider",
+  "config": { "baseUrl": "http://127.0.0.1:20240/v1/chat/completions", "retry": { "502": { "attempts": 3, "delayMs": 1 } } },
+  "args": {
+    "model": "gpt-test",
+    "body": { "model": "gpt-test", "messages": [{ "role": "user", "content": "hi" }] },
+    "stream": false,
+    "credentials": { "apiKey": "sk-test-key" },
+    "proxyOptions": null,
+    "providerOverrides": null
+  },
+  "log": true,
+  "clockStart": 1700000000000,
+  "seed": 20261214,
+  "upstream": [
+    { "status": 502, "headers": { "content-type": "application/json" }, "body": "bad gateway" },
+    { "status": 200, "headers": { "content-type": "application/json" }, "body": "{\"ok\":true}" }
+  ]
+}

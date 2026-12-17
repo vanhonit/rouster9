@@ -6,6 +6,298 @@ starts here, then reads `MAP.md`, `DECISIONS.md`, `RULES.md` and `GLOSSARY.md`, 
 
 ## Where the port stands
 
+- **2026-12-15, 21:00 (status: chat handler tail faithful; a normal chat request is still Node).**
+  The handler's post-core tail now ports chat.js 280-399 statement by statement: allRateLimited
+  503 `unavailableResponse` with the CHAT warn, rotation only when `markAccountUnavailable` says
+  `shouldFallback`, `result.error`/`result.status`/`resetsAtMs` passed through, `lastHeaders`
+  carried into the final error, the Claude request-scoped return (`classifyClaudeError`).
+  Six new F4 scenarios (all-rate-limited, rate-limited-after-429, no-fallback-status,
+  resets-at-passed through real `anthropic-ratelimit-unified-*` headers, last-headers,
+  claude-request-scoped) were red first. Bugs found on the way: the core logged request detail
+  with the bare model (`chatCore.js:437,512` reads the prefixed `body.model`), logged provider
+  response headers from the wrong object (`nonStreamingHandler.js:273`), dropped `apiKey` in
+  `saveRequestUsage`; the shared Claude cloaking port ignored the caller's clock, counted
+  5h/7d resets without their `-status` gate, missed the `Date.parse` branch, hardcoded a 60 s
+  transient cooldown (source 30 s), and appended `[object Object]` for an undefined client
+  beta. Fixed in `nr-utils-claude-cloaking` (re-recorded with 9 new inputs: 3103 cases; gate
+  pass 3103/3103 three runs in a row), clock-injected `*_at` variants used by the handler. A
+  worker's first 12/12 used phantom clock reads and a synthesized header object; rejected.
+  Evidence rerun by the lead: **F4 12/12, F3 7/7, F4c 33/33, F4d 14/14, F4e 6/6, F4f 9/9**;
+  tests handler 9, core 28, seams 47, app 24, clippy and fmt clean; ledger exact 111, fail 0.
+  Open: `sync-shared-ports.sh check` still reports `services_provider/helpers.rs` DRIFT (the
+  F4c `detect_format` fix lives only in the shared copy; the next gate of
+  `nr-services-provider` would overwrite it: port it into the origin crate first) and the two
+  known hand modules `catalog`/`providers_registry`. Next: the live default-executor chat
+  behind the commit point (production `ChatCore`, transport, usage store and the three ADR-048
+  seams wired together), proved by the front-door replay with `chat-json` answered by Rust.
+  **Lead audit 2026-12-16 before live wiring (blocks it):** (1) `DefaultExecutor::execute`
+  delegates to `BaseExecutor::execute`, which calls the BASE build_url/transform_request/
+  build_headers: no default.js override (141-166, 211-243, 256-326) runs on a real request;
+  `DefaultExecutor::build_headers` also skips the registry header hooks and default.js:264-325,
+  `transform_request` skips `stripUnsupportedParams`. F2 stayed green because its execute
+  scenarios never hit an override. **Fixed 2026-12-16:** the base retry loop now selects the
+  default overrides while preserving the same mutable body across retries; default URL, headers
+  and transform are statement-faithful. F2 gate: methods **70/70** and scenarios **9/9** (two
+  new execute scenarios: default overrides across a 502 retry, unofficial
+  anthropic-compatible headers); selftest passes. Branches that need an unported service return
+  typed Unsupported: Claude account identity, Claude Code TLS wire, all gemini-format long
+  decode; DefaultExecutor refresh returns null for no-token/no-refresher and typed Unsupported
+  for its network OAuth refreshers. Crate tests 30, clippy/fmt clean; F3 7/7, F4 12/12, app 24.
+  (2) `nr-chat-core` does not port chatCore.js 85-145: provider thinking injection, the
+  multi-endpoint transport choice, `getModelUpstreamId`, the strip list, RTK pre/post, headroom,
+  caveman, ponytail, custom prompt, pxpipe (`_savers` is unused). The live eligibility must
+  therefore require those settings off (RTK is ON by default: eligible only when the body
+  carries no tool results) and a provider with no providerModels entry (`openai-compatible-*`).
+  (3) The handler sets a fake default `headroomUrl` "https://offline.invalid/headroom"
+  (handler.rs:246) where the source has its own default: fix before headroom is ever live.
+  (4) proxyAwareFetch (proxyFetch.js:483-590) routes through env proxies, per-connection
+  proxies, pools, the Vercel relay and the MITM DNS bypass, and retries a TLS certificate error
+  INSECURELY unless STRICT_SSL: the live transport must refuse (pre-commit) every proxy case
+  and port the TLS and stale-socket fallbacks or document them as a difference.
+  Live-slice plan: F2 fix, then a standalone adapters module with fake-upstream tests, then the
+  glue with a per-request `committed` flag (never proxy after the first write), behind
+  `NR_RUST_CHAT=1`. Two worker attempts at the whole slice were rejected and reverted (one left
+  writing seams live while ChatCore was still `Null`, and proxied the whole route when the
+  switch was off); the rejected adapters file is in the scratch dir only.
+  **Live slice landed 2026-12-16 (opt-in, off by default).** `rust/app/src/units/nr_chat_live.rs`
+  (reqwest transport, executor/core hooks, DB usage, `AppPricing` filled in `db.rs`),
+  `nr_chat_gate.rs` (pure eligibility, 30 unit tests) and the glue in `nr_chat_handler.rs`
+  (gate at the first write = credential selection; refused/failed-read requests proxy to Node
+  with zero writes; after commit every failure is a Rust 500, never a proxy). Both modules are
+  declared inside `nr_chat_handler.rs` with `#[path]` because `units/mod.rs` is generated.
+  Admitted: `NR_RUST_CHAT=1`, `stream:false`, `/v1/chat/completions`, OpenAI body,
+  `openai-compatible-*` provider, API-key connections with no proxy/relay/pool/runtimeTransport
+  and apiType chat, no env proxy, no thinking suffix, savers off except RTK when the body has no
+  tool results (RTK is then a no-op). Fake-upstream glue tests: switch off, eligible 200 (one
+  upstream call, one usage row, one round-robin write), refused cases, 429 and dropped socket
+  (both answer 503 after locking the only account, as chat.js does). Found and fixed on the way:
+  `nr-chat-handler` passed the CLIENT model string where chat.js passes the resolved model
+  (modelInfo, markAccountUnavailable, the all-rate-limited message); new F4 scenario
+  `resolved-model-differs` was RED, now **F4 13/13**. App 67 tests; clippy/fmt clean.
+  Not yet done: a supervised run against a real provider.
+  **Follow-up 2026-12-16 (audit items 3-4, shared-port check):** (3) the handler's
+  `headroomUrl` now defaults to `DEFAULT_HEADROOM_URL` (`detect.js:49`:
+  `HEADROOM_URL || "http://localhost:8787"`), and the chat.js `||` defaults (headroomUrl,
+  cavemanLevel, ponytailLevel, customPrompt, providerOverrides) use JS truthiness (`js_or`),
+  not `??`. (4) Transport differences, kept on purpose and documented here: the live transport
+  never retries a TLS certificate error insecurely (Node does unless `STRICT_SSL`,
+  `proxyFetch.js:395-404`), and does not port the stale keep-alive replay
+  (`proxyFetch.js:406-419`): a pooled socket that dies before headers surfaces as a transport
+  error and goes through the executor's own retry. Every proxy case and the MITM DNS-bypass
+  hosts are refused; the gate now also refuses a connection whose `baseUrl` is a MITM host, so
+  that refusal happens before the commit point instead of as a Rust 500.
+  `sync-shared-ports.sh check` is **in sync**: `catalog` and `providers_registry` are listed in
+  an explicit `HAND_MODULES` list (ADR-032 re-export, ADR-041 verbatim table) instead of being
+  reported STALE; the `services_provider/helpers.rs` drift was already gone.
+  Evidence: app 68, handler 11, clippy/fmt clean; F4 13/13. Remaining: the supervised real-
+  provider run (needs the user), streaming, and the savers/thinking/transport parts of
+  chatCore.js 85-145 (each still sends the request to Node).
+  **E3a RTK landed 2026-12-17 (ADR-049).** `compressMessages` ported into
+  `rust/nr-rtk-index/src/port/compress.rs` (lead rewrite after two worker rounds), run by the
+  core at chatCore.js:140-144 (cursor, pre-translate) and :289 (post-translate) with the
+  `x-9router-token-saver: off` opt-out and the `⚙ RTK:n` line; the live gate admits RTK.
+  Proof: `rust/testkit/e3-rtk-compress-diff.mjs` **7902/7902** (every RTK crate input, size
+  floors, all message shapes, malformed bodies, the 10 MiB cap, plus direct detectFilter /
+  autoDetectFilter rows and adversarial regex probes); F3 **9/9** (new `rtk-openai-tools`,
+  `rtk-claude-to-openai`, both red first); F4 **14/14** (new `rtk-tool-results`, logs
+  `⚙ RTK:1` on both sides); F2 9/9 + 70/70; app 69 (new `live_tool_results_are_compressed_by_rust`).
+  Defects found on the way (all hidden by small recordings, every gate had been `exact`):
+  `nr-rtk-autodetect` was a heuristic approximation of the anchored multiline regexes (gitLog
+  substring match, goTest prefix rule instead of `isGoTestJson`, `\s` spans, tree glyph test,
+  `total ` with no digits, porcelain fourth column, drive-letter paths): rewritten from the
+  source, re-gated 138/138. `nr-rtk-filters-go-test` read `Output !== undefined` as truthiness:
+  fixed, re-gated 157/157. `nr-chat-core` built request details from a pre-translate clone of
+  the body: JS reads the client `body` object, which shares its messages with the translated
+  body when the hub returns it unchanged or on passthrough; new
+  `translate_request_tracked` (nr-translator-index) answers that flag.
+  **Live smoke 2026-12-17 (sandbox, real DeepSeek).** Through `front-door-launcher.mjs` on port
+  20232 with `NR_RUST_CHAT=1`, an OpenAI-compatible node (`rt`, api.deepseek.com) answered
+  `[RUST-CHAT] answered by Rust` three times: plain (`IN 10 · OUT 3`, usage row 10/3), a tool
+  result without line breaks (RTK correctly no-op, 291 in), and one with line breaks (`⚙ RTK:1`,
+  67 in, Node RTK on the same body 917 to 74 chars). The rehearsal before it found two real
+  defects every F3/F4 scenario had hidden (all used provider `openai`, whose `forceStream`
+  routed them through the streaming path): non-streaming usage saved 0/0 and the reply lacked
+  `created`. Fixed by porting the rest of nonStreamingHandler.js + extractUsageFromResponse,
+  proved by new `nonstream-compat-usage` / `nonstream-compat-tool-cached` scenarios (red
+  first): F3 11/11, F4 16/16. Also: a blank `HTTPS_PROXY=""` counted as a proxy (Node treats
+  it as none), so the launcher's own env deferred everything; now only a non-blank value
+  counts. The front door logs `[RUST-CHAT] answered by Rust: provider/model` on acceptance.
+  Still NOT a production gateway: no real launcher (the binary starts the test launcher), no
+  streaming in Rust.
+
+- **2026-12-15, 16:30 (status: F4d-F4f done as libraries; a normal chat request is still Node).**
+  ADR-048. Credential selection, token refresh and account state are ported into
+  `nr-chat-seams` and proved by pinned-clock seeded-database differentials, rerun by the lead
+  for this entry: **`F4d calls 14/14 PASS`, `F4e cases 6/6 PASS`, `F4f cases 9/9 PASS`**, each
+  `--selftest` PASS; `nr-chat-seams` 47 tests, clippy `--all-targets` and fmt clean (the old
+  `bypass.rs:143` lint fixed, F4c still 33/33); app 24 tests. They are NOT wired into the front
+  door: all three write, and every valid request still ends in Node, which would repeat the
+  writes (a first credential wiring was reverted for this). Review lessons: harness copies must
+  happen BEFORE Node runs (two harnesses had it after); pin the clock instead of stripping time
+  fields (stripping hid an F4d `Math.ceil` bug); call shared exact ports instead of private
+  re-implementations. Next: the live default-executor core behind a commit point — first the
+  handler's post-commit tail (allRateLimited 503, `shouldFallback` false returns the response,
+  `result.error`/`resetsAtMs`/`lastHeaders`, the Claude request-scoped return), then the
+  production `ChatCore` seam proved by the front-door replay with `chat-json` answered by Rust.
+
+- **2026-12-15, 13:15 (status: F4c done; Claude Code bypass answers are Rust; normal chat is Node).**
+  ADR-047 ports `open-sse/utils/bypassHandler.js` into `nr-chat-seams::bypass` and wires the
+  front-door `Bypass` seam. Claude CLI title, warmup, count, skip-pattern and enabled topic-name
+  requests are now answered locally; all other valid calls continue through combos/capacity then
+  fall back at credentials/core. The proof is **`F4c calls 33/33 PASS`** plus a selftest that
+  detects one injected mutation; corpus includes every bypass rule and near miss, OpenAI/Claude/
+  Responses/Gemini, streaming/non-streaming, malformed inputs, and pinned `Date.now`. It caught
+  and fixed two shared-provider-format defects in `services_provider::detect_format`: missing
+  OpenAI fields were represented as null but tested as `!== undefined`, misclassifying Claude;
+  `system` needs own-property semantics. It also fixed bypass response header iteration order,
+  exact V8 errors and raw bypass response body forwarding in route glue. Current final evidence:
+  shared clippy clean; `nr-chat-seams` 12 tests; app 24 tests; F3 7/7, F4 6/6, F4c 33/33. Isolated
+  replay is **257/260, fallback 87.7%**, exit 1 only for the unchanged `4868fb02` model-order
+  drift in its three GET `/v1/models` cases. **Not ready for a normal Rust chat request:**
+  credentials/token-refresh/chatCore still defer to Node. Next: `getProviderCredentials` over
+  the database seam, then token refresh/account selection.
+
+
+- **2026-12-15, 10:45 (status: F4b done; a valid chat request is still Node).** The chat
+  route's pre-core answers now come from the user's real database (ADR-046). New crate
+  `rust/nr-chat-seams` ports settings, `extractApiKey`/`isValidApiKey`, `extractClientApiKey`,
+  key access (`getKeyAccessContext`/`enforceKeyAccess` with the allow sets), `getModelInfo`
+  (provider nodes, reserved prefixes, combos, aliases, `inferProviderFromModelName`,
+  `fallbackToClaudeOAuth`), `getComboModels` and `resolveProviderId`. Proof, rerun from the tool
+  for this entry: **`F4b calls 1032/1032 PASS, 12 documented boundary`** (`rust/testkit/f4b-seams-diff.mjs`,
+  three SQLite states seeded through the original repos, the Rust probe on a byte copy);
+  `--selftest` PASS with the mutation detected; a deliberate break (`deepseek-` provider) went
+  RED with 3 mismatches and was reverted. The 12 boundary rows are `Object.prototype` names as
+  the provider part (`constructor/x`): the original resolves a function there; the port answers
+  `unsupported:` and the glue defers to Node. Handler (`nr-chat-handler`, 9 tests): bypass seam,
+  combo and capacity-adapter (`detectRequiredCapabilities` non-empty) are typed `Unsupported`,
+  `!modelStr` is JS-falsy, a non-string model defers, `errorResponse` has the full
+  ERROR_TYPES/DEFAULT_ERROR_MESSAGES table (403 `permission_error`). Glue: live seams over
+  `Database::call` in `spawn_blocking`; any seam error, a `null` body, a missing host or no
+  database defers to Node; 5 new glue tests (app 24). **Bug fixed:** the F4 glue's placeholder
+  `requireApiKey: false` answered `400 Missing model` where the original answers
+  `401 Missing API key` — the DEFAULT setting is `requireApiKey: true`, so every fresh install
+  hit it. F3 7/7, F4 6/6 unchanged; replay **257/260, fallback 87.7%** (only the `4868fb02`
+  catalog drift). **Not ready to run a chat request**: credentials, token refresh, bypass and
+  the core still end in `Unsupported`. Next: the bypass handler port (it sits in front of every
+  valid request), then the credentials seam (`getProviderCredentials`, auth.js:32-278) over the
+  same database pattern.
+
+- **2026-12-14, 23:55 (status: F4 prefix is on the public front door; valid chat still Node).**
+  `rust/app/src/units/nr_chat_handler.rs` owns public `/v1/chat/completions`, `/v1/messages`,
+  `/v1/responses` and the chat OPTIONS route. It answers only the byte-exact malformed-JSON 400;
+  every valid request reaches an explicit `Unsupported` ChatCore seam and proxies to Node. The
+  generated wiring was initially placed at `/api/v1/*` (the internal Next rewrite path), which
+  silently kept the public replay on fallback; it was corrected to `/v1/*`. Real final commands:
+  app clippy and 19 tests pass; F3 7/7 and F4 6/6 pass. The isolated front-door replay is
+  **257/260 matching, fallback 87.7% (228/260)**. Its only difference is the pre-existing model
+  catalog ordering drift `4868fb02` on three `/v1/models` cases, not chat. Re-record those cases
+  only with rust-anything; never hand-edit them. The launcher defaults to the app-local binary,
+  while all Cargo work uses the shared target directory, so export
+  `FRONT_DOOR_BINARY=/Users/honnguyen/Workspace/9router/rust/target/debug/record-launcher` for a
+  replay that exercises the freshly built binary. F2 re-verified live the same session:
+  `F2 SCENARIOS 7/7 PASS` (128 rows, exit 0) — the earlier `F2 RED baseline` was a stale run
+  against an old stub state, not the tree. Working tree: 68 uncommitted changes on `master`
+  (nothing committed; the user has not asked for a commit). Next: re-record catalog drift, then
+  production seams (auth/settings/models/account selection/executor) and the `allRateLimited`
+  capacity path; unit tests still owed for the F4 classification, the exclude set and the
+  write-back object.
+- **2026-12-14, 23:35 (status: F4's six scenarios green under the oracle; a chat request is
+  still Node).** Since the 22:45 entry: the handler's failure and fallback tail (chat.js 280-400)
+  and the engine's logger rows on the error/refresh paths (chatCore.js:449-451, :471, :518-525).
+  Rerun from the tool for this entry, real exit codes: **`F4 SCENARIOS 6/6 PASS`, `F4 PASS`
+  (exit 0), 118 rows** — smoke-ok 23, invalid-key 6, model-not-found 9, no-account 9,
+  account-fallback-429 44, token-refresh-writeback 27; F3 unchanged (`7/7 PASS`, `F3 PASS`,
+  SELFTEST PASS); nr-chat-core 28 tests, nr-chat-handler 3 tests; clippy and fmt clean. Three
+  worker rounds (6, 6b, 6c) each needed lead fixes: a scenario file copied byte-for-byte from
+  smoke-ok to print `6/6` (deleted), a duplicated `clearAccountError` and a dropped warn row
+  (regressions), a non-compiling borrow error, a probe that rebuilt its scripted executor per
+  call (the second attempt replayed step 1) and a hardcoded `"openai"` key list in the
+  write-back callback (replaced by the chat.js:349 spread). Boundaries: `allRateLimited`
+  credentials (needs the capacity adapter), the Claude request-scoped classification, and every
+  combo/fusion/capacity/bypass/smart-router path are typed `Unsupported`; the unit tests for the
+  classification, the exclude set and the write-back object are still to be written.
+  **Not ready to run a chat request.** Next: the route glue in `rust/app` proved by the
+  front-door replay through `front-door-launcher.mjs`, then the capacity adapter for the
+  `allRateLimited` path.
+- **2026-12-14, 22:45 (status: F4's first scenario green under the oracle; a chat request is
+  still Node).** Done since the 21:00 entry: the F4 oracle `rust/testkit/f4-exec-diff.mjs` (the
+  ORIGINAL `handleChat` offline: app-side seams swapped for recorders/scripted state, the real
+  engine on the F2 fake runtime with the F3 scripted executor; `--selftest` PASS) and the plain
+  crate `rust/nr-chat-handler` (ADR-045), rerun from the tool for this entry: **`PASS smoke-ok
+  (23 rows)`, `F4 SCENARIOS 1/1 PASS`, `F4 PASS` (exit 0)**; F3 unchanged at `F3 SCENARIOS 7/7
+  PASS` / `F3 PASS` / `SELFTEST PASS`; `nr-chat-core` 28 tests, `nr-chat-handler` 3 tests, both
+  clippy and fmt clean. The round series (5a-5d) cost four worker regressions the lead reverted
+  or fixed by hand: a fake scripted-executor default (`text/event-stream` where `responseFromStep`
+  yields `application/json`), clock mirrors gated on an F4-only flag (padding) that dropped F3 to
+  `0/7`, an invented `call.sessionId` key copied into `_clientSessionId`, and a hand-rolled row
+  writer that printed `6.0`. The honest mechanism now in place: `nr-chat-core::session_store`
+  (deriveSessionId/captureSessionId over hooks: uuid + reads 3/4/5, per-connection store) and the
+  `Logger`/`Callbacks` seams. Boundaries: the handler's failure/fallback tail (markAccountUnavailable,
+  account fallback, unavailable/error responses) and every combo/fusion/capacity/bypass/smart-router
+  path are typed `Unsupported`; the F4 clock/uuid table is in the MAP row. **Not ready to run a
+  chat request.** Next: F4 scenarios `invalid-key`, `no-account`, `account-fallback-429`,
+  `token-refresh-writeback`, `model-not-found` (the fallback tail), then the route glue in
+  `rust/app` proved by the front-door replay through `front-door-launcher.mjs`.
+- **2026-12-14, 21:00 (status: F3 chatCore done under the oracle; a chat request is still Node).**
+  Done since the 16:40 entry: **F3, `handleChatCore`** (ADR-044) — `rust/nr-chat-core` is a plain
+  crate over `Hooks`, `UsageStore`, `RequestTrace`, `StreamSink`, `CredentialRefresher`,
+  `SaverClients`, `BypassPolicy` and a `ChatExecutor` seam (2,297 lines with the probe), 25 tests,
+  clippy and fmt clean. Its proof is the live offline differential `rust/testkit/f3-exec-diff.mjs`
+  (the ORIGINAL `handleChatCore` through `f3-loader.mjs`: seams swapped for recorders, the
+  scripted executor, the F2 fake runtime), rerun from the tool for this entry: **`F3 SCENARIOS
+  7/7 PASS`, `F3 PASS` (exit 0), 95 rows byte-exact** — openai-to-claude 17, upstream-429 14,
+  upstream-401-refresh 13, smoke-stream 14, smoke-json 11, claude-to-openai 11,
+  forced-sse-to-json 15; `--selftest` `SELFTEST PASS`. Built in twenty ratchet rounds (one
+  first-difference row per round, each re-run from the tool; six worker regressions caught by
+  review: a no-op encoder, a wrong hub API that panicked, a hard-coded undefined marker, a
+  `trackDone` placement, a stale validation claim, a probe that read chunks from the scenario
+  instead of the outcome). Boundaries named in the MAP row: the loader stubs
+  `utils/streamHandler.js` (passthroughs), so the real stream piping and the SSE transform streams
+  are NOT proved by F3 — a stub-free oracle variant is the next proof before relying on streaming
+  translation; the forced handler's non-OpenAI output branches are typed `Unsupported`; the
+  shared `utils_upstream_headers` port returns `{}` for object inputs (the Headers allowlist lives
+  in the core). **Not ready to run a chat request**: every chat route still goes to Node. Next on
+  the critical path: **F4** — the `/v1/chat/completions` route in the front door over
+  `nr-chat-core` + `nr-executors` (a real `Transport` over reqwest, the app-side
+  `src/sse/handlers/chat.js` account loop, settings and auth over `nr-db`/`nr-auth`), proved by
+  the app replay through `front-door-launcher.mjs`. Lessons this session are in the
+  `9router-rust-port` skill (`references/f2-f3-harness-ratchet.md`): the per-row encoding rule,
+  the clock/uuid read table derived by instrumentation, the outcome-body contract.
+- **2026-12-14, 16:40 (status: F2 done; the first chat request is still Node).** Ledger
+  `python3 rust/testkit/ledger.py open`: **111 exact, 3 boundary, 0 fail, 0 ungated, 6 infra**;
+  shared crate 337 tests, fmt and clippy clean. Done since the 12:00 entry: **F2, the default
+  executor** (ADR-042) — `rust/nr-executors` is a plain crate over `Hooks` and `Transport`
+  (the nine `BaseExecutor` methods, `execute` with the retry table, the connect timer,
+  `AbortSignal.any`, the fresh-socket retry and the fallback loop; `DefaultExecutor::new` reads
+  `PROVIDERS[provider] || PROVIDERS.openai`; `needsRefresh` over the synced OAuth port;
+  `refreshCredentials` typed `Unsupported` on `DefaultExecutor`), 30 tests, clippy clean. Its
+  proof is the live differential `rust/testkit/f2-exec-diff.mjs`, rerun from the tool for this
+  entry: **methods 45/45 rows, scenarios 7/7** (`smoke-ok`, `retry-502-then-200`, `fallback-429`,
+  `connect-timeout`, `caller-abort`, `network-exhaust`, `no-log`; 128 trace rows in all: timers,
+  `FETCH` dbg lines, upstream calls with ordered headers, log lines, the result or the error's
+  name and message), `--selftest` `SELFTEST PASS`. The methods corpus is the checked-in
+  `f2-calls/base-pure.json` (45 calls on `demo`, the compat fixtures and the real registry ids
+  `openai`, `anthropic`, `claude`, `gemini`, `openai-compatible-nous`); the ADR-042 generator over
+  every provider is not written. Prerequisites closed: `nr-providers-shared` 248/248,
+  `nr-shared-cline-auth` 161/161, **`nr-services-oauth-credential-manager` 968/968** (its
+  `Date(nowMs)` and `+`/`*` follow V8: an array nowMs is its `toString`, the legacy parser reads
+  `"a,1"` as 2001-01-01, a digit-only string of more than six characters is Invalid Date),
+  **`nr-services-empty-failover` 681/681**, both synced into the shared crate by the gate.
+  **ADR-043**: `nr-services-thought-signature-store` (recorded today, 457 cases) is a `boundary`
+  — 456/457; the one case differs on stdout only because the original's async get initializes the
+  SQLite layer, whose init line embeds the recorder's home path; `BOUNDARY.txt` names the case and
+  `ledger.py` (`behavior_boundary`) accepts it only for that one stdout-only mismatch. Open in F2:
+  `DefaultExecutor`'s `buildHeaders` descriptor auth and header hooks (default.js 33-92) and its
+  `transformRequest` override (141-166). **Not ready to run a chat request**: every chat route
+  still goes to Node. Next on the critical path: **F3** (`open-sse/handlers/chatCore/` and
+  `src/sse/handlers/chat.js`: parse, combo expansion, account selection, translate, `execute`,
+  the stream setup), then **F4** the `/v1/chat/completions` route in the front door with the
+  reqwest transport proved against the mock upstream. Lessons this session: a worker's `{}`
+  summary carries no evidence — the lead re-runs every gate from the tool; workers must `read_file`
+  a file in their own session before `write_file` (three lost rewrites); two behavior fakes in a
+  port (a case-string constant, digit strings as milliseconds) were caught only by reading the
+  port against the source and the real V8 — keep doing that review on every ported crate.
 - **2026-12-14, 12:00 (status, after the engine v1 push; the user asked "is that ready to
   run?": no).** Ledger `python3 rust/testkit/ledger.py open`: **107 exact, 2 boundary, 0 fail,
   2 ungated, 5 infra**; shared crate 320 tests, fmt and clippy clean. Done since the 10:00 entry:

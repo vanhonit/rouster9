@@ -1,0 +1,20 @@
+{
+  "name": "nonstream-compat-usage",
+  "clockStart": 1700000000000,
+  "seed": 41,
+  "provider": "openai-compatible-test",
+  "model": "fixture-model",
+  "call": {
+    "body": {
+      "model": "fixture-model",
+      "messages": [{"role": "user", "content": "hello"}],
+      "stream": false
+    },
+    "credentials": {"accessToken": "<placeholder>", "refreshToken": "<placeholder>", "providerSpecificData": {}}
+  },
+  "upstream": [{
+    "status": 200,
+    "headers": {"content-type": "application/json"},
+    "body": "{\"id\":\"chatcmpl-compat\",\"model\":\"fixture-model\",\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"hello\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1,\"completion_tokens\":1,\"total_tokens\":2}}"
+  }]
+}

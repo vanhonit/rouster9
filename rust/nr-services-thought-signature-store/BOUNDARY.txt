@@ -1,0 +1,3 @@
+behavior
+ADR-043: the async get opens the SQLite layer, whose init prints "[DB] Driver: node:sqlite | file: <recorder home>/.9router/db/data.sqlite" to stdout: an environment artifact of a layer outside the unit (ADR-040 classes this store under the ADR-035 harnesses). The port has no database, prints nothing, and the case's return value matches.
+getGeminiThoughtSignature args ["x", null, []]

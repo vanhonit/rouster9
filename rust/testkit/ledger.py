@@ -63,8 +63,32 @@ def classify(crate_dir):
     if os.path.exists(boundary) and names:
         lines = [line.strip() for line in open(boundary) if line.strip()]
         if lines and set(names) <= set(lines[0].split()):
+            if "behavior" in names and not behavior_boundary(crate_dir, beh, lines):
+                return "fail", f"{beh}; failed: {', '.join(names)}; boundary not documented"
             return "boundary", f"{beh}; documented: {lines[1] if len(lines) > 1 else 'BOUNDARY.txt'}"
     return "fail", f"{beh}; failed: {', '.join(names)}; stubs={stubs(crate_dir)}"
+
+
+def behavior_boundary(crate_dir, beh, lines):
+    """ADR-043: a `behavior` boundary is accepted only when the behavior line reads N-1/N, the
+    third BOUNDARY.txt line names that one case as `<fn> args <JSON>`, and last-diff.json lists
+    exactly that mismatch with the value equal on both sides and the difference on stdout."""
+    match = re.match(r"^(\d+)/(\d+) ", beh)
+    if not match or len(lines) < 3 or int(match.group(1)) != int(match.group(2)) - 1:
+        return False
+    diff_path = os.path.join(crate_dir, ".rust-anything", "last-diff.json")
+    try:
+        mismatches = json.load(open(diff_path)).get("mismatches", [])
+    except Exception:
+        return False
+    if len(mismatches) != 1:
+        return False
+    case = mismatches[0]
+    named = f"{case.get('fn')} args {json.dumps(case.get('args'))}"
+    at = case.get("at")
+    channels = {str(at.get("channel"))} if isinstance(at, dict) else {str(step.get("channel")) for step in at}
+    values_equal = case.get("expected", {}).get("ok") == case.get("actual", {}).get("ok")
+    return named == lines[2] and channels == {"stdout"} and values_equal
 
 
 def main():

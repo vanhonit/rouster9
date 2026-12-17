@@ -1,0 +1,84 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "open-sse/providers/shared.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "nr-providers-shared",
+  "exports": [
+    {
+      "name": "mapStainlessOs",
+      "file": "open-sse/providers/shared.js",
+      "line": 9,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "mapStainlessArch",
+      "file": "open-sse/providers/shared.js",
+      "line": 19,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "wantsThinkingSummaries",
+      "file": "open-sse/providers/shared.js",
+      "line": 80,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "selectAnthropicBeta",
+      "file": "open-sse/providers/shared.js",
+      "line": 84,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "body",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "mergeAnthropicBeta",
+      "file": "open-sse/providers/shared.js",
+      "line": 90,
+      "reason": "takes a rest parameter"
+    }
+  ],
+  "end_state": "scaffold"
+}

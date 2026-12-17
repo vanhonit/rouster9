@@ -1,0 +1,21 @@
+{
+  "name": "network-exhaust",
+  "exec": "base",
+  "provider": "test-provider",
+  "config": { "baseUrls": ["http://first.test/chat", "http://second.test/chat"] },
+  "args": {
+    "model": "gpt-test",
+    "body": { "model": "gpt-test", "messages": [{ "role": "user", "content": "hi" }] },
+    "stream": false,
+    "credentials": { "apiKey": "sk-test-key" },
+    "proxyOptions": null,
+    "providerOverrides": null
+  },
+  "log": true,
+  "clockStart": 1700000000000,
+  "seed": 20261214,
+  "upstream": [
+    { "throw": "TypeError", "name": "TypeError", "message": "socket failed" },
+    { "throw": "Error", "name": "Error", "message": "connection refused" }
+  ]
+}

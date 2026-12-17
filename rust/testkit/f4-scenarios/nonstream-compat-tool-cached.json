@@ -1,0 +1,11 @@
+{
+  "name": "nonstream-compat-tool-cached",
+  "clockStart": 1700000000000,
+  "seed": 42,
+  "auth": {"validKeys": ["<key>"]},
+  "accounts": [{"provider": "openai-compatible-test", "connectionId": "f4-compat", "accessToken": "<placeholder>", "refreshToken": "<placeholder>", "providerSpecificData": {}}],
+  "settings": {"requireApiKey": true, "comboStrategies": {}, "ccFilterNaming": false, "rtkEnabled": false, "headroomEnabled": false, "cavemanEnabled": false, "ponytailEnabled": false, "customPromptEnabled": false, "reaAllowEnabled": false, "pxpipeEnabled": false},
+  "models": {"fixture-model": {"provider": "openai-compatible-test", "model": "fixture-model"}},
+  "body": {"model": "fixture-model", "messages": [{"role": "user", "content": "use tool"}], "stream": false},
+  "upstream": [{"status": 200, "body": "{\"id\":\"chatcmpl-tool\",\"model\":\"fixture-model\",\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call-1\",\"type\":\"function\",\"function\":{\"name\":\"lookup\",\"arguments\":\"{}\"}}]},\"finish_reason\":\"other\"}],\"usage\":{\"prompt_tokens\":2,\"completion_tokens\":3,\"total_tokens\":5,\"prompt_tokens_details\":{\"cached_tokens\":1},\"completion_tokens_details\":{\"reasoning_tokens\":2}}}"}]
+}

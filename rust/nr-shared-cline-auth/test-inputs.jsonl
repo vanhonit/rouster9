@@ -1,0 +1,33 @@
+{"fn":"buildClineHeaders","args":["sk-test-APIKEY"]}
+{"fn":"buildClineHeaders","args":["tok-test-ACCESS"]}
+{"fn":"buildClineHeaders","args":["eyJpeg.eyJbG.sig",{"Accept":"application/json"}]}
+{"fn":"buildClineHeaders","args":["workos:eyJpeg.eyJbG.sig",{"Accept":"application/json"}]}
+{"fn":"buildClineHeaders","args":["workos:dead.token",{"Accept":"application/json"}]}
+{"fn":"buildClineHeaders","args":["test-token",{"Accept":"application/json"}]}
+{"fn":"getClineAccessToken","args":["sk-test-APIKEY"]}
+{"fn":"getClineAccessToken","args":["tok-test-ACCESS"]}
+{"fn":"getClineAccessToken","args":["eyJpeg.eyJbG.sig"]}
+{"fn":"getClineAccessToken","args":["workos:eyJpeg.eyJbG.sig"]}
+{"fn":"getClineAccessToken","args":["workos:dead.token"]}
+{"fn":"getClineAccessToken","args":["test-token"]}
+{"fn":"getClineAccessToken","args":["workos:eyJhbGciOiJSUzI1NiJ9.eyJwYXAiJ9"]}
+{"fn":"getClineAccessToken","args":["  workos:eyJhbGciOiJSUzI1NiJ9.eyJwYXAiJ9  "]}
+{"fn":"getClineAccessToken","args":["eyJhbGciOiJSUzI1NiJ9.eyJwYXAiJ9"]}
+{"fn":"getClineAccessToken","args":["clp_1234567890abcdef"]}
+{"fn":"getClineAccessToken","args":["sk-9r-abcdef"]}
+{"fn":"getClineAccessToken","args":[""]}
+{"fn":"getClineAccessToken","args":["   "]}
+{"fn":"getClineAccessToken","args":[{"$undefined":true}]}
+{"fn":"getClineAccessToken","args":[null]}
+{"fn":"getClineAccessToken","args":["clp_abc"]}
+{"fn":"getClineAccessToken","args":["eyJpeg.eyJbG"]}
+{"fn":"getClineAccessToken","args":["workos:eyJpeg.eyJbG"]}
+{"fn":"getClineAuthorizationHeader","args":["sk-test-APIKEY"]}
+{"fn":"getClineAuthorizationHeader","args":["tok-test-ACCESS"]}
+{"fn":"getClineAuthorizationHeader","args":["eyJpeg.eyJbG.sig"]}
+{"fn":"getClineAuthorizationHeader","args":["workos:eyJpeg.eyJbG.sig"]}
+{"fn":"getClineAuthorizationHeader","args":["workos:dead.token"]}
+{"fn":"getClineAuthorizationHeader","args":["test-token"]}
+{"fn":"getClineAuthorizationHeader","args":["clp_abc"]}
+{"fn":"getClineAuthorizationHeader","args":["eyJpeg.eyJbG"]}
+{"fn":"getClineAuthorizationHeader","args":["workos:eyJpeg.eyJbG"]}

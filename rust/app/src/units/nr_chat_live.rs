@@ -1,0 +1,868 @@
+//! Production adapters for the standalone chat core and executor seams.
+//!
+//! The adapters remain disconnected from the HTTP routes until the live chat glue step.
+
+use std::collections::HashMap;
+use std::env;
+use std::sync::{Arc, Mutex};
+use std::time::{SystemTime, UNIX_EPOCH};
+
+use futures_util::StreamExt;
+use nr_chat_core::seams::{
+    BypassPolicy, Callbacks, ChatExecutor, CredentialRefresher, Hooks as CoreHooks, Logger,
+    RequestTrace, SaverClients, StreamSink, UsageStore,
+};
+use nr_executors::base::{ExecuteArgs, Executor};
+use nr_executors::error::{ExecError, ExecFailure};
+use nr_executors::hooks::{Hooks as ExecHooks, OnFire};
+use nr_executors::transport::{
+    BodyStream, Transport, UpstreamRequest, UpstreamResponse, read_body,
+};
+use serde_json::{Value, json};
+use tokio::runtime::Handle;
+use tokio::task::JoinHandle;
+
+use crate::db::Database;
+
+fn random_bytes<const N: usize>() -> [u8; N] {
+    let mut bytes = [0u8; N];
+    getrandom::fill(&mut bytes).expect("OS randomness is unavailable");
+    bytes
+}
+
+pub(crate) fn uuid_v4() -> String {
+    let mut bytes = random_bytes::<16>();
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    format!(
+        "{:02x}{:02x}{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}{:02x}{:02x}{:02x}{:02x}",
+        bytes[0],
+        bytes[1],
+        bytes[2],
+        bytes[3],
+        bytes[4],
+        bytes[5],
+        bytes[6],
+        bytes[7],
+        bytes[8],
+        bytes[9],
+        bytes[10],
+        bytes[11],
+        bytes[12],
+        bytes[13],
+        bytes[14],
+        bytes[15]
+    )
+}
+
+fn proxy_string(value: &Value, key: &str) -> bool {
+    value
+        .get(key)
+        .and_then(Value::as_str)
+        .is_some_and(|v| !v.is_empty())
+}
+
+fn proxy_truthy(value: &Value, key: &str) -> bool {
+    value
+        .get(key)
+        .is_some_and(|v| !v.is_null() && v != &Value::Bool(false) && v != "")
+}
+
+/// The proxy environment variables `getEnvProxyUrl` reads (`proxyFetch.js:242-256`).
+const PROXY_ENV: [&str; 6] = [
+    "HTTPS_PROXY",
+    "https_proxy",
+    "HTTP_PROXY",
+    "http_proxy",
+    "ALL_PROXY",
+    "all_proxy",
+];
+
+/// Whether a proxy environment variable could route the request (`proxyFetch.js:509`). An
+/// empty or blank value is no proxy in Node (`||` skips `""`, `normalizeProxyUrl` turns a blank
+/// one into null), so only a non-blank value counts. Refusing more than Node would route is
+/// safe: the request then goes to Node.
+pub(super) fn env_proxy_set() -> bool {
+    env_proxy_set_with(|key| env::var(key).ok())
+}
+
+fn env_proxy_set_with(read: impl Fn(&str) -> Option<String>) -> bool {
+    PROXY_ENV
+        .iter()
+        .any(|key| read(key).is_some_and(|value| !value.trim().is_empty()))
+}
+
+/// `MITM_BYPASS_HOSTS` of `proxyFetch.js:155-161`: such hosts take Node's DNS-bypass path
+/// (`proxyFetch.js:534-554`), which this transport does not port. The gate refuses them before
+/// the commit point too.
+pub(super) fn mitm_bypass(url: &str) -> bool {
+    let Ok(parsed) = reqwest::Url::parse(url) else {
+        return false;
+    };
+    let hostname = parsed.host_str().unwrap_or_default();
+    [
+        "cloudcode-pa.googleapis.com",
+        "daily-cloudcode-pa.googleapis.com",
+        "api.individual.githubcopilot.com",
+        "q.us-east-1.amazonaws.com",
+        "codewhisperer.us-east-1.amazonaws.com",
+        "api2.cursor.sh",
+    ]
+    .iter()
+    .any(|host| hostname.contains(host))
+}
+
+/// Direct reqwest transport. `proxyFetch.js:483-590` rejects these cases before fetch.
+/// Unlike Node's `fetchWithTlsFallback` (`proxyFetch.js:242-285`), rustls verification stays enabled.
+pub struct ReqwestTransport {
+    client: reqwest::Client,
+}
+
+impl ReqwestTransport {
+    pub fn new() -> Result<Self, String> {
+        reqwest::Client::builder()
+            .no_proxy()
+            .build()
+            .map(|client| Self { client })
+            .map_err(|error| error.to_string())
+    }
+}
+
+impl Transport for ReqwestTransport {
+    fn supports(&self, request: &UpstreamRequest) -> Result<(), String> {
+        let proxy = &request.proxy_options;
+        if proxy.get("enabled") == Some(&Value::Bool(true))
+            || proxy.get("connectionProxyEnabled") == Some(&Value::Bool(true))
+            || proxy_string(proxy, "url")
+            || proxy_string(proxy, "connectionProxyUrl")
+            || proxy_string(proxy, "vercelRelayUrl")
+            || proxy_truthy(proxy, "proxyPoolId")
+            || request.direct_fetch
+            || env_proxy_set()
+            || mitm_bypass(&request.url)
+        {
+            return Err("direct transport does not support proxy routing".to_owned());
+        }
+        Ok(())
+    }
+
+    fn fetch(
+        &mut self,
+        request: UpstreamRequest,
+    ) -> std::pin::Pin<
+        Box<dyn std::future::Future<Output = Result<UpstreamResponse, ExecError>> + Send + '_>,
+    > {
+        Box::pin(async move {
+            self.supports(&request).map_err(ExecError::error)?;
+            let method = reqwest::Method::from_bytes(request.method.as_bytes())
+                .map_err(|error| ExecError::error(error.to_string()))?;
+            let mut builder = self.client.request(method, &request.url);
+            for (name, value) in request.headers {
+                builder = builder.header(name, value);
+            }
+            if let Some(body) = request.body {
+                builder = builder.body(body);
+            }
+            // undici rejects `fetch` with `TypeError: fetch failed` for any network failure,
+            // and with `signal.reason` when the merged signal aborts (base.js:150-167).
+            let signal = request.signal.clone();
+            let response = tokio::select! {
+                sent = builder.send() => sent.map_err(|_| ExecError::type_error("fetch failed"))?,
+                () = signal.wait_aborted() => {
+                    return Err(signal.reason().unwrap_or_else(|| ExecError::abort("This operation was aborted")));
+                }
+            };
+            let status = response.status().as_u16();
+            let headers = response
+                .headers()
+                .iter()
+                .map(|(name, value)| (name.to_string(), value.to_str().unwrap_or("").to_owned()))
+                .collect::<Vec<_>>();
+            // The body keeps listening to the signal, as an undici body stream does.
+            let body: BodyStream = Box::pin(futures_util::stream::unfold(
+                Some((response, signal)),
+                |state| async move {
+                    let (mut response, signal) = state?;
+                    tokio::select! {
+                        chunk = response.chunk() => match chunk {
+                            Ok(Some(chunk)) => Some((Ok(chunk.to_vec()), Some((response, signal)))),
+                            Ok(None) => None,
+                            Err(_) => Some((Err(ExecError::type_error("terminated")), None)),
+                        },
+                        () = signal.wait_aborted() => {
+                            let reason = signal
+                                .reason()
+                                .unwrap_or_else(|| ExecError::abort("This operation was aborted"));
+                            Some((Err(reason), None))
+                        }
+                    }
+                },
+            ));
+            Ok(UpstreamResponse {
+                status,
+                headers: nr_executors::headers::normalize_response_headers(&headers),
+                body,
+            })
+        })
+    }
+}
+
+/// Executor hooks use real time and OS randomness; unlike the recorder, UUIDs never repeat.
+pub struct LiveExecHooks {
+    handle: Handle,
+    timers: Arc<Mutex<HashMap<u64, JoinHandle<()>>>>,
+    next_timer: u64,
+}
+
+impl LiveExecHooks {
+    pub fn new(handle: Handle) -> Self {
+        Self {
+            handle,
+            timers: Arc::new(Mutex::new(HashMap::new())),
+            next_timer: 1,
+        }
+    }
+}
+
+impl ExecHooks for LiveExecHooks {
+    fn now_ms(&mut self) -> f64 {
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map_or(0.0, |d| d.as_millis() as f64)
+    }
+    fn dbg(&mut self, _tag: &str, _msg: &str) {}
+    fn log(&mut self, level: &str, tag: &str, msg: &str) {
+        if level == "error" {
+            eprintln!("[{tag}] {msg}");
+        } else {
+            println!("[{tag}] {msg}");
+        }
+    }
+    fn random_uuid(&mut self) -> String {
+        uuid_v4()
+    }
+    fn tls_ready(&mut self) -> bool {
+        false
+    }
+    fn set_timer(&mut self, ms: f64, on_fire: OnFire) -> u64 {
+        let id = self.next_timer;
+        self.next_timer += 1;
+        let handle = self.handle.clone();
+        let task = handle.spawn(async move {
+            tokio::time::sleep(std::time::Duration::from_millis(ms.max(1.0) as u64)).await;
+            on_fire();
+        });
+        self.timers.lock().expect("timer lock").insert(id, task);
+        id
+    }
+    fn clear_timer(&mut self, id: u64) {
+        if let Some(task) = self.timers.lock().expect("timer lock").remove(&id) {
+            task.abort();
+        }
+    }
+    fn sleep(
+        &mut self,
+        ms: f64,
+    ) -> std::pin::Pin<Box<dyn std::future::Future<Output = ()> + Send + '_>> {
+        Box::pin(tokio::time::sleep(std::time::Duration::from_millis(
+            ms.max(0.0) as u64,
+        )))
+    }
+}
+
+/// Synchronous ChatExecutor facade. Callers must invoke it from `spawn_blocking`.
+pub struct LiveExecutor {
+    executor: nr_executors::DefaultExecutor,
+    transport: ReqwestTransport,
+    hooks: LiveExecHooks,
+    handle: Handle,
+    credentials: Value,
+    proxy_options: Value,
+    pub unsupported: Option<String>,
+}
+
+impl LiveExecutor {
+    pub fn new(provider: &str, handle: Handle) -> Result<Self, String> {
+        Ok(Self {
+            executor: nr_executors::DefaultExecutor::new(provider),
+            transport: ReqwestTransport::new()?,
+            hooks: LiveExecHooks::new(handle.clone()),
+            handle,
+            credentials: Value::Null,
+            proxy_options: Value::Null,
+            unsupported: None,
+        })
+    }
+}
+
+impl ChatExecutor for LiveExecutor {
+    fn execute(&mut self, args: Value) -> Result<Value, String> {
+        self.credentials = args.get("credentials").cloned().unwrap_or(Value::Null);
+        self.proxy_options = args.get("proxyOptions").cloned().unwrap_or(Value::Null);
+        let result = self.handle.block_on(self.executor.execute(
+            ExecuteArgs {
+                value: args,
+                signal: None,
+            },
+            &mut self.hooks,
+            &mut self.transport,
+        ));
+        match result {
+            Ok(mut output) => {
+                let status = output.response.status;
+                let headers = output.response.headers.clone();
+                let body = self
+                    .handle
+                    .block_on(read_body(&mut output.response))
+                    .map_err(|e| e.to_string_js())?;
+                let text = String::from_utf8_lossy(&body).into_owned();
+                // A null-body status answers `body: null` (recorders.rs:146, fetch semantics).
+                let body_value = if matches!(status, 204 | 205 | 304) {
+                    Value::Null
+                } else {
+                    Value::String(text.clone())
+                };
+                let header_value = headers
+                    .iter()
+                    .map(|(k, v)| (k.clone(), Value::String(v.clone())))
+                    .collect::<serde_json::Map<_, _>>();
+                Ok(json!({
+                    "response": {
+                        "status": status,
+                        "headers": header_value,
+                        "body": body_value,
+                        "chunks": [text],
+                    },
+                    "url": output.url,
+                    "headers": output.headers,
+                    "transformedBody": output.transformed_body,
+                    "responseFormat": nr_jsw::undefined(),
+                }))
+            }
+            Err(ExecFailure::Unsupported(reason)) => {
+                self.unsupported = Some(reason.clone());
+                Err(reason)
+            }
+            Err(ExecFailure::Thrown(error)) => Err(error.to_string_js()),
+        }
+    }
+    fn refresh_credentials(&mut self) -> Option<Value> {
+        let refreshed = self.handle.block_on(self.executor.refresh_credentials(
+            self.credentials.clone(),
+            Value::Null,
+            self.proxy_options.clone(),
+        ));
+        match refreshed {
+            Ok(value) if !value.is_null() => Some(value),
+            Ok(_) | Err(ExecFailure::Thrown(_)) => None,
+            Err(ExecFailure::Unsupported(reason)) => {
+                self.unsupported = Some(reason);
+                None
+            }
+        }
+    }
+    fn no_auth(&self) -> bool {
+        self.executor.base.no_auth
+    }
+}
+
+/// Live chat-core hooks. `open-sse/handlers/chatCore.js:68,435,510` reads wall time.
+pub struct LiveCoreHooks {
+    handle: Handle,
+}
+impl LiveCoreHooks {
+    pub fn new(handle: Handle) -> Self {
+        Self { handle }
+    }
+}
+impl CoreHooks for LiveCoreHooks {
+    fn now_ms(&mut self) -> f64 {
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map_or(0.0, |d| d.as_millis() as f64)
+    }
+    fn random(&mut self) -> f64 {
+        // 53 random bits, so the value stays in [0, 1) like `Math.random()`.
+        (u64::from_le_bytes(random_bytes()) >> 11) as f64 / (1u64 << 53) as f64
+    }
+    fn uuid(&mut self) -> String {
+        uuid_v4()
+    }
+    fn sleep(&mut self, ms: f64) {
+        self.handle
+            .block_on(tokio::time::sleep(std::time::Duration::from_millis(
+                ms.max(0.0) as u64,
+            )));
+    }
+}
+
+/// Usage calls already arrive as arrays in `chatCore.js:485-490,530-537`; do not nest them.
+pub struct DbUsage {
+    database: Arc<Database>,
+}
+impl DbUsage {
+    pub fn new(database: Arc<Database>) -> Self {
+        Self { database }
+    }
+}
+impl DbUsage {
+    fn call(&self, name: &str, args: Value) {
+        let values = args.as_array().cloned().unwrap_or_default();
+        let _ = self.database.call(name, &values);
+    }
+}
+impl UsageStore for DbUsage {
+    fn track_pending(&mut self, args: Value) {
+        self.call("trackPendingRequest", args);
+    }
+    fn append_request_log(&mut self, _args: Value) {}
+    fn save_request_detail(&mut self, args: Value) {
+        self.call("saveRequestDetail", args);
+    }
+    fn save_request_usage(&mut self, args: Value) {
+        self.call("saveRequestUsage", args);
+    }
+    // nr-chat-core inlines requestDetail.js:119-147 saveUsageStats and calls
+    // `save_request_usage` with the canonical entry; this seam has no caller. Writing here would
+    // record a request twice, so it stays a no-op.
+    fn save_usage_stats(&mut self, _args: Value) {}
+}
+
+/// `createRequestLogger` (requestLogger.js:117-121) is a no-op unless
+/// `ENABLE_REQUEST_LOGS=true`; the enabled path writes session files of bodies and headers
+/// (they carry API keys) and is not ported, so the live trace stays the disabled path.
+pub struct LiveTrace;
+impl RequestTrace for LiveTrace {
+    fn record(&mut self, _level: &str, _args: Value) {}
+}
+
+pub struct StdoutLogger;
+impl Logger for StdoutLogger {
+    fn debug(&mut self, tag: &str, message: &str) {
+        println!("[{tag}] {message}");
+    }
+    fn line(&mut self, _req_tag: &str, icon: &str, text: &str) {
+        println!("{icon} {text}");
+    }
+    fn error_line(&mut self, _req_tag: &str, icon: &str, text: &str) {
+        eprintln!("{icon} {text}");
+    }
+    /// `fmtThink` (src/sse/utils/logger.js:47-58); `null` prints as "null" in the template.
+    fn fmt_think(&self, intent: &Value) -> String {
+        let mode = intent.get("mode").and_then(Value::as_str).unwrap_or("");
+        match mode {
+            "none" => "off".to_owned(),
+            "auto" => "auto".to_owned(),
+            "budget" => {
+                let budget = intent.get("budget").and_then(Value::as_f64).unwrap_or(0.0);
+                if budget >= 1000.0 {
+                    format!("{}k", (budget / 1000.0).round())
+                } else {
+                    nr_jsw::to_string(&json!(budget))
+                }
+            }
+            "level" => intent
+                .get("level")
+                .map_or_else(|| "null".to_owned(), nr_jsw::to_string),
+            _ => "null".to_owned(),
+        }
+    }
+    fn tag_for_session(&self, seed: &str) -> String {
+        seed.to_owned()
+    }
+}
+
+#[cfg(test)]
+pub struct NoCallbacks;
+#[cfg(test)]
+impl Callbacks for NoCallbacks {
+    fn on_request_success(&mut self, _: &Value) {}
+    fn on_credentials_refreshed(&mut self, _: &Value) {}
+    fn on_disconnect(&mut self) {}
+}
+pub struct NoRefresh;
+impl CredentialRefresher for NoRefresh {}
+pub struct NoSavers;
+impl SaverClients for NoSavers {}
+pub struct NoBypass;
+impl BypassPolicy for NoBypass {
+    fn bypass(&self) -> Option<Value> {
+        None
+    }
+}
+pub struct NoSink;
+impl StreamSink for NoSink {
+    fn write(&mut self, _: String) {}
+    fn close(&mut self) {}
+    fn error(&mut self, _: String) {}
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::collections::VecDeque;
+    use std::time::Duration;
+
+    use axum::Router;
+    use axum::body::Bytes;
+    use axum::extract::State;
+    use axum::http::{HeaderMap, Method, StatusCode, Uri};
+    use axum::response::{IntoResponse, Response};
+    use nr_executors::AbortController;
+
+    /// One scripted upstream answer: status, body, delay before answering.
+    type Reply = (u16, String, u64);
+    type Seen = Arc<Mutex<Vec<Value>>>;
+    type FakeState = (Seen, Arc<Mutex<VecDeque<Reply>>>);
+
+    const API_KEY: &str = "sk-live-test";
+
+    async fn answer(
+        State((seen, replies)): State<FakeState>,
+        method: Method,
+        uri: Uri,
+        headers: HeaderMap,
+        body: Bytes,
+    ) -> Response {
+        let header_rows = headers
+            .iter()
+            .map(|(name, value)| json!([name.as_str(), value.to_str().unwrap_or("")]))
+            .collect::<Vec<_>>();
+        seen.lock().unwrap().push(json!({
+            "method": method.as_str(),
+            "path": uri.path(),
+            "headers": header_rows,
+            "body": String::from_utf8_lossy(&body),
+        }));
+        let reply = replies.lock().unwrap().pop_front();
+        let (status, text, delay) = reply.unwrap_or((500, "no reply scripted".into(), 0));
+        if delay > 0 {
+            tokio::time::sleep(Duration::from_millis(delay)).await;
+        }
+        let status = StatusCode::from_u16(status).unwrap();
+        (status, [("content-type", "application/json")], text).into_response()
+    }
+
+    /// A fake provider on 127.0.0.1 that records every request it receives.
+    async fn fake_upstream(replies: Vec<Reply>) -> (String, Seen) {
+        let seen: Seen = Arc::default();
+        let state: FakeState = (seen.clone(), Arc::new(Mutex::new(replies.into())));
+        let app = Router::new().fallback(answer).with_state(state);
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            axum::serve(listener, app).await.unwrap();
+        });
+        (format!("http://{address}"), seen)
+    }
+
+    /// A listener that accepts and drops every connection without answering.
+    async fn closing_upstream() -> String {
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            while let Ok((socket, _)) = listener.accept().await {
+                drop(socket);
+            }
+        });
+        format!("http://{address}")
+    }
+
+    /// The proxy options object ChatCore always passes (nr-chat-core core.rs:514-521).
+    fn chat_core_proxy() -> Value {
+        json!({
+            "connectionProxyEnabled": false,
+            "connectionProxyUrl": "",
+            "connectionNoProxy": "",
+            "vercelRelayUrl": "",
+            "proxyPoolId": null,
+            "strictProxy": false,
+        })
+    }
+
+    fn env_proxy_set() -> bool {
+        super::env_proxy_set()
+    }
+
+    /// The front-door launcher exports `HTTPS_PROXY=""`: Node treats it as no proxy.
+    #[test]
+    fn blank_proxy_variables_are_no_proxy() {
+        let read =
+            |value: &'static str| move |key: &str| (key == "HTTPS_PROXY").then(|| value.to_owned());
+        assert!(!super::env_proxy_set_with(read("")));
+        assert!(!super::env_proxy_set_with(read("  ")));
+        assert!(super::env_proxy_set_with(read("http://127.0.0.1:3128")));
+        assert!(!super::env_proxy_set_with(|_| None));
+    }
+
+    fn upstream_request(url: &str, proxy_options: Value) -> UpstreamRequest {
+        UpstreamRequest {
+            method: "POST".into(),
+            url: url.into(),
+            headers: vec![
+                ("Content-Type".into(), "application/json".into()),
+                ("X-First".into(), "1".into()),
+                ("X-Second".into(), "2".into()),
+            ],
+            body: Some(r#"{"hello":"world"}"#.into()),
+            signal: AbortController::new().signal(),
+            proxy_options,
+            direct_fetch: false,
+        }
+    }
+
+    /// The executor args nr-chat-core builds (core.rs:522), pointed at the fake upstream.
+    fn exec_args(base: &str, body: Value) -> Value {
+        json!({
+            "model": "gpt-test",
+            "body": body,
+            "stream": false,
+            "credentials": {
+                "apiKey": API_KEY,
+                "providerSpecificData": {"baseUrl": format!("{base}/v1")},
+            },
+            "providerSessionId": "conn-1",
+            "clientTool": null,
+            "signal": nr_jsw::undefined(),
+            "log": nr_jsw::undefined(),
+            "proxyOptions": chat_core_proxy(),
+            "providerOverrides": null,
+        })
+    }
+
+    /// A live executor whose network retries do not wait (base.js retry 502 = 3 x 3 s).
+    fn executor(handle: Handle, timeout_ms: Option<u64>) -> LiveExecutor {
+        let mut live = LiveExecutor::new("openai-compatible-test", handle).unwrap();
+        let config = &mut live.executor.base.config;
+        config["retry"] = json!({"502": {"attempts": 0, "delayMs": 0}});
+        if let Some(ms) = timeout_ms {
+            config["timeoutMs"] = json!(ms);
+        }
+        live
+    }
+
+    fn header<'a>(row: &'a Value, name: &str) -> Option<&'a str> {
+        row["headers"]
+            .as_array()?
+            .iter()
+            .find(|pair| pair[0] == name)
+            .and_then(|pair| pair[1].as_str())
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn transport_sends_and_reads() {
+        let (base, seen) = fake_upstream(vec![(201, r#"{"ok":true}"#.into(), 0)]).await;
+        let mut transport = ReqwestTransport::new().unwrap();
+        let url = format!("{base}/echo");
+        let mut response = transport
+            .fetch(upstream_request(&url, Value::Null))
+            .await
+            .unwrap();
+        assert_eq!(response.status, 201);
+        assert_eq!(response.header("content-type"), Some("application/json"));
+        let body = read_body(&mut response).await.unwrap();
+        assert_eq!(body, br#"{"ok":true}"#);
+        let seen = seen.lock().unwrap().clone();
+        assert_eq!(seen.len(), 1);
+        assert_eq!(seen[0]["method"], "POST");
+        assert_eq!(seen[0]["path"], "/echo");
+        assert_eq!(seen[0]["body"], r#"{"hello":"world"}"#);
+        let names = seen[0]["headers"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|pair| pair[0].as_str())
+            .filter(|name| name.starts_with("x-"))
+            .collect::<Vec<_>>();
+        assert_eq!(names, ["x-first", "x-second"]);
+    }
+
+    #[test]
+    fn supports_rules() {
+        let transport = ReqwestTransport::new().unwrap();
+        let url = "https://api.example.test/v1/chat/completions";
+        let plain = transport.supports(&upstream_request(url, chat_core_proxy()));
+        assert_eq!(plain.is_ok(), !env_proxy_set(), "{plain:?}");
+        let refused = [
+            json!({"connectionProxyEnabled": true, "connectionProxyUrl": "http://127.0.0.1:9"}),
+            json!({"enabled": true, "url": "http://127.0.0.1:9"}),
+            json!({"vercelRelayUrl": "https://relay.example.test"}),
+            json!({"proxyPoolId": "pool-1"}),
+        ];
+        for options in refused {
+            let answer = transport.supports(&upstream_request(url, options.clone()));
+            assert!(answer.is_err(), "{options}");
+        }
+        let mitm = "https://api2.cursor.sh/v1/chat";
+        assert!(
+            transport
+                .supports(&upstream_request(mitm, chat_core_proxy()))
+                .is_err()
+        );
+        let mut direct = upstream_request(url, chat_core_proxy());
+        direct.direct_fetch = true;
+        assert!(transport.supports(&direct).is_err());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn executor_against_fake_upstream() {
+        let reply = r#"{"id":"chatcmpl-1","choices":[]}"#;
+        let (base, seen) = fake_upstream(vec![(200, reply.into(), 0)]).await;
+        let handle = Handle::current();
+        let body = json!({
+            "model": "gpt-test",
+            "messages": [{"role": "user", "content": "hi"}],
+            "stream": false,
+            "stream_options": {"include_usage": true},
+        });
+        let args = exec_args(&base, body);
+        let result = tokio::task::spawn_blocking(move || executor(handle, None).execute(args))
+            .await
+            .unwrap()
+            .unwrap();
+        assert_eq!(result["response"]["status"], 200);
+        assert_eq!(result["response"]["body"], reply);
+        assert_eq!(
+            result["response"]["headers"]["content-type"],
+            "application/json"
+        );
+        let seen = seen.lock().unwrap().clone();
+        assert_eq!(seen.len(), 1);
+        assert_eq!(seen[0]["method"], "POST");
+        assert_eq!(seen[0]["path"], "/v1/chat/completions");
+        let bearer = format!("Bearer {API_KEY}");
+        assert_eq!(header(&seen[0], "authorization"), Some(bearer.as_str()));
+        let sent: Value = serde_json::from_str(seen[0]["body"].as_str().unwrap()).unwrap();
+        assert!(sent.get("stream_options").is_none(), "{sent}");
+        assert_eq!(sent["messages"][0]["content"], "hi");
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn executor_429_then_connection_closed() {
+        let (base, seen) = fake_upstream(vec![(429, r#"{"error":"slow down"}"#.into(), 0)]).await;
+        let handle = Handle::current();
+        let args = exec_args(&base, json!({"model": "gpt-test", "messages": []}));
+        let limited = tokio::task::spawn_blocking(move || executor(handle, None).execute(args))
+            .await
+            .unwrap()
+            .unwrap();
+        assert_eq!(limited["response"]["status"], 429);
+        assert_eq!(seen.lock().unwrap().len(), 1);
+
+        let closed = closing_upstream().await;
+        let handle = Handle::current();
+        let args = exec_args(&closed, json!({"model": "gpt-test", "messages": []}));
+        let failed = tokio::task::spawn_blocking(move || executor(handle, None).execute(args))
+            .await
+            .unwrap();
+        assert_eq!(failed, Err("TypeError: fetch failed".to_owned()));
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn timer_cleared_after_response() {
+        let (base, _) = fake_upstream(vec![(200, "{}".into(), 0)]).await;
+        let handle = Handle::current();
+        let args = exec_args(&base, json!({"model": "gpt-test", "messages": []}));
+        let live = tokio::task::spawn_blocking(move || {
+            let mut live = executor(handle, Some(100));
+            let result = live.execute(args);
+            (live, result)
+        })
+        .await
+        .unwrap();
+        let (live, result) = live;
+        assert_eq!(result.unwrap()["response"]["status"], 200);
+        tokio::time::sleep(Duration::from_millis(250)).await;
+        assert!(live.hooks.timers.lock().unwrap().is_empty());
+
+        // A slow upstream is cut by the connect timer (base.js:145-149, 195-196).
+        let (slow, seen) = fake_upstream(vec![(200, "{}".into(), 2_000)]).await;
+        let handle = Handle::current();
+        let args = exec_args(&slow, json!({"model": "gpt-test", "messages": []}));
+        let cut = tokio::task::spawn_blocking(move || executor(handle, Some(100)).execute(args))
+            .await
+            .unwrap();
+        let message = cut.unwrap_err();
+        assert!(
+            message.contains("Upstream did not send response headers within 100 ms"),
+            "{message}"
+        );
+        assert_eq!(seen.lock().unwrap().len(), 1);
+    }
+
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn core_end_to_end() {
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let database =
+            Arc::new(Database::start_in(Some(temp.path().to_string_lossy().into_owned())).unwrap());
+        let reply = json!({
+            "id": "chatcmpl-live",
+            "object": "chat.completion",
+            "model": "gpt-test",
+            "choices": [{
+                "index": 0,
+                "message": {"role": "assistant", "content": "hello"},
+                "finish_reason": "stop",
+            }],
+            "usage": {"prompt_tokens": 3, "completion_tokens": 2, "total_tokens": 5},
+        });
+        let (base, seen) = fake_upstream(vec![(200, reply.to_string(), 0)]).await;
+        let body = json!({
+            "model": "gpt-test",
+            "messages": [{"role": "user", "content": "hi"}],
+            "stream": false,
+        });
+        let call = json!({
+            "body": body,
+            "modelInfo": {"provider": "openai-compatible-test", "model": "gpt-test"},
+            "credentials": {
+                "apiKey": API_KEY,
+                "providerSpecificData": {"baseUrl": format!("{base}/v1")},
+            },
+            "connectionId": "conn-live",
+            "clientRawRequest": {
+                "endpoint": "/v1/chat/completions",
+                "body": body,
+                "headers": {"content-type": "application/json", "accept": "application/json"},
+            },
+        });
+        let handle = Handle::current();
+        let store = Arc::clone(&database);
+        let result = tokio::task::spawn_blocking(move || {
+            let mut live = executor(handle.clone(), None);
+            nr_chat_core::handle_chat_core_logged(
+                call,
+                &mut LiveCoreHooks::new(handle),
+                &mut DbUsage::new(store),
+                &mut LiveTrace,
+                &mut NoSink,
+                &mut NoRefresh,
+                &mut NoSavers,
+                &NoBypass,
+                &mut live,
+                &mut NoCallbacks,
+                &mut StdoutLogger,
+            )
+        })
+        .await
+        .unwrap()
+        .unwrap();
+        assert_eq!(result["success"], true, "{result}");
+        let text = result["response"]["body"].as_str().unwrap_or_default();
+        assert!(text.contains("hello"), "{result}");
+        assert_eq!(seen.lock().unwrap().len(), 1);
+        let history = database
+            .call("getUsageHistory", &[json!({})])
+            .unwrap()
+            .unwrap();
+        let rows = history.as_array().cloned().unwrap_or_default();
+        assert_eq!(rows.len(), 1, "{history}");
+        assert_eq!(rows[0]["provider"], "openai-compatible-test");
+        nr_db::runtime::reset();
+    }
+}

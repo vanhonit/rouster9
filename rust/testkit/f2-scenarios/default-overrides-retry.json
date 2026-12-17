@@ -1,0 +1,30 @@
+{
+  "name": "default-overrides-retry",
+  "exec": "default",
+  "provider": "openai-compatible-test",
+  "configPatch": { "retry": { "502": { "attempts": 1, "delayMs": 1 } } },
+  "args": {
+    "model": "gpt-test",
+    "body": {
+      "model": "gpt-test",
+      "messages": [
+        { "role": "system", "content": [{ "type": "text", "text": "be brief" }] },
+        { "role": "user", "content": "hi" }
+      ],
+      "stream": false,
+      "stream_options": { "include_usage": true },
+      "response_format": { "type": "json_schema", "json_schema": { "name": "x", "schema": { "type": "object" } } }
+    },
+    "stream": false,
+    "credentials": { "apiKey": "sk-test-key", "providerSpecificData": { "baseUrl": "http://127.0.0.1:20240/v1/", "apiType": "chat" } },
+    "proxyOptions": null,
+    "providerOverrides": null
+  },
+  "log": true,
+  "clockStart": 1700000000000,
+  "seed": 20261216,
+  "upstream": [
+    { "status": 502, "headers": { "content-type": "application/json" }, "body": "bad gateway" },
+    { "status": 200, "headers": { "content-type": "application/json" }, "body": "{\"id\":\"chatcmpl-2\",\"choices\":[]}" }
+  ]
+}

@@ -10,6 +10,7 @@ use axum::routing::{get, options, post};
 use crate::original::{self, Original};
 
 mod nr_auth;
+mod nr_chat_handler;
 mod nr_edge;
 
 /// `RUST_ANYTHING_UNIT_<NAME>=original` sends that unit back to the original.
@@ -31,6 +32,12 @@ pub fn router() -> Router<Original> {
             "/api/settings/require-login",
             get(route_7).fallback(original::proxy),
         )
+        .route(
+            "/v1/chat/completions",
+            post(route_8).options(route_11).fallback(original::proxy),
+        )
+        .route("/v1/messages", post(route_9).fallback(original::proxy))
+        .route("/v1/responses", post(route_10).fallback(original::proxy))
         .route("/api/version", get(route_3).fallback(original::proxy))
         .fallback(original::proxy)
 }
@@ -89,4 +96,32 @@ async fn route_7(State(original): State<Original>, req: Request) -> Response {
         return original::proxy(State(original), req).await;
     }
     nr_auth::handle("GET /api/settings/require-login", HashMap::new(), req).await
+}
+
+async fn route_8(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("NR_CHAT_HANDLER") {
+        return original::proxy(State(original), req).await;
+    }
+    nr_chat_handler::handle("POST /v1/chat/completions", HashMap::new(), req).await
+}
+
+async fn route_9(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("NR_CHAT_HANDLER") {
+        return original::proxy(State(original), req).await;
+    }
+    nr_chat_handler::handle("POST /v1/messages", HashMap::new(), req).await
+}
+
+async fn route_10(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("NR_CHAT_HANDLER") {
+        return original::proxy(State(original), req).await;
+    }
+    nr_chat_handler::handle("POST /v1/responses", HashMap::new(), req).await
+}
+
+async fn route_11(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("NR_CHAT_HANDLER") {
+        return original::proxy(State(original), req).await;
+    }
+    nr_chat_handler::handle("OPTIONS /v1/chat/completions", HashMap::new(), req).await
 }

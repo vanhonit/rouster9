@@ -766,41 +766,134 @@ pub fn is_unified_rate_limit_rejection(headers: Value) -> Result<Value, String> 
     Ok(json!(!(over && allowed(&h) && allowed(&d))))
 }
 
+fn days_from_civil(year: i64, month: i64, day: i64) -> i64 {
+    let y = year - i64::from(month <= 2);
+    let era = (if y >= 0 { y } else { y - 399 }) / 400;
+    let yoe = y - era * 400;
+    let mp = month + if month > 2 { -3 } else { 9 };
+    let doy = (153 * mp + 2) / 5 + day - 1;
+    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    era * 146097 + doe - 719468
+}
+
+fn parse_date_ms(raw: &str) -> Option<f64> {
+    let s = raw.trim();
+    let (date, time) = s.split_once('T').unwrap_or((s, ""));
+    let mut d = date.split('-');
+    let year = d.next()?.parse::<i64>().ok()?;
+    let month = d.next()?.parse::<i64>().ok()?;
+    let day = d.next()?.parse::<i64>().ok()?;
+    let (hour, minute, second, millis) = if time.is_empty() {
+        (0, 0, 0, 0)
+    } else {
+        let time = time
+            .strip_suffix('Z')
+            .or_else(|| time.strip_suffix(" GMT"))?;
+        let mut t = time.split(':');
+        let hour = t.next()?.parse::<i64>().ok()?;
+        let minute = t.next()?.parse::<i64>().ok()?;
+        let sec = t.next()?;
+        let (second, millis) = sec.split_once('.').unwrap_or((sec, "0"));
+        let millis = format!("{millis:0<3}")[..3].parse::<i64>().ok()?;
+        (hour, minute, second.parse().ok()?, millis)
+    };
+    Some(
+        (days_from_civil(year, month, day) * 86_400_000
+            + hour * 3_600_000
+            + minute * 60_000
+            + second * 1000
+            + millis) as f64,
+    )
+}
+
+fn parse_reset_value(raw: &str, now: &mut dyn FnMut() -> f64) -> Option<f64> {
+    let value = raw.trim();
+    if value.is_empty() {
+        return None;
+    }
+    if value.chars().all(|c| c.is_ascii_digit())
+        || value.split_once('.').is_some_and(|(a, b)| {
+            !a.is_empty()
+                && !b.is_empty()
+                && a.chars().all(|c| c.is_ascii_digit())
+                && b.chars().all(|c| c.is_ascii_digit())
+        })
+    {
+        let numeric = value.parse::<f64>().ok()?;
+        return Some(if numeric < 1_000_000_000.0 {
+            now() + numeric * 1000.0
+        } else {
+            numeric * 1000.0
+        });
+    }
+    if let Some(ms) = parse_date_ms(value) {
+        return Some(ms);
+    }
+    let parts: Vec<&str> = value.split_whitespace().collect();
+    if parts.len() == 6 && parts[5].eq_ignore_ascii_case("GMT") {
+        let months = [
+            "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+        ];
+        let month = months
+            .iter()
+            .position(|m| m.eq_ignore_ascii_case(parts[2]))? as i64
+            + 1;
+        let day = parts[1].parse::<i64>().ok()?;
+        let year = parts[3].parse::<i64>().ok()?;
+        let mut t = parts[4].split(':');
+        let h = t.next()?.parse::<i64>().ok()?;
+        let m = t.next()?.parse::<i64>().ok()?;
+        let sec = t.next()?.parse::<i64>().ok()?;
+        return Some(
+            (days_from_civil(year, month, day) * 86_400_000
+                + h * 3_600_000
+                + m * 60_000
+                + sec * 1000) as f64,
+        );
+    }
+    None
+}
+
 /// file.js:604
 pub fn parse_claude_reset_ms(headers: Value) -> Result<Value, String> {
+    parse_claude_reset_ms_at(headers, &mut || pinned::now_ms())
+}
+
+pub fn parse_claude_reset_ms_at(
+    headers: Value,
+    now: &mut dyn FnMut() -> f64,
+) -> Result<Value, String> {
     if !is_unified_rate_limit_rejection(headers.clone())?
         .as_bool()
         .unwrap_or(false)
     {
         return Ok(Value::Null);
     }
-    let now = pinned::now_ms();
+    let initial_now = now();
     let mut vals = Vec::new();
-    for key in [
-        "retry-after",
-        "anthropic-ratelimit-unified-reset",
-        "anthropic-ratelimit-unified-5h-reset",
-        "anthropic-ratelimit-unified-7d-reset",
-        "anthropic-ratelimit-unified-7d_oi-reset",
-    ] {
-        let raw = header(&headers, key);
-        if let Ok(n) = raw.trim().parse::<f64>() {
-            let x = if n < 1_000_000_000.0 {
-                now + n * 1000.0
-            } else {
-                n * 1000.0
-            };
-            if x > now {
-                vals.push(x);
-            }
+    let mut add = |raw: String| {
+        if let Some(value) = parse_reset_value(&raw, now).filter(|value| *value > initial_now) {
+            vals.push(value);
         }
+    };
+    add(header(&headers, "retry-after"));
+    if lower(&headers, "anthropic-ratelimit-unified-5h-status") == "rejected" {
+        add(header(&headers, "anthropic-ratelimit-unified-5h-reset"));
     }
+    if lower(&headers, "anthropic-ratelimit-unified-7d-status") == "rejected" {
+        add(header(&headers, "anthropic-ratelimit-unified-7d-reset"));
+    }
+    if lower(&headers, "anthropic-ratelimit-unified-7d_oi-status") == "rejected" {
+        add(header(&headers, "anthropic-ratelimit-unified-7d_oi-reset"));
+    }
+    add(header(&headers, "anthropic-ratelimit-unified-reset"));
     if vals.is_empty() {
         return Ok(Value::Null);
     }
-    let max = now + 604_800_000.0 + 3_600_000.0;
     Ok(json!(
-        vals.into_iter().fold(f64::NEG_INFINITY, f64::max).min(max)
+        vals.into_iter()
+            .fold(f64::NEG_INFINITY, f64::max)
+            .min(initial_now + 604_800_000.0 + 3_600_000.0)
     ))
 }
 
@@ -922,31 +1015,34 @@ pub fn apply_claude_request_headers(
         .unwrap_or_else(|| json!(""));
     let official =
         provider == "claude" || is_official_anthropic_base(base)?.as_bool().unwrap_or(false);
-    if official {
-        if let Some(o) = headers.as_object_mut() {
-            o.insert("Accept".into(), json!("application/json"));
-            o.insert("Accept-Encoding".into(), json!("gzip, deflate, br, zstd"));
-            let token = prop(&credentials, "accessToken").or_else(|| prop(&credentials, "apiKey"));
-            let oauth = token.is_some_and(|v| js_string(v).contains("sk-ant-oat"));
-            let client = prop(&credentials, "rawHeaders")
-                .and_then(|v| prop(v, "anthropic-beta"))
-                .cloned()
-                .unwrap_or_else(|| json!(""));
-            let beta = select_claude_beta(
-                model.clone(),
-                body.clone(),
-                json!({
-                    "oauth": oauth,
-                    "clientBeta": client,
-                    "firstParty": provider == "claude",
-                    "rawHeaders": prop(&credentials, "rawHeaders").cloned().unwrap_or_else(|| json!({})),
-                }),
-            )?;
-            o.insert("Anthropic-Beta".into(), beta);
-        }
-        if provider == "claude" {
-            apply_claude_fingerprint_headers(headers, credentials, body)?;
-        }
+    if official && let Some(o) = headers.as_object_mut() {
+        o.insert("Accept".into(), json!("application/json"));
+        o.insert("Accept-Encoding".into(), json!("gzip, deflate, br, zstd"));
+    }
+    // Source claudeCloaking.js:464-470 always sets Anthropic-Beta; only the
+    // Accept headers are restricted to official Anthropic endpoints.
+    if let Some(o) = headers.as_object_mut() {
+        let token = prop(&credentials, "accessToken").or_else(|| prop(&credentials, "apiKey"));
+        let oauth = token.is_some_and(|v| js_string(v).contains("sk-ant-oat"));
+        let client = prop(&credentials, "rawHeaders")
+            .and_then(|v| prop(v, "anthropic-beta"))
+            .filter(|v| !is_undef(v))
+            .cloned()
+            .unwrap_or_else(|| json!(""));
+        let beta = select_claude_beta(
+            model.clone(),
+            body.clone(),
+            json!({
+                "oauth": oauth,
+                "clientBeta": client,
+                "firstParty": provider == "claude",
+                "rawHeaders": prop(&credentials, "rawHeaders").cloned().unwrap_or_else(|| json!({})),
+            }),
+        )?;
+        o.insert("Anthropic-Beta".into(), beta);
+    }
+    if provider == "claude" {
+        apply_claude_fingerprint_headers(headers, credentials, body)?;
     }
     Ok(undef())
 }
@@ -960,7 +1056,11 @@ pub fn select_claude_beta(model: Value, body: Value, options: Value) -> Result<V
         ));
     }
     let oauth = bool_prop(&options, "oauth");
-    let requested = flags(&str_prop(&options, "clientBeta"));
+    // Source claudeCloaking.js:474 destructures undefined clientBeta as its default "".
+    let requested_value = prop(&options, "clientBeta")
+        .filter(|v| !is_undef(v))
+        .map_or_else(String::new, js_string);
+    let requested = flags(&requested_value);
     let first_party = bool_prop(&options, "firstParty");
     let heavy = heavy_model(&model);
     let mid = body_has_mid_system(&body) || requested_has(&requested, BETA_MID_SYSTEM);
@@ -1114,6 +1214,15 @@ pub fn classify_claude_error(
     error_text_value: Value,
     headers: Value,
 ) -> Result<Value, String> {
+    classify_claude_error_at(status, error_text_value, headers, &mut || pinned::now_ms())
+}
+
+pub fn classify_claude_error_at(
+    status: Value,
+    error_text_value: Value,
+    headers: Value,
+    now: &mut dyn FnMut() -> f64,
+) -> Result<Value, String> {
     let text = error_text(&error_text_value);
     let lower_text = text.to_ascii_lowercase();
     let status_num = status.as_f64();
@@ -1140,11 +1249,12 @@ pub fn classify_claude_error(
         .as_bool()
         .unwrap_or(false)
     {
-        let reset = parse_claude_reset_ms(headers)?;
+        let reset = parse_claude_reset_ms_at(headers, now)?;
         let cooldown = reset
             .as_f64()
-            .map(|x| (x - pinned::now_ms()).max(1000.0))
-            .unwrap_or(60_000.0);
+            .map(|x| (x - now()).max(1000.0))
+            // Source claudeCloaking.js:648 uses TRANSIENT_COOLDOWN_MS.
+            .unwrap_or(nr_xlate_consts::TRANSIENT_COOLDOWN_MS as f64);
         let mut out = serde_json::Map::new();
         out.insert("requestScoped".into(), json!(false));
         out.insert("resetsAtMs".into(), reset);
@@ -1443,6 +1553,10 @@ pub fn cloak_claude_tools(body: Value) -> Result<Value, String> {
             })
             .collect();
         set_prop(&mut result, "messages", Value::Array(renamed));
+    } else {
+        // Source claudeCloaking.js:935 preserves the optional-chain result,
+        // which is undefined and therefore remains an explicit bridge marker.
+        set_prop(&mut result, "messages", undef());
     }
     if prop(&body, "tool_choice")
         .and_then(|v| prop(v, "type"))

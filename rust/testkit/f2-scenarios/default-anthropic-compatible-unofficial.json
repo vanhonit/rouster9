@@ -1,0 +1,23 @@
+{
+  "name": "default-anthropic-compatible-unofficial",
+  "exec": "default",
+  "provider": "anthropic-compatible-test",
+  "args": {
+    "model": "claude-sonnet-4-5",
+    "body": { "model": "claude-sonnet-4-5", "max_tokens": 16, "messages": [{ "role": "user", "content": "hi" }] },
+    "stream": false,
+    "credentials": {
+      "apiKey": "sk-test-key",
+      "providerSpecificData": { "baseUrl": "http://127.0.0.1:20240/v1" },
+      "rawHeaders": { "anthropic-beta": "claude-code-20250219,context-management-2025-06-27" }
+    },
+    "proxyOptions": null,
+    "providerOverrides": null
+  },
+  "log": true,
+  "clockStart": 1700000000000,
+  "seed": 20261216,
+  "upstream": [
+    { "status": 200, "headers": { "content-type": "application/json" }, "body": "{\"id\":\"msg_1\",\"type\":\"message\",\"content\":[]}" }
+  ]
+}

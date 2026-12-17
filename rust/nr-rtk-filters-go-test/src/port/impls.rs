@@ -72,8 +72,8 @@ pub fn is_go_test_json(text: Value) -> Result<Value, String> {
         }
         if truthy(event.get("Package"))
             || truthy(event.get("Test"))
-            || truthy(event.get("Output"))
-            || truthy(event.get("Elapsed"))
+            || event.contains_key("Output")
+            || event.contains_key("Elapsed")
         {
             return Ok(Value::Bool(true));
         }

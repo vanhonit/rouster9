@@ -1,0 +1,21 @@
+{
+  "name": "connect-timeout",
+  "exec": "base",
+  "provider": "test-provider",
+  "config": { "baseUrl": "http://timeout.test/chat", "timeoutMs": 2, "retry": { "502": { "attempts": 1, "delayMs": 1 } } },
+  "args": {
+    "model": "gpt-test",
+    "body": { "model": "gpt-test", "messages": [{ "role": "user", "content": "hi" }] },
+    "stream": false,
+    "credentials": { "apiKey": "sk-test-key" },
+    "proxyOptions": null,
+    "providerOverrides": null
+  },
+  "log": true,
+  "clockStart": 1700000000000,
+  "seed": 20261214,
+  "upstream": [
+    { "hang": true },
+    { "status": 200, "headers": { "content-type": "application/json" }, "body": "{\"ok\":true}" }
+  ]
+}

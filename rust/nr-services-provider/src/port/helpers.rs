@@ -60,7 +60,9 @@ fn has_openai_indicator(body: &Value) -> bool {
         {
             nr_jsw::truthy(prop(body, key))
         } else {
-            !nr_jsw::is_undefined(prop(body, key))
+            // JS `body[key] !== undefined`: the bridge marks undefined values, while
+            // `nr_jsw::get` in the shared copy reads a missing key as null; test both.
+            nr_jsw::has_own(body, key) && !nr_jsw::is_undefined(prop(body, key))
         }
     }) || nr_jsw::truthy(prop(body, "logit_bias"))
         || nr_jsw::truthy(prop(body, "user"))
@@ -114,7 +116,9 @@ pub fn detect_format(body: &Value) -> Result<&'static str, String> {
                 }
             }
         }
-        if !nr_jsw::is_undefined(prop(body, "system"))
+        // provider.js:105 `body.system !== undefined`: own key present and not undefined; an
+        // explicit null still takes the Claude branch, exactly as JavaScript does.
+        if (nr_jsw::has_own(body, "system") && !nr_jsw::is_undefined(prop(body, "system")))
             || nr_jsw::truthy(prop(body, "anthropic_version"))
         {
             return Ok("claude");
