@@ -39,13 +39,16 @@ fn map_set(v: &mut Value, key: Value, value: Value) {
 }
 
 fn create_chunk(state: &Value, delta: Value, finish: Value) -> Result<Value, String> {
+    // response/claude-to-openai.js:12: `chatcmpl-${state.messageId}`.
     let id = format!(
         "chatcmpl-{}",
-        str_prop(state, "messageId").unwrap_or_default()
+        nr_jsw::js_to_string(&prop(state, "messageId"))
     );
+    // response/claude-to-openai.js:12: `created: Math.floor(Date.now() / 1000)`.
+    let created = (nr_xlate_shared::rng::now_ms() / 1000.0).floor() as i64;
     let meta = json!({
         "id": id,
-        "created": 1700000000,
+        "created": created,
         "model": prop(state, "model")
     });
     nr_xlate_shared::concerns_chunk::build_chunk(meta, delta, finish)
@@ -80,8 +83,15 @@ pub fn claude_to_open_ai_response(chunk: Value, state: &mut Value) -> Result<Val
     match event.as_deref() {
         Some("message_start") => {
             let message = prop(&chunk, "message");
-            let id = str_prop(&message, "id").unwrap_or_else(|| "msg_1700000000000".into());
-            set_state(state, "messageId", Value::String(id));
+            // response/claude-to-openai.js:27: `chunk.message?.id || \`msg_${Date.now()}\``.
+            let id = prop(&message, "id");
+            let id = if nr_jsw::truthy(&id) {
+                id
+            } else {
+                let now = nr_jsw::number_to_string(nr_xlate_shared::rng::now_ms());
+                Value::String(format!("msg_{now}"))
+            };
+            set_state(state, "messageId", id);
             set_state(state, "model", prop(&message, "model"));
             set_state(state, "toolCallIndex", json!(0));
             let start = prop(&message, "usage");

@@ -1,0 +1,1 @@
+{"name":"pipe-stall-abort-terminal","ops":[{"op":"pipe","events":[],"timeout":10,"terminal":true,"read":false},{"op":"advance","ms":10}]}

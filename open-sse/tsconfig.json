@@ -1,0 +1,16 @@
+{
+  "//": "For rust-anything only (not read by Next.js, vitest or eslint): its own module resolver reads tsconfig `paths`, never jsconfig.json, and looks for the nearest tsconfig.json from a source file's directory upward. These are the aliases of the repository's jsconfig.json, written relative to the repository root (the tool joins them to the root). Remove it together with the Rust port.",
+  "compilerOptions": {
+    "allowJs": true,
+    "noEmit": true,
+    "checkJs": false,
+    "baseUrl": "..",
+    "paths": {
+      "@/*": ["src/*"],
+      "open-sse": ["open-sse"],
+      "open-sse/*": ["open-sse/*"]
+    }
+  },
+  "include": [],
+  "exclude": ["node_modules"]
+}

@@ -1,0 +1,1 @@
+{"name":"passthrough-toolcall-missing-id","mode":"passthrough","provider":"openai","model":"gpt-4o","args":{"body":{}},"chunks":["data: {\"choices\":[{\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"call-fake\",\"type\":\"function\"}]}}]}\n","data: {\"choices\":[{\"delta\":{\"tool_calls\":[{\"index\":1,\"function\":{\"arguments\":\"{}\"}}]}}]}\n","data: [DONE]\n"]}

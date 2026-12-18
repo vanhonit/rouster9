@@ -1,0 +1,1 @@
+{"name":"passthrough-reasoning","mode":"passthrough","provider":"openai","model":"gpt-4o","args":{"body":{}},"chunks":["data: {\"choices\":[{\"delta\":{\"reasoning_content\":\"think\"}}]}\n","data: {\"choices\":[{\"delta\":{\"content\":\"answer\"}}]}\n","data: [DONE]\n"]}

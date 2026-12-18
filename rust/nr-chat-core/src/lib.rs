@@ -11,11 +11,14 @@
 //! baseline is the honest state, never a shape-matching imitation of the Node rows.
 pub mod core;
 pub mod error_result;
+pub mod live_stream;
 pub mod non_streaming;
 pub mod recorders;
 pub mod request_detail;
 pub mod seams;
 pub mod session_store;
+pub mod sse_stream;
+pub mod stream_controller;
 pub mod stream_to_json;
 pub mod streaming;
 pub mod token_refresh;

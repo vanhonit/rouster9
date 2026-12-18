@@ -279,6 +279,9 @@ pub struct LiveExecutor {
     credentials: Value,
     proxy_options: Value,
     pub unsupported: Option<String>,
+    live_stream_enabled: bool,
+    live_body: Option<BodyStream>,
+    request_abort: Option<nr_executors::AbortController>,
 }
 
 impl LiveExecutor {
@@ -291,18 +294,42 @@ impl LiveExecutor {
             credentials: Value::Null,
             proxy_options: Value::Null,
             unsupported: None,
+            live_stream_enabled: false,
+            live_body: None,
+            request_abort: None,
         })
+    }
+
+    /// Opt this executor into retaining successful SSE response bodies for a later adapter.
+    pub fn enable_live_streaming(&mut self) {
+        self.live_stream_enabled = true;
+    }
+
+    /// Transfer the retained response body exactly once; clears the slot.
+    pub fn take_live_body(&mut self) -> Option<BodyStream> {
+        self.live_body.take()
+    }
+
+    /// Clone the request controller handle for a future adapter to abort this body.
+    pub fn request_abort_controller(&self) -> Option<nr_executors::AbortController> {
+        self.request_abort.clone()
     }
 }
 
 impl ChatExecutor for LiveExecutor {
     fn execute(&mut self, args: Value) -> Result<Value, String> {
+        self.live_body = None;
+        self.request_abort = None;
         self.credentials = args.get("credentials").cloned().unwrap_or(Value::Null);
         self.proxy_options = args.get("proxyOptions").cloned().unwrap_or(Value::Null);
+        let controller = self
+            .live_stream_enabled
+            .then(nr_executors::AbortController::new);
+        self.request_abort = controller.clone();
         let result = self.handle.block_on(self.executor.execute(
             ExecuteArgs {
                 value: args,
-                signal: None,
+                signal: controller.as_ref().map(|controller| controller.signal()),
             },
             &mut self.hooks,
             &mut self.transport,
@@ -311,6 +338,27 @@ impl ChatExecutor for LiveExecutor {
             Ok(mut output) => {
                 let status = output.response.status;
                 let headers = output.response.headers.clone();
+                let is_sse = headers.iter().any(|(name, value)| {
+                    name.eq_ignore_ascii_case("content-type")
+                        && value.to_ascii_lowercase().contains("text/event-stream")
+                });
+                if self.live_stream_enabled && (200..300).contains(&status) && is_sse {
+                    self.live_body = Some(std::mem::replace(
+                        &mut output.response.body,
+                        Box::pin(futures_util::stream::empty()),
+                    ));
+                    let header_value = headers
+                        .iter()
+                        .map(|(k, v)| (k.clone(), Value::String(v.clone())))
+                        .collect::<serde_json::Map<_, _>>();
+                    return Ok(json!({
+                        "response": {"status": status, "headers": header_value, "body": Value::Null, "chunks": []},
+                        "url": output.url,
+                        "headers": output.headers,
+                        "transformedBody": output.transformed_body,
+                        "responseFormat": nr_jsw::undefined(),
+                    }));
+                }
                 let body = self
                     .handle
                     .block_on(read_body(&mut output.response))
@@ -504,7 +552,7 @@ mod tests {
     use std::time::Duration;
 
     use axum::Router;
-    use axum::body::Bytes;
+    use axum::body::{Body, Bytes};
     use axum::extract::State;
     use axum::http::{HeaderMap, Method, StatusCode, Uri};
     use axum::response::{IntoResponse, Response};
@@ -566,6 +614,48 @@ mod tests {
             }
         });
         format!("http://{address}")
+    }
+
+    /// A fake SSE upstream: `first` bytes at once, `second` after `gap_ms` more.
+    async fn sse_upstream(first: String, second: String, gap_ms: u64) -> String {
+        let app = Router::new()
+            .fallback(sse_answer)
+            .with_state((first, second, gap_ms));
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            axum::serve(listener, app).await.unwrap();
+        });
+        format!("http://{address}")
+    }
+
+    async fn sse_answer(State((first, second, gap_ms)): State<(String, String, u64)>) -> Response {
+        let stream = futures_util::stream::unfold(
+            (vec![first, second], 0u8, gap_ms),
+            |(mut chunks, step, gap_ms)| async move {
+                match step {
+                    0 => {
+                        let chunk = chunks.remove(0);
+                        Some((
+                            Ok::<Bytes, std::convert::Infallible>(Bytes::from(chunk)),
+                            (chunks, 1, gap_ms),
+                        ))
+                    }
+                    1 => {
+                        tokio::time::sleep(Duration::from_millis(gap_ms)).await;
+                        let chunk = chunks.remove(0);
+                        Some((Ok(Bytes::from(chunk)), (chunks, 2, gap_ms)))
+                    }
+                    _ => None,
+                }
+            },
+        );
+        (
+            StatusCode::OK,
+            [("content-type", "text/event-stream")],
+            Body::from_stream(stream),
+        )
+            .into_response()
     }
 
     /// The proxy options object ChatCore always passes (nr-chat-core core.rs:514-521).
@@ -788,6 +878,112 @@ mod tests {
             "{message}"
         );
         assert_eq!(seen.lock().unwrap().len(), 1);
+    }
+
+    /// Executor args for a client-side streaming request.
+    fn live_args(base: &str) -> Value {
+        let mut args = exec_args(
+            base,
+            json!({
+                "model": "gpt-test",
+                "messages": [{"role": "user", "content": "hi"}],
+                "stream": true,
+            }),
+        );
+        args["stream"] = json!(true);
+        args
+    }
+
+    /// F7: the live handoff gives the caller the body before the second chunk and the
+    /// request controller can still cut that body mid-stream.
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn live_streaming_hands_off_body_before_second_chunk() {
+        let first = "data: {\"choices\":[{\"delta\":{\"content\":\"one\"}}]}\n\n".to_owned();
+        let second = "data: {\"choices\":[{\"delta\":{\"content\":\"two\"}}]}\n\n".to_owned();
+        let base = sse_upstream(first.clone(), second.clone(), 200).await;
+        let handle = Handle::current();
+        let args = live_args(&base);
+        let started = std::time::Instant::now();
+        let (mut live, result) = tokio::task::spawn_blocking(move || {
+            let mut live = executor(handle, None);
+            live.enable_live_streaming();
+            let result = live.execute(args);
+            (live, result)
+        })
+        .await
+        .unwrap();
+        assert!(
+            started.elapsed() < Duration::from_millis(150),
+            "execute must return before the 200 ms second chunk, took {:?}",
+            started.elapsed()
+        );
+        let result = result.unwrap();
+        assert_eq!(result["response"]["status"], 200);
+        assert_eq!(result["response"]["body"], Value::Null);
+        assert_eq!(result["response"]["chunks"], json!([]));
+        assert_eq!(
+            result["response"]["headers"]["content-type"],
+            "text/event-stream"
+        );
+        assert!(live.request_abort_controller().is_some());
+        assert!(live.hooks.timers.lock().unwrap().is_empty());
+
+        let mut body = live.take_live_body().expect("live body retained");
+        let chunk = tokio::time::timeout(Duration::from_millis(150), body.next())
+            .await
+            .expect("first chunk timed out")
+            .expect("stream ended early")
+            .expect("first chunk errored");
+        assert!(String::from_utf8_lossy(&chunk).contains("one"), "{chunk:?}");
+        let waited = std::time::Instant::now();
+        let chunk = tokio::time::timeout(Duration::from_millis(1_000), body.next())
+            .await
+            .expect("second chunk timed out")
+            .expect("stream ended early")
+            .expect("second chunk errored");
+        assert!(String::from_utf8_lossy(&chunk).contains("two"), "{chunk:?}");
+        assert!(
+            waited.elapsed() >= Duration::from_millis(40),
+            "second chunk arrived without its 200 ms gap: {:?}",
+            waited.elapsed()
+        );
+        let end = tokio::time::timeout(Duration::from_millis(1_000), body.next())
+            .await
+            .expect("end of stream timed out");
+        assert!(end.is_none(), "expected end of stream, got {end:?}");
+        assert!(live.take_live_body().is_none(), "take must be one-shot");
+
+        // Aborting the request controller mid-stream ends the retained body.
+        let base = sse_upstream(first, second, 200).await;
+        let handle = Handle::current();
+        let args = live_args(&base);
+        let (mut live, result) = tokio::task::spawn_blocking(move || {
+            let mut live = executor(handle, None);
+            live.enable_live_streaming();
+            let result = live.execute(args);
+            (live, result)
+        })
+        .await
+        .unwrap();
+        result.unwrap();
+        let controller = live
+            .request_abort_controller()
+            .expect("request abort controller");
+        let mut body = live.take_live_body().expect("live body retained");
+        let chunk = tokio::time::timeout(Duration::from_millis(150), body.next())
+            .await
+            .expect("first chunk timed out")
+            .expect("stream ended early")
+            .expect("first chunk errored");
+        assert!(String::from_utf8_lossy(&chunk).contains("one"), "{chunk:?}");
+        controller.abort_default();
+        let ended = tokio::time::timeout(Duration::from_millis(1_000), body.next())
+            .await
+            .expect("abort did not end the stream");
+        assert!(
+            matches!(ended, None | Some(Err(_))),
+            "abort must end the stream, got {ended:?}"
+        );
     }
 
     #[expect(

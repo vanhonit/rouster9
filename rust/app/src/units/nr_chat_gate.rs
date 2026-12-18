@@ -1,3 +1,5 @@
+use std::net::IpAddr;
+
 use nr_jsw::{props::opt, truthy};
 use nr_xlate_shared::formats::detect_format_by_endpoint;
 use nr_xlate_shared::services_provider::detect_format;
@@ -21,6 +23,24 @@ fn property_truthy(value: &Value, key: &str) -> bool {
 /// Source `open-sse/handlers/chatCore.js:146-148`: absent/null/true stream.
 fn non_streaming(body: &Value) -> bool {
     matches!(body.get("stream"), Some(Value::Bool(false)))
+}
+
+/// A connection whose `providerSpecificData.baseUrl` host is a loopback literal
+/// (127.0.0.0/8, `::1`) or `localhost`: the local test sandbox. Live streaming is not
+/// production-ready, so it is admitted only when every connection targets such a host.
+fn loopback_base_url(connection: &Value) -> bool {
+    opt(connection, "providerSpecificData")
+        .get("baseUrl")
+        .and_then(Value::as_str)
+        .and_then(|raw| reqwest::Url::parse(raw).ok())
+        .and_then(|url| url.host_str().map(str::to_owned))
+        .is_some_and(|host| {
+            let bare = host
+                .strip_prefix('[')
+                .and_then(|rest| rest.strip_suffix(']'))
+                .unwrap_or(&host);
+            bare == "localhost" || bare.parse::<IpAddr>().is_ok_and(|ip| ip.is_loopback())
+        })
 }
 
 /// Source `open-sse/handlers/chatCore.js:79` and `open-sse/services/provider.js:35-112`.
@@ -89,7 +109,9 @@ pub(crate) fn eligible(input: &GateInput<'_>) -> Result<(), String> {
     if !input.enabled {
         return Err("NR_RUST_CHAT off".into());
     }
-    if !non_streaming(input.body) {
+    // Live streaming is not production-ready: admitted only when every connection's
+    // baseUrl host is loopback (`loopback_base_url`). `stream: false` is unaffected.
+    if !non_streaming(input.body) && !input.connections.iter().all(loopback_base_url) {
         return Err("streaming request".into());
     }
     if !valid_endpoint(input.url, input.body) {
@@ -136,6 +158,13 @@ mod tests {
             json!({}),
             vec![json!({"authType":"apikey", "providerSpecificData":{"apiType":"chat"}})],
         )
+    }
+
+    fn connections_with_base_url(base_url: &str) -> Vec<Value> {
+        vec![json!({
+            "authType": "apikey",
+            "providerSpecificData": {"apiType": "chat", "baseUrl": base_url}
+        })]
     }
 
     fn run(
@@ -238,8 +267,9 @@ mod tests {
     }
     #[test]
     fn stream_true_returns_reason() {
-        let (mut body, settings, connections) = base();
+        let (mut body, settings, _) = base();
         body["stream"] = json!(true);
+        let connections = connections_with_base_url("https://api.example.test/v1");
         assert_eq!(
             run(
                 &body,
@@ -254,8 +284,73 @@ mod tests {
     }
     #[test]
     fn stream_null_returns_reason() {
-        let (mut body, settings, connections) = base();
+        let (mut body, settings, _) = base();
         body["stream"] = Value::Null;
+        let connections = connections_with_base_url("https://api.example.test/v1");
+        assert_eq!(
+            run(
+                &body,
+                &settings,
+                "openai-compatible-local",
+                "model",
+                &connections,
+                false
+            ),
+            Err("streaming request".into())
+        );
+    }
+    /// Live streaming is admitted only against the loopback test sandbox.
+    #[test]
+    fn stream_true_loopback_base_url_passes() {
+        let (mut body, settings, _) = base();
+        body["stream"] = json!(true);
+        for base_url in [
+            "http://127.0.0.1:20128/v1",
+            "http://localhost:20128/v1",
+            "http://[::1]:20128/v1",
+        ] {
+            let connections = connections_with_base_url(base_url);
+            assert_eq!(
+                run(
+                    &body,
+                    &settings,
+                    "openai-compatible-local",
+                    "model",
+                    &connections,
+                    false
+                ),
+                Ok(()),
+                "{base_url}"
+            );
+        }
+    }
+    #[test]
+    fn stream_absent_loopback_base_url_passes() {
+        let (mut body, settings, _) = base();
+        body.as_object_mut().unwrap().remove("stream");
+        let connections = connections_with_base_url("http://127.0.0.1:20128/v1");
+        assert_eq!(
+            run(
+                &body,
+                &settings,
+                "openai-compatible-local",
+                "model",
+                &connections,
+                false
+            ),
+            Ok(())
+        );
+    }
+    /// Every connection must be loopback: one public host refuses the stream.
+    #[test]
+    fn stream_true_mixed_hosts_returns_reason() {
+        let (mut body, settings, _) = base();
+        body["stream"] = json!(true);
+        let mut connections = connections_with_base_url("http://127.0.0.1:20128/v1");
+        connections.push(json!({
+            "authType": "apikey",
+            "providerSpecificData": {"apiType": "chat", "baseUrl": "https://api.example.test/v1"}
+        }));
         assert_eq!(
             run(
                 &body,

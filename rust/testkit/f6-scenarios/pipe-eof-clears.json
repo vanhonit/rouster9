@@ -1,0 +1,1 @@
+{"name":"pipe-eof-clears","ops":[{"op":"pipe","events":[{"op":"push","at":0,"chunk":"x"},{"op":"eof","at":0}],"timeout":100}]}

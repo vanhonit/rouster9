@@ -6,6 +6,7 @@ rust-version = "1.97"
 publish = false
 
 [dependencies]
+nr-executors = { path = "../nr-executors" }
 nr-jsw = { path = "../nr-jsw" }
 nr-xlate-shared = { path = "../nr-xlate-shared" }
 serde_json = { version = "1", features = ["preserve_order"] }

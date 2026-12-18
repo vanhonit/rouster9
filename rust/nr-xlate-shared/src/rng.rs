@@ -25,8 +25,23 @@
 
 #![allow(dead_code)]
 
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use std::time::{SystemTime, UNIX_EPOCH};
+
+type Override = Rc<dyn Fn() -> f64>;
+
+thread_local! {
+    static OVERRIDES: RefCell<Option<(Override, Override)>> = const { RefCell::new(None) };
+}
+
+pub fn set_overrides(clock: Option<Override>, random: Option<Override>) {
+    OVERRIDES.with(|cell| *cell.borrow_mut() = clock.zip(random));
+}
+
+pub fn clear_overrides() {
+    OVERRIDES.with(|cell| *cell.borrow_mut() = None);
+}
 
 thread_local! {
     static STATE: Cell<(Option<u64>, u32, bool)> = const { Cell::new((None, 0, false)) };
@@ -44,6 +59,9 @@ fn real_ms() -> f64 {
 
 /// Milliseconds since the Unix epoch, like JS `Date.now()`.
 pub fn now_ms() -> f64 {
+    if let Some(value) = OVERRIDES.with(|cell| cell.borrow().as_ref().map(|pair| (pair.0)())) {
+        return value;
+    }
     var::<i64>("RUST_ANYTHING_NOW_MS").map_or_else(|| real_ms().floor(), |ms| ms as f64)
 }
 
@@ -71,6 +89,9 @@ pub fn next_u32() -> u32 {
 
 /// A float in `[0, 1)`, like JS `Math.random()` and Python `random.random()`.
 pub fn random() -> f64 {
+    if let Some(value) = OVERRIDES.with(|cell| cell.borrow().as_ref().map(|pair| (pair.1)())) {
+        return value;
+    }
     f64::from(next_u32()) / 4_294_967_296.0
 }
 

@@ -1,0 +1,1 @@
+{"name":"pipe-raw-reset-silent-transform","ops":[{"op":"pipe","events":[{"op":"push","at":0,"chunk":"a"},{"op":"push","at":30,"chunk":"b"},{"op":"eof","at":30}],"silentTransform":true,"read":true,"timeout":100}]}

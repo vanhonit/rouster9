@@ -6,6 +6,33 @@ starts here, then reads `MAP.md`, `DECISIONS.md`, `RULES.md` and `GLOSSARY.md`, 
 
 ## Where the port stands
 
+- **2026-12-18, 19:10 (status: streaming chat is answered by Rust for loopback nodes; F5-F7 closed, ADR-050/051).**
+  Lead-verified this turn: **F5 8/8, F6 8/8 (selftest PASS), F3 11/11, F4 16/16, app 77/77, pump 5/5,
+  gate 33/33, live transport 8/8**, clippy `--all-targets` and fmt clean on `nr-chat-core` and `app`,
+  ledger exact 111 / fail 0. **Live rehearsal `rust/testkit/front-door-stream-rehearsal.mjs` exit 0**
+  through the sandbox launcher on port 20233: `[RUST-CHAT] answered by Rust: openai-compatible-chat-…/stream-model`,
+  200 `text/event-stream`, 7 frames ending `[DONE]`, the mock's usage frame (7/5/12) forwarded verbatim,
+  exactly one sandbox `usageHistory` row, no orphans (the five 2026-12-17 rehearsal orphans on 20232
+  were stopped by literal pid after confirming sandbox `DATA_DIR`/`HOME`). What landed: F5
+  `sse_stream.rs` (gated); F6 `stream_controller.rs` (`StreamController`, `RawByteWatchdog`, effects
+  returned never executed) with two probes (`f6_controller_probe`, `f6_pipe_probe`) and a fail-closed
+  runner; F7 `nr_chat_live.rs` retains the upstream body + request `AbortController`, the
+  runtime-agnostic pump `nr-chat-core/src/live_stream.rs`, and `nr_chat_handler.rs` runs it on a
+  `spawn_blocking` thread (timers through `Handle::spawn`, `DbUsage` wired, `buildOnStreamComplete`
+  ported) with `RunOutcome::Stream` → `Body::from_stream` and client-disconnect abort.
+  **Decision for the user (ADR-051, reversible):** the gate admits streaming only when every active
+  connection's `providerSpecificData.baseUrl` host is loopback; real providers still stream through
+  Node. Lift it only after a production launcher (L-wave), one translated live-stream scenario and
+  the unstubbed F3/F4 streaming rows. Two traps worth remembering: (1) the launcher runs
+  `rust/app/target/debug/record-launcher` while `cargo build` under `heavy.sh` writes
+  `rust/target/debug/` — a stale binary answered `deferred to Node: streaming request` and looked
+  like a gate bug; rebuild with `CARGO_TARGET_DIR=rust/app/target`. (2) The persisted prompt count of
+  a passthrough stream is the ESTIMATE (2048) when the only real usage arrives in a `choices: []`
+  frame: `stream.js:258` skips it before `extractUsage`; the port is faithful, do not "fix" it.
+  Open leftovers: `saveRequestDetail` streaming content row (TODO in `done_callback`,
+  streamingHandler.js:140-152); per-provider `stallTimeoutMs`; translated live streams; F3/F4
+  streaming scenarios still stubbed via `f3-loader.mjs:13`; everything is uncommitted on `master`.
+
 - **2026-12-15, 21:00 (status: chat handler tail faithful; a normal chat request is still Node).**
   The handler's post-core tail now ports chat.js 280-399 statement by statement: allRateLimited
   503 `unavailableResponse` with the CHAT warn, rotation only when `markAccountUnavailable` says

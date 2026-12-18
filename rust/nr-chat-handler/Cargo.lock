@@ -447,6 +447,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e"
 
 [[package]]
+name = "futures-macro"
+version = "0.3.34"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9fb9654ba8355388abeb8dcb4fc62f511300867002afc858860463bdd9fe0c44"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
+]
+
+[[package]]
 name = "futures-task"
 version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -459,6 +470,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc"
 dependencies = [
  "futures-core",
+ "futures-macro",
  "futures-task",
  "pin-project-lite",
  "slab",
@@ -843,6 +855,7 @@ dependencies = [
 name = "nr-chat-core"
 version = "0.1.0"
 dependencies = [
+ "nr-executors",
  "nr-jsw",
  "nr-xlate-shared",
  "serde_json",
@@ -856,6 +869,18 @@ dependencies = [
  "nr-jsw",
  "nr-xlate-shared",
  "serde_json",
+]
+
+[[package]]
+name = "nr-executors"
+version = "0.1.0"
+dependencies = [
+ "futures-core",
+ "futures-util",
+ "nr-jsw",
+ "nr-xlate-shared",
+ "serde_json",
+ "tokio",
 ]
 
 [[package]]
@@ -1503,6 +1528,15 @@ name = "tinyvec"
 version = "1.13.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
+
+[[package]]
+name = "tokio"
+version = "1.54.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f7702d3d4e86c25d85d951165f46c3ca888d603a63ed730268bec62f60d67312"
+dependencies = [
+ "pin-project-lite",
+]
 
 [[package]]
 name = "typenum"

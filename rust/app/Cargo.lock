@@ -1500,6 +1500,7 @@ dependencies = [
 name = "nr-chat-core"
 version = "0.1.0"
 dependencies = [
+ "nr-executors",
  "nr-jsw",
  "nr-xlate-shared",
  "serde_json",

@@ -1,0 +1,1 @@
+{"name":"passthrough-no-usage","mode":"passthrough","provider":"openai","model":"gpt-4o","args":{"body":{}},"chunks":["data: {\"choices\":[{\"delta\":{\"content\":\"estimated\"}}]}\n","data: [DONE]\n"]}

@@ -1,0 +1,1 @@
+{"name":"pipe-downstream-cancel","ops":[{"op":"pipe","events":[{"op":"push","at":0,"chunk":"payload"}],"read":false,"cancel":"consumer"},{"op":"advance","ms":600}]}
