@@ -17,7 +17,7 @@
 {"fn":"slugifyPath","args":["I ♥ Dogs & Cats"]}
 {"fn":"slugifyPath","args":["/Users/honnguyen/Workspace/9router"]}
 {"fn":"toCommandCodeSessionUuid","args":[{"$undefined":true}]}
-{"fn":"toCommandCodeSessionUuid","args":["4a5aec71-5fa4-4782-9280-2f191692b01f1797183355247"]}
+{"fn":"toCommandCodeSessionUuid","args":["5075de5d-3eae-480f-8750-9ea03ec083181797645420983"]}
 {"fn":"toCommandCodeSessionUuid","args":["session-abc"]}
 {"fn":"toCommandCodeSessionUuid","args":["session-xyz"]}
 {"fn":"toCommandCodeSessionUuid","args":[null]}

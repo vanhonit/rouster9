@@ -10,7 +10,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use futures_util::StreamExt;
 use nr_chat_core::seams::{
     BypassPolicy, Callbacks, ChatExecutor, CredentialRefresher, Hooks as CoreHooks, Logger,
-    RequestTrace, SaverClients, StreamSink, UsageStore,
+    PendingHandle, RequestTrace, SaverClients, StreamSink, UsageStore,
 };
 use nr_executors::base::{ExecuteArgs, Executor};
 use nr_executors::error::{ExecError, ExecFailure};
@@ -110,6 +110,80 @@ pub(super) fn mitm_bypass(url: &str) -> bool {
     ]
     .iter()
     .any(|host| hostname.contains(host))
+}
+
+/// ECMAScript `StrWhiteSpace` (the set `parseInt` skips): TAB..CR (U+0009-U+000D), SP, NBSP,
+/// U+1680, U+2000-U+200A, LS/PS (U+2028/U+2029), U+202F, U+205F, U+3000 and BOM (U+FEFF).
+/// U+0085 is NOT in the set: `parseInt("\u{0085}90000", 10)` is NaN on the original (probed).
+fn is_js_str_white_space(c: char) -> bool {
+    matches!(
+    c,
+    '\u{0009}'..='\u{000D}'
+        | '\u{0020}'
+        | '\u{00A0}'
+        | '\u{1680}'
+        | '\u{2000}'..='\u{200A}'
+        | '\u{2028}'
+        | '\u{2029}'
+        | '\u{202F}'
+        | '\u{205F}'
+        | '\u{3000}'
+        | '\u{FEFF}'
+    )
+}
+
+/// `parseInt(raw, 10)` of `envMs` (runtimeConfig.js:38): skip the leading StrWhiteSpace, an
+/// optional sign, then the longest run of ASCII decimal digits; any other character ends the
+/// run (`"90000abc"` -> 90000, `"12.9"` -> 12, `"1e3"` -> 1, `"0x10"` -> 0). No digits is NaN
+/// (`None`). The digit run is the mathematical integer rounded to the nearest f64 like JS
+/// (Rust's f64 parse rounds the same: `"9007199254740993"` -> 9007199254740992, probed).
+fn parse_int_radix_10(raw: &str) -> Option<f64> {
+    let body = raw.trim_start_matches(is_js_str_white_space);
+    let unsigned = body
+        .strip_prefix(|c: char| c == '+' || c == '-')
+        .unwrap_or(body);
+    let digits = unsigned
+        .find(|c: char| !c.is_ascii_digit())
+        .unwrap_or(unsigned.len());
+    if digits == 0 {
+        return None;
+    }
+    let sign = if body.starts_with('-') { "-" } else { "" };
+    format!("{sign}{}", &unsigned[..digits]).parse::<f64>().ok()
+}
+
+/// The stall timeout `pipeWithDisconnect` arms on every upstream chunk
+/// (streamingHandler.js:103-104): `PROVIDERS[provider]?.stallTimeoutMs ||
+/// STREAM_STALL_TIMEOUT_MS`. The env part ports `envMs` of runtimeConfig.js:34-40 over the
+/// injected `env_value` (None = unset); the registry part is the verbatim `PROVIDERS` table
+/// (`nr_xlate_shared::providers_registry::provider(id)`), where only qoder / qoder-cn carry
+/// `stallTimeoutMs` (120000) today. JS `||`: a truthy override wins, else the env value.
+pub fn stall_timeout_ms(env_value: Option<&str>, provider: &str) -> f64 {
+    const DEFAULT_MS: f64 = 360.0 * 1000.0;
+    let fallback = match env_value {
+        // `raw == null || raw === ""` (runtimeConfig.js:37).
+        None | Some("") => DEFAULT_MS,
+        // `Number.isFinite(n) && n > 0 ? n : def` (runtimeConfig.js:39): a zero or negative
+        // parse goes back to the default.
+        Some(raw) => parse_int_radix_10(raw)
+            .filter(|n| n.is_finite() && *n > 0.0)
+            .unwrap_or(DEFAULT_MS),
+    };
+    // An unknown provider reads as `Value::Null` (`provider(id)` keeps `PROVIDERS[id]?.x`
+    // semantics) and a missing field is absent: both falsy, so the env value stands. A truthy
+    // non-number `stallTimeoutMs` does not exist in the verbatim table; one would fall through.
+    nr_xlate_shared::providers_registry::provider(provider)
+        .get("stallTimeoutMs")
+        .filter(|value| nr_jsw::truthy(value))
+        .and_then(Value::as_f64)
+        .unwrap_or(fallback)
+}
+
+/// `stall_timeout_ms` over the real environment: the call the handler makes per request
+/// instead of a hardcoded 360_000 const, which ignored `STREAM_STALL_TIMEOUT_MS`.
+pub fn live_stall_timeout_ms(provider: &str) -> f64 {
+    let value = env::var("STREAM_STALL_TIMEOUT_MS").ok();
+    stall_timeout_ms(value.as_deref(), provider)
 }
 
 /// Direct reqwest transport. `proxyFetch.js:483-590` rejects these cases before fetch.
@@ -436,6 +510,10 @@ impl CoreHooks for LiveCoreHooks {
     fn uuid(&mut self) -> String {
         uuid_v4()
     }
+    /// `process.env[name]` at call time (`envMs` of runtimeConfig.js:34-40 reads it lazily).
+    fn env_var(&mut self, name: &str) -> Option<String> {
+        env::var(name).ok()
+    }
     fn sleep(&mut self, ms: f64) {
         self.handle
             .block_on(tokio::time::sleep(std::time::Duration::from_millis(
@@ -447,10 +525,42 @@ impl CoreHooks for LiveCoreHooks {
 /// Usage calls already arrive as arrays in `chatCore.js:485-490,530-537`; do not nest them.
 pub struct DbUsage {
     database: Arc<Database>,
+    /// `streamingHandler.js:130` `streamDetailId`: the id the streaming detail row (1) was
+    /// saved under (streaming.rs:112-134), captured here so the pump's completion callback
+    /// can update the same row (streamingHandler.js:140-152). `None` until a save carries
+    /// an `id`.
+    pub last_detail_id: Option<String>,
+    /// chatCore.js:358 binds `pending = usage.trackPendingRequest(...)` (the `{finish, touch}`
+    /// object); the core seam carries it as `PendingHandle { id }`. The repo's handle is
+    /// opaque and `Copy`, so the bridge is a table keyed by the core's id.
+    pending: HashMap<u64, nr_db::repos::usage_repo::PendingHandle>,
+    /// Next core-side id; monotonic so a finished handle's id is never reused.
+    next_pending_id: u64,
+    /// The repo handle `chatCore.js:358` binds as `pending` for the request in flight; the
+    /// live pump's `onTerminal: trackDone` (chatCore.js:563) finishes it at the stream's
+    /// terminal (`stream.js:116 finalizeStream`) through [`finish_handle`]. Set on every
+    /// started `track_pending`.
+    pub last_pending_handle: Option<nr_db::repos::usage_repo::PendingHandle>,
 }
 impl DbUsage {
     pub fn new(database: Arc<Database>) -> Self {
-        Self { database }
+        Self {
+            database,
+            last_detail_id: None,
+            pending: HashMap::new(),
+            next_pending_id: 0,
+            last_pending_handle: None,
+        }
+    }
+    /// `pending.finish(failed)` on a repo handle directly (the pump's terminal callback).
+    pub fn finish_handle(&mut self, handle: nr_db::repos::usage_repo::PendingHandle, failed: bool) {
+        let database = self.database.clone();
+        let _ = database
+            .run(|ctx| nr_db::repos::usage_repo::pending_finish(&ctx.clock, &handle, failed));
+    }
+    /// The database every `DbUsage` over this front door shares.
+    pub(crate) fn database(&self) -> &Arc<Database> {
+        &self.database
     }
 }
 impl DbUsage {
@@ -460,11 +570,51 @@ impl DbUsage {
     }
 }
 impl UsageStore for DbUsage {
-    fn track_pending(&mut self, args: Value) {
-        self.call("trackPendingRequest", args);
+    fn track_pending(&mut self, args: Value) -> Option<PendingHandle> {
+        let started = args.get(3).map(nr_jsw::truthy).unwrap_or(false);
+        if !started {
+            // usageRepo.js:172-177: the legacy call finishes the group's first request and
+            // returns no handle.
+            self.call("trackPendingRequest", args);
+            return None;
+        }
+        let model = args.get(0).cloned().unwrap_or_else(|| Value::Null);
+        let provider = args.get(1).cloned().unwrap_or_else(|| Value::Null);
+        let connection_id = args.get(2).cloned().unwrap_or_else(|| Value::Null);
+        let database = self.database.clone();
+        let handle = database.run(|ctx| {
+            nr_db::repos::usage_repo::pending_start(&ctx.clock, &model, &provider, &connection_id)
+        });
+        let id = self.next_pending_id;
+        self.next_pending_id += 1;
+        self.pending.insert(id, handle);
+        self.last_pending_handle = Some(handle);
+        Some(PendingHandle { id })
+    }
+    fn pending_finish(&mut self, id: u64, failed: bool) {
+        if let Some(handle) = self.pending.remove(&id) {
+            let database = self.database.clone();
+            let _ = database
+                .run(|ctx| nr_db::repos::usage_repo::pending_finish(&ctx.clock, &handle, failed));
+        }
+    }
+    fn pending_touch(&mut self, id: u64) {
+        if let Some(handle) = self.pending.get(&id).copied() {
+            let database = self.database.clone();
+            database.run(|ctx| nr_db::repos::usage_repo::pending_touch(&ctx.clock, &handle));
+        }
     }
     fn append_request_log(&mut self, _args: Value) {}
     fn save_request_detail(&mut self, args: Value) {
+        // `buildRequestDetail`'s id override lands at `detail.id` of the `json!([detail])`
+        // array (streaming.rs:132, streamingHandler.js:117/152).
+        if let Some(id) = args
+            .get(0)
+            .and_then(|detail| detail.get("id"))
+            .and_then(Value::as_str)
+        {
+            self.last_detail_id = Some(id.to_owned());
+        }
         self.call("saveRequestDetail", args);
     }
     fn save_request_usage(&mut self, args: Value) {
@@ -683,6 +833,131 @@ mod tests {
         assert!(!super::env_proxy_set_with(read("  ")));
         assert!(super::env_proxy_set_with(read("http://127.0.0.1:3128")));
         assert!(!super::env_proxy_set_with(|_| None));
+    }
+
+    /// runtimeConfig.js:53: no `STREAM_STALL_TIMEOUT_MS` (None) and no registry override is
+    /// the `envMs` default 360 * 1000.
+    #[test]
+    fn stall_timeout_default_when_env_unset() {
+        assert_eq!(
+            stall_timeout_ms(None, "openai-compatible-chat-x"),
+            360_000.0
+        );
+    }
+
+    #[test]
+    fn stall_timeout_env_plain_digits() {
+        assert_eq!(
+            stall_timeout_ms(Some("120000"), "openai-compatible-chat-x"),
+            120_000.0
+        );
+    }
+
+    /// `raw === ""` (runtimeConfig.js:37) falls back before the parse.
+    #[test]
+    fn stall_timeout_env_empty_uses_default() {
+        assert_eq!(
+            stall_timeout_ms(Some(""), "openai-compatible-chat-x"),
+            360_000.0
+        );
+    }
+
+    /// `parseInt("abc", 10)` is NaN, so `Number.isFinite` (runtimeConfig.js:39) falls back.
+    #[test]
+    fn stall_timeout_env_junk_uses_default() {
+        assert_eq!(
+            stall_timeout_ms(Some("abc"), "openai-compatible-chat-x"),
+            360_000.0
+        );
+    }
+
+    /// `parseInt(" 90000 ", 10)` is 90000: leading StrWhiteSpace is skipped and parsing stops
+    /// at the trailing space. Probed against the original envMs.
+    #[test]
+    fn stall_timeout_env_padded_digits() {
+        assert_eq!(
+            stall_timeout_ms(Some(" 90000 "), "openai-compatible-chat-x"),
+            90_000.0
+        );
+    }
+
+    /// `parseInt("-5", 10)` is -5 and `n > 0` (runtimeConfig.js:39) sends it to the default;
+    /// the original answers 360000 for "-5" (probed).
+    #[test]
+    fn stall_timeout_env_negative_uses_default() {
+        assert_eq!(
+            stall_timeout_ms(Some("-5"), "openai-compatible-chat-x"),
+            360_000.0
+        );
+    }
+
+    /// parseInt neighbours probed against the original envMs: the digit run stops at the first
+    /// other character (`"90000abc"` -> 90000, `"12.9"` -> 12, `"1e3"` -> 1, `"0x10"` -> 0 ->
+    /// default), an explicit sign parses (`"+5"` -> 5), `"0"` is not > 0, U+0085 is NOT
+    /// StrWhiteSpace (NaN -> default) while U+3000 is, and a 17-digit run rounds to the
+    /// nearest f64 like JS.
+    #[test]
+    fn stall_timeout_env_parse_int_neighbors() {
+        assert_eq!(
+            stall_timeout_ms(Some("90000abc"), "openai-compatible-chat-x"),
+            90_000.0
+        );
+        assert_eq!(
+            stall_timeout_ms(Some("12.9"), "openai-compatible-chat-x"),
+            12.0
+        );
+        assert_eq!(
+            stall_timeout_ms(Some("1e3"), "openai-compatible-chat-x"),
+            1.0
+        );
+        assert_eq!(
+            stall_timeout_ms(Some("0x10"), "openai-compatible-chat-x"),
+            360_000.0
+        );
+        assert_eq!(
+            stall_timeout_ms(Some("+5"), "openai-compatible-chat-x"),
+            5.0
+        );
+        assert_eq!(
+            stall_timeout_ms(Some("0"), "openai-compatible-chat-x"),
+            360_000.0
+        );
+        assert_eq!(
+            stall_timeout_ms(Some("\u{0085}90000"), "openai-compatible-chat-x"),
+            360_000.0
+        );
+        assert_eq!(
+            stall_timeout_ms(Some("\u{3000}90000"), "openai-compatible-chat-x"),
+            90_000.0
+        );
+        assert_eq!(
+            stall_timeout_ms(Some("9007199254740993"), "openai-compatible-chat-x"),
+            9_007_199_254_740_992.0
+        );
+    }
+
+    /// streamingHandler.js:103: the verbatim registry carries `stallTimeoutMs: 120000` for
+    /// qoder / qoder-cn only, and the override wins over the env value (JS `||` reads the
+    /// registry first).
+    #[test]
+    fn stall_timeout_registry_override_wins_over_env() {
+        assert_eq!(stall_timeout_ms(Some("999999"), "qoder"), 120_000.0);
+        assert_eq!(stall_timeout_ms(Some("999999"), "qoder-cn"), 120_000.0);
+        assert_eq!(stall_timeout_ms(None, "qoder"), 120_000.0);
+    }
+
+    /// A provider whose registry entry has no `stallTimeoutMs` (or an unknown id) falls
+    /// through to the env value.
+    #[test]
+    fn stall_timeout_provider_without_field_uses_env() {
+        assert_eq!(
+            stall_timeout_ms(Some("120000"), "openai-compatible-chat-x"),
+            120_000.0
+        );
+        assert_eq!(
+            stall_timeout_ms(Some("120000"), "not-a-provider"),
+            120_000.0
+        );
     }
 
     fn upstream_request(url: &str, proxy_options: Value) -> UpstreamRequest {

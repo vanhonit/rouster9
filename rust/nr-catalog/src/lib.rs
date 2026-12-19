@@ -7,6 +7,18 @@ use std::fmt;
 
 const ARTIFACT: &str = include_str!("../data/provider_registry.normalized.json");
 
+/// The upstream commit the artifact was generated from (`frozenCommit` in the artifact;
+/// `FROZEN_COMMIT` in rust/tools/generate-provider-registry.mjs). The guard and every test
+/// fixture read this one constant, so a regeneration updates exactly one place.
+pub const FROZEN_COMMIT_PREFIX: &str = "908cba51";
+
+/// A fake `frozenCommit` for test fixtures: the real prefix plus a non-hex tail, so a fixture
+/// never masquerades as a real commit while still passing the prefix guard.
+#[cfg(test)]
+pub(crate) fn fixture_frozen_commit() -> String {
+    format!("{FROZEN_COMMIT_PREFIX}x")
+}
+
 pub mod capabilities;
 pub mod connection;
 pub mod thinking_levels;
@@ -300,10 +312,10 @@ impl Catalog {
                 artifact.schema_version
             )));
         }
-        if !artifact.frozen_commit.starts_with("4dc4d3d2") {
-            return Err(CatalogError::Invalid(
-                "frozenCommit does not begin with 4dc4d3d2".into(),
-            ));
+        if !artifact.frozen_commit.starts_with(FROZEN_COMMIT_PREFIX) {
+            return Err(CatalogError::Invalid(format!(
+                "frozenCommit does not begin with {FROZEN_COMMIT_PREFIX}"
+            )));
         }
         for provider in &artifact.providers {
             if provider.id.is_empty() {
@@ -475,7 +487,7 @@ mod tests {
     fn fixture(providers: Value) -> Catalog {
         let json = serde_json::json!({
             "schemaVersion": 1,
-            "frozenCommit": "4dc4d3d2x",
+            "frozenCommit": crate::fixture_frozen_commit(),
             "counts": {"providers": 2, "models": 2, "aliases": 0},
             "aliases": {},
             "providers": providers
@@ -784,7 +796,7 @@ mod tests {
     fn fixture_with_new_sections_loads_all_accessors() {
         let json = serde_json::json!({
             "schemaVersion": 1,
-            "frozenCommit": "4dc4d3d2x",
+            "frozenCommit": crate::fixture_frozen_commit(),
             "counts": {"providers": 2, "models": 2, "aliases": 0},
             "aliases": {},
             "providers": [
@@ -827,7 +839,7 @@ mod tests {
         // duplicate ui ids are rejected
         let mut bad = serde_json::json!({
             "schemaVersion": 1,
-            "frozenCommit": "4dc4d3d2x",
+            "frozenCommit": crate::fixture_frozen_commit(),
             "counts": {"providers": 1, "models": 1, "aliases": 0},
             "aliases": {},
             "providers": [fx_provider("a", "al", &[], Value::Null)],
@@ -845,7 +857,7 @@ mod tests {
         ));
         bad = serde_json::json!({
             "schemaVersion": 1,
-            "frozenCommit": "4dc4d3d2x",
+            "frozenCommit": crate::fixture_frozen_commit(),
             "counts": {"providers": 1, "models": 1, "aliases": 0},
             "aliases": {},
             "providers": [fx_provider("a", "al", &[], Value::Null)],

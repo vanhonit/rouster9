@@ -83,6 +83,13 @@ pub fn handle_streaming_response(
     _trace: &mut dyn RequestTrace,
     _sink: &mut dyn StreamSink,
     callbacks: &mut dyn crate::seams::Callbacks,
+    // `chatCore.js:559,563`: the spread wires the controller's `onFinish`/`onActivity`
+    // (:367-368) and `onTerminal: trackDone` into the transform stream. Under the F3
+    // loader the pipe is stubbed to `return a[0].body`, so neither can fire here — they
+    // are kept in the signature for parity; the F7 live pump carries them via `SseIo`.
+    _on_finish: Option<&mut dyn FnMut()>,
+    _on_activity: Option<&mut dyn FnMut()>,
+    _on_terminal: Option<&mut dyn FnMut()>,
 ) -> Result<Value, ChatCoreError> {
     let response_headers = provider_response
         .get("headers")

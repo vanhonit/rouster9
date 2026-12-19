@@ -1,29 +1,29 @@
 {
   "unit": "open-sse/translator/concerns/paramSupport.js",
   "files": 4,
-  "fingerprint": "2859798b5d6768c7",
+  "fingerprint": "1b13d07b6f260843",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
     "messages": false
   },
-  "cases": 286,
-  "cases_hash": "266ae77d95f9225d",
+  "cases": 290,
+  "cases_hash": "5512bebce3e8f8fc",
   "coverage": {
-    "lines": 1607,
-    "reached": 1449,
+    "lines": 1627,
+    "reached": 1469,
     "files": [
       {
         "file": "open-sse/providers/capabilities.js",
-        "lines": 933,
-        "reached": 846,
-        "missed": "84-85, 775-807, 835-837, 854-856, 872-877, 879-884, 891-894, 929-937, 947-963, 985-986, 991-992"
+        "lines": 941,
+        "reached": 854,
+        "missed": "84-85, 783-815, 843-845, 862-864, 880-885, 887-892, 899-902, 937-945, 955-971, 993-994, 999-1000"
       },
       {
         "file": "open-sse/providers/pricing.js",
-        "lines": 484,
-        "reached": 422,
-        "missed": "23-26, 438, 440-443, 445-446, 448-451, 453-458, 460-461, 468-469, 477-479, 488, 490, 492-497, 499-504, 506, 508-510, 512-513, 515-518, 520-527, 529-530"
+        "lines": 494,
+        "reached": 432,
+        "missed": "23-26, 449, 451-454, 456-457, 459-462, 464-469, 471-472, 479-480, 488-490, 499, 501, 503-508, 510-515, 517, 519-521, 523-524, 526-529, 531-538, 540-541"
       },
       {
         "file": "open-sse/providers/visionPatterns.js",
@@ -33,13 +33,13 @@
       },
       {
         "file": "open-sse/translator/concerns/paramSupport.js",
-        "lines": 152,
-        "reached": 143,
-        "missed": "88-94, 146-147"
+        "lines": 154,
+        "reached": 145,
+        "missed": "90-96, 148-149"
       }
     ]
   },
-  "generated": 286,
+  "generated": 290,
   "dropped": 0,
   "inapplicable": 0
 }

@@ -32,8 +32,25 @@ fn matches_rule(index: usize, model: &str) -> bool {
         5 => contains_ci(model, "kimi"),
         10 => contains_ci(model, "minimax"),
         11 => model.to_ascii_lowercase().starts_with("deepseek"),
+        12 => muse_ember_1_1_free(model),
         _ => true,
     }
+}
+
+// /^muse-ember-1\.1-free(?:\([^()]+\))?$/i — the whole id, optionally with a
+// parenthesized suffix whose contents contain no nested parens.
+fn muse_ember_1_1_free(model: &str) -> bool {
+    let lower = model.to_ascii_lowercase();
+    let Some(rest) = lower.strip_prefix("muse-ember-1.1-free") else {
+        return false;
+    };
+    if rest.is_empty() {
+        return true;
+    }
+    rest.len() >= 3
+        && rest.starts_with('(')
+        && rest.ends_with(')')
+        && !rest[1..rest.len() - 1].contains(['(', ')'])
 }
 
 fn provider_rule(index: usize) -> Option<&'static str> {
@@ -45,8 +62,8 @@ fn provider_rule(index: usize) -> Option<&'static str> {
         7 => Some("mistral"),
         8 => Some("cerebras"),
         9..=10 => Some("nvidia"),
-        11 => Some("opencode-go"),
-        12 => Some("openai"),
+        11..=12 => Some("opencode-go"),
+        13 => Some("openai"),
         _ => None,
     }
 }
@@ -142,7 +159,7 @@ pub fn strip_unsupported_params(
         return Ok(body.clone());
     };
     let _rules = rules::all();
-    for index in 0..13 {
+    for index in 0..14 {
         if provider_rule(index).is_some_and(|p| Some(p) != provider) || !matches_rule(index, model)
         {
             continue;
@@ -207,7 +224,8 @@ pub fn strip_unsupported_params(
                     }
                 }
             }
-            12 => rename(map, "max_tokens", "max_completion_tokens"),
+            12 => delete(map, "stop"),
+            13 => rename(map, "max_tokens", "max_completion_tokens"),
             0..=2 => {
                 let keys = if index <= 1 {
                     vec!["temperature"]
@@ -302,5 +320,27 @@ mod tests {
         let mut b = json!({"messages":[{"content":[{"type":"text","text":"a"}]}]});
         strip_unsupported_params(json!("cloudflare-ai"), json!("x"), &mut b).unwrap();
         assert_eq!(b["messages"][0]["content"], "a");
+    }
+    #[test]
+    fn muse_ember_stop_drop() {
+        let mut b = json!({"model":"muse-ember-1.1-free","messages":[],"stop":["x"]});
+        strip_unsupported_params(json!("opencode-go"), json!("muse-ember-1.1-free"), &mut b)
+            .unwrap();
+        assert!(b.get("stop").is_none());
+        let mut b2 = json!({"stop":["x"]});
+        strip_unsupported_params(
+            json!("opencode-go"),
+            json!("muse-ember-1.1-free(high)"),
+            &mut b2,
+        )
+        .unwrap();
+        assert!(b2.get("stop").is_none());
+        let mut b3 = json!({"stop":["x"]});
+        strip_unsupported_params(json!("opencode-go"), json!("muse-ember-1.1-freeZ"), &mut b3)
+            .unwrap();
+        assert!(b3.get("stop").is_some());
+        let mut b4 = json!({"stop":["x"]});
+        strip_unsupported_params(json!("openai"), json!("muse-ember-1.1-free"), &mut b4).unwrap();
+        assert!(b4.get("stop").is_some());
     }
 }

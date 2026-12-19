@@ -18,6 +18,47 @@ pub fn unicode_escape(pattern: &str) -> bool {
     false
 }
 
+/// Port of `hasLookaround` (`open-sse/utils/codexToolSchema.js:28`): a scan over the pattern
+/// string, skipping escaped characters (`\x`) and character classes (`[...]`), reporting an
+/// opening `(?=`, `(?!`, `(?<=` or `(?<!` outside them (`/^\(\?<?[=!]/` on the next four
+/// characters, JS `.`/index semantics: all compared characters are ASCII, so a byte scan over
+/// UTF-8 sees the same positions as the source's UTF-16 code-unit scan).
+pub fn has_lookaround(pattern: &str) -> bool {
+    let bytes = pattern.as_bytes();
+    let mut in_character_class = false;
+    let mut i = 0;
+    while i < bytes.len() {
+        let byte = bytes[i];
+        if byte == b'\\' {
+            i += 1;
+        } else if in_character_class {
+            if byte == b']' {
+                in_character_class = false;
+            }
+        } else if byte == b'[' {
+            in_character_class = true;
+        } else if byte == b'(' && is_lookaround_open(bytes, i) {
+            return true;
+        }
+        i += 1;
+    }
+    false
+}
+
+/// `/^\(\?<?[=!]/.test(pattern.slice(i, i + 4))`: the four compared characters are ASCII, so
+/// the anchored test on the slice is a direct read of the bytes at `i` (a shorter tail simply
+/// fails the test, as the source's shorter slice does).
+fn is_lookaround_open(bytes: &[u8], i: usize) -> bool {
+    if bytes.get(i) != Some(&b'(') || bytes.get(i + 1) != Some(&b'?') {
+        return false;
+    }
+    let mut j = i + 2;
+    if bytes.get(j) == Some(&b'<') {
+        j += 1;
+    }
+    matches!(bytes.get(j), Some(b'=' | b'!'))
+}
+
 #[expect(
     clippy::single_match,
     reason = "preserve explicit nested JS mutation branches"
@@ -47,7 +88,11 @@ pub fn strip(value: Value, removed: &mut Option<&mut Value>) -> Value {
 fn strip_object(object: Map<String, Value>, removed: &mut Option<&mut Value>) -> Value {
     let mut out = Map::new();
     for (key, value) in object {
-        if key == "pattern" && value.as_str().is_some_and(unicode_escape) {
+        if key == "pattern"
+            && value
+                .as_str()
+                .is_some_and(|s| unicode_escape(s) || has_lookaround(s))
+        {
             bump(removed);
             continue;
         }

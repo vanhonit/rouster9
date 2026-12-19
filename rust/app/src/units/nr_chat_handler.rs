@@ -19,6 +19,7 @@ use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
 use futures_util::StreamExt;
 use nr_chat_core::live_stream::{DEBUG_TAG, LiveStream};
+use nr_chat_core::request_detail::{build_request_detail, extract_request_config};
 use nr_chat_core::seams::{Hooks as CoreHooks, Logger as PumpLogger, UsageStore as PumpUsageStore};
 use nr_chat_core::sse_stream::{SseIo, SseStreamOptions};
 use nr_chat_core::stream_controller::{PipeEffect, StreamError};
@@ -127,6 +128,12 @@ struct PumpCtx {
     request_body: Value,
     endpoint: Value,
     started_at_ms: f64,
+    /// `streamingHandler.js:130` `streamDetailId`: row (1)'s id, captured from the `DbUsage`
+    /// seam after the core ran; the pump's row (2) updates the same row.
+    detail_id: Option<String>,
+    /// `chatCore.js:358` `pending`: the handle the pre-pump core started; the pump's
+    /// `onTerminal: trackDone` (chatCore.js:563) finishes it at the stream's terminal.
+    pending_handle: Option<nr_db::repos::usage_repo::PendingHandle>,
 }
 
 /// The pump context plus the retained upstream body: one committed streaming request.
@@ -136,12 +143,6 @@ struct PumpJob {
     database: Arc<Database>,
     ctx: PumpCtx,
 }
-
-/// `STREAM_STALL_TIMEOUT_MS` of open-sse/config/runtimeConfig.js:53
-/// (`envMs("STREAM_STALL_TIMEOUT_MS", 360 * 1000)`): the raw-byte stall deadline
-/// `pipeWithDisconnect` arms on every upstream chunk (streamHandler.js:195). Per-provider
-/// `stallTimeoutMs` overrides (streamingHandler.js:103) are not read in this slice.
-const STREAM_STALL_TIMEOUT_MS: f64 = 360_000.0;
 
 /// `debugLog.js` prints only when `NODE_ENV !== "production"`; the launcher serves production.
 const STREAM_DEBUG_ENABLED: bool = false;
@@ -580,7 +581,7 @@ impl nr_chat_handler::seams::ChatCore for Core {
         let provider = info.get("provider").and_then(Value::as_str).unwrap_or("");
         // `chatCore.js:549 sharedCtx`: the fields the streaming completion callback and the F5
         // options read after the handoff. Captured before `args` moves into the core.
-        let ctx = PumpCtx {
+        let mut ctx = PumpCtx {
             provider: json!(provider),
             model: info.get("model").cloned().unwrap_or(Value::Null),
             connection_id: args
@@ -599,6 +600,8 @@ impl nr_chat_handler::seams::ChatCore for Core {
                 .cloned()
                 .unwrap_or(Value::Null),
             started_at_ms: self.0.borrow().started_at_ms,
+            detail_id: None,
+            pending_handle: None,
         };
         // chatCore.js:146-148 classes a body as streaming unless `stream` is exactly false —
         // the same test the gate applies (`nr_chat_gate::non_streaming`). Only such a body
@@ -627,10 +630,11 @@ impl nr_chat_handler::seams::ChatCore for Core {
                 .cloned()
                 .unwrap_or_else(|| json!({})),
         };
+        let mut usage = DbUsage::new(Arc::clone(&database));
         let result = nr_chat_core::handle_chat_core_logged(
             args,
             &mut LiveCoreHooks::new(handle),
-            &mut DbUsage::new(database),
+            &mut usage,
             &mut LiveTrace,
             &mut NoSink,
             &mut NoRefresh,
@@ -651,6 +655,12 @@ impl nr_chat_handler::seams::ChatCore for Core {
                 if let Some(body) = executor.take_live_body()
                     && live_streaming_outcome(&value)
                 {
+                    // chatCore.js:558 `buildOnStreamComplete` carries the `streamDetailId`
+                    // row (1) was saved under; the seam captured it during the save.
+                    ctx.detail_id = usage.last_detail_id.take();
+                    // chatCore.js:563 `onTerminal: trackDone`: the pump finishes the handle
+                    // the core started; the seam captured it during the start.
+                    ctx.pending_handle = usage.last_pending_handle.take();
                     let mut live = self.0.borrow_mut();
                     live.live_stream = Some(body);
                     live.live_abort = executor.request_abort_controller();
@@ -804,6 +814,8 @@ fn run_handler(
                                     request_body: live.body.clone(),
                                     endpoint: Value::Null,
                                     started_at_ms,
+                                    detail_id: None,
+                                    pending_handle: None,
                                 }),
                             }),
                         );
@@ -912,7 +924,7 @@ fn streaming_body(job: PumpJob, logger: SendLogger) -> Body {
             options,
             &provider,
             &model,
-            STREAM_STALL_TIMEOUT_MS,
+            nr_chat_live::live_stall_timeout_ms(&provider),
             &mut hooks,
         ) {
             Ok(mut live) => {
@@ -939,6 +951,9 @@ fn streaming_body(job: PumpJob, logger: SendLogger) -> Body {
                 api_key: ctx.api_key,
                 endpoint: ctx.endpoint,
                 started_at_ms: ctx.started_at_ms,
+                detail_id: ctx.detail_id,
+                pending_handle: ctx.pending_handle,
+                translated_body: ctx.request_body.clone(),
             },
             done_line: None,
             logger,
@@ -1064,6 +1079,14 @@ struct DoneCtx {
     api_key: Value,
     endpoint: Value,
     started_at_ms: f64,
+    /// `streamingHandler.js:130` `streamDetailId`: row (1)'s id; row (2) updates that row.
+    detail_id: Option<String>,
+    /// `chatCore.js:563` `onTerminal: trackDone`: the handle the core started; the pump's
+    /// terminal callback finishes it (`stream.js:116 finalizeStream`).
+    pending_handle: Option<nr_db::repos::usage_repo::PendingHandle>,
+    /// `streamingHandler.js:141` `finalBody || translatedBody`: the request body as the core
+    /// translated it (`chatCore.js:431` `finalBody`, `chatCore.js:203` the model rewrite).
+    translated_body: Value,
 }
 
 /// One pump thread: the machine, its two `SseIo`-facing hook instances over one timer table,
@@ -1110,6 +1133,20 @@ impl PumpRun {
                 }
             };
             let mut time = || time_string();
+            // `chatCore.js:563` `onTerminal: trackDone` = `pending.finish()` at the stream's
+            // terminal (`stream.js:116 finalizeStream`). The repo's pending state is
+            // process-global and its handle is `Copy`, so the pump finishes the handle the
+            // pre-pump `DbUsage` started through its own `DbUsage` on the same database.
+            let terminal_handle = done.pending_handle;
+            let terminal_database = Arc::clone(usage.database());
+            let mut terminal = || {
+                if let Some(handle) = terminal_handle {
+                    // A fresh `DbUsage` over the same database: the repo's pending state is
+                    // process-global and the handle is `Copy`, so this finishes the handle the
+                    // pre-pump seam started without borrowing `complete_usage`.
+                    DbUsage::new(Arc::clone(&terminal_database)).finish_handle(handle, false);
+                }
+            };
             let mut io = SseIo {
                 hooks: io_hooks,
                 usage,
@@ -1117,6 +1154,7 @@ impl PumpRun {
                 dbg: &mut dbg,
                 on_stream_complete: Some(&mut complete),
                 time_string: &mut time,
+                on_terminal: Some(&mut terminal),
             };
             match message {
                 PumpMsg::Chunk(chunk) => {
@@ -1151,14 +1189,14 @@ impl PumpRun {
 }
 
 /// `buildOnStreamComplete` (open-sse/handlers/chatCore/streamingHandler.js:132-157): the
-/// latency, the silent usage save, the `📊 DONE` line. `saveRequestDetail` is a TODO.
+/// latency, the completion's requestDetails row update (`:140-152`, F7b a), the silent usage
+/// save, the `📊 DONE` line.
 fn done_callback<'a>(
     done: &'a DoneCtx,
     complete_usage: &'a mut DbUsage,
     slot: &'a mut Option<String>,
 ) -> impl FnMut(Value, Value, Value) + 'a {
     move |content: Value, tokens: Value, ttft: Value| {
-        let _ = content; // feeds the saveRequestDetail TODO below (safeContent).
         let now = now_ms();
         let total = now - done.started_at_ms;
         let ttft_ms = if nr_jsw::truthy(&ttft) {
@@ -1166,8 +1204,60 @@ fn done_callback<'a>(
         } else {
             total
         };
-        // TODO(open-sse/handlers/chatCore/streamingHandler.js:140-152): the streaming
-        // saveRequestDetail(content/usage) row update is not ported in this slice.
+        // streamingHandler.js:141 `safeContent = contentObj?.content || "[Empty streaming
+        // response]"` and `safeThinking = contentObj?.thinking || null`.
+        let raw_content = content.get("content").cloned().unwrap_or(Value::Null);
+        let safe_content = if nr_jsw::truthy(&raw_content) {
+            raw_content
+        } else {
+            json!("[Empty streaming response]")
+        };
+        let raw_thinking = content.get("thinking").cloned().unwrap_or(Value::Null);
+        let safe_thinking = if nr_jsw::truthy(&raw_thinking) {
+            raw_thinking
+        } else {
+            Value::Null
+        };
+        if let Some(id) = &done.detail_id {
+            // streamingHandler.js:140-152: the completion row update — `buildRequestDetail`
+            // re-saved under the SAME `streamDetailId` row (1) was saved under
+            // (streaming.rs:112-134), so the placeholder is replaced, not duplicated.
+            // streamingHandler.js:142 `usage || {prompt_tokens: 0, completion_tokens: 0}`.
+            let detail_tokens = if nr_jsw::truthy(&tokens) {
+                tokens.clone()
+            } else {
+                json!({"prompt_tokens": 0, "completion_tokens": 0})
+            };
+            let detail = build_request_detail(
+                json!({
+                    "provider": done.provider,
+                    "model": done.model,
+                    "connectionId": done.connection_id,
+                    "latency": {"ttft": js_number(ttft_ms), "total": js_number(total)},
+                    "tokens": detail_tokens,
+                    "request": extract_request_config(
+                        &done.translated_body,
+                        &done.model,
+                        &done.provider,
+                        // chatCore.js:146-148: a pumped body is always classed streaming.
+                        true,
+                    ),
+                    "providerRequest": done.translated_body.clone(),
+                    "providerResponse": safe_content.clone(),
+                    "response": {
+                        "content": safe_content,
+                        "thinking": safe_thinking,
+                        "type": "streaming"
+                    },
+                    "pxpipe": nr_jsw::undefined(),
+                    "status": "success"
+                }),
+                iso_timestamp(now),
+                nr_jsw::undefined(),
+                json!(id),
+            );
+            complete_usage.save_request_detail(json!([detail]));
+        }
         let in_tokens = usage_option(&tokens, &["prompt_tokens", "input_tokens"]).unwrap_or(0.0);
         let out_tokens =
             usage_option(&tokens, &["completion_tokens", "output_tokens"]).unwrap_or(0.0);
@@ -1237,7 +1327,9 @@ fn run_effects(effects: Vec<PipeEffect>, run: &mut PumpRun) {
             PipeEffect::ClearTimer(id) => hooks.cancel(id),
             // streamHandler.js:225-227: the wrapped handleError already ran inside the machine
             // (its status line and its own signal); `AbortWriter` is the upstream writable.
-            PipeEffect::HandleError | PipeEffect::AbortWriter => {}
+            // `streamHandler.js:240` `streamController.onActivity?.()`: chatCore passes no
+            // `onActivity` on the live path, so the effect is observational only here.
+            PipeEffect::Activity | PipeEffect::HandleError | PipeEffect::AbortWriter => {}
             // The executor's controller owns the request signal the upstream body listens on.
             PipeEffect::Abort | PipeEffect::CancelReader => request_abort.abort_default(),
             PipeEffect::EmitTerminal => {
@@ -2240,6 +2332,146 @@ mod tests {
         nr_db::runtime::reset();
     }
 
+    /// F7b(a) (`streamingHandler.js:140-152`): the pump's completion callback must update row
+    /// (1) in place — the same `streamDetailId`, the streamed content instead of the
+    /// `[Streaming in progress...]` placeholder — so the request holds exactly one
+    /// `requestDetails` row when it ends.
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn live_pumped_stream_writes_both_detail_rows() {
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let first =
+            "data: {\"id\":\"x\",\"choices\":[{\"delta\":{\"content\":\"hi\"}}]}\n\n".to_owned();
+        let second = "data: [DONE]\n\n".to_owned();
+        let base = sse_upstream(first.clone(), second.clone(), 300).await;
+        let (db, id) = live_database(&temp, PROVIDER, &base, json!({}));
+        // settingsRepo.js:42 defaults `enableObservability` to false: the requestDetails
+        // saves are dropped until the dashboard switch is on (updateSettings merges).
+        db.call("updateSettings", &[json!({"enableObservability": true})])
+            .unwrap()
+            .unwrap();
+        // requestDetailsRepo.js:84-141 buffers saves (flush at batch size 20, on the 5 s
+        // timer, at exit). Probe saves push the shared write buffer over the batch size so
+        // rows reach this sandbox DB deterministically; every `Database::call` drains the
+        // flush microtasks (`Driver::call`).
+        fn probe_save(db: &Database) {
+            db.call(
+                "saveRequestDetail",
+                &[json!({
+                    "provider": "probe-flush",
+                    "model": "probe-flush",
+                })],
+            )
+            .unwrap()
+            .unwrap();
+        }
+        fn rows_of(db: &Database) -> Vec<Value> {
+            db.call("getRequestDetails", &[json!({"pageSize": 500})])
+                .unwrap()
+                .unwrap()["details"]
+                .as_array()
+                .cloned()
+                .unwrap_or_default()
+        }
+        // The observability config is cached process-wide for 5 s
+        // (requestDetailsRepo.js:31-43) and sibling tests cache `enabled: false` from their
+        // own settings — a save right after `updateSettings` can still be dropped. Probe
+        // until one lands: the expiry miss re-reads THESE settings (enabled), so the request
+        // below runs against a fresh enabled cache.
+        let has_probe = |rows: &[Value]| rows.iter().any(|row| row["provider"] == "probe-flush");
+        let mut rows = rows_of(&db);
+        for _ in 0..80 {
+            if has_probe(&rows) {
+                break;
+            }
+            probe_save(&db);
+            tokio::time::sleep(Duration::from_millis(250)).await;
+            rows = rows_of(&db);
+        }
+        assert!(
+            has_probe(&rows),
+            "observability never took effect for this db: {rows:?}"
+        );
+        let mut body = chat_body(PROVIDER);
+        body["stream"] = json!(true);
+        let mut request = Request::builder()
+            .method("POST")
+            .uri("/v1/chat/completions")
+            .header("host", "127.0.0.1:20441")
+            .header("content-type", "application/json")
+            .body(Body::from(body.to_string()))
+            .unwrap();
+        request.extensions_mut().insert(Some(Arc::clone(&db)));
+        let response = handle_with(
+            "POST /v1/chat/completions",
+            HashMap::new(),
+            request,
+            true,
+            false,
+        )
+        .await;
+        assert_eq!(response.status().as_u16(), 200);
+        let mut body = response.into_body().into_data_stream();
+        loop {
+            match tokio::time::timeout(Duration::from_millis(1_000), body.next()).await {
+                Ok(Some(frame)) => {
+                    let _ = frame.expect("frame errored");
+                }
+                Ok(None) => break,
+                Err(_) => panic!("stream did not end within 1 s"),
+            }
+        }
+        let mine = |rows: &[Value]| -> Vec<Value> {
+            rows.iter()
+                .filter(|row| row["connectionId"] == json!(id))
+                .cloned()
+                .collect()
+        };
+        let mut rows = rows_of(&db);
+        let mut mine_rows = mine(&rows);
+        for _ in 0..60 {
+            if !mine_rows.is_empty() {
+                break;
+            }
+            probe_save(&db);
+            rows = rows_of(&db);
+            mine_rows = mine(&rows);
+        }
+        // Rows (1) and (2) share one streamDetailId, so the request holds exactly one row.
+        assert_eq!(
+            mine_rows.len(),
+            1,
+            "exactly one requestDetails row for the request: {rows:?}"
+        );
+        let row = &mine_rows[0];
+        assert_eq!(row["provider"], PROVIDER, "{row}");
+        assert_eq!(row["model"], "gpt-test", "{row}");
+        assert_eq!(row["status"], "success", "{row}");
+        assert_eq!(row["response"]["type"], "streaming", "{row}");
+        // RED before the change: row (1) still holds the placeholder instead of the content.
+        assert_eq!(row["response"]["content"], "hi", "{row}");
+        assert!(row["response"]["thinking"].is_null(), "{row}");
+        assert!(
+            row["latency"]["total"].as_f64().is_some_and(|ms| ms >= 0.0),
+            "{row}"
+        );
+        assert!(
+            row["latency"]["ttft"].as_f64().is_some_and(|ms| ms >= 0.0),
+            "{row}"
+        );
+        assert_eq!(row["request"]["stream"], true, "{row}");
+        assert_eq!(row["request"]["messages"][0]["content"], "hi", "{row}");
+        assert_eq!(
+            row["providerRequest"]["messages"][0]["content"], "hi",
+            "{row}"
+        );
+        nr_db::runtime::reset();
+    }
+
     /// `buildOnStreamComplete`'s observable behavior, deterministically: the `📊 DONE` line
     /// (streamingHandler.js:156, `formatDoneLine` of requestDetail.js:102-117) carries the
     /// prompt/completion tokens, and the silent usage save
@@ -2257,6 +2489,9 @@ mod tests {
             api_key: Value::Null,
             endpoint: Value::Null,
             started_at_ms: 1_000.0,
+            detail_id: None,
+            pending_handle: None,
+            translated_body: Value::Null,
         };
         let mut slot: Option<String> = None;
         {

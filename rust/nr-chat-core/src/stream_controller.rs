@@ -18,6 +18,14 @@ pub struct StreamController {
     start_time: f64,
     disconnected: bool,
     abort_timer: Option<u64>,
+    /// `onFinish` of `createStreamController` (`streamHandler.js:34`): chatCore passes
+    /// `trackDone` (`chatCore.js:367`). Fired by `handleDisconnect` (:44), `handleComplete`
+    /// (:62) and `handleError` (:74), each right after the `disconnected` flag is set.
+    on_finish: Option<Box<dyn FnMut()>>,
+    /// `onActivity` of the controller (`streamHandler.js:35`): chatCore passes
+    /// `pending?.touch` (`chatCore.js:368`). The pipe's raw-byte tap fires it through
+    /// [`PipeEffect::Activity`], which the adapter maps to [`StreamController::fire_activity`].
+    on_activity: Option<Box<dyn FnMut()>>,
 }
 
 impl StreamController {
@@ -27,6 +35,32 @@ impl StreamController {
             start_time: hooks.now_ms(),
             disconnected: false,
             abort_timer: None,
+            on_finish: None,
+            on_activity: None,
+        }
+    }
+
+    /// Sets the `onFinish`/`onActivity` pair (`chatCore.js:367-368` passes them at creation).
+    pub fn set_callbacks(
+        &mut self,
+        on_finish: Option<Box<dyn FnMut()>>,
+        on_activity: Option<Box<dyn FnMut()>>,
+    ) {
+        self.on_finish = on_finish;
+        self.on_activity = on_activity;
+    }
+
+    /// Runs `onActivity` once set (`streamHandler.js:240` calls it on every raw chunk).
+    pub fn fire_activity(&mut self) {
+        if let Some(on_activity) = self.on_activity.as_mut() {
+            on_activity();
+        }
+    }
+
+    /// Runs `onFinish` once set.
+    fn fire_finish(&mut self) {
+        if let Some(on_finish) = self.on_finish.as_mut() {
+            on_finish();
         }
     }
 
@@ -59,6 +93,8 @@ impl StreamController {
             return;
         }
         self.disconnected = true;
+        // streamHandler.js:44.
+        self.fire_finish();
         let debug_duration = hooks.now_ms() - self.start_time;
         logger.debug(
             "CTRL",
@@ -79,6 +115,8 @@ impl StreamController {
             return;
         }
         self.disconnected = true;
+        // streamHandler.js:62.
+        self.fire_finish();
         if let Some(timer) = self.abort_timer.take() {
             hooks.clear_timer(timer);
         }
@@ -102,6 +140,8 @@ impl StreamController {
             return;
         }
         self.disconnected = true;
+        // streamHandler.js:74.
+        self.fire_finish();
         if let Some(timer) = self.abort_timer.take() {
             hooks.clear_timer(timer);
         }
@@ -145,7 +185,13 @@ impl StreamController {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum PipeEffect {
     Debug(String),
-    ArmTimer { generation: u64, delay_ms: u64 },
+    /// `streamController.onActivity?.()` of the raw-chunk tap (`streamHandler.js:240`);
+    /// the adapter maps it to [`StreamController::fire_activity`].
+    Activity,
+    ArmTimer {
+        generation: u64,
+        delay_ms: u64,
+    },
     ClearTimer(u64),
     HandleError,
     Abort,
@@ -265,11 +311,13 @@ impl RawByteWatchdog {
         if !self.active {
             return Vec::new();
         }
+        // streamHandler.js:240: the tap's first statement fires `onActivity` (chatCore.js:368
+        // wires `pending?.touch`), before the chunk counters and the debug line below.
+        let mut effects = vec![PipeEffect::Activity];
         self.chunks += 1;
         self.bytes += byte_len as u64;
         let gap = now_ms - self.last_chunk_at;
         self.last_chunk_at = now_ms;
-        let mut effects = Vec::new();
         if self.chunks <= 5 || self.chunks.is_multiple_of(20) || gap > 5000.0 {
             effects.push(PipeEffect::Debug(format!(
                 "chunk #{} | size={}B | gap={}ms | total={}B",
@@ -409,9 +457,10 @@ mod tests {
         let old = pipe.timer_generation();
         pipe.timer_armed(1);
         let effects = pipe.raw_chunk_effects(3, 8.0);
-        assert!(matches!(effects[0], PipeEffect::Debug(_)));
-        assert_eq!(effects[1], PipeEffect::ClearTimer(1));
-        assert!(matches!(effects[2], PipeEffect::ArmTimer { .. }));
+        assert_eq!(effects[0], PipeEffect::Activity);
+        assert!(matches!(effects[1], PipeEffect::Debug(_)));
+        assert_eq!(effects[2], PipeEffect::ClearTimer(1));
+        assert!(matches!(effects[3], PipeEffect::ArmTimer { .. }));
         assert!(pipe.timeout_effects(old, 10.0).is_empty());
         let current = pipe.timer_generation();
         pipe.timer_armed(2);

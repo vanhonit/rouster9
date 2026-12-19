@@ -236,6 +236,13 @@ fn main() {
         }));
     };
     let mut time_string = || "00:00:00".to_owned();
+    // stream.js:61 (factory arg): `chatCore.js:563` passes `trackDone` as `onTerminal`;
+    // the probe records each fire as a `terminal` row, after the transform-loop sites
+    // (:188, :285, :345, :468) and finalizeStream (:116).
+    let terminal_trace = trace.clone();
+    let mut terminal = move || {
+        terminal_trace.push(json!({"ev": "terminal"}));
+    };
     let mut stream = match SseStream::new(options(&scenario)) {
         Ok(stream) => stream,
         Err(error) => {
@@ -257,6 +264,7 @@ fn main() {
             req_logger: Some(&mut logger),
             dbg: &mut dbg,
             on_stream_complete: Some(&mut complete),
+            on_terminal: Some(&mut terminal),
             time_string: &mut time_string,
         };
         let mut out = Vec::new();
@@ -277,6 +285,7 @@ fn main() {
             req_logger: Some(&mut logger),
             dbg: &mut dbg,
             on_stream_complete: Some(&mut complete),
+            on_terminal: Some(&mut terminal),
             time_string: &mut time_string,
         };
         let mut out = Vec::new();

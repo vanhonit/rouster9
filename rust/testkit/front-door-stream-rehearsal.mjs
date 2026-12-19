@@ -309,8 +309,24 @@ async function readSandboxUsage() {
       summary.usage.promptTokens = Number(mine[0].promptTokens);
       summary.usage.completionTokens = Number(mine[0].completionTokens);
     }
-    const details = db.prepare("SELECT COUNT(*) AS count FROM requestDetails").get();
-    summary.usage.requestDetailsRows = details ? Number(details.count) : null;
+    // streamingHandler.js:140-152: the completion row under the stream id carries the streamed
+    // content (safeContent), type "streaming", status "success"; the start row's
+    // "[Streaming in progress...]" placeholder (streamingHandler.js:113) must be gone.
+    const detailRows = db
+      .prepare(
+        "SELECT data FROM requestDetails WHERE json_extract(data, '$.model') = ? OR json_extract(data, '$.model') = ?",
+      )
+      .all(model, clientModel);
+    summary.usage.requestDetailsRows = detailRows.length;
+    const detail = detailRows[0] ? JSON.parse(detailRows[0].data) : null;
+    summary.usage.requestDetail = detail
+      ? {
+          type: detail.response?.type ?? null,
+          status: detail.status ?? null,
+          contentIsPlaceholder: detail.response?.content === "[Streaming in progress...]",
+          contentPreview: typeof detail.response?.content === "string" ? detail.response.content.slice(0, 40) : null,
+        }
+      : null;
     summary.usage.opened = true;
   } catch (error) {
     infra(`sandbox DB ${dbFile} could not be read: ${error.message}`);
@@ -319,6 +335,15 @@ async function readSandboxUsage() {
     db.close();
   }
   summary.checks.usageRow = summary.usage.usageHistoryRows === 1 && (summary.usage.promptTokens ?? 0) > 0;
+  const d = summary.usage.requestDetail;
+  summary.checks.requestDetailRow =
+    summary.usage.requestDetailsRows === 1 &&
+    !!d &&
+    d.type === "streaming" &&
+    d.status === "success" &&
+    d.contentIsPlaceholder === false &&
+    !!d.contentPreview &&
+    d.contentPreview.length > 0;
   summary.pass = Object.values(summary.checks).every(Boolean);
   if (!summary.pass && summary.failure === null) summary.failure = "contract";
   // The HTTP phase marks failure "contract" while usageRow is still undecided; a run that
@@ -375,6 +400,17 @@ async function main() {
     // because they call the handler in-process without HTTP auth.
     const login = await api("/api/auth/login", { method: "POST", body: JSON.stringify({ password }) });
     const auth = { cookie: login.headers.get("set-cookie")?.split(";")[0] || "" };
+
+    // streamingHandler.js:107-117,140-152 write two requestDetails rows per stream under one
+    // id, but saveRequestDetail drops them while `enableObservability` is off, and that is the
+    // repository default (settingsRepo.js:42). The dashboard switch is what makes the rows
+    // observable, so the rehearsal turns it on through the same settings API the dashboard uses.
+    // `api()` throws on any non-2xx status (line 264), so reaching here means the switch is on.
+    await api("/api/settings", {
+      method: "PATCH",
+      headers: auth,
+      body: JSON.stringify({ enableObservability: true }),
+    });
 
     const node = await api("/api/provider-nodes", {
       method: "POST",
@@ -496,6 +532,9 @@ async function main() {
       && summary.sse.usageFrame.promptTokens === upstreamUsage.prompt_tokens
       && summary.sse.usageFrame.completionTokens === upstreamUsage.completion_tokens
       && summary.sse.usageFrame.totalTokens === upstreamUsage.total_tokens;
+    // The detail repository batches writes on a 5 s timer. Allow the normal flush
+    // before stopping the launcher; do not rely on process termination to drain it.
+    await sleep(5500);
     // checks.usageRow is decided after the launcher stopped, in readSandboxUsage().
     summary.pass = Object.values(summary.checks).every(Boolean);
     if (!summary.pass) summary.failure = "contract";

@@ -95,6 +95,9 @@ struct State {
     items: std::collections::BTreeMap<usize, Value>,
 }
 
+// `runtimeConfig.js:56`: `RESPONSES_JSON_IDLE_TIMEOUT_MS = envMs("RESPONSES_JSON_IDLE_TIMEOUT_MS", 120 * 1000)`.
+const RESPONSES_JSON_IDLE_TIMEOUT_MS: f64 = 120_000.0;
+
 /// `convertResponsesStreamToJson`; chunks are the scripted body pieces exposed by the executor.
 pub fn convert_responses_stream_to_json(chunks: &[Value], hooks: &mut dyn Hooks) -> Value {
     // `streamToJsonConverter.js:60`: Date.now() initializes the response creation time.
@@ -106,7 +109,19 @@ pub fn convert_responses_stream_to_json(chunks: &[Value], hooks: &mut dyn Hooks)
         items: std::collections::BTreeMap::new(),
     };
     let mut buffer = String::new();
+    // `responsesJsonIdleTimeout.js:10-24` (upstream dbbb5c57): every `reader.read()` races a
+    // `RESPONSES_JSON_IDLE_TIMEOUT_MS` deadline (`runtimeConfig.js:56`: `envMs` of
+    // "RESPONSES_JSON_IDLE_TIMEOUT_MS", default 120 * 1000) that is cleared in the `finally`.
+    // The chunks here are already buffered, so each read resolves at once: arm, then clear.
+    // The deadline branch (reject + `reader.cancel`) is unreachable on a buffered chunk; the
+    // live adapter owns it. The env is read through the hook at call time, as the source does.
+    let idle_timeout_ms = nr_xlate_shared::config_runtime_config::env_ms(
+        hooks.env_var("RESPONSES_JSON_IDLE_TIMEOUT_MS").as_deref(),
+        RESPONSES_JSON_IDLE_TIMEOUT_MS,
+    );
     for chunk in chunks {
+        let timer = hooks.set_timer(idle_timeout_ms);
+        hooks.clear_timer(timer);
         buffer.push_str(chunk.as_str().unwrap_or_default());
         let mut parts = buffer.split("\n\n").map(str::to_owned).collect::<Vec<_>>();
         buffer = parts.pop().unwrap_or_default();
@@ -114,6 +129,10 @@ pub fn convert_responses_stream_to_json(chunks: &[Value], hooks: &mut dyn Hooks)
             process(&part, &mut state);
         }
     }
+    // `streamToJsonConverter.js:69-72`: the loop's LAST `read()` returns `done` and breaks —
+    // it raced the deadline too (`readResponsesJsonChunk(reader)` arms before every read).
+    let timer = hooks.set_timer(idle_timeout_ms);
+    hooks.clear_timer(timer);
     if !buffer.trim().is_empty() {
         process(&buffer, &mut state);
     }

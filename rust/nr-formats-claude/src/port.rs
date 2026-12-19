@@ -662,7 +662,9 @@ pub fn prepare_claude_request(
         .and_then(|v| v.get("dropOutputConfig"))
         .and_then(Value::as_bool)
         == Some(true);
-    if drop_output {
+    // formats/claude.js:560-562 (7bf4dac6): older MiniMax models reject output_config, while
+    // M4 accepts output_config.effort — strict `!==` on the model string.
+    if drop_output && body.get("model").and_then(Value::as_str) != Some("MiniMax-M4") {
         delete_prop(body, "output_config");
     }
     if !is_anthropic {

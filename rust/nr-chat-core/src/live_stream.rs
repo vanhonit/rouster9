@@ -11,6 +11,9 @@
 //!   streamHandler.js:202).
 //! - Executing `PipeEffect::ArmTimer` calls `Hooks::set_timer` and reports the id back with
 //!   `watchdog.timer_armed(id)` so a later clear can emit `PipeEffect::ClearTimer`.
+//! - `PipeEffect::Activity` is the raw-chunk tap's `streamController.onActivity?.()`
+//!   (streamHandler.js:240; chatCore.js:368 wires `pending?.touch`) — the adapter maps it to
+//!   `StreamController::fire_activity`.
 //! - `on_timer(timer_id, generation, ..)` first lets the F5 stream answer (it is a no-op
 //!   unless `timer_id` is its completion-flush timer) and otherwise lets the watchdog decide
 //!   on `generation`. Pass the generation of the `ArmTimer` effect the timer came from; pass
@@ -382,8 +385,17 @@ mod tests {
     }
 
     impl UsageStore for TestUsage {
-        fn track_pending(&mut self, _args: Value) {
+        fn track_pending(&mut self, _args: Value) -> Option<crate::seams::PendingHandle> {
             self.calls.borrow_mut().push("track_pending".to_owned());
+            Some(crate::seams::PendingHandle { id: 1 })
+        }
+        fn pending_finish(&mut self, id: u64, failed: bool) {
+            self.calls
+                .borrow_mut()
+                .push(format!("pending_finish {id} {failed}"));
+        }
+        fn pending_touch(&mut self, id: u64) {
+            self.calls.borrow_mut().push(format!("pending_touch {id}"));
         }
         fn append_request_log(&mut self, _args: Value) {
             self.calls
@@ -448,6 +460,7 @@ mod tests {
                 req_logger: None,
                 dbg: &mut dbg,
                 on_stream_complete: None,
+                on_terminal: None,
                 time_string: &mut time,
             };
             for chunk in &chunks {
@@ -486,12 +499,13 @@ mod tests {
                 req_logger: None,
                 dbg: &mut dbg,
                 on_stream_complete: None,
+                on_terminal: None,
                 time_string: &mut time,
             };
             for chunk in &chunks {
                 let effects =
                     live.on_raw_chunk(chunk, &mut io, &mut pump_out, &mut event_hooks, &mut logger);
-                assert!(matches!(effects.first(), Some(PipeEffect::Debug(_))));
+                assert!(matches!(effects.first(), Some(PipeEffect::Activity)));
                 assert!(matches!(effects.last(), Some(PipeEffect::ArmTimer { .. })));
             }
         }
@@ -536,6 +550,7 @@ mod tests {
                 req_logger: None,
                 dbg: &mut dbg,
                 on_stream_complete: None,
+                on_terminal: None,
                 time_string: &mut time,
             };
             assert!(
@@ -561,6 +576,7 @@ mod tests {
             req_logger: None,
             dbg: &mut dbg,
             on_stream_complete: None,
+            on_terminal: None,
             time_string: &mut time,
         };
         let effects = live.on_timer(7, 1, &mut io, &mut out, &mut event_hooks, &mut logger);
@@ -618,6 +634,7 @@ mod tests {
                 req_logger: None,
                 dbg: &mut dbg,
                 on_stream_complete: Some(&mut on_complete),
+                on_terminal: None,
                 time_string: &mut time,
             };
             live.on_raw_chunk(
@@ -640,10 +657,10 @@ mod tests {
             let bytes_after_first_eof = out.len();
             let usage_rows_after_first_eof = usage_calls.borrow().len();
             assert_eq!(*completes.borrow(), 1);
-            assert_eq!(
-                *usage_calls.borrow(),
-                vec!["track_pending".to_owned(), "append_request_log".to_owned(),]
-            );
+            // stream.js:474-589 `flush` writes no pending row: the pending flag is cleared by
+            // chatCore's own `pending.finish()`, never inside the stream (usageRepo contract
+            // of upstream 0856cacc). The one row is `appendRequestLog` of `finalizeStream`.
+            assert_eq!(*usage_calls.borrow(), vec!["append_request_log".to_owned()]);
             // The second EOF: no effects, no new bytes, no second completion, no second row.
             assert!(
                 live.on_upstream_eof(&mut io, &mut out, &mut event_hooks, &mut logger)

@@ -37,7 +37,7 @@ console.log = (...args) => {
 process.env.NODE_ENV = "development";
 const provider=input.provider||"probe",model=input.model||"model",reqTag="f6",log={line:(...args)=>emit("log-line",{args}),errorLine:(...args)=>emit("log-error",{args})};
 const controller=await import(pathToFileURL(path.resolve("open-sse/utils/streamHandler.js")));
-const ctrl=controller.createStreamController({provider,model,reqTag,log,onDisconnect:x=>emit("disconnect",x),onError:e=>emit("error-callback",{name:e?.name,message:e?.message})});
+const ctrl=controller.createStreamController({provider,model,reqTag,log,onDisconnect:x=>emit("disconnect",x),onError:e=>emit("error-callback",{name:e?.name,message:e?.message}),onFinish:()=>emit("finish",{}),onActivity:()=>emit("activity",{})});
 ctrl.signal.addEventListener("abort",()=>emit("signal-abort",{at:now})); let failed;
 try { for(const op of input.ops||[]){
  if(op.op==="disconnect")ctrl.handleDisconnect(op.reason); else if(op.op==="complete")ctrl.handleComplete(); else if(op.op==="error")ctrl.handleError(Object.assign(new Error(op.message||"failure"),{name:op.name||"Error",stack:op.stack})); else if(op.op==="abort")ctrl.abort(); else if(op.op==="advance")await advance(op.ms);

@@ -22,6 +22,10 @@ const { encode, consoleArgs, errorObject, advance } = shared;
 shared.installFakeTimers();
 const runtimeTimers = new Map();
 let nextRuntimeTimer = 1;
+// The pending handle of usageRepo.js:215-220, held by its opaque `pending#N` id: numbered by
+// first successful `trackPendingStart`, exactly as the Rust dispatcher numbers its own.
+const pendingHandles = new Map();
+let nextPendingHandle = 0;
 // The test hooks use the real `process` listeners: the ported code registers its own with
 // `process.on`, and `processEmit` must run those too (then lets pending promises settle).
 const hookHandlers = new Map();
@@ -60,6 +64,29 @@ const runtimeOps = {
   },
   random: (args) => Array.from({ length: args[0] ?? 0 }, () => Math.random().toString(36)),
   clockNow: () => Date.now(),
+  // usageRepo.js:169-221 against the original: `trackPendingStart` calls it with started=true
+  // and keeps the handle; `finish(failed)` / `touch()` run on the stored handle.
+  trackPendingStart(args) {
+    const handle = repos.trackPendingRequest(args[0], args[1], args[2], true);
+    const id = `pending#${++nextPendingHandle}`;
+    pendingHandles.set(id, handle);
+    return id;
+  },
+  pendingFinish(args) {
+    const handle = pendingHandles.get(args[0]);
+    if (!handle) throw new Error(`unknown handle ${args[0]}`);
+    handle.finish(args[1]);
+    return undefined;
+  },
+  pendingTouch(args) {
+    const handle = pendingHandles.get(args[0]);
+    if (!handle) throw new Error(`unknown handle ${args[0]}`);
+    handle.touch();
+    return undefined;
+  },
+  activeProviders() {
+    return repos.getActiveProviders();
+  },
 };
 writeFileSync(config.trace, "");
 for (const method of ["log", "warn", "error"]) {

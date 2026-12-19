@@ -75,9 +75,10 @@
 | repo-usage | PASS |  |
 | repo-request-details | PASS |  |
 | repo-usage-day-shapes | PASS |  |
+| repo-usage-pending | PASS |  |
 | repo-db-export-import | PASS |  |
 | repo-db-export-import-extra | PASS |  |
 | repo-db-export-import-extra2 | PASS |  |
 | crud-all | PASS |  |
 
-77 scenarios, 77 PASS, 0 FAIL
+78 scenarios, 78 PASS, 0 FAIL

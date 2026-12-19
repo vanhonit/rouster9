@@ -6,4 +6,4 @@
 #![allow(dead_code)]
 
 /// `PROVIDERS.commandcode` as JSON text.
-pub const TABLES: &str = r#"{"commandcode":{"baseUrl":"https://api.commandcode.ai/alpha/generate","format":"commandcode","forceStream":true,"headers":{"User-Agent":"cli","x-command-code-version":"1.88.5","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false"}}}"#;
+pub const TABLES: &str = r#"{"commandcode":{"baseUrl":"https://api.commandcode.ai/alpha/generate","format":"commandcode","forceStream":true,"headers":{"User-Agent":"cli","x-command-code-version":"1.96.1","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false"}}}"#;

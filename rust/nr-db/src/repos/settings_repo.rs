@@ -67,6 +67,8 @@ fn defaults_with(env: &dyn services::EnvSource) -> Value {
         "ponytailLevel": "full",
         "customPromptEnabled": false,
         "customPrompt": "",
+        // settingsRepo.js:63 (upstream a7a2848f): null until mergeWithDefaults fills it.
+        "customPromptConfig": null,
         "reaAllowEnabled": false,
         "pxpipeEnabled": false,
         "pxpipeAutoInstall": true,
@@ -138,7 +140,43 @@ fn merged_with(env: &dyn services::EnvSource, raw: &Value) -> Value {
             }
         }
     }
+    // settingsRepo.js:106-112 (upstream a7a2848f): a config without a `presets` array is
+    // rebuilt from the legacy `customPrompt` string; otherwise the active preset's system
+    // text is the legacy `customPrompt`.
+    let config = js::get(&out, "customPromptConfig");
+    let presets_is_array = config.get("presets").is_some_and(Value::is_array);
+    if !presets_is_array {
+        let legacy = legacy_prompt_config(js::get(&out, "customPrompt"));
+        js::set(&mut out, "customPromptConfig", legacy);
+    } else {
+        let active = js::get(config, "active");
+        let system = config
+            .get("presets")
+            .and_then(Value::as_array)
+            .and_then(|presets| {
+                presets
+                    .iter()
+                    .find(|preset| js::get(preset, "name") == active)
+                    .map(|preset| js::get(preset, "system"))
+            })
+            .filter(|system| !system.is_null())
+            .cloned()
+            .unwrap_or_else(|| Value::String(String::new()));
+        js::set(&mut out, "customPrompt", system);
+    }
     out
+}
+
+/// settingsRepo.js:115-120 `legacyPromptConfig(system)`: a non-string or empty system gives
+/// `{active: "", presets: []}`; otherwise one preset named "Default" with no conversation pairs.
+fn legacy_prompt_config(system: &Value) -> Value {
+    match system.as_str().filter(|system| !system.is_empty()) {
+        None => json!({"active": "", "presets": []}),
+        Some(system) => json!({
+            "active": "Default",
+            "presets": [{"name": "Default", "system": system, "pairs": []}]
+        }),
+    }
 }
 
 // settingsRepo.js:81-81
@@ -159,13 +197,63 @@ pub fn get_settings_with(
 }
 // settingsRepo.js:115-128
 pub fn update_settings(ctx: &Ctx<'_>, updates: Option<&Value>) -> Result<Value> {
+    // settingsRepo.js:135 `typeof updates.customPrompt` reads a property of `updates`, so an
+    // `undefined`/`null` argument throws INSIDE the transaction, after the row read and before
+    // any write (the read is observable in the trace; nothing is written).
+    let (updates, undefined_arg) = match updates {
+        None => (&Value::Null, true),
+        Some(updates) => (updates, false),
+    };
     let mut next = Value::Null;
     ctx.adapter.transaction(|db| {
         let current = match db.get("SELECT data FROM settings WHERE id = 1", &[])? {
             Some(row) => parse_json(row.get("data").unwrap_or(&Value::Null), &json!({})),
             None => json!({}),
         };
-        next = js::spread(&current, updates.unwrap_or(&Value::Null));
+        if updates.is_null() {
+            let quoted = if undefined_arg { "undefined" } else { "null" };
+            return Err(crate::error::Error::named(
+                "TypeError",
+                format!("Cannot read properties of {quoted} (reading 'customPrompt')"),
+                json!({}),
+            ));
+        }
+        next = js::spread(&current, updates);
+        // settingsRepo.js:134-142 (upstream a7a2848f): a legacy client that edits only the
+        // active preset's system text updates that preset; with no active preset the string
+        // becomes a fresh config. A config present means the legacy string is dropped.
+        if js::get(updates, "customPrompt").is_string()
+            && !js::truthy(js::get(updates, "customPromptConfig"))
+        {
+            let config = js::get(&current, "customPromptConfig");
+            let active = js::get(config, "active");
+            let has_active = config
+                .get("presets")
+                .and_then(Value::as_array)
+                .is_some_and(|presets| {
+                    presets.iter().any(|p| js::get(p, "name") == active)
+                });
+            if has_active {
+                let text = js::get(updates, "customPrompt").clone();
+                let mut patched = config.clone();
+                if let Some(presets) = patched.get_mut("presets").and_then(Value::as_array_mut) {
+                    for preset in presets.iter_mut() {
+                        if js::get(preset, "name") == active {
+                            preset["system"] = text.clone();
+                        }
+                    }
+                }
+                js::set(&mut next, "customPromptConfig", patched);
+            } else {
+                let legacy = legacy_prompt_config(js::get(updates, "customPrompt"));
+                js::set(&mut next, "customPromptConfig", legacy);
+            }
+        }
+        if js::truthy(js::get(&next, "customPromptConfig"))
+            && let Some(map) = next.as_object_mut()
+        {
+            map.remove("customPrompt");
+        }
         db.run(
             "INSERT INTO settings(id, data) VALUES(1, ?) ON CONFLICT(id) DO UPDATE SET data = excluded.data",
             &[stringify_json(&next)],

@@ -571,12 +571,15 @@ fn handle_chat_core_with_logger(
         log.line(&log.tag_for_session(""), "⚙", &format!("RTK:{rtk_hits}"));
     }
     let connection = prop(&call, "connectionId");
-    usage.track_pending(json!([
+    // `open-sse/handlers/chatCore.js:358`: `const pending = trackPendingRequest(model,
+    // provider, connectionId, true)` — the handle `:359` closes `trackDone` over.
+    let pending = usage.track_pending(json!([
         model.clone(),
         provider.clone(),
         connection.clone(),
         true
     ]));
+    // `open-sse/handlers/chatCore.js:360`.
     usage.append_request_log(json!([
         json!({"model":model,"provider":provider,"connectionId":connection,"status":"PENDING"})
     ]));
@@ -613,16 +616,13 @@ fn handle_chat_core_with_logger(
         Ok(result) => result,
         Err(error) => {
             // `open-sse/handlers/chatCore.js:431-450`; execute throws are returned as HTTP errors.
+            // `chatCore.js:439`: the catch finishes the pending row as failed first.
+            if let Some(handle) = pending {
+                usage.pending_finish(handle.id, true);
+            }
             let aborted = error.starts_with("AbortError:") || error == "AbortError";
             let status_code = if aborted { 499 } else { 502 };
             let message = error.strip_prefix("AbortError:").unwrap_or(&error).trim();
-            usage.track_pending(json!([
-                model.clone(),
-                provider.clone(),
-                connection.clone(),
-                false,
-                true
-            ]));
             usage.append_request_log(json!([json!({"model":model,"provider":provider,"connectionId":connection,"status":format!("FAILED {status_code}")})]));
             let latency = hooks.now_ms() - request_start_time;
             let timestamp = hooks.now_ms();
@@ -728,14 +728,12 @@ fn handle_chat_core_with_logger(
     // `open-sse/handlers/chatCore.js:431` is after the auth branch.
     if !(200..300).contains(&status) {
         // `open-sse/handlers/chatCore.js:503-527`; parse, persist, log, and return provider errors.
-        usage.track_pending(json!([
-            model.clone(),
-            provider.clone(),
-            connection.clone(),
-            false,
-            true
-        ]));
+        // `chatCore.js:513-515`: the pending row is finished as failed when `parseUpstreamError`
+        // settles — its `.finally` runs after the parse, before the FAILED log below.
         let (status_code, message, resets_at_ms) = parse_upstream_error(&response, None);
+        if let Some(handle) = pending {
+            usage.pending_finish(handle.id, true);
+        }
         usage.append_request_log(json!([json!({"model":model.clone(),"provider":provider.clone(),"connectionId":connection.clone(),"status":format!("FAILED {status_code}")})]));
         let latency = hooks.now_ms() - request_start_time;
         let detail_timestamp = hooks.now_ms();
@@ -771,6 +769,11 @@ fn handle_chat_core_with_logger(
             result.get("headers"),
         ));
     }
+    // `open-sse/handlers/chatCore.js:538-539`: the `appendLog` helper then the keep-alive
+    // touch — the executor returned and the response status is healthy.
+    if let Some(handle) = pending {
+        usage.pending_touch(handle.id);
+    }
     if stream {
         // `open-sse/handlers/chatCore/sseToJsonHandler.js:194`: forced streaming
         // upstreams still mark completion before this typed Unsupported boundary.
@@ -783,12 +786,6 @@ fn handle_chat_core_with_logger(
         if body.get("stream") == Some(&Value::Bool(false))
             && content_type.starts_with("text/event-stream")
         {
-            usage.track_pending(json!([
-                model.clone(),
-                provider.clone(),
-                connection.clone(),
-                false
-            ]));
             let chunks = result
                 .get("response")
                 .and_then(|r| r.get("chunks"))
@@ -818,7 +815,19 @@ fn handle_chat_core_with_logger(
                 nr_jsw::undefined(),
             );
             usage.save_request_detail(json!([detail]));
+            // `sseToJsonHandler.js:196`: `readForcedSSE(options).finally(options.trackDone)`
+            // runs after the read returned its rows.
+            if let Some(handle) = pending {
+                usage.pending_finish(handle.id, false);
+            }
+            // `chatCore.js:547`: `if (result) { streamController.handleComplete(); return result; }`
+            // — the stubbed controller's `handleComplete` is the `sink close` marker, and its
+            // `onFinish` is `trackDone`: a second `pending.finish()` (a no-op on the real handle,
+            // recorded by the fake) AFTER the marker.
             _sink.close();
+            if let Some(handle) = pending {
+                usage.pending_finish(handle.id, false);
+            }
             let response_id = converted
                 .get("id")
                 .cloned()
@@ -844,8 +853,10 @@ fn handle_chat_core_with_logger(
             .value());
         }
         // `open-sse/handlers/chatCore.js:553-556`: build the completion callback, then
-        // enter handleStreamingResponse. The loader makes pipeWithDisconnect return body.
-        return crate::streaming::handle_streaming_response(
+        // enter handleStreamingResponse. The loader makes pipeWithDisconnect return body,
+        // so the streamController callbacks (:559) and `onTerminal: trackDone` (:563) are
+        // wired but unobservable here; the F7 live pump receives them through `SseIo`.
+        let streamed = crate::streaming::handle_streaming_response(
             &response,
             &provider,
             &model,
@@ -862,21 +873,34 @@ fn handle_chat_core_with_logger(
             trace,
             _sink,
             callbacks,
+            None,
+            None,
+            None,
         );
+        // `chatCore.js:565-567`: the catch finishes the pending row as failed, then rethrows.
+        if streamed.is_err()
+            && let Some(handle) = pending
+        {
+            usage.pending_finish(handle.id, true);
+        }
+        return streamed;
     }
 
-    // `open-sse/handlers/chatCore/nonStreamingHandler.js:238`: handler entry marks
-    // the request complete before parsing.
-    usage.track_pending(json!([
-        model.clone(),
-        provider.clone(),
-        connection.clone(),
-        false
-    ]));
+    // `open-sse/handlers/chatCore/nonStreamingHandler.js:236-238`: the handler is
+    // `readNonStreamingResponse(options).finally(options.trackDone)`. The read logs the
+    // provider response, saves usage and detail rows, THEN the `.finally` finishes the
+    // pending row: the finish is the LAST row of this tail on both exits.
     let raw_response = response.get("body").cloned().unwrap_or_else(|| json!(""));
     let response_text = raw_response.as_str().unwrap_or("");
-    let mut response_body: Value = serde_json::from_str(response_text)
-        .map_err(|_| ChatCoreError("Unsupported: chatCore.js:407".to_owned()))?;
+    let mut response_body = match serde_json::from_str::<Value>(response_text) {
+        Ok(body) => body,
+        Err(_) => {
+            if let Some(handle) = pending {
+                usage.pending_finish(handle.id, false);
+            }
+            return Err(ChatCoreError("Unsupported: chatCore.js:407".to_owned()));
+        }
+    };
     // nonStreamingHandler.js:273 logs `providerResponse.headers`: the executor result's response.
     let response_headers = response
         .get("headers")
@@ -1033,8 +1057,20 @@ fn handle_chat_core_with_logger(
     usage.save_request_detail(json!([detail]));
     // `open-sse/handlers/chatCore/nonStreamingHandler.js:274-279`: successful responses invoke onRequestSuccess.
     callbacks.on_request_success(&credentials);
-    // `open-sse/handlers/chatCore.js:545`; createStreamController.handleComplete().
+    // `open-sse/handlers/chatCore.js:545` → `createStreamController.handleComplete()` →
+    // `onFinish` (= `trackDone` = `pending.finish()`, chatCore.js:359/367), and
+    // nonStreamingHandler.js:238 `.finally(options.trackDone)` lands the same call right here:
+    // after the detail row and the success callback, before the response is returned.
+    if let Some(handle) = pending {
+        usage.pending_finish(handle.id, false);
+    }
+    // `chatCore.js:553`: `streamController.handleComplete();` after the handler returned — the
+    // stubbed controller's `handleComplete` is the `sink close` marker, and its `onFinish` is
+    // `trackDone`: a second `pending.finish()` (a no-op on the real handle) AFTER the marker.
     _sink.close();
+    if let Some(handle) = pending {
+        usage.pending_finish(handle.id, false);
+    }
     let mut headers = vec![
         // `open-sse/handlers/chatCore/nonStreamingHandler.js:359-360`.
         ("content-type".to_owned(), "application/json".to_owned()),
@@ -1065,6 +1101,7 @@ fn handle_chat_core_with_logger(
 mod tests {
     use super::*;
     use crate::seams::RequestTrace;
+    use std::sync::{Arc, Mutex};
 
     struct Trace(Vec<(String, Value)>);
     impl RequestTrace for Trace {
@@ -1177,5 +1214,153 @@ mod tests {
             &json!({"user-agent": "deepseek-tui"}),
             &json!("model"),
         ));
+    }
+
+    fn pending_probe_call() -> Value {
+        let body = json!({
+            "model": "gpt-4o",
+            "stream": false,
+            "messages": [{"role": "user", "content": "hi"}]
+        });
+        json!({
+            "body": body,
+            "modelInfo": {"provider": "groq", "model": "gpt-4o"},
+            "credentials": {"accessToken": "<placeholder>", "providerSpecificData": {}},
+            "connectionId": "f7c-connection",
+            "clientRawRequest": {
+                "endpoint": "/v1/chat/completions",
+                "body": body,
+                "headers": {
+                    "content-type": "application/json",
+                    "accept": "application/json"
+                }
+            }
+        })
+    }
+
+    fn run_pending_probe(
+        scenario: Value,
+        trace: &crate::recorders::Trace,
+    ) -> Result<Value, ChatCoreError> {
+        let mut hooks = crate::recorders::HooksState {
+            now: 0.0,
+            rng: 1,
+            next_timer: 1,
+            trace: trace.clone(),
+        };
+        let mut refresh = crate::recorders::Refresh {
+            scenario: json!({}),
+            trace: trace.clone(),
+        };
+        let mut savers = crate::recorders::Savers;
+        let mut executor = crate::recorders::ScriptedExecutor {
+            scenario,
+            trace: trace.clone(),
+            next_upstream: 0,
+            provider: "groq".into(),
+        };
+        handle_chat_core(
+            pending_probe_call(),
+            &mut hooks,
+            &mut trace.clone(),
+            &mut trace.clone(),
+            &mut trace.clone(),
+            &mut refresh,
+            &mut savers,
+            &crate::recorders::NoBypass,
+            &mut executor,
+            &mut crate::recorders::NoCallbacks,
+        )
+    }
+
+    fn row_kind(row: &Value) -> Option<&str> {
+        match (
+            row.get("ev").and_then(Value::as_str),
+            row.get("fn").and_then(Value::as_str),
+        ) {
+            (_, Some(fn_name)) => Some(fn_name),
+            (Some(ev), _) if ev != "usage" => Some(ev),
+            _ => None,
+        }
+    }
+
+    /// chatCore.js:358-360: the PENDING `appendRequestLog` row sits between the
+    /// `trackPendingRequest` start and the executor call.
+    #[test]
+    fn pending_row_is_logged_between_start_and_execute() {
+        let trace = crate::recorders::Trace(Arc::new(Mutex::new(Vec::new())));
+        let upstream = json!({"choices":[{"message":{"role":"assistant","content":"x"},"finish_reason":"stop"}]});
+        let scenario = json!({"upstream": [{"body": upstream.to_string()}]});
+        run_pending_probe(scenario, &trace).expect("core call");
+        let rows = trace.0.lock().expect("trace lock");
+        let start = rows
+            .iter()
+            .position(|row| row_kind(row) == Some("trackPendingRequest"))
+            .expect("start row");
+        let pending_log = rows
+            .iter()
+            .position(|row| {
+                row_kind(row) == Some("appendRequestLog")
+                    && row["args"][0]["status"] == json!("PENDING")
+            })
+            .expect("pending log row");
+        let exec = rows
+            .iter()
+            .position(|row| row.get("ev") == Some(&json!("exec")))
+            .expect("exec row");
+        assert_eq!(pending_log, start + 1);
+        assert!(pending_log < exec);
+        assert_eq!(rows[start]["args"][3], json!(true));
+    }
+
+    /// nonStreamingHandler.js:238 `.finally(options.trackDone)` then chatCore.js:553
+    /// `streamController.handleComplete()` → `onFinish` (= `trackDone`): on a parseable 200
+    /// body the handle is finished TWICE (the second is a no-op on the real handle, recorded
+    /// by the fake) with the `sink close` marker between them; on an unreadable body the
+    /// handler throws before :553, so exactly one finish and no marker.
+    #[test]
+    fn non_streaming_finishes_the_pending_row_once_on_both_outcomes() {
+        let ok_body = json!({"choices":[{"message":{"role":"assistant","content":"x"},"finish_reason":"stop"}]}).to_string();
+        for (body, expected_finishes, expect_marker) in
+            [(ok_body, 2, true), (String::new(), 1, false)]
+        {
+            let trace = crate::recorders::Trace(Arc::new(Mutex::new(Vec::new())));
+            let scenario = json!({"upstream": [{"body": body}]});
+            // The unreadable body mirrors the handler's throw; `.finally` still runs.
+            let _ = run_pending_probe(scenario, &trace);
+            let rows = trace.0.lock().expect("trace lock");
+            let kinds: Vec<&str> = rows.iter().filter_map(row_kind).collect();
+            let finishes: Vec<&Value> = rows
+                .iter()
+                .filter(|row| row_kind(row) == Some("pendingFinish"))
+                .collect();
+            assert_eq!(finishes.len(), expected_finishes, "body {body:?}");
+            // The f3-loader fake's shape: the handle id and the failed flag are top-level keys.
+            for finish in &finishes {
+                assert_eq!(finish["id"], json!("pending#1"));
+                assert_eq!(finish["failed"], json!(false));
+            }
+            let first = kinds
+                .iter()
+                .position(|k| *k == "pendingFinish")
+                .expect("first finish");
+            // The `handleComplete` marker is the sink row `{ev:"sink",op:"close"}`, which
+            // `row_kind` (fn-keyed rows) does not see; read the rows directly.
+            let marker = rows
+                .iter()
+                .position(|row| row["ev"] == json!("sink") && row["op"] == json!("close"));
+            assert_eq!(marker.is_some(), expect_marker, "body {body:?}");
+            if let Some(marker) = marker {
+                assert!(
+                    first < marker,
+                    "the .finally finish precedes the handleComplete marker"
+                );
+                assert_eq!(
+                    rows[marker + 1]["fn"],
+                    json!("pendingFinish"),
+                    "onFinish (= trackDone) follows the marker"
+                );
+            }
+        }
     }
 }

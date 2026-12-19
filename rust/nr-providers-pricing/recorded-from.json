@@ -1,27 +1,27 @@
 {
   "unit": "open-sse/providers/pricing.js",
   "files": 1,
-  "fingerprint": "cc4291696831f525",
+  "fingerprint": "05f29dce7f529e73",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
     "messages": false
   },
-  "cases": 1575,
-  "cases_hash": "a628e6d70009272e",
+  "cases": 1577,
+  "cases_hash": "4779359c14d23105",
   "coverage": {
-    "lines": 484,
-    "reached": 482,
+    "lines": 494,
+    "reached": 494,
     "files": [
       {
         "file": "open-sse/providers/pricing.js",
-        "lines": 484,
-        "reached": 482,
-        "missed": "442-443"
+        "lines": 494,
+        "reached": 494,
+        "missed": ""
       }
     ]
   },
-  "generated": 1575,
+  "generated": 1577,
   "dropped": 0,
   "inapplicable": 0
 }

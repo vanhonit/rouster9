@@ -123,6 +123,9 @@ impl Pipe {
                     self.watchdog.timer_armed(id);
                 }
                 PipeEffect::ClearTimer(id) => self.hooks.clear_timer(id),
+                // streamHandler.js:240: the raw-chunk tap fires the controller's
+                // `onActivity` (chatCore.js:368 wires `pending?.touch`).
+                PipeEffect::Activity => self.ctrl.fire_activity(),
                 PipeEffect::HandleError => {
                     let e = StreamError {
                         name: "Error".into(),
@@ -259,9 +262,16 @@ impl Pipe {
                 &mut |r, d| emit(&s, "disconnect", json!({"reason":r,"duration":d as i64})),
             );
             self.close();
-            let effects = self.watchdog.complete_effects(self.now());
-            self.effects(effects);
-            self.ctrl.handle_complete(&mut self.hooks);
+            // streamHandler.js:134-146: after `cancel()` two pending reads reject (the
+            // reader's own `cancel()` and `writer.abort()`), and each runs the catch, which
+            // calls `wrappedController.handleComplete()` (line 143, `isControllerClosed`).
+            // The WRAPPED controller logs `complete` on every call (line 229); only the
+            // underlying controller dedupes, so the original logs it twice here.
+            for _ in 0..2 {
+                let effects = self.watchdog.complete_effects(self.now());
+                self.effects(effects);
+                self.ctrl.handle_complete(&mut self.hooks);
+            }
             self.emit("reader-cancel", json!({"reason":reason}));
         }
         if let Some(ms) = op["waitMs"].as_f64() {
@@ -276,7 +286,19 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut hooks = Probe {
         state: state.clone(),
     };
-    let ctrl = StreamController::new(&mut hooks);
+    let mut ctrl = StreamController::new(&mut hooks);
+    // `streamHandler.js:34-35`: the controller's `onFinish`/`onActivity` (chatCore.js:367-368
+    // passes `trackDone`/`pending?.touch`), recorded as rows for the Node oracle.
+    {
+        let finish_state = state.clone();
+        let activity_state = state.clone();
+        ctrl.set_callbacks(
+            Some(Box::new(move || emit(&finish_state, "finish", json!({})))),
+            Some(Box::new(move || {
+                emit(&activity_state, "activity", json!({}))
+            })),
+        );
+    }
     let mut pipe = Pipe {
         state: state.clone(),
         hooks,

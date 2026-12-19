@@ -1,29 +1,29 @@
 {
   "unit": "open-sse/providers/capabilities.js",
   "files": 3,
-  "fingerprint": "ae3b45795c65907a",
+  "fingerprint": "446634867082a7cd",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
     "messages": false
   },
-  "cases": 1320,
-  "cases_hash": "295f7efca20d7c6f",
+  "cases": 1321,
+  "cases_hash": "7dacbb035ad017c4",
   "coverage": {
-    "lines": 1455,
-    "reached": 1338,
+    "lines": 1473,
+    "reached": 1356,
     "files": [
       {
         "file": "open-sse/providers/capabilities.js",
-        "lines": 933,
-        "reached": 878,
-        "missed": "775-807, 835-837, 854-856, 872-877, 879-884, 891-894"
+        "lines": 941,
+        "reached": 886,
+        "missed": "783-815, 843-845, 862-864, 880-885, 887-892, 899-902"
       },
       {
         "file": "open-sse/providers/pricing.js",
-        "lines": 484,
-        "reached": 422,
-        "missed": "23-26, 438, 440-443, 445-446, 448-451, 453-458, 460-461, 468-469, 477-479, 488, 490, 492-497, 499-504, 506, 508-510, 512-513, 515-518, 520-527, 529-530"
+        "lines": 494,
+        "reached": 432,
+        "missed": "23-26, 449, 451-454, 456-457, 459-462, 464-469, 471-472, 479-480, 488-490, 499, 501, 503-508, 510-515, 517, 519-521, 523-524, 526-529, 531-538, 540-541"
       },
       {
         "file": "open-sse/providers/visionPatterns.js",
@@ -33,7 +33,7 @@
       }
     ]
   },
-  "generated": 1320,
+  "generated": 1321,
   "dropped": 0,
   "inapplicable": 0
 }

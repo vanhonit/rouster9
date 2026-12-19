@@ -34,8 +34,19 @@ export function installFakeTimers() {
   globalThis.setTimeout = (fn, delay) => {
     const id = nextTimerId++;
     const n = toInt32(delay);
+    // Node's setTimeout returns a Timeout object: `refresh()` re-arms it at now + delay
+    // (usageRepo.js:218 calls `timer.refresh?.()`), a fired or cleared id does nothing.
+    const handle = {
+      __id: id,
+      unref() {},
+      refresh() {
+        const timer = timers.get(id);
+        if (timer) timer.due = clock.now + Math.max(0, n);
+        return handle;
+      },
+    };
     timers.set(id, { due: clock.now + Math.max(0, n), order: id, fn });
-    return { __id: id, unref() {} };
+    return handle;
   };
   globalThis.clearTimeout = (handle) => {
     const id = typeof handle === "number" ? handle : handle?.__id;

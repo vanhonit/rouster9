@@ -16,10 +16,14 @@ try {
   const stream = await import("../../open-sse/utils/stream.js");
   const logger = shared.recorderLogger();
   const complete = (content, usage, ttftAt) => emit({ ev: "complete", content: shared.enc(content), thinking: shared.enc(content?.thinking), usage: shared.enc(usage), ttftAt: shared.enc(ttftAt) });
+  // stream.js (upstream 0856cacc): `onTerminal` is the last factory argument of both
+  // factories and fires at [DONE], Claude message_stop, Responses terminal and in
+  // finalizeStream; the Rust probe records the same `{ev:"terminal"}` row.
+  const terminal = () => emit({ ev: "terminal" });
   const args = scenario.args || {};
   const transform = scenario.mode === "translate"
-    ? stream.createSSETransformStreamWithLogger(args.targetFormat, args.sourceFormat, scenario.provider, logger, null, scenario.model, scenario.connectionId, args.body, complete, "<fake-key>", [], args.credentials || {})
-    : stream.createPassthroughStreamWithLogger(scenario.provider, logger, scenario.model, scenario.connectionId, args.body, complete, "<fake-key>", null);
+    ? stream.createSSETransformStreamWithLogger(args.targetFormat, args.sourceFormat, scenario.provider, logger, null, scenario.model, scenario.connectionId, args.body, complete, "<fake-key>", [], args.credentials || {}, terminal)
+    : stream.createPassthroughStreamWithLogger(scenario.provider, logger, scenario.model, scenario.connectionId, args.body, complete, "<fake-key>", null, terminal);
   const writer = transform.writable.getWriter();
   const reader = transform.readable.getReader();
   // Each output chunk is labelled with the input that produced it (or "close" for flush), so a

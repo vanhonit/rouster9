@@ -703,7 +703,7 @@ mod tests {
         // per-model caps claim; unknown ids resolve to it instead of being refused.
         let artifact = json!({
             "schemaVersion": 1,
-            "frozenCommit": "4dc4d3d2x",
+            "frozenCommit": crate::fixture_frozen_commit(),
             "counts": {"providers": providers.len(), "models": models, "aliases": 0},
             "aliases": {},
             "providers": providers,

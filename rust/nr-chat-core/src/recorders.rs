@@ -14,21 +14,60 @@ impl RequestTrace for Trace {
         self.push(json!({"ev":"rlog","level":level,"args":args}));
     }
 }
+/// The one builder of `{"ev":"usage","fn",args}` rows: a slice-2a shape change is a
+/// one-line edit here.
+fn usage_row(rows: &mut Vec<Value>, kind: &str, args: Value) {
+    rows.push(json!({"ev":"usage","fn":kind,"args":args}));
+}
+
+/// `pending#N`, numbered by first appearance over the STARTED rows only: the Node fake
+/// (f3-loader.mjs) numbers `pending#` on each call whose 4th argument is `true`.
+fn next_pending_id(rows: &[Value]) -> u64 {
+    rows.iter()
+        .filter(|row| {
+            row.get("fn").and_then(Value::as_str) == Some("trackPendingRequest")
+                && row.get("args").and_then(|args| args.get(3)) == Some(&Value::Bool(true))
+        })
+        .count() as u64
+        + 1
+}
+
 impl UsageStore for Trace {
-    fn track_pending(&mut self, args: Value) {
-        self.push(json!({"ev":"usage","fn":"trackPendingRequest","args":args}));
+    fn track_pending(&mut self, args: Value) -> Option<PendingHandle> {
+        let mut rows = self.0.lock().expect("trace lock");
+        let started = args.get(3) == Some(&Value::Bool(true));
+        let id = next_pending_id(&rows);
+        usage_row(&mut rows, "trackPendingRequest", args);
+        // usageRepo.js:169-177: a legacy (non-started) call finishes the group's first
+        // request and returns undefined; only a started call returns the handle.
+        started.then_some(PendingHandle { id })
+    }
+    fn pending_finish(&mut self, id: u64, failed: bool) {
+        let mut rows = self.0.lock().expect("trace lock");
+        // The f3-loader fake's shape: `{ev, fn, id, failed}` as top-level keys.
+        rows.push(
+            json!({"ev":"usage","fn":"pendingFinish","id":format!("pending#{id}"),"failed":failed}),
+        );
+    }
+    fn pending_touch(&mut self, id: u64) {
+        let mut rows = self.0.lock().expect("trace lock");
+        rows.push(json!({"ev":"usage","fn":"pendingTouch","id":format!("pending#{id}")}));
     }
     fn append_request_log(&mut self, args: Value) {
-        self.push(json!({"ev":"usage","fn":"appendRequestLog","args":args}));
+        let mut rows = self.0.lock().expect("trace lock");
+        usage_row(&mut rows, "appendRequestLog", args);
     }
     fn save_request_detail(&mut self, args: Value) {
-        self.push(json!({"ev":"usage","fn":"saveRequestDetail","args":args}));
+        let mut rows = self.0.lock().expect("trace lock");
+        usage_row(&mut rows, "saveRequestDetail", args);
     }
     fn save_request_usage(&mut self, args: Value) {
-        self.push(json!({"ev":"usage","fn":"saveRequestUsage","args":args}));
+        let mut rows = self.0.lock().expect("trace lock");
+        usage_row(&mut rows, "saveRequestUsage", args);
     }
     fn save_usage_stats(&mut self, args: Value) {
-        self.push(json!({"ev":"usage","fn":"saveUsageStats","args":args}));
+        let mut rows = self.0.lock().expect("trace lock");
+        usage_row(&mut rows, "saveUsageStats", args);
     }
 }
 impl StreamSink for Trace {
@@ -80,8 +119,9 @@ impl Hooks for HooksState {
     fn set_timer(&mut self, d: f64) -> u64 {
         let id = self.next_timer;
         self.next_timer += 1;
+        // The Node timer shim (f2-shared.mjs:114) records the delay under `ms`.
         self.trace
-            .push(json!({"ev":"timer","op":"set","id":id,"delay":d}));
+            .push(json!({"ev":"timer","op":"set","id":id,"ms":d}));
         id
     }
     fn clear_timer(&mut self, id: u64) {

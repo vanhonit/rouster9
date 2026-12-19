@@ -27,6 +27,15 @@ fn data_row(row: &Value, keys: &[&str]) -> Value {
 fn active(row: &Value) -> Value {
     Value::Bool(row.get("isActive") == Some(&json!(1)))
 }
+// `r.<col> || null` on a raw `SELECT *` row (index.js:82).
+fn or_null_column(row: &Value, key: &str) -> Value {
+    let value = row.get(key).cloned().unwrap_or(Value::Null);
+    if js::truthy(&value) {
+        value
+    } else {
+        Value::Null
+    }
+}
 
 // index.js:73-96
 pub fn export_db(ctx: &Ctx<'_>) -> Result<Value> {
@@ -93,10 +102,12 @@ pub fn export_db(ctx: &Ctx<'_>) -> Result<Value> {
         }
     }
     for row in rows(ctx, "SELECT * FROM apiKeys")? {
+        let note = or_null_column(&row, "note");
         let api_key = json!({
             "id": row.get("id"),
             "key": row.get("key"),
             "name": row.get("name"),
+            "note": note,
             "machineId": row.get("machineId"),
             "isActive": active(&row),
             "createdAt": row.get("createdAt"),
@@ -236,14 +247,16 @@ pub fn import_db(ctx: &Ctx<'_>, payload: Option<&Value>) -> Result<Value> {
             };
             let (restricted, allow) = key_access_to_columns(&access);
             let name = if js::truthy(js::get(&k, "name")) { js::get(&k, "name").clone() } else { Value::Null };
+            let note = if js::truthy(js::get(&k, "note")) { js::get(&k, "note").clone() } else { Value::Null };
             let machine_id = if js::truthy(js::get(&k, "machineId")) { js::get(&k, "machineId").clone() } else { Value::Null };
             let is_active = if js::get(&k, "isActive") == &Value::Bool(false) { json!(0) } else { json!(1) };
             db.run(
-                "INSERT OR REPLACE INTO apiKeys(id, key, name, machineId, isActive, createdAt, accessRestricted, accessAllow) VALUES(?, ?, ?, ?, ?, ?, ?, ?)",
+                "INSERT OR REPLACE INTO apiKeys(id, key, name, note, machineId, isActive, createdAt, accessRestricted, accessAllow) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 &[
                     js::get_undefined(&k, "id"),
                     js::get_undefined(&k, "key"),
                     name,
+                    note,
                     machine_id,
                     is_active,
                     iso(ctx, js::get(&k, "createdAt")),

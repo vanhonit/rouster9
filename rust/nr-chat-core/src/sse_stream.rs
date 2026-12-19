@@ -129,6 +129,9 @@ pub struct SseIo<'a> {
     pub on_stream_complete: Option<&'a mut dyn FnMut(Value, Value, Value)>,
     /// `getTimeString()` for `logUsage`'s verbose line.
     pub time_string: &'a mut dyn FnMut() -> String,
+    /// `onTerminal` of the stream factories (`stream.js:61`; `chatCore.js:563` passes
+    /// `trackDone`): fired by `finalizeStream` and the three transform-loop terminal sites.
+    pub on_terminal: Option<&'a mut dyn FnMut()>,
 }
 
 impl SseIo<'_> {
@@ -136,6 +139,13 @@ impl SseIo<'_> {
     fn log(&mut self, method: &str, text: &str) {
         if let Some(logger) = self.req_logger.as_deref_mut() {
             logger.record(method, json!([text]));
+        }
+    }
+
+    /// `onTerminal?.()` (stream.js:188,:285,:345,:468 and finalizeStream's :116).
+    fn terminal(&mut self) {
+        if let Some(on_terminal) = self.on_terminal.as_deref_mut() {
+            on_terminal();
         }
     }
 }
@@ -392,6 +402,9 @@ impl SseStream {
             return;
         }
         self.finalized = true;
+        // stream.js:116: `onTerminal?.()` (chatCore.js:563 passes `trackDone`), after the
+        // timer clear and the finalized guard, before the usage tail.
+        io.terminal();
         // stream.js:115-116.
         let is_passthrough = self.is_passthrough();
         let mut final_usage = if is_passthrough {
@@ -561,9 +574,12 @@ impl SseStream {
         let mut output = String::new();
         let mut injected_usage = false;
         let mut responses_terminal = false;
-        // stream.js:183.
+        // stream.js:183-190: the upstream already sent the sentinel; flush() must not append
+        // a second one, and the passthrough `[DONE]` is the first transform-loop terminal.
         if is_done_line(trimmed) {
             self.stream_done_sent = true;
+            // stream.js:188.
+            io.terminal();
         }
         // stream.js:185-303.
         if trimmed.starts_with("data:") && !is_done_line(trimmed) {
@@ -724,6 +740,11 @@ impl SseStream {
         if nr_jsw::truthy(&extracted) {
             self.usage = merge_usage(&self.usage, &extracted);
         }
+        // stream.js:285: a passthrough Claude `message_stop` also stops the activity
+        // indicator without finalizing usage early.
+        if is(&get(&parsed, "type"), "message_stop") {
+            io.terminal();
+        }
         // stream.js:279.
         let terminal = utils_responses_stream_helpers::is_open_ai_responses_terminal_event(
             self.current_open_ai_responses_event.clone(),
@@ -793,6 +814,15 @@ impl SseStream {
             if nr_jsw::truthy(&terminal) {
                 self.open_ai_responses_terminal_seen = true;
             }
+        }
+        // stream.js:344-346: stop the activity indicator without closing the transport or
+        // finalizing usage early — done sentinel, Claude `message_stop`, or a seen Responses
+        // terminal event.
+        if nr_jsw::truthy(&get(&parsed, "done"))
+            || is(&get(&parsed, "type"), "message_stop")
+            || self.open_ai_responses_terminal_seen
+        {
+            io.terminal();
         }
         // stream.js:339-365.
         if nr_jsw::truthy(&get(&parsed, "done")) && !is(&target, formats::OLLAMA) {
@@ -950,11 +980,30 @@ impl SseStream {
                 filter_usage_for_format(&buffered, source),
             );
         }
+        // stream.js:459-463, computed on the same item before `format_sse` consumes it; the
+        // callback still fires after the enqueue below, matching the source order.
+        let data = get(&item, "data");
+        let data_or_item = if nr_jsw::is_undefined(&data) || data.is_null() {
+            item.clone()
+        } else {
+            data
+        };
+        let responses_terminal = is(source, formats::OPENAI_RESPONSES)
+            && nr_jsw::truthy(
+                &utils_responses_stream_helpers::is_open_ai_responses_terminal_event(
+                    get(&item, "event"),
+                    data_or_item,
+                )?,
+            );
+        let is_terminal_item = is(&get(&item, "type"), "message_stop") || responses_terminal;
         // stream.js:453-456.
         let output = format_sse(item, source)?;
         io.log("appendConvertedChunk", &output);
         out.push(output);
         self.sse_emitted_count += 1;
+        if is_terminal_item {
+            io.terminal();
+        }
         Ok(())
     }
 
@@ -992,12 +1041,8 @@ impl SseStream {
             self.sse_emitted_count,
         );
         (io.dbg)("SSE", &message);
-        io.usage.track_pending(json!([
-            self.options.model.clone(),
-            self.options.provider.clone(),
-            self.options.connection_id.clone(),
-            false
-        ]));
+        // stream.js:474-589 has no `trackPendingRequest`: the pending flag is cleared by
+        // chatCore.js:439/515/566 (`pending?.finish()`), never inside the stream.
         // stream.js:478 and 585-588.
         if let Err(error) = self.flush_body(io, out) {
             println!("Error in flush: {error}");

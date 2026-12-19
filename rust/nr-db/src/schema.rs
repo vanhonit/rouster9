@@ -116,6 +116,12 @@ pub const TABLES: &[(&str, TableDef)] = &[
                 ("createdAt", "TEXT NOT NULL"),
                 ("accessRestricted", "INTEGER DEFAULT 0"),
                 ("accessAllow", "TEXT"),
+                // schema.js apiKeys (7dc92335 note; 8c6fb55a per-key limit + expiry, null = none).
+                ("note", "TEXT"),
+                ("limitType", "TEXT"),
+                ("limitValue", "REAL"),
+                ("limitReset", "TEXT"),
+                ("expiresAt", "TEXT"),
             ],
             &["CREATE INDEX IF NOT EXISTS idx_ak_key ON apiKeys(key)"],
         ),
@@ -169,6 +175,8 @@ pub const TABLES: &[(&str, TableDef)] = &[
                 "CREATE INDEX IF NOT EXISTS idx_uh_provider ON usageHistory(provider)",
                 "CREATE INDEX IF NOT EXISTS idx_uh_model ON usageHistory(model)",
                 "CREATE INDEX IF NOT EXISTS idx_uh_conn ON usageHistory(connectionId)",
+                // schema.js usageHistory (8c6fb55a): per-key period usage reads by (apiKey, timestamp).
+                "CREATE INDEX IF NOT EXISTS idx_uh_key_ts ON usageHistory(apiKey, timestamp)",
             ],
         ),
     ),

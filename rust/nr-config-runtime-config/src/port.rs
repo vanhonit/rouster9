@@ -11,13 +11,13 @@ fn env_value(name: &str) -> Option<String> {
     std::env::var(name).ok()
 }
 
-fn parse_positive_env_ms(name: &str, default: f64) -> f64 {
-    let Some(raw) = env_value(name) else {
+/// `envMs(raw, default)` of runtimeConfig.js:34-40 as a pure rule over the raw value:
+/// unset or empty → default; `parseInt(raw, 10)` (leading whitespace, optional sign, the
+/// longest ASCII digit run); `Number.isFinite(n) && n > 0` else default.
+pub fn env_ms(raw: Option<&str>, default: f64) -> f64 {
+    let Some(raw) = raw.filter(|raw| !raw.is_empty()) else {
         return default;
     };
-    if raw.is_empty() {
-        return default;
-    }
     let prefix = raw.trim_start();
     let mut end = 0;
     for (index, character) in prefix.char_indices() {
@@ -39,6 +39,10 @@ fn parse_positive_env_ms(name: &str, default: f64) -> f64 {
     } else {
         default
     }
+}
+
+fn parse_positive_env_ms(name: &str, default: f64) -> f64 {
+    env_ms(env_value(name).as_deref(), default)
 }
 
 fn number(value: f64) -> Value {

@@ -6,6 +6,29 @@ starts here, then reads `MAP.md`, `DECISIONS.md`, `RULES.md` and `GLOSSARY.md`, 
 
 ## Where the port stands
 
+- **2026-12-19, 10:40 (status: the port is re-synced to the 60-commit upstream pull; F7c, F7d, F7e
+  closed, ADR-052; uncommitted on top of `4fcfbc81`).** Lead-verified this turn: **A3 78/78 on both
+  runtimes (selftest 79/79), F2 9/9, F3 11/11, F4 16/16, F5 8/8, F6 8/8 (selftests PASS), app 87/87,
+  `nr-db` 29/29, `nr-catalog` 46/46, core 47/47, clippy `--all-targets` and fmt clean on every touched
+  crate, ledger exact 111 / fail 0, shared ports in sync.** Bridged crates re-gated against the pulled
+  source (each twice): capabilities 1321, pricing 1577, providers-shared 248, command-code-headers 60,
+  codex-tool-schema 137, param-support 290, formats-claude 1421, runtime-config 23. D1 artifact
+  regenerated (151 providers / 1,420 models / 232 aliases, `frozenCommit 908cba51…`); proofs
+  `d1-capabilities-diff` PASS 37513/37513, `d1-static-models` 999 = 999, `d1-transports-diff` 151/151.
+  **Live rehearsal `rust/testkit/front-door-stream-rehearsal.mjs` exit 0** with the real pending
+  lifecycle (`usageHistoryRows` 1, `requestDetailsRows` 1, `orphansAfter: []`). Ported: the per-request
+  pending handle (`0856cacc`) end to end incl. the live `onTerminal: trackDone`; `handleComplete →
+  onFinish`; the Responses-to-JSON idle deadline (`dbbb5c57`, `envMs` now one shared rule in
+  `nr-config-runtime-config`); the `MiniMax-M4` `output_config` guard (`7bf4dac6`); per-key limits and
+  expiry (`8c6fb55a`, schema + repo + export/import); `customPromptConfig` (`a7a2848f`); the
+  `1.96.1` CLI version, `hasLookaround`, the Muse Ember `stop` drop. **Read before running gates:**
+  `a3-diff.mjs` must run WITHOUT `CARGO_TARGET_DIR` exported (it builds and reads
+  `rust/nr-db/target/debug/examples/probe`); the gate's cargo fingerprint under the shared
+  `rust/target` does not invalidate on a `port.rs` edit, so force a `--release` rebuild before believing
+  an unchanged `behavior` count; F3/F4 `--keep` traces can lag the runner's own build. Next: the F7b
+  leftovers (c) unstubbed F3/F4 streaming rows and (d) translated live streams; the L-wave production
+  launcher that lifts ADR-051. Last commit `4fcfbc81` (F5-F7); this wave is uncommitted.
+
 - **2026-12-18, 19:10 (status: streaming chat is answered by Rust for loopback nodes; F5-F7 closed, ADR-050/051).**
   Lead-verified this turn: **F5 8/8, F6 8/8 (selftest PASS), F3 11/11, F4 16/16, app 77/77, pump 5/5,
   gate 33/33, live transport 8/8**, clippy `--all-targets` and fmt clean on `nr-chat-core` and `app`,

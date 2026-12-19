@@ -98,6 +98,19 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let provider = input["provider"].as_str().unwrap_or("probe");
     let model = input["model"].as_str().unwrap_or("model");
     let mut ctrl = StreamController::new(&mut hooks);
+    // `streamHandler.js:34-35`: `createStreamController({onFinish, onActivity, ...})`;
+    // chatCore.js:367-368 passes `trackDone` and `pending?.touch`. Both are recorded as
+    // rows so the Node oracle can emit the same.
+    {
+        let finish_state = state.clone();
+        let activity_state = state.clone();
+        ctrl.set_callbacks(
+            Some(Box::new(move || emit(&finish_state, "finish", json!({})))),
+            Some(Box::new(move || {
+                emit(&activity_state, "activity", json!({}))
+            })),
+        );
+    }
     let signal = ctrl.signal();
     let mut was_aborted = false;
     for op in input["ops"].as_array().into_iter().flatten() {

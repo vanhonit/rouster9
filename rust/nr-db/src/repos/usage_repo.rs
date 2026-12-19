@@ -5,6 +5,7 @@
 //! The module state lives on `global` in the original (usageRepo.js:19-30), so it is
 //! process-wide here too; JS objects keep insertion order, so the counters are JSON objects.
 
+use std::collections::HashMap;
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
 
 use serde_json::{Map, Value, json};
@@ -15,17 +16,39 @@ use crate::error::{Error, Result};
 use crate::{helpers, js, runtime};
 
 // usageRepo.js:14-17
-const PENDING_TIMEOUT_MS: i64 = 60_000;
+const PENDING_IDLE_TIMEOUT_MS: i64 = 15 * 60 * 1000;
+const ERROR_HIGHLIGHT_MS: i64 = 10 * 1000;
 const RING_CAP: usize = 50;
 const CONN_CACHE_TTL_MS: i64 = 30_000;
+
+/// One unfinished request: the state one `finish` closure captures (usageRepo.js:194-220).
+struct PendingRequest {
+    key: String,
+    generation: u64,
+    model_key: String,
+    connection_id: Value,
+    provider: Value,
+    timer: Option<u64>,
+}
 
 struct State {
     /// `pendingRequests`: `{ byModel: {}, byAccount: {} }`.
     pending: Value,
-    /// `lastErrorProvider`: `{ provider: "", ts: 0 }`.
+    /// `lastErrorProvider`: `{ provider: "", ts: 0 }` plus the source's `timer` field.
     last_error: (String, i64),
-    /// `pendingTimers`: timer key → timer id.
-    pending_timers: Map<String, Value>,
+    last_error_timer: Option<u64>,
+    /// `pendingGroups`: the `JSON.stringify([connectionId, model, provider])` key → the group
+    /// `{ provider, generation, requests: [request ids] }` (JS Map keeps insertion order, so
+    /// the counters are JSON objects; `generation` is the group object's identity: the handle
+    /// of a deleted group never matches a new group created for the same key).
+    groups: Map<String, Value>,
+    /// Every unfinished request by its request id; finished requests are removed.
+    requests: HashMap<u64, PendingRequest>,
+    next_request_id: u64,
+    next_generation: u64,
+    /// The handles handed out as opaque `pending#N` ids (the probe ops and the Rust callers).
+    handles: HashMap<u64, u64>,
+    next_handle: u64,
     /// `recentRing`: `{ items: [], initialized: false }`.
     ring: Vec<Value>,
     ring_initialized: bool,
@@ -43,7 +66,13 @@ fn state() -> &'static Mutex<State> {
         Mutex::new(State {
             pending: json!({ "byModel": {}, "byAccount": {} }),
             last_error: (String::new(), 0),
-            pending_timers: Map::new(),
+            last_error_timer: None,
+            groups: Map::new(),
+            requests: HashMap::new(),
+            next_request_id: 1,
+            next_generation: 1,
+            handles: HashMap::new(),
+            next_handle: 0,
             ring: Vec::new(),
             ring_initialized: false,
             conn_cache: json!({}),
@@ -202,10 +231,6 @@ fn schedule_stats_event(clock: &Arc<dyn Clock>, pending: bool, delay_ms: i64) {
         });
         *slot = Some(id);
     }
-}
-
-fn schedule_pending(ctx: &Ctx<'_>) {
-    schedule_stats_event(&ctx.clock, true, 150);
 }
 
 fn schedule_update(ctx: &Ctx<'_>) {
@@ -720,106 +745,358 @@ pub fn get_active_requests(ctx: &Ctx<'_>) -> Result<Value> {
     }))
 }
 
-/// usageRepo.js:154-196
+/// `JSON.stringify([connectionId, model, provider])` (usageRepo.js:170): the group key,
+/// `undefined` becoming null inside the array.
+fn group_key(connection_id: &Value, model: &Value, provider: &Value) -> String {
+    js::stringify(&json!([connection_id, model, provider]))
+}
+
+/// usageRepo.js:155-159 `adjustPending(counts, key, delta)`.
+fn adjust_pending(counts: &mut Value, key: &str, delta: f64) {
+    let count = js::to_number(&counts[key]) + delta;
+    if count > 0.0 {
+        counts[key] = js::number(count);
+    } else {
+        js::delete(counts, key);
+    }
+}
+
+/// usageRepo.js:184-192 `updateCounts(delta)`: the model counter and, for a connection, the
+/// account's counter (the account key is deleted when its object empties).
+fn update_counts(s: &mut State, model_key: &str, connection_id: &Value, delta: f64) {
+    adjust_pending(&mut s.pending["byModel"], model_key, delta);
+    if js::truthy(connection_id) {
+        let account_key = js::to_string(connection_id);
+        {
+            let account = entry_or_insert(&mut s.pending["byAccount"], &account_key, || json!({}));
+            adjust_pending(account, model_key, delta);
+        }
+        let empty = match s.pending["byAccount"].get(&account_key) {
+            Some(Value::Object(map)) => map.is_empty(),
+            _ => true,
+        };
+        if empty && let Value::Object(accounts) = &mut s.pending["byAccount"] {
+            accounts.remove(&account_key);
+        }
+    }
+}
+
+/// usageRepo.js:161-167 `getActiveProviders()`: the distinct providers of the groups.
+pub fn get_active_providers() -> Result<Value> {
+    let s = lock();
+    let mut providers: Vec<Value> = Vec::new();
+    for group in s.groups.values() {
+        let provider = &group["provider"];
+        if js::truthy(provider) && !providers.contains(provider) {
+            providers.push(provider.clone());
+        }
+    }
+    Ok(Value::Array(providers))
+}
+
+/// The handle the original returns as `{ finish, touch }` (usageRepo.js:215-220). A Rust
+/// caller holds this opaque value and passes it back to [`pending_finish`] / [`pending_touch`];
+/// through the probe ops it shows as the `pending#N` string.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct PendingHandle {
+    request_id: u64,
+}
+
+/// usageRepo.js:179-220: the `started` path. Returns the new request's id. The idle timer is
+/// armed per request, `updateCounts(1)` schedules the `pending` stats event, and the group's
+/// first request emits `activity`.
+fn start_pending(
+    clock: &Arc<dyn Clock>,
+    model: &Value,
+    provider: &Value,
+    connection_id: &Value,
+) -> u64 {
+    let key = group_key(connection_id, model, provider);
+    // usageRepo.js:183
+    let model_key = if js::truthy(provider) {
+        format!("{} ({})", js::to_string(model), js::to_string(provider))
+    } else {
+        js::to_string(model)
+    };
+    let (request_id, first) = {
+        let mut s = lock();
+        // usageRepo.js:179-182
+        let generation = match s.groups.get(&key) {
+            Some(group) => group["generation"].as_u64().unwrap_or(0),
+            None => {
+                let generation = s.next_generation;
+                s.next_generation += 1;
+                s.groups.insert(
+                    key.clone(),
+                    json!({
+                        "provider": provider.clone(),
+                        "generation": generation,
+                        "requests": [],
+                    }),
+                );
+                generation
+            }
+        };
+        let request_id = s.next_request_id;
+        s.next_request_id += 1;
+        // usageRepo.js:210-211: ONE timer per request, not per (connection, model).
+        let timer_clock = Arc::clone(clock);
+        let cb_clock = Arc::clone(clock);
+        let timer = runtime::set_timeout(&timer_clock, PENDING_IDLE_TIMEOUT_MS, move || {
+            let _ = finish(&cb_clock, request_id, &Value::Bool(false));
+        });
+        s.requests.insert(
+            request_id,
+            PendingRequest {
+                key: key.clone(),
+                generation,
+                model_key: model_key.clone(),
+                connection_id: connection_id.clone(),
+                provider: provider.clone(),
+                timer: Some(timer),
+            },
+        );
+        if let Some(requests) = s
+            .groups
+            .get_mut(&key)
+            .and_then(|group| group["requests"].as_array_mut())
+        {
+            requests.push(json!(request_id));
+        }
+        // usageRepo.js:213
+        update_counts(&mut s, &model_key, connection_id, 1.0);
+        // usageRepo.js:214
+        let first = s
+            .groups
+            .get(&key)
+            .and_then(|group| group["requests"].as_array())
+            .is_some_and(|requests| requests.len() == 1);
+        (request_id, first)
+    };
+    schedule_stats_event(clock, true, 150);
+    if first {
+        emit_event("activity");
+    }
+    request_id
+}
+
+/// usageRepo.js:194-208: the `finish` closure of one request, run by `pendingFinish`, the
+/// legacy call and the idle timer alike. `failed` is the raw argument; an unfinished request
+/// that is already finished (or whose group was deleted and recreated) does nothing.
+fn finish(clock: &Arc<dyn Clock>, request_id: u64, failed: &Value) -> Result<()> {
+    let emptied = {
+        let mut s = lock();
+        // usageRepo.js:195: `group.requests.delete(finish)` is false for a finished request.
+        let Some(mut request) = s.requests.remove(&request_id) else {
+            return Ok(());
+        };
+        let Some(group) = s.groups.get_mut(&request.key) else {
+            return Ok(());
+        };
+        if group["generation"].as_u64() != Some(request.generation) {
+            return Ok(());
+        }
+        let at = group["requests"].as_array().and_then(|requests| {
+            requests
+                .iter()
+                .position(|id| id.as_u64() == Some(request_id))
+        });
+        let Some(at) = at else {
+            return Ok(());
+        };
+        if let Some(requests) = group["requests"].as_array_mut() {
+            requests.remove(at);
+        }
+        let emptied = group["requests"]
+            .as_array()
+            .is_some_and(|requests| requests.is_empty());
+        // usageRepo.js:196
+        runtime::clear_timeout(request.timer.take());
+        // usageRepo.js:197-203: the assignment runs only after `toLowerCase` succeeded, so a
+        // non-string truthy provider throws before any of the counts below move.
+        if js::truthy(failed) && js::truthy(&request.provider) {
+            let Some(provider) = request.provider.as_str() else {
+                return Err(Error::named(
+                    "TypeError",
+                    "provider.toLowerCase is not a function",
+                    json!({}),
+                ));
+            };
+            let lowered = js::to_lower(provider);
+            // usageRepo.js:199-202
+            let now = clock.date_now();
+            runtime::clear_timeout(s.last_error_timer.take());
+            let timer_clock = Arc::clone(clock);
+            let cb_clock = Arc::clone(clock);
+            s.last_error = (lowered, now);
+            s.last_error_timer = Some(runtime::set_timeout(
+                &timer_clock,
+                ERROR_HIGHLIGHT_MS,
+                move || {
+                    schedule_stats_event(&cb_clock, true, 150);
+                },
+            ));
+        }
+        // usageRepo.js:204
+        update_counts(&mut s, &request.model_key, &request.connection_id, -1.0);
+        // usageRepo.js:205-208
+        if emptied {
+            s.groups.remove(&request.key);
+        }
+        emptied
+    };
+    // usageRepo.js:191 (inside updateCounts), then 207.
+    schedule_stats_event(clock, true, 150);
+    if emptied {
+        emit_event("activity");
+    }
+    Ok(())
+}
+
+/// usageRepo.js:217-219 `touch()`: the idle deadline moves to now + the idle timeout while the
+/// request is unfinished (a refreshed timer is cleared and armed again with the same delay).
+fn touch(clock: &Arc<dyn Clock>, request_id: u64) {
+    let mut s = lock();
+    let Some(request) = s.requests.get(&request_id) else {
+        return;
+    };
+    // usageRepo.js:218: `group.requests.has(finish)` on the handle's own group.
+    let armed = match s.groups.get(&request.key) {
+        Some(group) => {
+            group["generation"].as_u64() == Some(request.generation)
+                && group["requests"]
+                    .as_array()
+                    .is_some_and(|requests| requests.contains(&json!(request_id)))
+        }
+        None => false,
+    };
+    if !armed {
+        return;
+    }
+    let Some(request) = s.requests.get_mut(&request_id) else {
+        return;
+    };
+    runtime::clear_timeout(request.timer.take());
+    let timer_clock = Arc::clone(clock);
+    let cb_clock = Arc::clone(clock);
+    let timer = runtime::set_timeout(&timer_clock, PENDING_IDLE_TIMEOUT_MS, move || {
+        let _ = finish(&cb_clock, request_id, &Value::Bool(false));
+    });
+    request.timer = Some(timer);
+}
+
+/// usageRepo.js:169-221 `trackPendingRequest(model, provider, connectionId, started,
+/// error = false)`. A falsy `started` is the legacy pairing: it finishes the FIRST request of
+/// the group with `error` and returns `undefined`. Otherwise the handle is returned; through
+/// the JSON boundary the functions are gone, so it reads as `{}` (as `JSON.stringify` prints).
 pub fn track_pending_request(ctx: &Ctx<'_>, args: &[Value]) -> Result<Value> {
     let arg = |index: usize| args.get(index).cloned().unwrap_or_else(js::undefined);
     let model = arg(0);
     let provider = arg(1);
     let connection_id = arg(2);
     let started = args.get(3).map(js::truthy).unwrap_or(false);
-    let error = args.get(4).map(js::truthy).unwrap_or(false);
-    let model_key = if js::truthy(&provider) {
-        format!("{} ({})", js::to_string(&model), js::to_string(&provider))
-    } else {
-        js::to_string(&model)
+    if !started {
+        // usageRepo.js:172-177: `finish?.(error)` on the group's first request.
+        let error = arg(4);
+        let key = group_key(&connection_id, &model, &provider);
+        let first = lock()
+            .groups
+            .get(&key)
+            .and_then(|group| group["requests"].as_array())
+            .and_then(|requests| requests.first())
+            .and_then(Value::as_u64);
+        if let Some(request_id) = first {
+            finish(&ctx.clock, request_id, &error)?;
+        }
+        return Ok(js::undefined());
+    }
+    pending_start(&ctx.clock, &model, &provider, &connection_id);
+    Ok(json!({ "finish": { "$fn": true }, "touch": { "$fn": true } }))
+}
+
+/// The handle API for a Rust caller (the F7c wiring): `trackPendingRequest(..., true)`.
+pub fn pending_start(
+    clock: &Arc<dyn Clock>,
+    model: &Value,
+    provider: &Value,
+    connection_id: &Value,
+) -> PendingHandle {
+    PendingHandle {
+        request_id: start_pending(clock, model, provider, connection_id),
+    }
+}
+
+/// `handle.finish(failed)` (usageRepo.js:194-208).
+pub fn pending_finish(clock: &Arc<dyn Clock>, handle: &PendingHandle, failed: bool) -> Result<()> {
+    finish(clock, handle.request_id, &json!(failed))
+}
+
+/// `handle.touch()` (usageRepo.js:217-219).
+pub fn pending_touch(clock: &Arc<dyn Clock>, handle: &PendingHandle) {
+    touch(clock, handle.request_id);
+}
+
+/// The `trackPendingStart` probe op: the started path, the handle as the opaque `pending#N`
+/// id. Only successful starts consume a number, on both probes.
+fn pending_start_op(ctx: &Ctx<'_>, args: &[Value]) -> Result<Value> {
+    let model = args.first().cloned().unwrap_or_else(js::undefined);
+    let provider = args.get(1).cloned().unwrap_or_else(js::undefined);
+    let connection_id = args.get(2).cloned().unwrap_or_else(js::undefined);
+    let handle = pending_start(&ctx.clock, &model, &provider, &connection_id);
+    let number = {
+        let mut s = lock();
+        s.next_handle += 1;
+        let number = s.next_handle;
+        s.handles.insert(number, handle.request_id);
+        number
     };
-    let timer_key = format!("{}|{}", js::to_string(&connection_id), model_key);
-    {
-        let mut s = lock();
-        // usageRepo.js:158-160
-        let by_model = &mut s.pending["byModel"];
-        let base = or_else(&by_model[&model_key], json!(0));
-        by_model[&model_key] =
-            js::number((js::to_number(&base) + if started { 1.0 } else { -1.0 }).max(0.0));
-        if by_model[&model_key].as_f64() == Some(0.0)
-            && let Value::Object(map) = by_model
-        {
-            map.remove(&model_key);
-        }
-        // usageRepo.js:162-172
-        if js::truthy(&connection_id) {
-            let accounts = &mut s.pending["byAccount"];
-            let account_key = js::to_string(&connection_id);
-            let account = entry_or_insert(accounts, &account_key, || json!({}));
-            let models = entry_or_insert(account, &model_key, || json!(0));
-            let base = or_else(models, json!(0));
-            *models =
-                js::number((js::to_number(&base) + if started { 1.0 } else { -1.0 }).max(0.0));
-            if models.as_f64() == Some(0.0)
-                && let Value::Object(model_map) = account
-            {
-                model_map.remove(&model_key);
-                if model_map.is_empty()
-                    && let Value::Object(account_map) = accounts
-                {
-                    account_map.remove(&account_key);
-                }
-            }
-        }
-        // usageRepo.js:174-187
-        let clock = Arc::clone(&ctx.clock);
-        if started {
-            let previous = s.pending_timers.get(&timer_key).and_then(Value::as_u64);
-            runtime::clear_timeout(previous);
-            let key_timer = timer_key.clone();
-            let model_timer = model_key.clone();
-            let account_timer = js::to_string(&connection_id);
-            let connection_timer = connection_id.clone();
-            let timer_clock = Arc::clone(&clock);
-            let id = runtime::set_timeout(&clock, PENDING_TIMEOUT_MS, move || {
-                let mut s = lock();
-                s.pending_timers.remove(&key_timer);
-                // usageRepo.js:178-181: the counts are set to 0 and the keys are KEPT (the
-                // normal path deletes a key at 0, this one does not).
-                let by_model = &mut s.pending["byModel"];
-                if js::to_number(&by_model[&model_timer]) > 0.0 {
-                    by_model[&model_timer] = json!(0);
-                }
-                if js::truthy(&connection_timer)
-                    && let Some(account @ Value::Object(_)) =
-                        s.pending["byAccount"].get_mut(&account_timer)
-                    && js::to_number(&account[&model_timer]) > 0.0
-                {
-                    account[&model_timer] = json!(0);
-                }
-                drop(s);
-                // usageRepo.js:182: the event is not emitted here, it is scheduled 150 ms ahead.
-                schedule_stats_event(&timer_clock, true, 150);
-            });
-            s.pending_timers.insert(timer_key.clone(), json!(id));
-        } else {
-            let previous = s.pending_timers.get(&timer_key).and_then(Value::as_u64);
-            runtime::clear_timeout(previous);
-            s.pending_timers.remove(&timer_key);
-        }
-    }
-    // usageRepo.js:189-192
-    if !started && error && js::truthy(&provider) {
-        if !provider.is_string() {
-            return Err(Error::named(
-                "TypeError",
-                "provider.toLowerCase is not a function",
-                json!({}),
-            ));
-        }
-        let mut s = lock();
-        s.last_error = (
-            provider.as_str().unwrap_or("").to_lowercase(),
-            ctx.clock.date_now(),
-        );
-    }
-    // usageRepo.js:195
-    schedule_pending(ctx);
+    Ok(json!(format!("pending#{number}")))
+}
+
+/// `pending#N` → the request id still holding that handle.
+fn handle_request_id(number: u64) -> Option<u64> {
+    lock().handles.get(&number).copied()
+}
+
+fn parse_pending_id(text: &str) -> Option<u64> {
+    text.strip_prefix("pending#")?.parse().ok()
+}
+
+fn handle_arg_error(args: &[Value]) -> Error {
+    let text = args
+        .first()
+        .and_then(Value::as_str)
+        .unwrap_or("")
+        .to_string();
+    Error::plain(format!("unknown handle {text}"))
+}
+
+/// The `pendingFinish` probe op: `handle.finish(failed)`.
+fn pending_finish_op(ctx: &Ctx<'_>, args: &[Value]) -> Result<Value> {
+    let request_id = args
+        .first()
+        .and_then(Value::as_str)
+        .and_then(parse_pending_id)
+        .and_then(handle_request_id);
+    let Some(request_id) = request_id else {
+        return Err(handle_arg_error(args));
+    };
+    let failed = args.get(1).cloned().unwrap_or_else(js::undefined);
+    finish(&ctx.clock, request_id, &failed)?;
+    Ok(js::undefined())
+}
+
+/// The `pendingTouch` probe op: `handle.touch()`.
+fn pending_touch_op(ctx: &Ctx<'_>, args: &[Value]) -> Result<Value> {
+    let request_id = args
+        .first()
+        .and_then(Value::as_str)
+        .and_then(parse_pending_id)
+        .and_then(handle_request_id);
+    let Some(request_id) = request_id else {
+        return Err(handle_arg_error(args));
+    };
+    touch(&ctx.clock, request_id);
     Ok(js::undefined())
 }
 
@@ -836,6 +1113,10 @@ pub(super) fn last_error_provider() -> (String, i64) {
 pub fn call(ctx: &Ctx<'_>, name: &str, args: &[Value]) -> Option<Result<Value>> {
     match name {
         "trackPendingRequest" => Some(track_pending_request(ctx, args)),
+        "trackPendingStart" => Some(pending_start_op(ctx, args)),
+        "pendingFinish" => Some(pending_finish_op(ctx, args)),
+        "pendingTouch" => Some(pending_touch_op(ctx, args)),
+        "activeProviders" => Some(get_active_providers()),
         "getActiveRequests" => Some(get_active_requests(ctx)),
         "saveRequestUsage" => Some(save_request_usage_logged(ctx, args.first())),
         _ => None,

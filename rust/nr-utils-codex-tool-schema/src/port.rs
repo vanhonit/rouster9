@@ -54,4 +54,37 @@ mod tests {
             Some(serde_json::json!({"properties":{"x":{}}}))
         );
     }
+    #[test]
+    fn strips_all_four_lookarounds_and_counts() {
+        let input = serde_json::json!({
+            "scriptName": {"type": "string", "pattern": "^(?!\\.\\.?$)[a-z0-9-]+$"},
+            "lookahead": {"type": "string", "pattern": "^(?=abc)abc$"},
+            "lookbehind": {"type": "string", "pattern": "(?<=prefix)suffix$"},
+            "negativeLookbehind": {"type": "string", "pattern": "(?<!prefix)suffix$"}
+        });
+        let mut stats = serde_json::json!({"removed": 0});
+        let stripped = strip_codex_unsupported_patterns(input, &mut stats).ok();
+        assert_eq!(
+            stripped,
+            Some(serde_json::json!({
+                "scriptName": {"type": "string"},
+                "lookahead": {"type": "string"},
+                "lookbehind": {"type": "string"},
+                "negativeLookbehind": {"type": "string"}
+            }))
+        );
+        assert_eq!(stats["removed"], 4);
+    }
+    #[test]
+    fn keeps_escaped_character_class_and_non_capturing_patterns() {
+        let input = serde_json::json!({
+            "escaped": {"type": "string", "pattern": "^\\(?=literal$"},
+            "characterClass": {"type": "string", "pattern": "^[(?=!<]+$"},
+            "compatible": {"type": "string", "pattern": "^(?:abc|def)$"}
+        });
+        let mut stats = serde_json::json!({"removed": 0});
+        let stripped = strip_codex_unsupported_patterns(input.clone(), &mut stats).ok();
+        assert_eq!(stripped, Some(input));
+        assert_eq!(stats["removed"], 0);
+    }
 }

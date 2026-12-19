@@ -32,9 +32,23 @@ impl ChatCoreOutcome {
     }
 }
 
+/// `trackPendingRequest`'s return value (`@/lib/usageDb.js`): the finish/touch handle of one
+/// pending row. `chatCore.js:358` binds it to `pending`; `:359` closes `trackDone` over it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct PendingHandle {
+    /// Store-assigned pending id (`pending#N`, numbered by first appearance).
+    pub id: u64,
+}
+
 pub trait UsageStore {
-    // `open-sse/handlers/chatCore.js:350-351,431-442,505-517`; usageDb calls occur in source order.
-    fn track_pending(&mut self, args: Value);
+    // `open-sse/handlers/chatCore.js:358` starts the row; the F7c handle replaces the
+    // flag-suffixed re-calls the F3 slice used for `pending?.finish()` (:439,:515,:566)
+    // and `pending?.touch()` (:539).
+    fn track_pending(&mut self, args: Value) -> Option<PendingHandle>;
+    // `usageDb.js` `pending.finish(failed)`; `failed` is `true` on the error paths.
+    fn pending_finish(&mut self, id: u64, failed: bool);
+    // `usageDb.js` `pending.touch()` (the keep-alive of `chatCore.js:368,539`).
+    fn pending_touch(&mut self, id: u64);
     fn append_request_log(&mut self, args: Value);
     fn save_request_detail(&mut self, args: Value);
     fn save_request_usage(&mut self, args: Value);
@@ -87,6 +101,12 @@ pub trait Hooks {
         0
     }
     fn clear_timer(&mut self, _id: u64) {}
+    /// `process.env[name]` as the source reads it at call time (`envMs` of
+    /// runtimeConfig.js:34-40); `None` when unset. The recorder answers `None`, so every
+    /// harness sees the source default.
+    fn env_var(&mut self, _name: &str) -> Option<String> {
+        None
+    }
     fn sleep(&mut self, _delay_ms: f64) {}
 }
 
