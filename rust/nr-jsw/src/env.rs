@@ -115,6 +115,17 @@ pub fn node_version() -> &'static str {
     })
 }
 
+/// The app version the original reads from the repository `package.json` (appConstants.js:258,
+/// clineAuth.js:3). A literal: every gated crate depends on this one and the gate refuses a file
+/// read from outside the crate. The app's test `upstream_version_matches_the_package` fails when
+/// it goes stale.
+pub const APP_VERSION: &str = "0.6.3";
+
+/// See [`APP_VERSION`].
+pub fn app_version() -> &'static str {
+    APP_VERSION
+}
+
 #[cfg(test)]
 mod tests {
     use super::{

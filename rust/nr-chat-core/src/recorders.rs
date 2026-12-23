@@ -133,7 +133,11 @@ pub struct Refresh {
     pub trace: Trace,
 }
 impl CredentialRefresher for Refresh {
-    fn refresh_with_retry(&mut self, _: &mut dyn FnMut() -> Option<Value>) -> Option<Value> {
+    fn refresh_with_retry(
+        &mut self,
+        _: &mut dyn FnMut() -> Option<Value>,
+        _: &mut dyn FnMut(f64),
+    ) -> Option<Value> {
         let step = self
             .scenario
             .get_mut("refreshSteps")

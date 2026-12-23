@@ -1,16 +1,120 @@
 //! Port of `open-sse/utils/sessionManager.js`.
+//!
+//! The recorded single calls cannot show which calls share an id: that is proved by
+//! `rust/testkit/session-store-diff.mjs`.
 #![forbid(unsafe_code)]
 
 mod pinned;
 use serde_json::{Map, Value, json};
 use sha2::{Digest, Sha256};
-use std::cell::RefCell;
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
+use std::sync::{LazyLock, Mutex, MutexGuard, PoisonError};
 
-thread_local! {
-    static RUNTIME: RefCell<HashMap<String, String>> = RefCell::new(HashMap::new());
-    static CONTINUATIONS: RefCell<HashMap<String, String>> = RefCell::new(HashMap::new());
-    static ASSISTANT: RefCell<HashMap<String, String>> = RefCell::new(HashMap::new());
+/// `MEMORY_CONFIG.sessionTtlMs` (runtimeConfig.js:28). The source sweeps with a timer; here an
+/// expired connection id is dropped when it is asked for.
+const SESSION_TTL_MS: f64 = 2.0 * 60.0 * 60.0 * 1000.0;
+/// The other stores are bounded by size only.
+const NO_TTL: f64 = f64::INFINITY;
+const MAX_SESSIONS: usize = 1000;
+const MAX_ASSISTANT_SESSIONS: usize = 5000;
+const MAX_CONTINUATION_SESSIONS: usize = 5000;
+/// `ASSISTANT_MIN_LEN` and `ASSISTANT_CAP_LEN`, in UTF-16 units.
+const ASSISTANT_LEN: usize = 50;
+const MAX_SESSION_ID_LEN: usize = 256;
+const HEADER_KEYS: [&str; 4] = [
+    "x-session-id",
+    "session-id",
+    "session_id",
+    "x-amp-thread-id",
+];
+
+struct Entry {
+    id: String,
+    last_used: f64,
+    order: u64,
+}
+
+/// A JavaScript `Map` used as a bounded cache: a full store drops its first key.
+struct Store {
+    entries: HashMap<String, Entry>,
+    order: BTreeMap<u64, String>,
+    next: u64,
+    capacity: usize,
+}
+
+impl Store {
+    fn new(capacity: usize) -> Self {
+        Self {
+            entries: HashMap::new(),
+            order: BTreeMap::new(),
+            next: 0,
+            capacity,
+        }
+    }
+
+    /// The id under `key`, marked as used now. An expired one is dropped.
+    fn get(&mut self, key: &str, ttl_ms: f64) -> Option<String> {
+        let now = pinned::now_ms();
+        let entry = self.entries.get_mut(key)?;
+        if now - entry.last_used > ttl_ms {
+            let order = entry.order;
+            self.order.remove(&order);
+            self.entries.remove(key);
+            return None;
+        }
+        entry.last_used = now;
+        Some(entry.id.clone())
+    }
+
+    /// Adds a key that is not in the store.
+    fn insert(&mut self, key: &str, id: String) {
+        if self.entries.len() >= self.capacity
+            && let Some((_, oldest)) = self.order.pop_first()
+        {
+            self.entries.remove(&oldest);
+        }
+        let order = self.next;
+        self.next += 1;
+        self.order.insert(order, key.to_owned());
+        let last_used = pinned::now_ms();
+        let entry = Entry {
+            id,
+            last_used,
+            order,
+        };
+        self.entries.insert(key.to_owned(), entry);
+    }
+
+    fn move_to_end(&mut self, key: &str) {
+        let Some(entry) = self.entries.get_mut(key) else {
+            return;
+        };
+        self.order.remove(&entry.order);
+        entry.order = self.next;
+        self.order.insert(entry.order, key.to_owned());
+        self.next += 1;
+    }
+
+    fn get_or_create(&mut self, key: &str, ttl_ms: f64, make: fn() -> String) -> String {
+        if let Some(id) = self.get(key, ttl_ms) {
+            return id;
+        }
+        let id = make();
+        self.insert(key, id.clone());
+        id
+    }
+}
+
+// One store per process, as a module-level `Map`: the server answers on several threads.
+static RUNTIME: LazyLock<Mutex<Store>> = LazyLock::new(|| Mutex::new(Store::new(MAX_SESSIONS)));
+static ASSISTANT: LazyLock<Mutex<Store>> =
+    LazyLock::new(|| Mutex::new(Store::new(MAX_ASSISTANT_SESSIONS)));
+static CONTINUATIONS: LazyLock<Mutex<Store>> =
+    LazyLock::new(|| Mutex::new(Store::new(MAX_CONTINUATION_SESSIONS)));
+
+/// Held over the lookup and the insert: two requests at the same moment get the same id.
+fn lock(store: &Mutex<Store>) -> MutexGuard<'_, Store> {
+    store.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
 fn undefined() -> Value {
@@ -22,139 +126,158 @@ fn is_undefined(v: &Value) -> bool {
 fn prop(v: &Value, key: &str) -> Value {
     nr_jsw::get_undefined(v, key)
 }
-fn text(v: &Value) -> Option<String> {
-    v.as_str()
-        .map(|s| s.trim().to_owned())
-        .filter(|s| !s.is_empty() && s.chars().count() <= 256)
-}
-fn uuid() -> String {
-    let mut b = [0u8; 16];
-    for x in &mut b {
-        *x = (pinned::random() * 256.0).floor() as u8;
+
+/// `value || ""` inside a template string.
+fn or_empty(value: &Value) -> String {
+    if nr_jsw::truthy(value) {
+        nr_jsw::to_string(value)
+    } else {
+        String::new()
     }
-    b[6] = (b[6] & 15) | 64;
-    b[8] = (b[8] & 63) | 128;
-    format!(
-        "{:02x}{:02x}{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}{:02x}{:02x}{:02x}{:02x}",
-        b[0],
-        b[1],
-        b[2],
-        b[3],
-        b[4],
-        b[5],
-        b[6],
-        b[7],
-        b[8],
-        b[9],
-        b[10],
-        b[11],
-        b[12],
-        b[13],
-        b[14],
-        b[15]
-    )
 }
+
+/// `normalizeSessionId`
+fn text(v: &Value) -> Option<String> {
+    let trimmed = nr_jsw::trim(v.as_str()?);
+    let units = trimmed.encode_utf16().count();
+    (units > 0 && units <= MAX_SESSION_ID_LEN).then(|| trimmed.to_owned())
+}
+
+/// `crypto.randomUUID()`
+fn uuid() -> String {
+    let mut bytes = [0u8; 16];
+    for byte in &mut bytes {
+        *byte = (pinned::random() * 256.0).floor() as u8;
+    }
+    bytes[6] = (bytes[6] & 15) | 64;
+    bytes[8] = (bytes[8] & 63) | 128;
+    let mut id = hex::encode(bytes);
+    for dash in [20, 16, 12, 8] {
+        id.insert(dash, '-');
+    }
+    id
+}
+
+/// `generateBinaryStyleId`
 fn generated() -> String {
     format!("{}{}", uuid(), pinned::now_ms() as i64)
 }
+
+/// `headerValue`
 fn header(h: &Value, k: &str) -> Option<String> {
-    text(&prop(h, k)).or_else(|| text(&prop(h, &k.to_lowercase())))
+    let first = prop(h, k);
+    if !first.is_null() && !is_undefined(&first) {
+        return text(&first);
+    }
+    text(&prop(h, &k.to_lowercase()))
 }
+
 fn body_session(b: &Value) -> Option<String> {
     ["prompt_cache_key", "session_id", "conversation_id"]
         .iter()
         .find_map(|k| text(&prop(b, k)))
 }
+
+/// `extractClaudeCodeSession`: `/_session_([a-f0-9-]+)$/` on the raw user id, or its JSON form.
+fn claude_code_session(user_id: &Value) -> Option<String> {
+    let user_id = user_id.as_str()?;
+    if let Some((_, session)) = user_id.rsplit_once("_session_") {
+        let allowed = |c: u8| matches!(c, b'0'..=b'9' | b'a'..=b'f' | b'-');
+        if !session.is_empty() && session.bytes().all(allowed) {
+            return Some(session.to_owned());
+        }
+    }
+    if !user_id.starts_with('{') {
+        return None;
+    }
+    text(&prop(&nr_jsw::parse(user_id)?, "session_id"))
+}
+
+/// `extractAntigravitySession`: the envelope's session, else `/^[a-z]+\/([0-9a-f-]{36})\//i`.
 fn antigravity(b: &Value) -> Option<String> {
-    let r = prop(b, "request");
-    if let Some(s) = text(&prop(&r, "sessionId")) {
-        return Some(s);
+    let session = prop(&prop(b, "request"), "sessionId");
+    if !session.is_null() && !is_undefined(&session) && session != "" {
+        return text(&Value::String(nr_jsw::to_string(&session)));
     }
-    let id = prop(b, "requestId");
-    let s = id.as_str()?;
-    let parts: Vec<&str> = s.split('/').collect();
-    if parts.len() >= 3 && parts[0].chars().all(|c| c.is_ascii_lowercase()) && parts[1].len() == 36
-    {
-        Some(parts[1].to_owned())
-    } else {
-        None
-    }
+    let request_id = prop(b, "requestId");
+    let mut parts = request_id.as_str()?.split('/');
+    let (kind, id) = (parts.next()?, parts.next()?);
+    parts.next()?;
+    let kind_ok = !kind.is_empty() && kind.bytes().all(|c| c.is_ascii_alphabetic());
+    let id_ok = id.len() == 36 && id.bytes().all(|c| c.is_ascii_hexdigit() || c == b'-');
+    (kind_ok && id_ok).then(|| id.to_owned())
 }
+
+/// `extractClientSessionId`
 fn client(h: &Value, b: &Value, scope: &str) -> Option<String> {
-    if let Some(u) = text(&prop(&prop(b, "metadata"), "user_id")) {
-        if let Some(x) = u.strip_prefix("_session_") {
-            return Some(format!("claude:{x}"));
-        }
-        if u.starts_with('{') {
-            let parsed = serde_json::from_str::<Value>(&u).ok();
-            let session = parsed.as_ref().and_then(|v| text(&prop(v, "session_id")));
-            if let Some(x) = session {
-                return Some(format!("claude:{x}"));
-            }
-        }
+    let user_id = prop(&prop(b, "metadata"), "user_id");
+    let claude = claude_code_session(&user_id).or_else(|| header(h, "x-claude-code-session-id"));
+    if let Some(session) = claude {
+        return Some(format!("claude:{session}"));
     }
-    if let Some(x) = header(h, "x-claude-code-session-id") {
-        return Some(format!("claude:{x}"));
+    if let Some(session) = antigravity(b) {
+        return Some(format!("antigravity:{session}"));
     }
-    if let Some(x) = antigravity(b) {
-        return Some(format!("antigravity:{x}"));
+    if let Some(session) = HEADER_KEYS.iter().find_map(|k| header(h, k)) {
+        return Some(session);
     }
-    for k in [
-        "x-session-id",
-        "session-id",
-        "session_id",
-        "x-amp-thread-id",
-    ] {
-        if let Some(x) = header(h, k) {
-            return Some(x);
-        }
-    }
+    // Kiro uses neither the client request id nor the user id as a session id.
     if scope == "kiro" {
-        // Kiro does not use the client request id as a session id.
-    } else if let Some(x) = header(h, "x-client-request-id") {
-        return Some(x);
+        return body_session(b);
     }
-    body_session(b).or_else(|| {
-        if scope != "kiro" {
-            text(&prop(&prop(b, "metadata"), "user_id"))
-        } else {
-            None
-        }
-    })
+    header(h, "x-client-request-id")
+        .or_else(|| body_session(b))
+        .or_else(|| text(&user_id))
 }
+
+/// `c?.text || c?.output || ""`
+fn part_text(part: &Value) -> String {
+    let value = prop(part, "text");
+    if nr_jsw::truthy(&value) {
+        return nr_jsw::to_string(&value);
+    }
+    or_empty(&prop(part, "output"))
+}
+
+/// `accumulateAssistantText`
 fn assistant_text(b: &Value) -> String {
-    let items = prop(b, "messages");
-    let items = if items.is_array() {
-        items
+    let messages = prop(b, "messages");
+    let items = if messages.is_array() {
+        messages
     } else {
         prop(b, "input")
     };
     let mut out = String::new();
-    if let Some(a) = items.as_array() {
-        for item in a {
-            if prop(item, "role").as_str() != Some("assistant") {
-                continue;
-            }
-            let c = prop(item, "content");
-            if let Some(s) = c.as_str() {
-                out.push_str(s);
-            } else if let Some(cs) = c.as_array() {
-                for x in cs {
-                    out.push_str(
-                        prop(x, "text")
-                            .as_str()
-                            .or(prop(x, "output").as_str())
-                            .unwrap_or(""),
-                    );
-                }
-            }
-            if out.chars().count() >= 50 {
-                break;
-            }
+    for item in items.as_array().into_iter().flatten() {
+        if prop(item, "role") != "assistant" {
+            continue;
+        }
+        match prop(item, "content") {
+            Value::String(content) => out.push_str(&content),
+            Value::Array(parts) => out.extend(parts.iter().map(part_text)),
+            _ => {}
+        }
+        if out.encode_utf16().count() >= ASSISTANT_LEN {
+            break;
         }
     }
     out
 }
+
+/// `assistantTextSessionId`: the scope holds the connection, so accounts never share an id.
+fn assistant_session(scope: &str, connection_id: &Value, body: &Value) -> Option<String> {
+    let text = assistant_text(body);
+    let units: Vec<u16> = text.encode_utf16().take(ASSISTANT_LEN).collect();
+    if units.len() < ASSISTANT_LEN {
+        return None;
+    }
+    let connection = or_empty(connection_id);
+    let start = String::from_utf16_lossy(&units);
+    let hash = Sha256::digest(format!("{scope}:{connection}:{start}"));
+    let key = hex::encode(&hash[..8]);
+    Some(lock(&ASSISTANT).get_or_create(&key, NO_TTL, generated))
+}
+
 fn options(v: &Value) -> Result<Map<String, Value>, String> {
     if v.is_null() {
         return Err("TypeError: Cannot destructure property 'headers' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.".into());
@@ -162,89 +285,66 @@ fn options(v: &Value) -> Result<Map<String, Value>, String> {
     Ok(v.as_object().cloned().unwrap_or_default())
 }
 
-/// file.js:45-66
+/// `deriveSessionId` (sessionManager.js:45-66)
 pub fn derive_session_id(connection_id: Value) -> Result<Value, String> {
-    if connection_id.is_null() || is_undefined(&connection_id) || !nr_jsw::truthy(&connection_id) {
+    if !nr_jsw::truthy(&connection_id) {
         return Ok(generated().into());
     }
-    let key = connection_id.as_str().unwrap_or("").to_owned();
-    if let Some(x) = RUNTIME.with(|m| m.borrow().get(&key).cloned()) {
-        return Ok(x.into());
-    }
-    let x = generated();
-    RUNTIME.with(|m| {
-        m.borrow_mut().insert(key, x.clone());
-    });
-    Ok(x.into())
+    let key = nr_jsw::to_string(&connection_id);
+    let id = lock(&RUNTIME).get_or_create(&key, SESSION_TTL_MS, generated);
+    Ok(id.into())
 }
-/// file.js:212-220
+
+/// `resolveSessionIdentity` (sessionManager.js:212-220)
 pub fn resolve_session_identity(arg: Value) -> Result<Value, String> {
     let o = options(&arg)?;
-    let h = o.get("headers").unwrap_or(&undefined()).clone();
-    let b = o.get("body").unwrap_or(&undefined()).clone();
+    let option = |key: &str| o.get(key).cloned().unwrap_or_else(undefined);
+    let stable = |id: String| Ok(json!({"sessionId": id, "ephemeral": false}));
     let scope = o.get("scope").and_then(Value::as_str).unwrap_or("");
-    if let Some(x) = client(&h, &b, scope) {
-        return Ok(json!({"sessionId":x,"ephemeral":false}));
+    let (body, connection) = (option("body"), option("connectionId"));
+    if let Some(id) = client(&option("headers"), &body, scope) {
+        return stable(id);
     }
-    if scope != "kiro" {
-        let t = assistant_text(&b);
-        if t.chars().count() >= 50 {
-            let mut hasher = Sha256::new();
-            hasher.update(format!(
-                "{}:{}",
-                scope,
-                t.chars().take(50).collect::<String>()
-            ));
-            let key = hex::encode(hasher.finalize())[..16].to_owned();
-            if let Some(x) = ASSISTANT.with(|m| m.borrow().get(&key).cloned()) {
-                return Ok(json!({"sessionId":x,"ephemeral":false}));
-            }
-            let x = generated();
-            ASSISTANT.with(|m| {
-                m.borrow_mut().insert(key, x.clone());
-            });
-            return Ok(json!({"sessionId":x,"ephemeral":false}));
-        }
+    if scope != "kiro"
+        && let Some(id) = assistant_session(scope, &connection, &body)
+    {
+        return stable(id);
     }
-    if let Some(x) = o.get("workspaceId").and_then(text) {
-        return Ok(json!({"sessionId":x,"ephemeral":false}));
+    if let Some(id) = text(&option("workspaceId")) {
+        return stable(id);
     }
     if scope == "kiro" {
-        Ok(json!({"sessionId":generated(),"ephemeral":true}))
-    } else {
-        Ok(
-            json!({"sessionId":derive_session_id(o.get("connectionId").cloned().unwrap_or_else(undefined))?,"ephemeral":false}),
-        )
+        return Ok(json!({"sessionId": generated(), "ephemeral": true}));
     }
+    Ok(json!({"sessionId": derive_session_id(connection)?, "ephemeral": false}))
 }
-/// file.js:223-225
+
+/// `resolveSessionId` (sessionManager.js:223-225)
 pub fn resolve_session_id(v: Value) -> Result<Value, String> {
     Ok(prop(&resolve_session_identity(v)?, "sessionId"))
 }
-/// file.js:227-243
+
+/// `resolveContinuationId` (sessionManager.js:227-243)
 pub fn resolve_continuation_id(v: Value) -> Result<Value, String> {
     if v.is_null() {
         return Err("TypeError: Cannot destructure property 'sessionId' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.".into());
     }
-    if prop(&v, "ephemeral").as_bool() == Some(true) {
+    if nr_jsw::truthy(&prop(&v, "ephemeral")) {
         return Ok(uuid().into());
     }
     let key = format!(
         "{}:{}:{}",
-        prop(&v, "scope").as_str().unwrap_or(""),
-        prop(&v, "connectionId").as_str().unwrap_or(""),
-        prop(&v, "sessionId").as_str().unwrap_or("")
+        or_empty(&prop(&v, "scope")),
+        or_empty(&prop(&v, "connectionId")),
+        or_empty(&prop(&v, "sessionId"))
     );
-    if let Some(x) = CONTINUATIONS.with(|m| m.borrow().get(&key).cloned()) {
-        return Ok(x.into());
-    }
-    let x = uuid();
-    CONTINUATIONS.with(|m| {
-        m.borrow_mut().insert(key, x.clone());
-    });
-    Ok(x.into())
+    let mut store = lock(&CONTINUATIONS);
+    let id = store.get_or_create(&key, NO_TTL, uuid);
+    store.move_to_end(&key);
+    Ok(id.into())
 }
-/// file.js:246-248
+
+/// `captureSessionId` (sessionManager.js:246-248)
 pub fn capture_session_id(
     body: Value,
     credentials: Value,
@@ -258,20 +358,69 @@ pub fn capture_session_id(
         "scope": scope.unwrap_or_default()
     }))
 }
-/// file.js:252-259
+
+/// `toNumericSessionId` (sessionManager.js:252-259)
 pub fn to_numeric_session_id(v: Value) -> Result<Value, String> {
-    let Some(s) = text(&v) else {
+    let Some(id) = text(&v) else {
         return Ok(Value::Null);
     };
-    if s.parse::<i128>().is_ok() {
-        return Ok(s.into());
+    let digits = id.strip_prefix('-').unwrap_or(&id);
+    if !digits.is_empty() && digits.bytes().all(|c| c.is_ascii_digit()) {
+        return Ok(id.into());
     }
-    let mut h = Sha256::new();
-    h.update(s.as_bytes());
-    let d = h.finalize();
-    let mut n = 0u64;
-    for x in &d[..8] {
-        n = (n << 8) | u64::from(*x);
+    let hash = Sha256::digest(id.as_bytes());
+    let number = hash[..8]
+        .iter()
+        .fold(0u64, |n, byte| (n << 8) | u64::from(*byte));
+    Ok(format!("-{}", number & 0x7fff_ffff_ffff_ffff).into())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn assistant(connection: &str) -> Value {
+        let content = "s".repeat(60);
+        json!({
+            "scope": "codex",
+            "connectionId": connection,
+            "body": {"input": [{"role": "assistant", "content": content}]},
+        })
     }
-    Ok(format!("-{}", n & 0x7fff_ffff_ffff_ffff).into())
+
+    #[test]
+    fn accounts_never_share_an_assistant_session() {
+        let first = resolve_session_id(assistant("share-a"));
+        assert_ne!(first, resolve_session_id(assistant("share-b")));
+        assert_eq!(first, resolve_session_id(assistant("share-a")));
+    }
+
+    #[test]
+    fn threads_at_the_same_moment_get_one_id() {
+        let threads: Vec<_> = (0..8)
+            .map(|_| std::thread::spawn(|| derive_session_id(json!("race"))))
+            .collect();
+        let ids: Vec<_> = threads.into_iter().map(|t| t.join().unwrap()).collect();
+        assert!(ids.iter().all(|id| *id == ids[0]));
+    }
+
+    #[test]
+    fn an_old_session_expires_and_the_first_key_leaves_a_full_store() {
+        let mut store = Store::new(2);
+        for key in ["one", "two", "three"] {
+            store.insert(key, key.to_owned());
+        }
+        assert_eq!(store.get("one", SESSION_TTL_MS), None);
+        assert_eq!(store.get("two", SESSION_TTL_MS).as_deref(), Some("two"));
+        store.entries.get_mut("two").unwrap().last_used -= SESSION_TTL_MS + 60_000.0;
+        assert_eq!(store.get("two", SESSION_TTL_MS), None);
+        assert_eq!(store.order.len(), store.entries.len());
+    }
+
+    #[test]
+    fn only_digits_are_already_numeric() {
+        let same = |id: &str| to_numeric_session_id(json!(id)) == Ok(json!(id));
+        assert!(same("-12") && same(&"9".repeat(60)));
+        assert!(!same("+12") && !same("-"));
+    }
 }

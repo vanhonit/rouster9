@@ -1,10 +1,14 @@
 #![forbid(unsafe_code)]
 
+pub mod combo;
 mod error_response;
 mod handler;
 pub mod seams;
 pub use error_response::error_response;
-pub use handler::{HandlerError, HandlerOutcome, handle_chat_with_seams};
+pub use handler::{
+    ComboPlan, HandlerError, HandlerOutcome, client_raw_request, handle_chat_with_seams,
+    handle_single_model,
+};
 
 pub fn handle_chat(_request: serde_json::Value) -> Result<serde_json::Value, ChatHandlerError> {
     Err(ChatHandlerError("NOT_PORTED handleChat".into()))

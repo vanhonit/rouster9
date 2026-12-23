@@ -41,6 +41,145 @@
         "OPTIONS /v1/chat/completions"
       ],
       "switch": "RUST_ANYTHING_UNIT_NR_CHAT_HANDLER"
+    },
+    {
+      "name": "nr-models",
+      "routes": [
+        "GET /v1/models",
+        "OPTIONS /v1/models"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_NR_MODELS"
+    },
+    {
+      "name": "nr-oauth",
+      "routes": [
+        "GET /api/oauth/codex/authorize",
+        "GET /api/oauth/codex/poll-status",
+        "GET /api/oauth/codex/stop-proxy"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_NR_OAUTH"
+    },
+    {
+      "name": "nr-manage",
+      "routes": [
+        "GET /api/keys",
+        "POST /api/keys",
+        "GET /api/keys/{id}",
+        "PUT /api/keys/{id}",
+        "DELETE /api/keys/{id}",
+        "GET /api/combos",
+        "POST /api/combos",
+        "GET /api/combos/{id}",
+        "PUT /api/combos/{id}",
+        "DELETE /api/combos/{id}",
+        "GET /api/providers",
+        "POST /api/providers",
+        "DELETE /api/providers/{id}",
+        "GET /api/combos/presets",
+        "POST /api/combos/presets"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_NR_MANAGE"
+    },
+    {
+      "name": "nr-count-tokens",
+      "routes": [
+        "POST /v1/messages/count_tokens",
+        "OPTIONS /v1/messages/count_tokens"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_NR_COUNT_TOKENS"
+    },
+    {
+      "name": "nr-dashboard",
+      "routes": [
+        "GET /api/settings",
+        "PATCH /api/settings",
+        "GET /api/provider-nodes",
+        "GET /api/models/alias",
+        "PUT /api/models/alias",
+        "DELETE /api/models/alias",
+        "GET /api/models/custom",
+        "DELETE /api/models/custom",
+        "GET /api/models/disabled",
+        "POST /api/models/disabled",
+        "DELETE /api/models/disabled",
+        "GET /api/models/availability",
+        "POST /api/models/availability",
+        "GET /api/pricing",
+        "PATCH /api/pricing",
+        "DELETE /api/pricing",
+        "GET /api/proxy-pools",
+        "GET /api/usage/stats",
+        "GET /api/usage/chart",
+        "GET /api/usage/logs",
+        "GET /api/usage/request-logs",
+        "GET /api/usage/request-details",
+        "GET /api/providers/{id}",
+        "PUT /api/providers/{id}",
+        "GET /api/usage/providers",
+        "GET /api/models",
+        "PUT /api/models"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_NR_DASHBOARD"
+    },
+    {
+      "name": "nr-usage-stream",
+      "routes": [
+        "GET /api/usage/stream"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_NR_USAGE_STREAM"
+    },
+    {
+      "name": "nr-quota",
+      "routes": [
+        "GET /api/usage/{id}"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_NR_QUOTA"
+    },
+    {
+      "name": "nr-probe",
+      "routes": [
+        "POST /api/providers/{id}/test",
+        "GET /api/providers/{id}/models",
+        "POST /api/providers/validate",
+        "POST /api/providers/test-batch",
+        "POST /api/models/test",
+        "POST /api/models/custom",
+        "POST /api/provider-nodes",
+        "PUT /api/provider-nodes/{id}",
+        "DELETE /api/provider-nodes/{id}",
+        "POST /api/provider-nodes/validate"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_NR_PROBE"
+    },
+    {
+      "name": "nr-cli-tools",
+      "routes": [
+        "GET /api/cli-tools/all-statuses",
+        "GET /api/cli-tools/hermes-profiles",
+        "GET /api/cli-tools/claude-settings",
+        "POST /api/cli-tools/claude-settings",
+        "DELETE /api/cli-tools/claude-settings",
+        "GET /api/cli-tools/codex-settings",
+        "POST /api/cli-tools/codex-settings",
+        "DELETE /api/cli-tools/codex-settings",
+        "GET /api/cli-tools/codex-profiles",
+        "POST /api/cli-tools/codex-profiles",
+        "DELETE /api/cli-tools/codex-profiles",
+        "GET /api/cli-tools/hermes-settings",
+        "POST /api/cli-tools/hermes-settings",
+        "DELETE /api/cli-tools/hermes-settings"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_NR_CLI_TOOLS"
+    },
+    {
+      "name": "nr-settings",
+      "routes": [
+        "GET /api/settings/database",
+        "POST /api/settings/database",
+        "POST /api/settings/proxy-test",
+        "GET /api/tunnel/status"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_NR_SETTINGS"
     }
   ],
   "kind": "http",

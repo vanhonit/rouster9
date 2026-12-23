@@ -11,9 +11,9 @@ url = "2"
 nr-xlate-shared = { path = "../nr-xlate-shared" }
 nr-xlate-consts = { path = "../nr-xlate-consts" }
 nr-jsw = { path = "../nr-jsw" }
+nr-db = { path = "../nr-db" }
 
 [dev-dependencies]
-nr-db = { path = "../nr-db" }
 nr-paths = { path = "../nr-paths" }
 
 [workspace]

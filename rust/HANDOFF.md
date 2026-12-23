@@ -6,8 +6,187 @@ starts here, then reads `MAP.md`, `DECISIONS.md`, `RULES.md` and `GLOSSARY.md`, 
 
 ## Where the port stands
 
+- Standard Claude OAuth refresh library implemented, uncommitted. Shares the existing per-provider/token single-flight and recent-result cache with Codex. Offline differential `codex-refresh-diff.mjs` 41/41 (11 Claude, 30 Codex), executor tests 38/38 and clippy clean. Claude chat remains gated off; browser authorization and live subscription compatibility are not verified. No client impersonation changes or real-account calls in this slice.
+
+- **2026-12-22, combos and image requests are open, uncommitted.** `nr-chat-handler/src/combo.rs` is
+  `handleComboChat` as a state machine (`fallback`, `round-robin`); `app/src/units/nr_chat_combo.rs` sends the
+  members, peeks the streams and waits. Every member passes the gate BEFORE the first request: one that
+  Rust cannot serve sends the whole combo to Node (standalone: 501). `smart` and `fusion` are refused. The
+  rotation is one table for the process; the ported `get_rotated_models` keeps it per thread, so do not
+  call that one from the server. The capacity adapter runs through the same loop, but its default model
+  is an `oc/` one, which the gate refuses. Proof: `combo-diff.mjs` 176/176, 4 app tests over HTTP, F3 37/37 (3 new image
+  scenarios). NOT covered: an app test of the capacity adapter; image requests over a real connection.
+  `GET/OPTIONS /v1/models` is OPEN: `app/src/units/nr_models.rs` over `nr-catalog/src/connection.rs`
+  (combos, compatible providers and OpenCode fetched live, key filter). Proof:
+  `d1-connection-models.mjs` 17/17 byte cases plus 2 app tests over fake upstreams. The other live
+  catalogs (minimax, kiro, qoder, kimchi, github, cline, clinepass, grok-cli, cursor, zed,
+  commandcode) and azure are not ported: hybrid defers to Node, standalone shows their static models
+  (azure: 501). User-declared and synced capabilities (`setCustomCapsSource`, `setCatalogSource`) are
+  not read. `/v1/models/{kind}` is not ported.
+- **2026-12-23, fixed dashboard password (standalone, uncommitted).** Standalone starts without `INITIAL_PASSWORD`; the
+  password is then `123456` and a remote login is refused until the user sets one. `INITIAL_PASSWORD=123456` stays
+  refused: it would switch that check off. `start-test.sh` keeps the other secrets in `<data>/secrets.env`.
+- **2026-12-23, backup, outbound proxy, tunnel status (standalone, uncommitted).** `nr_settings.rs`, `outbound.rs`.
+  Every client that leaves this machine must be built with `outbound::through` (chat, refresh, tests and quota through
+  `ReqwestTransport`; `nr_models`, `nr_oauth`, `nr_edge`); it never falls back to a direct request, unlike the
+  original. HTTP proxies only: no SOCKS, no per-account proxy, no pools. Import needs the password, refuses what is no
+  backup and keeps `before-import.json`. `page_gap`: unported `/api/*` routes answer `error` as TEXT, because the pages
+  render it and React fails on an object. Tunnel status is always off. Proof: `proxy-check.mjs`, `dashboard-diff.mjs`.
+- **2026-12-23, combos without Node (standalone, uncommitted).** `nr_chat_combo::admit` leaves out members Rust
+  cannot serve and refuses only when none is left; hybrid mode still hands the whole combo to Node. Decision: the
+  Claude subscription login (`cc/`) is NOT ported, because it needs requests disguised as Claude Code. Claude
+  models are served with an Anthropic API key (`anthropic/<model>`).
+- **2026-12-23, password change and setup of Claude Code, Codex and Hermes (standalone, uncommitted).**
+  `nr_cli_tools.rs`, `nr_hermes_yaml.rs`, `new_password` in `nr_dashboard.rs`. These routes edit files in the
+  user's home: test them only with a made-up HOME, as `cli-tools-diff.mjs` does. On purpose different: a config
+  that cannot be read is refused (409), not replaced; edits are atomic and keep permissions and links; Codex' TOML
+  keeps its comments (`toml_edit`); Reset leaves the user's own key in Codex' `auth.json`; quotes and line breaks in
+  a value are refused. NOT ported: the other 16 tools (null in `all-statuses`), and combo presets (501 with the
+  reason: they only name Claude and Cursor accounts, which Rust cannot serve).
+- **2026-12-23, account tests, live model lists, custom providers and models (standalone, uncommitted).**
+  `nr_probe.rs`. What each built-in provider is asked and how its status is judged comes from
+  `provider_probes.json`, recorded from the original by `provider-probes.mjs` (undici is replaced, sockets are
+  refused; run it after a registry sync or a change of REGISTRY_PROVIDERS). A login is renewed only through
+  `nr_quota::renewed`. Proof: `dashboard-diff.mjs`, `live-usage-check.mjs`, `testing_a_login_renews_it_once`.
+  On purpose different: a provider the original cannot test is not marked as broken. Refused with 501: custom
+  providers that are Anthropic compatible, embedding or Responses; tests of non-chat models; live lists of
+  cline, clinepass, minimax and nous. NOT ported: the `cause` texts of a failed connection.
+- **2026-12-23, `GET/PUT /api/models` (standalone, uncommitted).** In `nr_dashboard.rs`, from the Rust catalog plus
+  `ui_model_groups.json` (order and speech groups, written by `quota-cases.mjs`: run it after a registry sync).
+  `dashboard-diff.mjs` 131/131. Same gap as `/v1/models`: saved capability overrides of synced catalogs are not read.
+- **2026-12-23, live usage and quota (standalone, uncommitted).** `nr_usage_stream.rs` (`/api/usage/stream`, fed by
+  `usage_repo::on_stats_event`; ends on shutdown), `nr_quota.rs` (`/api/usage/{id}`: Codex login, GLM and DeepSeek
+  keys; other providers answer a message) and `/api/usage/providers`. A quota read renews a login only through
+  `check_and_refresh_token`, tested together with a chat. Proof: `live-usage-check.mjs`, `quota-cases.mjs --check`
+  (63 cases) plus the unit test on its cases, `dashboard-diff.mjs`. NOT ported: releasing a 429 lock when the quota is back,
+  Codex reset credits, per-connection quota over a proxy (refused). Harness lesson: replacing
+  `globalThis.fetch` does not stop `proxyAwareFetch`; use the relay option and the socket block of quota-cases.
+- **2026-12-23, dashboard pages without Node, first part (standalone, uncommitted).** No UI file changed.
+  `tools/export-dashboard.mjs` collects a finished `next build` (194 pages, 3 templates for changing ids);
+  `app/src/dashboard.rs` serves it when `NROUTER_DASHBOARD_DIR` is set, behind the same login. `nr_dashboard.rs`:
+  settings, one provider, model aliases/custom/disabled/availability, pricing, proxy pools (read), usage.
+  Settings outside `SETTINGS` answer 501 instead of being stored. Proof: `dashboard-diff.mjs` 122/122.
+  `testkit/dashboard-pages.mjs` loads every page and each file it names with browser-encoded addresses: run it
+  after each export (the first trial missed `%5Bid%5D` file names, so all pages with a changing id crashed).
+  NOT checked in a browser. The exported pages come from the Dec 10 build, older than the source: run
+  `tools/build-dashboard.sh` (untested; heavy.sh refused at memory level 47). Next: `usage/stream`,
+  `usage/providers`, `usage/{id}` (quota), `/api/models`, `providers/{id}/test` and `/models`,
+  adding custom models and nodes, password change.
+- **2026-12-23, provider API keys can be added without Node (standalone, uncommitted).** `nr_manage.rs` serves
+  `GET/POST /api/providers` and `DELETE /api/providers/{id}` for the providers of the chat gate only
+  (`takes_api_key`). Refused, unlike Node: proxies, proxy pools and `providerSpecificData` (custom address).
+  Answers never hold a credential. Proof: `manage-diff.mjs` 206/206, saved rows included. Tool:
+  `manage.sh providers add glm`. Not ported: `PUT /api/providers/{id}` and `/api/providers/validate`.
+- **2026-12-23, coding agents checked with their real CLIs (standalone, uncommitted).** Codex CLI 0.180.0 on
+  `/v1/responses`: a tool-using task over the real Codex account, OK. Claude Code 2.1.357 on `/v1/messages`: was
+  refused because it asks for `?beta=true`; the gate now admits exactly that query. Fixed build: a tool-using
+  task OK over a FAKE OpenAI-compatible upstream; then OK over the real Codex account (3 calls, read and write tools). New:
+  `/v1/messages/count_tokens` (`units/nr_count_tokens.rs`), standalone only; `manage-diff.mjs` is now 170/170.
+  Decision: the Claude plan login (sign-in and chat disguise) is not ported; `cc/` members stay refused.
+- **2026-12-23, first proof with a REAL Codex account (standalone, port 20441, uncommitted).** Browser sign-in,
+  streaming chat, a combo, usage rows and a token refresh all worked. Refresh: `expiresAt` set to the past in the
+  trial database, then two chats at once: both 200, access and refresh token replaced, a third chat kept them.
+  Hermes (profile `rusttest`, provider `rust9router`) finished two tool-using turns, 10 of 10 calls 200.
+  Not proved live: combo failover to the second model, long chats, images. Claude login chat stays closed.
+  Start: `bash rust/tools/start-test.sh`; the data folder is `~/9router-rust-test`.
+- **2026-12-23, API keys and combos can be managed without Node, and key limits are ENFORCED, uncommitted.**
+  Correction: "per-key limits and expiry" of the 2026-12-19 re-sync covered storage only. Until today a Rust
+  chat ignored a key's spending limit, in hybrid mode too. `nr-chat-seams` (`check_key_limits`) over
+  `nr-db/src/repos/key_limits.rs` now answers 401 `key_expired` / 429 `quota_exceeded` like the original.
+  `app/src/units/nr_manage.rs` serves `/api/keys` and `/api/combos` (with `[id]`), standalone only; key
+  generation is `nr-auth/src/api_key.rs`. Proof: `manage-diff.mjs` 162/162 (original route handlers against the
+  real binary over HTTP, 13 limit cases on two chat endpoints). `f4b-seams-diff.mjs` NOT re-run since the change
+  (memory guard, level 48 of 50). Tool: `bash rust/tools/manage.sh`.
+  Stricter than Node: names must be strings, combo models a list of strings; `expiresAt` takes `YYYY-MM-DD` or
+  ISO with a zone only. `/api/settings` is not ported, so a combo's strategy cannot be changed yet.
+- **2026-12-23, the Codex browser sign-in is OPEN in standalone mode with `NR_RUST_LOGINS=1`, uncommitted.**
+  `app/src/units/nr_oauth.rs` (routes, callback server on port 1455) over `nr-auth/src/{oauth,codex_login}.rs`.
+  Client id and links come from `PROVIDER_OAUTH`, so sign-in and refresh use the same client: keep it so for
+  every provider. Proof: `codex-signin-diff.mjs` 26/26 and 3 app tests over a fake login server; no real
+  account was used. Start it with `bash rust/tools/connect-codex.sh <port>` (Rust has no dashboard pages).
+  Differences from Node: `authorize` opens the callback server itself and the PKCE verifier is never sent to
+  the page; an answer without an access token is refused. The other providers' sign-ins are not ported.
+
+- **2026-12-22, `/v1/responses` is open (the Codex CLI's endpoint), uncommitted.** For Codex and for the
+  API-key providers, streaming and JSON. Proof: `codex-e2e-diff.mjs` 66/66 (28 new Responses cases, CLI
+  headers and tools included), F3 34/34 (6 new: a Responses client on ordinary providers), an app test over
+  HTTP. The live pump now picks the stream mode with `translates_stream` and ends a stalled Responses
+  stream with `response.failed`. Still refused: `/v1/responses/compact`. Not routed in Rust: the
+  aliases `/codex/*`, `/responses`, `/v1/v1/*`, and `OPTIONS` for messages and responses.
+  Two bugs of the ORIGINAL: (1) `chatCore.js:230` passes `customToolNames` as an array, so a JSON answer
+  with tool calls to a Responses client that declared a custom tool throws (reproduced); (2) the compact flag
+  stays on the shared executor and sends the NEXT Codex request to `/compact` (not reproduced; the
+  harness resets the flag per case).
+  Scope left before Node can stop, by count: 176 API route files and 28 pages in Node; Rust answers 10
+  paths. Next: Claude login, `/v1/models`, combos and images, then the management API.
+
+- **2026-12-22, Codex is open in standalone mode with `NR_RUST_LOGINS=1`, uncommitted.** Without both, the
+  gate refuses it (hybrid: Node answers; standalone: 501). The switch exists because standalone cannot see
+  whether a Node server uses a COPY of the database: the same single-use refresh token in two processes
+  ends the login. Proof: `rust/testkit/codex-e2e-diff.mjs` 38/38 (chat core, real Codex executor, real
+  refresh, both client formats, stream and JSON, refusals, usage limit), and two app tests over HTTP
+  against a fake OpenAI (one refresh for two simultaneous requests, the new login saved, refresh after a
+  401). Fixed on the way: usage rows of the live paths did not go through `canonicalize_usage`, so a
+  Claude client's cached tokens were missing from the saved input count. NOT done: a run with a real
+  account; background refresh; images, combos and
+  thinking suffixes are still refused.
+
+- **2026-12-22, Codex token refresh ported (`rust/nr-executors/src/token_refresh.rs`), uncommitted.** Proof: `rust/testkit/codex-refresh-diff.mjs` 30/30 against the original over a
+  scripted login server (run it with `--import ./rust/testkit/f2-loader-register.mjs`). `LiveExecutor`
+  now builds a `CodexExecutor` for `codex`, and both refresh paths (before a request, after a 401/403) use
+  the module. **Open the gate for a login in standalone mode only**: Node's
+  `backgroundTokenRefresh.js` runs every 5 minutes, the guards are per process, and a refresh token spent
+  twice revokes the login. Standalone has no background refresh yet: a token is refreshed on request.
+  Fixed on the way in `nr-chat-core`: no wait between refresh attempts; a refused login was merged into the
+  credentials and the request sent again; `parse_error` was never called, so every live provider answered
+  another error text than Node and a Codex usage limit lost its reset time. `f3-exec-diff.mjs` compared the
+  previous run's file when the Rust probe did not build; it now stops.
+
+- **2026-12-22, `codex.js` ported as a library (`rust/nr-executors/src/codex/`), NOT wired live, uncommitted.**
+  Lead-verified: F2 35/37 with 12 new Codex scenarios (the two reds are the unported Claude login and
+  Gemini long decode), provider sweep 63/63, F3 28/28, app 149/149, executors 38/38, clippy clean. The gate
+  still refuses `codex`. Not ported: token refresh (`refresh_credentials` answers `Unsupported`; a
+  refresh token is single use) and the guarded fetch of remote images (`Unsupported`). Still to wire:
+  `LiveExecutor` always builds a `DefaultExecutor`, and `nr-chat-core`'s `parse_error` seam answers
+  `None`, so a Codex usage limit would not yet rest the account until its reset time.
+  Found on the way: (1) `nr-utils-session-manager` gave two accounts the same session id and kept its
+  stores per thread; rewritten, proved by `rust/testkit/session-store-diff.mjs` 11068/11068 (its gate fails
+  only on `recording`). (2) The `PROVIDERS` and `PROVIDER_OAUTH` tables were stale since the 2026-12-19 pull
+  (6 providers, 2 OAuth entries); regenerate both after a pull with
+  `rust/tools/generate-provider-table.mjs` and `generate-provider-oauth.mjs`. (3) A bug of the ORIGINAL:
+  `buildUrl` runs before `transformRequest`, so `/compact` applies to the next Codex request. The
+  executor reproduces it; the live server must not carry the flag from one request to another.
+  Next: Codex token refresh against a fake login server, then the live wiring.
+
+- **2026-12-21, F7b(c) closed (unstubbed streaming rows composed and gated; ADR-053, uncommitted).**
+  The user re-continued F7b with an explicit scheduling boundary: compare ordered stream bytes, timer
+  operations, usage records and lifecycle events WITHOUT requiring identical Node/Rust asynchronous
+  scheduling. Verified this turn: **`rust/testkit/f7b-composition-diff.mjs` PASS** on fresh traces
+  (62 = 62 rows, identical row multiset; lanes `flow=17 usage=13 timer=10 dbg=8 sinkLifecycle=6
+  sinkWrite=8`) and **`--selftest` PASS** (original comparison twice, then four mutations rejected:
+  corrupted write bytes, missing timer row, reversed usage rows, write moved after close);
+  **F3 `--selftest` 11/11** re-run after the comment-only edit to `f3-exec-diff.mjs` (the strict
+  11-scenario byte loop is untouched). The fresh-trace diff was re-derived from the probes, not
+  assumed: the ONLY cross-side differences are (1) sink-write deferral — Node flushes a chunk's
+  converted writes past the next chunk's tap block (rows 19-25, 40-45, 50-53), the Rust pump writes
+  immediately — and (2) the controller's final `pendingFinish` straddling the client
+  `close`/`finish` rows (Node after: rows 59-61 `close, finish, pendingFinish`; Rust before:
+  `pendingFinish, close, finish`). The gate keeps every row and full value, projects into six
+  ordered lanes, checks causal prerequisites on BOTH sides (activity→touch, strict timer
+  set/clear alternation, tap re-arm `(clear,set)` before the chunk's provider log, EOF clear
+  before flush, converted line provider-logged before its write, flush→detail→usage→complete,
+  completion before the final pendingFinish, no write after close, single result last), and is
+  pinned to `f3-scenarios/smoke-stream-real.json` and its 62 rows (unknown row kinds, probe
+  errors, row-count drift, payload/order mismatches: rejected). Lead review additionally compares
+  the entire stable cross-layer sequence excluding only reader writes and the final pendingFinish.
+  Lead re-ran F7b(c) and its four-mutation selftest, F3 11/11, F4/F5/F6 (all exit 0), and rebuilt
+  the app launcher before the translated live-stream rehearsal: exit 0, Rust answered, nine ordered
+  Anthropic events, four expected text deltas, no port gap, no orphans or errors. F7b(d) is closed
+  on this loopback-only contract. Next: L-wave production launcher; ADR-051 remains in force.
+  Last commit `4c75f195` (the re-sync, F7c-F7e); F7b work is uncommitted on `master`.
+
 - **2026-12-19, 10:40 (status: the port is re-synced to the 60-commit upstream pull; F7c, F7d, F7e
-  closed, ADR-052; uncommitted on top of `4fcfbc81`).** Lead-verified this turn: **A3 78/78 on both
+  closed, ADR-052; committed `4c75f195` 2026-12-19, 83 files, +7905/-4552).** Lead-verified this turn: **A3 78/78 on both
   runtimes (selftest 79/79), F2 9/9, F3 11/11, F4 16/16, F5 8/8, F6 8/8 (selftests PASS), app 87/87,
   `nr-db` 29/29, `nr-catalog` 46/46, core 47/47, clippy `--all-targets` and fmt clean on every touched
   crate, ledger exact 111 / fail 0, shared ports in sync.** Bridged crates re-gated against the pulled
@@ -27,7 +206,8 @@ starts here, then reads `MAP.md`, `DECISIONS.md`, `RULES.md` and `GLOSSARY.md`, 
   `rust/target` does not invalidate on a `port.rs` edit, so force a `--release` rebuild before believing
   an unchanged `behavior` count; F3/F4 `--keep` traces can lag the runner's own build. Next: the F7b
   leftovers (c) unstubbed F3/F4 streaming rows and (d) translated live streams; the L-wave production
-  launcher that lifts ADR-051. Last commit `4fcfbc81` (F5-F7); this wave is uncommitted.
+  launcher that lifts ADR-051. Last commit `4c75f195` (the re-sync, F7c-F7e) on top of `4fcfbc81`
+  (F5-F7); this HANDOFF line edit is the only uncommitted change.
 
 - **2026-12-18, 19:10 (status: streaming chat is answered by Rust for loopback nodes; F5-F7 closed, ADR-050/051).**
   Lead-verified this turn: **F5 8/8, F6 8/8 (selftest PASS), F3 11/11, F4 16/16, app 77/77, pump 5/5,

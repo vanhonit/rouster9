@@ -1,0 +1,1685 @@
+{
+ "name": "codex-request-effort",
+ "exec": "registry",
+ "provider": "codex",
+ "log": true,
+ "clockStart": 1700000000000,
+ "seed": 20261222,
+ "calls": [
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning_effort": "none"
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-6-sol",
+   "body": {
+    "model": "gpt-6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning": {
+     "effort": "none"
+    }
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning_effort": "minimal"
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-6-sol",
+   "body": {
+    "model": "gpt-6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning": {
+     "effort": "minimal"
+    }
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning_effort": "low"
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-6-sol",
+   "body": {
+    "model": "gpt-6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning": {
+     "effort": "low"
+    }
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning_effort": "medium"
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-6-sol",
+   "body": {
+    "model": "gpt-6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning": {
+     "effort": "medium"
+    }
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning_effort": "high"
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-6-sol",
+   "body": {
+    "model": "gpt-6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning": {
+     "effort": "high"
+    }
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning_effort": "xhigh"
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-6-sol",
+   "body": {
+    "model": "gpt-6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning": {
+     "effort": "xhigh"
+    }
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning_effort": "max"
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-6-sol",
+   "body": {
+    "model": "gpt-6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning": {
+     "effort": "max"
+    }
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning_effort": "ultra"
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-6-sol",
+   "body": {
+    "model": "gpt-6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning": {
+     "effort": "ultra"
+    }
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning_effort": "odd"
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-6-sol",
+   "body": {
+    "model": "gpt-6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning": {
+     "effort": "odd"
+    }
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning": {
+     "effort": "high",
+     "summary": "detailed"
+    }
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning": {}
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-6-sol",
+   "body": {
+    "model": "gpt-6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning": {}
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning": {
+     "effort": "none"
+    }
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-6-sol",
+   "body": {
+    "model": "gpt-6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol-none",
+   "body": {
+    "model": "gpt-5.6-sol-none",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol-minimal",
+   "body": {
+    "model": "gpt-5.6-sol-minimal",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol-low",
+   "body": {
+    "model": "gpt-5.6-sol-low",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol-medium",
+   "body": {
+    "model": "gpt-5.6-sol-medium",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol-high",
+   "body": {
+    "model": "gpt-5.6-sol-high",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol-xhigh",
+   "body": {
+    "model": "gpt-5.6-sol-xhigh",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol-max",
+   "body": {
+    "model": "gpt-5.6-sol-max",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-high-x-high",
+   "body": {
+    "model": "gpt-high-x-high",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol-high",
+   "body": {
+    "model": "gpt-5.6-sol-high",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "reasoning_effort": "low"
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol(high)",
+   "body": {
+    "model": "gpt-5.6-sol(high)",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-6-sol(high)",
+   "body": {
+    "model": "gpt-6-sol(high)",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-6-sol[1m]",
+   "body": {
+    "model": "gpt-6-sol[1m]",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-6-sol[1m](max)",
+   "body": {
+    "model": "gpt-6-sol[1m](max)",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol[1m]",
+   "body": {
+    "model": "gpt-5.6-sol[1m]",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-luna-review",
+   "body": {
+    "model": "gpt-5.6-luna-review",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-luna-review(high)",
+   "body": {
+    "model": "gpt-5.6-luna-review(high)",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "codex-auto-review",
+   "body": {
+    "model": "codex-auto-review",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-9-review",
+   "body": {
+    "model": "gpt-9-review",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-9",
+   "body": {
+    "model": "gpt-9",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-6.3-astra (low) ",
+   "body": {
+    "model": "gpt-6.3-astra (low) ",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-6-luna",
+   "body": {
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  }
+ ],
+ "upstream": [
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  }
+ ]
+}

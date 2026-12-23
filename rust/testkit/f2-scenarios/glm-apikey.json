@@ -1,0 +1,18 @@
+{
+  "name": "glm-apikey",
+  "exec": "registry",
+  "provider": "glm",
+  "args": {
+    "model": "glm-4.6",
+    "body": { "model": "glm-4.6", "max_tokens": 16, "messages": [{ "role": "user", "content": "hi" }] },
+    "stream": false,
+    "credentials": { "apiKey": "sk-test-key" },
+    "proxyOptions": null
+  },
+  "log": true,
+  "clockStart": 1700000000000,
+  "seed": 20261222,
+  "upstream": [
+    { "status": 200, "headers": { "content-type": "application/json" }, "body": "{\"content\":[]}" }
+  ]
+}

@@ -15,6 +15,7 @@ use nr_chat_core::seams::{
 use nr_executors::base::{ExecuteArgs, Executor};
 use nr_executors::error::{ExecError, ExecFailure};
 use nr_executors::hooks::{Hooks as ExecHooks, OnFire};
+use nr_executors::token_refresh::refresh_provider_credentials;
 use nr_executors::transport::{
     BodyStream, Transport, UpstreamRequest, UpstreamResponse, read_body,
 };
@@ -186,6 +187,25 @@ pub fn live_stall_timeout_ms(provider: &str) -> f64 {
     stall_timeout_ms(value.as_deref(), provider)
 }
 
+/// Codex has fixed addresses: a test sends every https request to its fake server instead.
+#[cfg(test)]
+pub(super) mod tests_redirect {
+    use super::{Mutex, UpstreamRequest};
+
+    pub static TARGET: Mutex<Option<String>> = Mutex::new(None);
+
+    pub fn apply(mut request: UpstreamRequest) -> UpstreamRequest {
+        let target = TARGET.lock().expect("redirect lock").clone();
+        if let Some(target) = target
+            && let Ok(url) = reqwest::Url::parse(&request.url)
+            && url.scheme() == "https"
+        {
+            request.url = format!("{target}{}", url.path());
+        }
+        request
+    }
+}
+
 /// Direct reqwest transport. `proxyFetch.js:483-590` rejects these cases before fetch.
 /// Unlike Node's `fetchWithTlsFallback` (`proxyFetch.js:242-285`), rustls verification stays enabled.
 pub struct ReqwestTransport {
@@ -194,8 +214,7 @@ pub struct ReqwestTransport {
 
 impl ReqwestTransport {
     pub fn new() -> Result<Self, String> {
-        reqwest::Client::builder()
-            .no_proxy()
+        crate::outbound::through(reqwest::Client::builder().no_proxy())?
             .build()
             .map(|client| Self { client })
             .map_err(|error| error.to_string())
@@ -228,6 +247,8 @@ impl Transport for ReqwestTransport {
     > {
         Box::pin(async move {
             self.supports(&request).map_err(ExecError::error)?;
+            #[cfg(test)]
+            let request = tests_redirect::apply(request);
             let method = reqwest::Method::from_bytes(request.method.as_bytes())
                 .map_err(|error| ExecError::error(error.to_string()))?;
             let mut builder = self.client.request(method, &request.url);
@@ -346,7 +367,10 @@ impl ExecHooks for LiveExecHooks {
 
 /// Synchronous ChatExecutor facade. Callers must invoke it from `spawn_blocking`.
 pub struct LiveExecutor {
-    executor: nr_executors::DefaultExecutor,
+    executor: Box<dyn Executor + Send>,
+    /// Codex refreshes over the network: `nr_executors::token_refresh`.
+    is_codex: bool,
+    no_auth: bool,
     transport: ReqwestTransport,
     hooks: LiveExecHooks,
     handle: Handle,
@@ -354,14 +378,32 @@ pub struct LiveExecutor {
     proxy_options: Value,
     pub unsupported: Option<String>,
     live_stream_enabled: bool,
+    /// `chatCore.js:541`: such an upstream is read here when the client wants JSON.
+    forces_stream: bool,
     live_body: Option<BodyStream>,
     request_abort: Option<nr_executors::AbortController>,
 }
 
 impl LiveExecutor {
     pub fn new(provider: &str, handle: Handle) -> Result<Self, String> {
+        let entry = nr_xlate_shared::providers_registry::provider(provider);
+        let forces_stream = nr_jsw::truthy(&nr_jsw::props::opt(&entry, "forceStream"))
+            || nr_jsw::props::opt(&entry, "format") == "openai-responses";
+        let is_codex = provider == "codex";
+        let (executor, no_auth): (Box<dyn Executor + Send>, bool) = if is_codex {
+            let codex = nr_executors::CodexExecutor::default();
+            let no_auth = codex.base.no_auth;
+            (Box::new(codex), no_auth)
+        } else {
+            let default = nr_executors::DefaultExecutor::new(provider);
+            let no_auth = default.base.no_auth;
+            (Box::new(default), no_auth)
+        };
         Ok(Self {
-            executor: nr_executors::DefaultExecutor::new(provider),
+            forces_stream,
+            executor,
+            is_codex,
+            no_auth,
             transport: ReqwestTransport::new()?,
             hooks: LiveExecHooks::new(handle.clone()),
             handle,
@@ -400,6 +442,12 @@ impl ChatExecutor for LiveExecutor {
             .live_stream_enabled
             .then(nr_executors::AbortController::new);
         self.request_abort = controller.clone();
+        // chatCore.js decides `stream` after the client's flag: only then is the body piped.
+        let read_as_json =
+            self.forces_stream && args.get("clientRequestedStreaming") == Some(&Value::Bool(false));
+        let piped = self.live_stream_enabled
+            && !read_as_json
+            && args.get("stream") == Some(&Value::Bool(true));
         let result = self.handle.block_on(self.executor.execute(
             ExecuteArgs {
                 value: args,
@@ -412,11 +460,16 @@ impl ChatExecutor for LiveExecutor {
             Ok(mut output) => {
                 let status = output.response.status;
                 let headers = output.response.headers.clone();
-                let is_sse = headers.iter().any(|(name, value)| {
-                    name.eq_ignore_ascii_case("content-type")
-                        && value.to_ascii_lowercase().contains("text/event-stream")
-                });
-                if self.live_stream_enabled && (200..300).contains(&status) && is_sse {
+                // streamingHandler.js:86: SSE, JSON and an absent type go through the transform.
+                let content_type = headers
+                    .iter()
+                    .find(|(name, _)| name.eq_ignore_ascii_case("content-type"))
+                    .map(|(_, value)| value.to_ascii_lowercase())
+                    .unwrap_or_default();
+                let streamable = content_type.is_empty()
+                    || content_type.contains("text/event-stream")
+                    || content_type.contains("application/json");
+                if piped && (200..300).contains(&status) && streamable {
                     self.live_body = Some(std::mem::replace(
                         &mut output.response.body,
                         Box::pin(futures_util::stream::empty()),
@@ -469,11 +522,20 @@ impl ChatExecutor for LiveExecutor {
         }
     }
     fn refresh_credentials(&mut self) -> Option<Value> {
-        let refreshed = self.handle.block_on(self.executor.refresh_credentials(
-            self.credentials.clone(),
-            Value::Null,
-            self.proxy_options.clone(),
-        ));
+        let refreshed = if self.is_codex {
+            self.handle.block_on(refresh_provider_credentials(
+                "codex",
+                &self.credentials,
+                &mut self.hooks,
+                &mut self.transport,
+            ))
+        } else {
+            self.handle.block_on(self.executor.refresh_credentials(
+                self.credentials.clone(),
+                Value::Null,
+                self.proxy_options.clone(),
+            ))
+        };
         match refreshed {
             Ok(value) if !value.is_null() => Some(value),
             Ok(_) | Err(ExecFailure::Thrown(_)) => None,
@@ -484,7 +546,14 @@ impl ChatExecutor for LiveExecutor {
         }
     }
     fn no_auth(&self) -> bool {
-        self.executor.base.no_auth
+        self.no_auth
+    }
+    /// `executor.parseError(response, bodyText)`: every executor of the original has one.
+    fn parse_error(&mut self, response: &Value) -> Option<Value> {
+        let body = response.get("body").and_then(Value::as_str).unwrap_or("");
+        self.executor
+            .parse_error(response.clone(), json!(body))
+            .ok()
     }
 }
 
@@ -551,6 +620,11 @@ impl DbUsage {
             next_pending_id: 0,
             last_pending_handle: None,
         }
+    }
+    /// `pending.touch()` on the repo handle while raw stream activity arrives.
+    pub fn touch_handle(&mut self, handle: nr_db::repos::usage_repo::PendingHandle) {
+        let database = self.database.clone();
+        database.run(|ctx| nr_db::repos::usage_repo::pending_touch(&ctx.clock, &handle));
     }
     /// `pending.finish(failed)` on a repo handle directly (the pump's terminal callback).
     pub fn finish_handle(&mut self, handle: nr_db::repos::usage_repo::PendingHandle, failed: bool) {
@@ -998,11 +1072,13 @@ mod tests {
     /// A live executor whose network retries do not wait (base.js retry 502 = 3 x 3 s).
     fn executor(handle: Handle, timeout_ms: Option<u64>) -> LiveExecutor {
         let mut live = LiveExecutor::new("openai-compatible-test", handle).unwrap();
-        let config = &mut live.executor.base.config;
+        let mut default = nr_executors::DefaultExecutor::new("openai-compatible-test");
+        let config = &mut default.base.config;
         config["retry"] = json!({"502": {"attempts": 0, "delayMs": 0}});
         if let Some(ms) = timeout_ms {
             config["timeoutMs"] = json!(ms);
         }
+        live.executor = Box::new(default);
         live
     }
 

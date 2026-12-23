@@ -20,8 +20,9 @@ pub fn extract_request_config(
     } else {
         model.clone()
     };
+    let messages = prop(body, "messages");
     let mut out = json!({
-        "messages": prop(body, "messages"),
+        "messages": if messages.is_truthy() { messages } else { json!([]) },
         "model": request_model,
         "stream": stream,
     });
@@ -104,9 +105,15 @@ pub fn build_request_detail(base: Value, timestamp: String, endpoint: Value, id:
     } else {
         json!("success")
     };
+    let tokens = prop(&base, "tokens");
+    let tokens = if tokens.is_truthy() {
+        tokens
+    } else {
+        json!({"prompt_tokens": 0, "completion_tokens": 0})
+    };
     let mut detail = json!({
         "provider": provider, "model": model, "connectionId": connection,
-        "timestamp": timestamp, "latency": prop(&base, "latency"), "tokens": prop(&base, "tokens"),
+        "timestamp": timestamp, "latency": prop(&base, "latency"), "tokens": tokens,
         "request": prop(&base, "request"), "providerRequest": provider_request,
         "providerResponse": provider_response, "response": prop(&base, "response"),
         "pxpipe": pxpipe, "status": status,

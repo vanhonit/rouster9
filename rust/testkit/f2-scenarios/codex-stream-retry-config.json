@@ -1,0 +1,70 @@
+{
+ "name": "codex-stream-retry-config",
+ "exec": "registry",
+ "provider": "codex",
+ "log": true,
+ "clockStart": 1700000000000,
+ "seed": 20261222,
+ "configPatch": {
+  "retry": {
+   "503": 1
+  }
+ },
+ "calls": [
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    },
+    "availableAccountCount": 1
+   },
+   "proxyOptions": null
+  }
+ ],
+ "upstream": [
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "chunks": [
+    {
+     "text": "event: error\ndata: {\"type\":\"error\",\"error\":{\"type\":\"service_unavailable_error\",\"code\":\"server_is_overloaded\",\"message\":\"Our servers are currently overloaded.\"}}\n\n"
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "chunks": [
+    {
+     "text": "event: error\ndata: {\"type\":\"error\",\"error\":{\"type\":\"service_unavailable_error\",\"code\":\"server_is_overloaded\",\"message\":\"Our servers are currently overloaded.\"}}\n\n"
+    }
+   ]
+  }
+ ]
+}

@@ -1,8 +1,9 @@
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::sync::{Arc, Mutex, OnceLock};
-use std::time::Duration;
+use std::sync::{Arc, Condvar, Mutex, OnceLock};
+use std::time::{Duration, Instant};
 
+use nr_auth::api_key;
 use nr_db::runtime::{Production, TimerDriver};
 use nr_db::services::{ApiKeyGen, Deps, PricingSource, ProcessEnv, UuidCrate};
 use nr_db::{Driver, InitOptions, OsRandom, SystemClock};
@@ -75,8 +76,13 @@ impl TimerDriver for TokioTimers {
 
 struct AppKeyGen;
 impl ApiKeyGen for AppKeyGen {
-    fn generate_api_key_with_machine(&self, _machine_id: &str) -> nr_db::Result<Value> {
-        todo!("src/shared/utils/apiKey.js unit B1 is not ported")
+    fn generate_api_key_with_machine(&self, machine_id: &str) -> nr_db::Result<Value> {
+        let secret = std::env::var("API_KEY_SECRET").ok();
+        let secret = secret.filter(|secret| !secret.is_empty());
+        let secret = secret.as_deref().unwrap_or(api_key::DEFAULT_SECRET);
+        let key_id = api_key::random_key_id().map_err(nr_db::Error::plain)?;
+        let key = api_key::api_key(secret, machine_id, &key_id).map_err(nr_db::Error::plain)?;
+        Ok(serde_json::json!({"key": key, "keyId": key_id}))
     }
 }
 
@@ -258,6 +264,19 @@ impl Database {
     }
 
     pub fn start_in(data_dir: Option<String>) -> Result<Self, nr_db::Error> {
+        Self::open(data_dir, None)
+    }
+
+    /// Standalone (ADR-055): the binary is relocatable, so the app version is the embedded
+    /// one and no repository path is read.
+    pub fn start_standalone(data_dir: String) -> Result<Self, nr_db::Error> {
+        Self::open(
+            Some(data_dir),
+            Some(crate::startup::build_version().to_owned()),
+        )
+    }
+
+    fn open(data_dir: Option<String>, app_version: Option<String>) -> Result<Self, nr_db::Error> {
         let timers: Arc<dyn TimerDriver> = Arc::new(TokioTimers::new());
         let exit = Arc::new(|code: i32| {
             if let Ok(handler) = exit_handler().lock()
@@ -289,7 +308,7 @@ impl Database {
                 pricing: Box::new(AppPricing::new(data_dir.clone())),
                 env: Box::new(ProcessEnv),
             }),
-            app_version: nr_db::backup::get_app_version(),
+            app_version: app_version.unwrap_or_else(nr_db::backup::get_app_version),
             utc_offset_secs: nr_db::js::local_utc_offset_secs(clock.date_now()),
             recorder: None,
         };
@@ -395,12 +414,226 @@ pub fn should_wait_for_original(was_interrupt: bool) -> bool {
     was_interrupt
 }
 
-pub fn application_exit(original: &Original, was_interrupt: bool, code: i32) {
-    if should_wait_for_original(was_interrupt) {
-        let _ = original.wait_for_exit(Duration::from_secs(1));
+/// The one coordinated production exit (P2 shutdown race). The serve tail after the
+/// graceful serve ends and the nr_db `process_exit` hooks (SIGINT/SIGTERM end there)
+/// both end in `application_exit`; exactly one caller owns the full sequence — the
+/// database flush, the bounded child stop — before the single `finish`
+/// (`std::process::exit` in production). The old path let the loser of the child-stop
+/// claim return at once and still end the process, which could kill the winner
+/// mid-grace and orphan the child; here a loser joins and returns only once the
+/// sequence has finished (child reaped, database flushed), and a joiner whose owner
+/// never finishes inside its bound takes the same sequence with the immediate stop,
+/// so every caller is bounded.
+struct Coordination {
+    state: Mutex<CoordState>,
+    done: Condvar,
+}
+
+#[derive(Clone, Copy)]
+struct CoordState {
+    claimed: bool,
+    finished: Option<i32>,
+}
+
+fn coordination() -> &'static Coordination {
+    static COORDINATION: OnceLock<Coordination> = OnceLock::new();
+    COORDINATION.get_or_init(|| Coordination {
+        state: Mutex::new(CoordState {
+            claimed: false,
+            finished: None,
+        }),
+        done: Condvar::new(),
+    })
+}
+
+/// Resets the process-wide coordinator between tests; production never resets it
+/// (the state is one-shot, like the signal delivery itself).
+#[cfg(test)]
+pub(crate) fn reset_coordination() {
+    *coordination()
+        .state
+        .lock()
+        .unwrap_or_else(|e| e.into_inner()) = CoordState {
+        claimed: false,
+        finished: None,
+    };
+}
+
+/// How one call of [`coordinate_exit`] ended: it owned the sequence, it joined one
+/// that had finished, or it took the forced fallback after its bounded join ran out.
+#[derive(Debug, PartialEq, Eq)]
+pub(crate) enum ExitRole {
+    Owned,
+    Joined,
+    Forced,
+}
+
+/// One caller's inputs to the coordinated exit. The sequence is the same for every
+/// caller and for the forced fallback: flush, then the stop.
+pub(crate) struct ExitCall<'a> {
+    pub(crate) database: Option<&'a Database>,
+    pub(crate) original: &'a Original,
+    pub(crate) was_interrupt: bool,
+    pub(crate) code: i32,
+    pub(crate) grace: Option<Duration>,
+}
+
+/// How long a joiner waits for the owner's sequence before forcing. The owner is
+/// bounded by the flush hooks and by the grace itself, so the grace plus a margin
+/// covers every healthy run; the fallback exists for the pathological one.
+const JOIN_MARGIN: Duration = Duration::from_secs(5);
+
+pub(crate) fn coordinate_exit(
+    call: ExitCall<'_>,
+    force: impl Fn(),
+    finish: impl FnOnce(i32),
+) -> ExitRole {
+    let join_bound = call.grace.unwrap_or_default() + JOIN_MARGIN;
+    coordinate_exit_with_bound(join_bound, call, force, finish)
+}
+
+/// [`coordinate_exit`] with an explicit join bound (tests shrink it; production
+/// derives it from the grace).
+pub(crate) fn coordinate_exit_with_bound(
+    join_bound: Duration,
+    call: ExitCall<'_>,
+    force: impl Fn(),
+    finish: impl FnOnce(i32),
+) -> ExitRole {
+    let coordination = coordination();
+    let owner = {
+        let mut state = coordination
+            .state
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        if state.finished.is_some() {
+            return ExitRole::Joined;
+        }
+        if state.claimed {
+            false
+        } else {
+            state.claimed = true;
+            true
+        }
+    };
+    if owner {
+        // A panicked sequence must still end in the child stop and the exit: the
+        // catch forces the immediate stop, and the exit is published either way.
+        if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            run_sequence(&call, &force, false)
+        }))
+        .is_err()
+        {
+            eprintln!("lifecycle: the exit sequence panicked; forcing the immediate stop");
+            force();
+        }
+        publish_and_finish(call.code, finish);
+        return ExitRole::Owned;
     }
-    original.stop();
-    std::process::exit(code);
+    let mut state = coordination
+        .state
+        .lock()
+        .unwrap_or_else(|error| error.into_inner());
+    let bound = Instant::now() + join_bound;
+    while state.finished.is_none() {
+        let Some(left) = bound.checked_duration_since(Instant::now()) else {
+            break;
+        };
+        let (next, timeout) = coordination
+            .done
+            .wait_timeout(state, left)
+            .unwrap_or_else(|error| error.into_inner());
+        state = next;
+        if timeout.timed_out() {
+            break;
+        }
+    }
+    if state.finished.is_some() {
+        return ExitRole::Joined;
+    }
+    drop(state);
+    // The owner never finished inside the bound: run the same sequence with the
+    // immediate stop, then the guarded publish — if the owner finishes meanwhile,
+    // its exit wins and this one is skipped.
+    let _ = run_sequence(&call, &force, true);
+    publish_and_finish(call.code, finish);
+    ExitRole::Forced
+}
+
+/// The full sequence, identical for the owner and for the forced fallback: the
+/// database flush hooks, the leave-alone window after an interrupt, then the stop —
+/// the bounded one for the owner, the immediate force for the fallback and for a
+/// grace-less call. True when the stop reaped the child.
+fn run_sequence(call: &ExitCall<'_>, force: &impl Fn(), immediate_stop: bool) -> bool {
+    // The nr_db hooks make the flush idempotent (inspected, ADR-054 P2): the
+    // adapter's `graceful_close` (the last `PRAGMA wal_checkpoint(TRUNCATE)` + the
+    // close) is guarded by its `closed` flag and registered `once` per event, the
+    // requestDetails flush skips an empty buffer, and `emit_process` no-ops once
+    // the runtime has exited — on the signal path the flush and the checkpoint
+    // already ran inside the signal hooks, before `process_exit` reached this code.
+    if let Some(database) = call.database {
+        before_exit(database);
+    }
+    if !immediate_stop && should_wait_for_original(call.was_interrupt) {
+        let _ = call.original.wait_for_exit(Duration::from_secs(1));
+    }
+    if immediate_stop {
+        force();
+        true
+    } else {
+        match call.grace {
+            Some(grace) => call.original.shutdown(grace),
+            None => {
+                force();
+                true
+            }
+        }
+    }
+}
+
+/// Publishes the finished code and runs `finish` — exactly once per process: a
+/// caller whose code was already published returns without finishing (in
+/// production the first exit ends the process; in the tests the recording shows a
+/// single finish).
+fn publish_and_finish(code: i32, finish: impl FnOnce(i32)) {
+    let coordination = coordination();
+    {
+        let mut state = coordination
+            .state
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        if state.finished.is_some() {
+            return;
+        }
+        state.finished = Some(code);
+        coordination.done.notify_all();
+    }
+    finish(code);
+}
+
+/// The coordinated exit path of the application: the nr_db exit hooks reach it and
+/// the serve tail calls it directly — one sequence, one `std::process::exit`, and a
+/// joiner that only ever returns after the child is reaped and the database flushed.
+pub(crate) fn application_exit(
+    database: Option<&Database>,
+    original: &Original,
+    was_interrupt: bool,
+    code: i32,
+    grace: Option<Duration>,
+) -> ExitRole {
+    coordinate_exit(
+        ExitCall {
+            database,
+            original,
+            was_interrupt,
+            code,
+            grace,
+        },
+        || original.stop(),
+        |code| {
+            std::process::exit(code);
+        },
+    )
 }
 
 /// Serializes the async tests that touch the process-wide nr_db runtime: one `Database`
@@ -543,18 +776,22 @@ mod tests {
     )]
     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
     async fn database_opens_a_data_dir_and_answers_a_repository_call() {
-        let _turn = take_turn();
-        let temp = tempfile::tempdir().unwrap();
-        let database =
-            Database::start_in(Some(temp.path().to_string_lossy().into_owned())).unwrap();
-        assert!(std::path::Path::new(&database.data_file()).exists());
-        let data_file = database.data_file();
-        let result = tokio::task::spawn_blocking(move || database.call("getSettings", &[]))
-            .await
-            .unwrap();
+        let result = {
+            let _turn = take_turn();
+            let temp = tempfile::tempdir().unwrap();
+            let database =
+                Database::start_in(Some(temp.path().to_string_lossy().into_owned())).unwrap();
+            assert!(std::path::Path::new(&database.data_file()).exists());
+            let data_file = database.data_file();
+            let result = tokio::task::spawn_blocking(move || database.call("getSettings", &[]))
+                .await
+                .unwrap();
+            assert!(matches!(result, Some(Ok(_))));
+            assert!(std::path::Path::new(&data_file).exists());
+            nr_db::runtime::reset();
+            result
+        };
         assert!(matches!(result, Some(Ok(_))));
-        assert!(std::path::Path::new(&data_file).exists());
-        nr_db::runtime::reset();
     }
 
     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

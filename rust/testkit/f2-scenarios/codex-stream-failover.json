@@ -1,0 +1,635 @@
+{
+ "name": "codex-stream-failover",
+ "exec": "registry",
+ "provider": "codex",
+ "log": true,
+ "clockStart": 1700000000000,
+ "seed": 20261222,
+ "calls": [
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    },
+    "availableAccountCount": 3
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    },
+    "availableAccountCount": 3
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    },
+    "availableAccountCount": 3
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    },
+    "availableAccountCount": 3
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    },
+    "availableAccountCount": 3
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    },
+    "availableAccountCount": 3
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    },
+    "availableAccountCount": 3
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    },
+    "availableAccountCount": 3
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    },
+    "availableAccountCount": 3
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    },
+    "availableAccountCount": 3
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    },
+    "availableAccountCount": 3
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    },
+    "availableAccountCount": 3
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    },
+    "availableAccountCount": "4"
+   },
+   "proxyOptions": null
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  }
+ ],
+ "upstream": [
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "chunks": [
+    {
+     "text": "event: response.created\ndata: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_1\"}}\n\n"
+    },
+    {
+     "text": "event: response.in_progress\ndata: {\"type\":\"response.in_progress\",\"response\":{\"id\":\"resp_1\"}}\n\n"
+    },
+    {
+     "text": "event: error\ndata: {\"type\":\"error\",\"error\":{\"type\":\"service_unavailable_error\",\"code\":\"server_is_overloaded\",\"message\":\"Our servers are currently overloaded.\"}}\n\n"
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "chunks": [
+    {
+     "text": "event: response.created\ndata: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_1\"}}\n\nevent: response.in_progress\ndata: {\"type\":\"response.in_progress\",\"response\":{\"id\":\"resp_1\"}}\n\nevent: error\ndata: {\"type\":\"error\",\"error\":{\"type\":\"service_unavailable_error\",\"code\":\"server_is_overloaded\",\"message\":\"Our servers are currently overloaded.\"}}\n\n"
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "chunks": [
+    {
+     "text": "event: response.created\ndata: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_1\"}}\n\n"
+    },
+    {
+     "text": "event: response.metadata\ndata: {\"type\":\"response.metadata\",\"metadata\":{}}\n\n"
+    },
+    {
+     "text": "event: error\ndata: {\"type\":\"error\",\"error\":{\"type\":\"server_error\",\"code\":\"x\",\"message\":\"Selected model is at capacity. Please try a different model.\"}}\n\n"
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "chunks": [
+    {
+     "text": "event: response.created\ndata: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_1\"}}\n\n"
+    },
+    {
+     "text": "event: error\ndata: {\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"message\":\"Rate limit reached\"}}\n\n"
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "chunks": [
+    {
+     "text": "event: response.created\ndata: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_1\"}}\n\n"
+    },
+    {
+     "text": "event: response.failed\ndata: {\"type\":\"response.failed\",\"response\":{\"error\":{\"code\":\"server_is_overloaded\",\"message\":\"Overloaded\"}}}\n\n"
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "chunks": [
+    {
+     "text": "event: response.created\ndata: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_1\"}}\n\n"
+    },
+    {
+     "text": "event: response.failed\ndata: {\"type\":\"response.failed\",\"response\":{\"error\":{\"code\":\"SERVER_IS_OVERLOADED\"}}}\n\n"
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "chunks": [
+    {
+     "text": "event: response.created\ndata: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_1\"}}\n\n"
+    },
+    {
+     "text": "event: response.failed\ndata: {\"type\":\"response.failed\",\"response\":{\"error\":null}}\n\n"
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "chunks": [
+    {
+     "text": "event: response.created\ndata: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_1\"}}\n\n"
+    },
+    {
+     "text": "event: response.failed\ndata: {\"type\":\"response.failed\",\"response\":{\"error\":\"model_at_capacity now\"}}\n\n"
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "chunks": [
+    {
+     "text": "event: response.created\ndata: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_1\"}}\n\n"
+    },
+    {
+     "text": "event: error\ndata: {\"type\":\"error\",\"message\":\"model_at_capacity\"}\n\n"
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "chunks": [
+    {
+     "text": "data: {\"error\":{\"message\":\"selected model is at capacity\"}}\n\n"
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "chunks": [
+    {
+     "text": "event: response.created\ndata: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_1\"}}\n\n"
+    },
+    {
+     "text": "event: error\ndata: {\"type\":\"error\",\"error\":{\"type\":\"service_unavailable_error\",\"code\":\"server_is_overloaded\",\"message\":\"Our servers are currently overloaded.\"}}"
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "chunks": [
+    {
+     "text": "event: error\rdata: {\"type\":\"error\",\"error\":{\"type\":\"service_unavailable_error\",\"code\":\"server_is_overloaded\",\"message\":\"Our servers are currently overloaded.\"}}\r\r"
+    },
+    {
+     "text": "event: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"delta\":\"Hi 😀\"}\n\n"
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "chunks": [
+    {
+     "text": "event: error\ndata: {\"type\":\"error\",\"error\":{\"type\":\"service_unavailable_error\",\"code\":\"server_is_overloaded\",\"message\":\"Our servers are currently overloaded.\"}}\n\n"
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "chunks": [
+    {
+     "text": "event: error\ndata: {\"type\":\"error\",\"error\":{\"type\":\"service_unavailable_error\",\"code\":\"server_is_overloaded\",\"message\":\"Our servers are currently overloaded.\"}}\n\n"
+    }
+   ]
+  }
+ ]
+}

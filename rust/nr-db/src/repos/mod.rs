@@ -22,6 +22,7 @@ pub mod connections_repo;
 pub mod disabled_models_repo;
 pub mod index_repo;
 pub mod key_access;
+pub mod key_limits;
 pub mod nodes_repo;
 pub mod pricing_repo;
 pub mod proxy_pools_repo;

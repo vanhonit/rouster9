@@ -11,6 +11,11 @@ nr-jsw = { path = "../nr-jsw" }
 nr-xlate-shared = { path = "../nr-xlate-shared" }
 serde_json = { version = "1", features = ["preserve_order"] }
 
+# The whole-chat probe (`examples/codex_e2e_probe.rs`) drives the real Codex executor.
+[dev-dependencies]
+futures-util = "0.3"
+tokio = { version = "1", default-features = false, features = ["rt", "time"] }
+
 [workspace]
 
 [lints.clippy]

@@ -1,18 +1,33 @@
 //! Rust port of `open-sse/services/claudeThinkingStore.js`.
+//!
+//! The store is one per process, as the module-level Maps of the source are: a turn is stored on
+//! one worker thread and restored on another. `remember_claude_signatures` and
+//! `forget_claude_thinking` answer `undefined` in the source, so the bridge keeps them in
+//! JavaScript; they and the recovery are proved by the multi-call scenarios of
+//! rust/testkit/f2-exec-diff.mjs. Memory only: nothing here is persisted or logged.
 #![forbid(unsafe_code)]
 
 mod pinned;
 
-use serde_json::{Map, Value, json};
+use regex::Regex;
+use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
-use std::cell::RefCell;
+use std::collections::{BTreeMap, HashMap, HashSet};
+use std::sync::{LazyLock, Mutex, MutexGuard, PoisonError};
 
 const TTL_MS: f64 = 3_600_000.0;
 const MAX_ENTRIES: usize = 1000;
 const MAX_ENTRY_CHARS: usize = 2 * 1024 * 1024;
 const MAX_TOTAL_CHARS: usize = 64 * 1024 * 1024;
+const SEEN_TTL_MS: f64 = 43_200_000.0;
+const MAX_SEEN: usize = 50_000;
 
 #[derive(Clone)]
+struct Segment {
+    tool_use_id: String,
+    blocks: Vec<Value>,
+}
+
 struct Entry {
     tool_use_id: String,
     key: String,
@@ -21,61 +36,157 @@ struct Entry {
     expires_at: f64,
 }
 
-#[derive(Clone)]
-struct Segment {
-    tool_use_id: String,
-    blocks: Vec<Value>,
+/// A JS Map from a signature key to its expiry: `order` holds the insertion order.
+#[derive(Default)]
+struct Seen {
+    next: u64,
+    order: BTreeMap<u64, String>,
+    expiry: HashMap<String, (u64, f64)>,
 }
 
-thread_local! {
-    static ENTRIES: RefCell<Vec<Entry>> = const { RefCell::new(Vec::new()) };
-    static SEEN: RefCell<Vec<(String, f64)>> = const { RefCell::new(Vec::new()) };
+impl Seen {
+    /// `seenSignatures.delete(key); seenSignatures.set(key, expiresAt)`: moves it to the end.
+    fn put(&mut self, key: String, expires_at: f64) {
+        if let Some((old, _)) = self.expiry.remove(&key) {
+            self.order.remove(&old);
+        }
+        self.order.insert(self.next, key.clone());
+        self.expiry.insert(key, (self.next, expires_at));
+        self.next += 1;
+    }
+
+    /// file.js:159-162: drop from the oldest until one is live and the bound holds.
+    fn evict(&mut self, now: f64) {
+        while let Some((&at, key)) = self.order.first_key_value() {
+            let live = self
+                .expiry
+                .get(key)
+                .is_some_and(|(_, expiry)| *expiry > now);
+            if live && self.expiry.len() <= MAX_SEEN {
+                break;
+            }
+            if let Some(key) = self.order.remove(&at) {
+                self.expiry.remove(&key);
+            }
+        }
+    }
 }
+
+#[derive(Default)]
+struct Store {
+    /// In insertion order, as the source's Map.
+    entries: Vec<Entry>,
+    total_chars: usize,
+    seen: Seen,
+}
+
+impl Store {
+    fn find(&self, id: &str) -> Option<&Entry> {
+        self.entries.iter().find(|entry| entry.tool_use_id == id)
+    }
+
+    fn remove(&mut self, id: &str) {
+        if let Some(at) = self.entries.iter().position(|e| e.tool_use_id == id) {
+            self.total_chars -= self.entries.remove(at).size;
+        }
+    }
+
+    fn prune(&mut self, now: f64) {
+        self.entries.retain(|entry| entry.expires_at > now);
+        self.total_chars = self.entries.iter().map(|entry| entry.size).sum();
+        let mut drop = 0;
+        while self.entries.len() - drop > MAX_ENTRIES || self.total_chars > MAX_TOTAL_CHARS {
+            let Some(oldest) = self.entries.get(drop) else {
+                break;
+            };
+            self.total_chars -= oldest.size;
+            drop += 1;
+        }
+        self.entries.drain(..drop);
+    }
+
+    /// `storedOwner(block)`: the first tool_use id whose stored turn holds this signed block.
+    fn owner(&self, block: &Value) -> Option<String> {
+        let block = replayable(block)?;
+        let kind = prop(&block, "type");
+        let field = if kind == "thinking" {
+            "signature"
+        } else {
+            "data"
+        };
+        let same = |stored: &Value| {
+            prop(stored, "type") == kind && prop(stored, field) == prop(&block, field)
+        };
+        self.entries
+            .iter()
+            .find(|entry| entry.segments.iter().any(|s| s.blocks.iter().any(same)))
+            .map(|entry| entry.tool_use_id.clone())
+    }
+
+    fn forget(&mut self, ids: &[String]) {
+        let doomed: HashSet<String> = ids
+            .iter()
+            .filter_map(|id| self.find(id))
+            .flat_map(|entry| entry.segments.iter().map(|s| s.tool_use_id.clone()))
+            .collect();
+        for id in &doomed {
+            self.remove(id);
+        }
+    }
+}
+
+static STORE: LazyLock<Mutex<Store>> = LazyLock::new(Mutex::default);
+
+fn store() -> MutexGuard<'static, Store> {
+    STORE.lock().unwrap_or_else(PoisonError::into_inner)
+}
+
+/// A pattern written in this file; one that does not compile matches nothing.
+fn pattern(text: &str) -> Option<Regex> {
+    Regex::new(text).ok()
+}
+
+static MODEL_SUFFIX: LazyLock<Option<Regex>> =
+    LazyLock::new(|| pattern(r"[\s\x{FEFF}]*(?:\([^()]*\)|\[[^\[\]]*\])[\s\x{FEFF}]*$"));
+static MODEL_DATE: LazyLock<Option<Regex>> = LazyLock::new(|| pattern(r"-[0-9]{8}$"));
+/// file.js:185-188 `THINKING_REJECTED_RE`.
+static THINKING_REJECTED: LazyLock<[Option<Regex>; 2]> = LazyLock::new(|| {
+    [
+        pattern(concat!(
+            r#"(?i)invalid\s+[`'"]?signature[`'"]?\s+in\s+"#,
+            r#"[`'"]?thinking[`'"]?\s+block"#
+        )),
+        pattern(concat!(
+            r#"(?i)thinking[`'"]?\s+or\s+[`'"]?redacted_thinking[`'"]?\s+blocks\s+in\s+the\s+"#,
+            r"latest\s+assistant\s+message\s+cannot\s+be\s+modified"
+        )),
+    ]
+});
 
 fn prop(value: &Value, key: &str) -> Value {
     nr_jsw::get_undefined(value, key)
-}
-
-fn undefined() -> Value {
-    json!({"$undefined": true})
 }
 
 fn js_string(value: &Value) -> String {
     nr_jsw::to_string(value)
 }
 
+fn strip(pattern: &Option<Regex>, text: &str) -> String {
+    match pattern {
+        Some(pattern) => pattern.replace(text, "").into_owned(),
+        None => text.to_owned(),
+    }
+}
+
 fn normalize_model(value: &Value) -> String {
     let Some(model) = value.as_str() else {
         return String::new();
     };
-    let leaf = model
-        .trim()
-        .to_lowercase()
-        .rsplit('/')
-        .next()
-        .unwrap_or("")
-        .to_owned();
-    let mut out = leaf;
-    if let Some(open) = out.rfind('(')
-        && out.ends_with(')')
-        && out[..open].chars().all(|c| c != '[')
-    {
-        out.truncate(open);
-        out = out.trim_end().to_owned();
-    }
-    if let Some(open) = out.rfind('[')
-        && out.ends_with(']')
-    {
-        out.truncate(open);
-        out = out.trim_end().to_owned();
-    }
-    if out.len() >= 9
-        && out.as_bytes()[out.len() - 9] == b'-'
-        && out[out.len() - 8..].chars().all(|c| c.is_ascii_digit())
-    {
-        out.truncate(out.len() - 9);
-    }
-    out
+    let model = model
+        .trim_matches(|c: char| c == '\u{FEFF}' || (c.is_whitespace() && c != '\u{85}'))
+        .to_lowercase();
+    let leaf = model.rsplit('/').next().unwrap_or("");
+    strip(&MODEL_DATE, &strip(&MODEL_SUFFIX, leaf))
 }
 
 fn binding_key(value: &Value) -> Option<String> {
@@ -94,68 +205,34 @@ fn binding_key(value: &Value) -> Option<String> {
 }
 
 fn replayable(block: &Value) -> Option<Value> {
-    match prop(block, "type").as_str() {
+    let kind = prop(block, "type");
+    let signed = |key: &str| Some(prop(block, key)).filter(|v| v.is_string() && nr_jsw::truthy(v));
+    match kind.as_str() {
         Some("thinking") => {
-            let signature = prop(block, "signature");
-            if !signature.as_str().is_some_and(|s| !s.is_empty()) {
-                return None;
-            }
-            Some(json!({"type":"thinking", "thinking":
-                if prop(block, "thinking").is_string() { prop(block, "thinking") } else { Value::String(String::new()) },
-                "signature":signature}))
+            let signature = signed("signature")?;
+            let thinking = Some(prop(block, "thinking"))
+                .filter(Value::is_string)
+                .unwrap_or_else(|| json!(""));
+            Some(json!({"type": "thinking", "thinking": thinking, "signature": signature}))
         }
         Some("redacted_thinking") => {
-            let data = prop(block, "data");
-            if !data.as_str().is_some_and(|s| !s.is_empty()) {
-                return None;
-            }
-            Some(json!({"type":"redacted_thinking", "data":data}))
+            Some(json!({"type": "redacted_thinking", "data": signed("data")?}))
         }
         _ => None,
     }
 }
 
 fn size_of(block: &Value) -> usize {
-    if prop(block, "type").as_str() == Some("thinking") {
-        prop(block, "thinking")
+    let length = |key: &str| {
+        prop(block, key)
             .as_str()
-            .unwrap_or("")
-            .encode_utf16()
-            .count()
-            + prop(block, "signature")
-                .as_str()
-                .unwrap_or("")
-                .encode_utf16()
-                .count()
+            .map_or(0, |text| text.encode_utf16().count())
+    };
+    if prop(block, "type") == "thinking" {
+        length("thinking") + length("signature")
     } else {
-        prop(block, "data")
-            .as_str()
-            .unwrap_or("")
-            .encode_utf16()
-            .count()
+        length("data")
     }
-}
-
-fn remove_id(id: &str) {
-    ENTRIES.with(|cell| {
-        let mut entries = cell.borrow_mut();
-        entries.retain(|entry| entry.tool_use_id != id);
-    });
-}
-
-fn prune(now: f64) {
-    ENTRIES.with(|cell| {
-        let mut entries = cell.borrow_mut();
-        entries.retain(|entry| entry.expires_at > now);
-        while entries.len() > MAX_ENTRIES
-            || entries.iter().map(|entry| entry.size).sum::<usize>() > MAX_TOTAL_CHARS
-        {
-            if entries.is_empty() {
-                break;
-            }
-            entries.remove(0);
-        }
-    });
 }
 
 fn collect(content: &[Value]) -> Option<(Vec<Segment>, usize)> {
@@ -187,127 +264,164 @@ fn collect(content: &[Value]) -> Option<(Vec<Segment>, usize)> {
     Some((segments, size))
 }
 
+/// The TypeError of destructuring a `null` argument.
+fn refuse_null(arg: &Value, first: &str) -> Result<(), String> {
+    if arg.is_null() {
+        return Err(format!(
+            "TypeError: Cannot destructure property '{first}' of 'object null' as it is null."
+        ));
+    }
+    Ok(())
+}
+
 /// file.js:98-111
 pub fn store_claude_thinking(arg0: Value) -> Result<Value, String> {
-    if arg0.is_null() {
-        return Err(
-            "TypeError: Cannot destructure property 'content' of 'object null' as it is null."
-                .into(),
-        );
-    }
+    refuse_null(&arg0, "content")?;
     let content = prop(&arg0, "content");
-    let Some(content) = content.as_array() else {
-        return Ok(Value::Bool(false));
-    };
-    let Some(key) = binding_key(&arg0) else {
-        return Ok(Value::Bool(false));
+    let (Some(content), Some(key)) = (content.as_array(), binding_key(&arg0)) else {
+        return Ok(json!(false));
     };
     let Some((segments, size)) = collect(content) else {
-        return Ok(Value::Bool(false));
+        return Ok(json!(false));
     };
     let now = pinned::now_ms();
+    let mut store = store();
     for segment in &segments {
-        remove_id(&segment.tool_use_id);
-        ENTRIES.with(|cell| {
-            cell.borrow_mut().push(Entry {
-                tool_use_id: segment.tool_use_id.clone(),
-                key: key.clone(),
-                segments: segments.clone(),
-                size,
-                expires_at: now + TTL_MS,
-            })
+        store.remove(&segment.tool_use_id);
+        store.total_chars += size;
+        store.entries.push(Entry {
+            tool_use_id: segment.tool_use_id.clone(),
+            key: key.clone(),
+            segments: segments.clone(),
+            size,
+            expires_at: now + TTL_MS,
         });
     }
-    prune(now);
-    Ok(Value::Bool(true))
+    store.prune(now);
+    Ok(json!(true))
 }
 
 /// file.js:118-128
 pub fn restore_claude_thinking(arg0: Value) -> Result<Value, String> {
-    if arg0.is_null() {
-        return Err(
-            "TypeError: Cannot destructure property 'toolUseIds' of 'object null' as it is null."
-                .into(),
-        );
-    }
+    refuse_null(&arg0, "toolUseIds")?;
     let ids = prop(&arg0, "toolUseIds");
-    let Some(ids) = ids.as_array() else {
-        return Ok(Value::Null);
-    };
-    let Some(key) = binding_key(&arg0) else {
+    let (Some(ids), Some(key)) = (ids.as_array(), binding_key(&arg0)) else {
         return Ok(Value::Null);
     };
     if ids.is_empty() {
         return Ok(Value::Null);
     }
-    prune(pinned::now_ms());
-    ENTRIES.with(|cell| {
-        for id in ids {
-            let Some(id) = id.as_str() else { continue };
-            if let Some(entry) = cell.borrow().iter().find(|entry| entry.tool_use_id == id) {
-                if entry.key != key {
-                    return Ok(Value::Null);
-                }
-                return Ok(json!(
-                    entry
-                        .segments
-                        .iter()
-                        .map(|segment| json!({
-                            "toolUseId": segment.tool_use_id,
-                            "blocks": segment.blocks
-                        }))
-                        .collect::<Vec<_>>()
-                ));
-            }
-        }
-        Ok(Value::Null)
+    let mut store = store();
+    store.prune(pinned::now_ms());
+    let found = ids
+        .iter()
+        .filter_map(Value::as_str)
+        .find_map(|id| store.find(id));
+    Ok(match found {
+        Some(entry) if entry.key == key => entry
+            .segments
+            .iter()
+            .map(|s| json!({"toolUseId": s.tool_use_id, "blocks": s.blocks}))
+            .collect(),
+        _ => Value::Null,
     })
+}
+
+/// file.js:131-139
+pub fn forget_claude_thinking(tool_use_ids: &[String]) {
+    store().forget(tool_use_ids);
+}
+
+/// file.js:141-145
+fn seen_key(value: &Value, signature: &Value) -> Option<String> {
+    let provider = prop(value, "provider");
+    let model = normalize_model(&prop(value, "model"));
+    let signature = signature.as_str().filter(|text| !text.is_empty())?;
+    if !nr_jsw::truthy(&provider) || model.is_empty() {
+        return None;
+    }
+    let digest = hex::encode(Sha256::digest(signature.as_bytes()));
+    Some(format!("{}\0{model}\0{digest}", js_string(&provider)))
+}
+
+/// file.js:148-163: `value` is `{ content, provider, model }`.
+pub fn remember_claude_signatures(value: &Value) {
+    let content = prop(value, "content");
+    let Some(content) = content.as_array() else {
+        return;
+    };
+    let now = pinned::now_ms();
+    let mut store = store();
+    for block in content {
+        if prop(block, "type") == "thinking"
+            && let Some(key) = seen_key(value, &prop(block, "signature"))
+        {
+            store.seen.put(key, now + SEEN_TTL_MS);
+        }
+    }
+    store.seen.evict(now);
 }
 
 /// file.js:166-170
 pub fn is_known_claude_signature(arg0: Value) -> Result<Value, String> {
-    if arg0.is_null() {
-        return Err(
-            "TypeError: Cannot destructure property 'signature' of 'object null' as it is null."
-                .into(),
-        );
-    }
-    let signature = prop(&arg0, "signature");
-    let provider = prop(&arg0, "provider");
-    let model = normalize_model(&prop(&arg0, "model"));
-    if !nr_jsw::truthy(&provider)
-        || model.is_empty()
-        || !signature.is_string()
-        || signature.as_str() == Some("")
-    {
-        return Ok(Value::Bool(false));
-    }
-    let mut hash = Sha256::new();
-    hash.update(signature.as_str().unwrap_or("").as_bytes());
-    let key = format!(
-        "{}\0{}\0{}",
-        js_string(&provider),
-        model,
-        hex::encode(hash.finalize())
-    );
-    Ok(Value::Bool(SEEN.with(|cell| {
-        cell.borrow()
-            .iter()
-            .any(|(seen, expires)| seen == &key && *expires > pinned::now_ms())
-    })))
+    refuse_null(&arg0, "signature")?;
+    let Some(key) = seen_key(&arg0, &prop(&arg0, "signature")) else {
+        return Ok(json!(false));
+    };
+    let expiry = store().seen.expiry.get(&key).map(|(_, expiry)| *expiry);
+    Ok(json!(
+        expiry.is_some_and(|expiry| expiry > pinned::now_ms())
+    ))
 }
 
-/// file.js:192-210
+/// The guard of file.js:196: only then does the source read the error response.
+pub fn thinking_recovery_possible(body: &Value) -> bool {
+    prop(body, "messages").is_array() && !store().entries.is_empty()
+}
+
+/// file.js:197-216 on the text of the error response: the body to resend, without the blocks
+/// this store restored, or `None` when the error is not ours to fix.
+pub fn thinking_recovery_body(error_text: &str, body: &Value) -> Option<Value> {
+    if !thinking_recovery_possible(body)
+        || !THINKING_REJECTED
+            .iter()
+            .flatten()
+            .any(|re| re.is_match(error_text))
+    {
+        return None;
+    }
+    let mut store = store();
+    let mut owners = Vec::new();
+    let mut out = body.clone();
+    for message in out.get_mut("messages")?.as_array_mut()? {
+        if prop(message, "role") != "assistant" {
+            continue;
+        }
+        if let Some(content) = message.get_mut("content").and_then(Value::as_array_mut) {
+            content.retain(|block| match store.owner(block) {
+                Some(owner) => {
+                    owners.push(owner);
+                    false
+                }
+                None => true,
+            });
+        }
+    }
+    if owners.is_empty() {
+        return None;
+    }
+    store.forget(&owners);
+    Some(out)
+}
+
+/// file.js:195-217 as the bridge calls it. A `Response` does not cross the bridge, and the
+/// recorded calls have an empty store, where the source answers `null` before reading it. The
+/// executor calls [`thinking_recovery_body`] with the text it read.
 pub async fn build_thinking_recovery_body(_response: Value, _body: Value) -> Result<Value, String> {
     Ok(Value::Null)
 }
 
-/// file.js:219-221
+/// file.js:225-227
 pub fn get_claude_thinking_store_size() -> Result<Value, String> {
-    Ok(json!(ENTRIES.with(|cell| cell.borrow().len())))
-}
-
-#[allow(dead_code)]
-fn _keep_helpers_used(_: Map<String, Value>) -> Value {
-    undefined()
+    Ok(json!(store().entries.len()))
 }

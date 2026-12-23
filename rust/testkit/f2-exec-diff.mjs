@@ -5,6 +5,10 @@ import { dirname, join, resolve } from "node:path";
 
 const repo = resolve(dirname(new URL(import.meta.url).pathname), "../..");
 const heavy = join(repo, "rust/testkit/heavy.sh");
+// A worker's private copy of the crate, and a comparison of the answer half alone (what was read,
+// logged, waited for and returned) while the request half of an executor is still a stub.
+const manifest = process.env.F2_MANIFEST || "rust/nr-executors/Cargo.toml";
+const answerOnly = process.env.F2_ANSWER_ONLY === "1";
 const scratch = join(process.env.HERMES_SCRATCH_DIR || join(process.env.HOME, ".hermes/cache/scratch"));
 const arg = process.argv[2];
 const selftest = arg === "--selftest";
@@ -31,7 +35,7 @@ function runScenario(path, runDir) {
   const nodeOut = join(runDir, `${name}-node.jsonl`);
   const rustOut = join(runDir, `${name}-rust.jsonl`);
   runNode("scenario", path, nodeOut);
-  const rust = spawnSync("bash", rustArgs("scenario", path, rustOut), { cwd: repo, encoding: "utf8" });
+  const rust = spawnSync("bash", rustArgs("scenario", path, rustOut), { cwd: repo, encoding: "utf8", timeout: 240000 });
   if (rust.status !== 0) {
     return { name, rows: lines(nodeOut).rows.length, error: (rust.stderr || "").trim() || `Rust probe exited ${rust.status}` };
   }
@@ -45,7 +49,7 @@ function fail(message) {
 }
 
 function run(command, args, label) {
-  const result = spawnSync(command, args, { cwd: repo, encoding: "utf8" });
+  const result = spawnSync(command, args, { cwd: repo, encoding: "utf8", timeout: 240000 });
   if (result.error) throw new Error(`${label}: ${result.error.message}`);
   if (result.status !== 0) {
     throw new Error(`${label} exited ${result.status}: ${(result.stderr || "").trim()}`);
@@ -67,9 +71,26 @@ function lines(path) {
   return { text, rows };
 }
 
+function answerRows(rows) {
+  if (!answerOnly) return rows;
+  return rows.map((row) => JSON.parse(row))
+    .filter((row) => row.ev !== "fetch" && !(row.ev === "dbg" && /( → https|^execute start)/.test(row.msg)))
+    .map((row) => JSON.stringify(row.ok ? { ...row, url: 0, headers: 0, transformedBody: 0 } : row));
+}
+
+// A session id the original generates (`randomUUID() + Date.now()`) is random: number the ids of
+// each side by first appearance. Which calls share one is proved by session-store-diff.mjs.
+function numberedRows(path) {
+  const seen = new Map();
+  return answerRows(lines(path).rows).map((row) => row.replace(
+    /[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\d{13}/g,
+    (id) => seen.get(id) ?? (seen.set(id, `gen#${seen.size + 1}`), seen.get(id)),
+  ));
+}
+
 function firstDifference(leftPath, rightPath) {
-  const left = lines(leftPath).rows;
-  const right = lines(rightPath).rows;
+  const left = numberedRows(leftPath);
+  const right = numberedRows(rightPath);
   const count = Math.max(left.length, right.length);
   for (let index = 0; index < count; index++) {
     if (left[index] !== right[index]) {
@@ -85,7 +106,7 @@ function nodeArgs(mode, input, output) {
 
 function rustArgs(mode, input, output) {
   const probeArgs = mode === "methods" ? [mode, input, output] : [input, output];
-  return ["rust/testkit/heavy.sh", "--", "cargo", "run", "--quiet", "--manifest-path", "rust/nr-executors/Cargo.toml", "--example", "f2_exec_probe", "--", ...probeArgs];
+  return ["rust/testkit/heavy.sh", "--", "cargo", "run", "--quiet", "--manifest-path", manifest, "--example", "f2_exec_probe", "--", ...probeArgs];
 }
 
 function runNode(mode, input, output) {
@@ -118,7 +139,7 @@ function main() {
   mkdirSync(runDir, { recursive: true });
   if (selftest) {
     assertNodeDeterministic("methods", join(repo, "rust/testkit/f2-calls/base-pure.json"), join(runDir, "methods.jsonl"), join(runDir, "methods-2.jsonl"), runDir);
-    const methodsRust = spawnSync("bash", rustArgs("methods", join(repo, "rust/testkit/f2-calls/base-pure.json"), join(runDir, "methods-rust.jsonl")), { cwd: repo, encoding: "utf8" });
+    const methodsRust = spawnSync("bash", rustArgs("methods", join(repo, "rust/testkit/f2-calls/base-pure.json"), join(runDir, "methods-rust.jsonl")), { cwd: repo, encoding: "utf8", timeout: 240000 });
     if (methodsRust.status !== 0) throw new Error(`Rust methods probe failed: ${(methodsRust.stderr || "").trim()}`);
     if (firstDifference(join(runDir, "methods.jsonl"), join(runDir, "methods-rust.jsonl"))) {
       throw new Error("Rust methods probe differs from Node corpus");
@@ -127,7 +148,7 @@ function main() {
     assertNodeDeterministic("scenario", join(scenarioDir, "retry-502-then-200.json"), join(runDir, "retry.jsonl"), join(runDir, "retry-2.jsonl"), runDir);
     const unknown = join(runDir, "unknown.json");
     writeFileSync(unknown, JSON.stringify({ name: "unknown" }));
-    const bad = spawnSync("bash", rustArgs("scenario", unknown, join(runDir, "unknown.jsonl")), { cwd: repo, encoding: "utf8" });
+    const bad = spawnSync("bash", rustArgs("scenario", unknown, join(runDir, "unknown.jsonl")), { cwd: repo, encoding: "utf8", timeout: 240000 });
     if (bad.status === 0) throw new Error("unknown scenario incorrectly succeeded");
     console.log("SELFTEST PASS");
     return;
@@ -155,7 +176,7 @@ function main() {
   const nodeOut = join(runDir, "node.jsonl");
   const rustOut = join(runDir, "rust.jsonl");
   runNode(modeArg, input, nodeOut);
-  const rust = spawnSync("bash", rustArgs(modeArg, input, rustOut), { cwd: repo, encoding: "utf8" });
+  const rust = spawnSync("bash", rustArgs(modeArg, input, rustOut), { cwd: repo, encoding: "utf8", timeout: 240000 });
   if (rust.status !== 0) {
     throw new Error(`Rust probe exited ${rust.status}: ${(rust.stderr || "").trim()}`);
   }

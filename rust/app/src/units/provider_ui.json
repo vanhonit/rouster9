@@ -1,0 +1,696 @@
+{
+ "agnes": {
+  "name": "Agnes AI"
+ },
+ "alicode": {
+  "name": "Alibaba"
+ },
+ "alicode-intl": {
+  "name": "Alibaba Coding"
+ },
+ "alims-intl": {
+  "name": "Alibaba Studio"
+ },
+ "alitp-intl": {
+  "name": "Alibaba Token Plan"
+ },
+ "anthropic": {
+  "name": "Anthropic"
+ },
+ "antigravity": {
+  "name": "Antigravity"
+ },
+ "api-airforce": {
+  "name": "API.airforce"
+ },
+ "assemblyai": {
+  "name": "AssemblyAI"
+ },
+ "atria": {
+  "name": "Atria Dawn"
+ },
+ "aws-polly": {
+  "name": "AWS Polly"
+ },
+ "azure": {
+  "name": "Azure OpenAI"
+ },
+ "bai": {
+  "name": "B.AI"
+ },
+ "baidu": {
+  "name": "Baidu Qianfan"
+ },
+ "bazaarlink": {
+  "name": "Bazaarlink"
+ },
+ "bedrock": {
+  "name": "AWS Bedrock"
+ },
+ "bedrock-xai": {
+  "name": "AWS Bedrock (xAI)"
+ },
+ "black-forest-labs": {
+  "name": "Black Forest Labs"
+ },
+ "blackbox": {
+  "name": "Blackbox AI"
+ },
+ "bluesminds": {
+  "name": "BluesMinds"
+ },
+ "brave-search": {
+  "name": "Brave Search"
+ },
+ "byteplus": {
+  "name": "BytePlus ModelArk"
+ },
+ "cartesia": {
+  "name": "Cartesia"
+ },
+ "cerebras": {
+  "name": "Cerebras"
+ },
+ "chatgpt": {
+  "name": "ChatGPT (plan)"
+ },
+ "chatgpt-web": {
+  "name": "ChatGPT Web"
+ },
+ "chutes": {
+  "name": "Chutes AI"
+ },
+ "claude": {
+  "name": "Claude Code"
+ },
+ "cline": {
+  "name": "Cline"
+ },
+ "clinepass": {
+  "name": "ClinePass",
+  "usage": true
+ },
+ "cloudflare-ai": {
+  "name": "Cloudflare"
+ },
+ "codebuddy-cn": {
+  "name": "CodeBuddy CN",
+  "usage": true
+ },
+ "codebuddy-intl": {
+  "name": "CodeBuddy",
+  "usage": true
+ },
+ "codex": {
+  "name": "OpenAI Codex"
+ },
+ "cohere": {
+  "name": "Cohere"
+ },
+ "comfyui": {
+  "name": "ComfyUI"
+ },
+ "commandcode": {
+  "name": "Command Code",
+  "usage": true
+ },
+ "coqui": {
+  "name": "Coqui TTS"
+ },
+ "cursor": {
+  "name": "Cursor IDE"
+ },
+ "dahl": {
+  "name": "Dahl Inference"
+ },
+ "deepgram": {
+  "name": "Deepgram"
+ },
+ "deeprelay": {
+  "name": "DeepRelay",
+  "usage": true
+ },
+ "deepseek": {
+  "name": "DeepSeek",
+  "usage": true
+ },
+ "deepseek-web": {
+  "name": "DeepSeek Web"
+ },
+ "desearch": {
+  "name": "Desearch"
+ },
+ "edge-tts": {
+  "name": "Edge TTS"
+ },
+ "elevenlabs": {
+  "name": "ElevenLabs"
+ },
+ "exa": {
+  "name": "Exa"
+ },
+ "fal-ai": {
+  "name": "Fal.ai"
+ },
+ "featherless": {
+  "name": "Featherless"
+ },
+ "firecrawl": {
+  "name": "Firecrawl"
+ },
+ "fireworks": {
+  "name": "Fireworks AI"
+ },
+ "fish-audio": {
+  "name": "Fish Audio"
+ },
+ "gemini": {
+  "name": "Gemini"
+ },
+ "gemini-cli": {
+  "name": "Gemini CLI"
+ },
+ "gemini-web": {
+  "name": "Gemini Web"
+ },
+ "github": {
+  "name": "GitHub Copilot"
+ },
+ "gitlab": {
+  "name": "GitLab Duo"
+ },
+ "glm": {
+  "name": "Zai GLM Coding",
+  "usage": true
+ },
+ "glm-cn": {
+  "name": "GLM (China)",
+  "usage": true
+ },
+ "google-ai-plan": {
+  "name": "Google AI Ultra"
+ },
+ "google-pse": {
+  "name": "Google PSE"
+ },
+ "google-tts": {
+  "name": "Google TTS"
+ },
+ "grok-cli": {
+  "name": "Grok CLI (Grok Build)"
+ },
+ "grok-web": {
+  "name": "Grok Web (Subscription)"
+ },
+ "groq": {
+  "name": "Groq",
+  "usage": true
+ },
+ "huggingface": {
+  "name": "HuggingFace"
+ },
+ "hyperbolic": {
+  "name": "Hyperbolic"
+ },
+ "iflow": {
+  "name": "iFlow AI"
+ },
+ "inworld": {
+  "name": "Inworld TTS"
+ },
+ "jina-ai": {
+  "name": "Jina AI"
+ },
+ "jina-reader": {
+  "name": "Jina Reader"
+ },
+ "kilo-gateway": {
+  "name": "Kilo Gateway"
+ },
+ "kilocode": {
+  "name": "Kilo Code"
+ },
+ "kimchi": {
+  "name": "Kimchi"
+ },
+ "kimi": {
+  "name": "Kimi",
+  "usage": true
+ },
+ "kiro": {
+  "name": "Kiro AI",
+  "usage": true
+ },
+ "linkup": {
+  "name": "Linkup"
+ },
+ "llm7": {
+  "name": "LLM7"
+ },
+ "local-device": {
+  "name": "Local Device"
+ },
+ "mimo-free": {
+  "name": "MiMo Code Free"
+ },
+ "minimax": {
+  "name": "Minimax Coding",
+  "usage": true
+ },
+ "minimax-cn": {
+  "name": "Minimax (China)",
+  "usage": true
+ },
+ "minimax-code": {
+  "name": "MiniMax Code"
+ },
+ "minimax-code-global": {
+  "name": "MiniMax Code (Global)"
+ },
+ "mistral": {
+  "name": "Mistral"
+ },
+ "mmf": {
+  "name": "MiMo Code Free"
+ },
+ "morph": {
+  "name": "Morph"
+ },
+ "muse": {
+  "name": "Muse (Meta Model API)"
+ },
+ "muse-web": {
+  "name": "Muse Web"
+ },
+ "nace": {
+  "name": "Nace Drex"
+ },
+ "nanobanana": {
+  "name": "NanoBanana API"
+ },
+ "nebius": {
+  "name": "Nebius AI"
+ },
+ "nous": {
+  "name": "Nous Research"
+ },
+ "nvidia": {
+  "name": "NVIDIA NIM"
+ },
+ "ollama": {
+  "name": "Ollama Cloud",
+  "usage": true
+ },
+ "ollama-local": {
+  "name": "Ollama Local"
+ },
+ "ollama-search": {
+  "name": "Ollama Search"
+ },
+ "openai": {
+  "name": "OpenAI"
+ },
+ "opencode": {
+  "name": "OpenCode Free"
+ },
+ "opencode-go": {
+  "name": "OpenCode Go",
+  "usage": true
+ },
+ "opencode-zen": {
+  "name": "OpenCode Zen",
+  "usage": true
+ },
+ "opendesign-go": {
+  "name": "OpenDesign Go",
+  "usage": true
+ },
+ "openrouter": {
+  "name": "OpenRouter"
+ },
+ "perplexity": {
+  "name": "Perplexity"
+ },
+ "perplexity-agent": {
+  "name": "Perplexity Agent"
+ },
+ "perplexity-web": {
+  "name": "Perplexity Web (Pro/Max)"
+ },
+ "playht": {
+  "name": "PlayHT"
+ },
+ "poolside": {
+  "name": "Poolside"
+ },
+ "qoder": {
+  "name": "Qoder",
+  "usage": true
+ },
+ "qoder-cn": {
+  "name": "Qoder CN",
+  "usage": true
+ },
+ "qwencloud": {
+  "name": "QwenCloud"
+ },
+ "recraft": {
+  "name": "Recraft"
+ },
+ "runcrate": {
+  "name": "Runcrate"
+ },
+ "runwayml": {
+  "name": "Runway ML"
+ },
+ "sambanova": {
+  "name": "SambaNova"
+ },
+ "sdwebui": {
+  "name": "SD WebUI"
+ },
+ "searchapi": {
+  "name": "SearchAPI"
+ },
+ "searxng": {
+  "name": "SearXNG"
+ },
+ "selfhosted-embedding": {
+  "name": "Self-hosted Embedding"
+ },
+ "selfhosted-stt": {
+  "name": "Self-hosted STT"
+ },
+ "selfhosted-tts": {
+  "name": "Self-hosted TTS"
+ },
+ "sensenova": {
+  "name": "SenseNova"
+ },
+ "sensenova-intl": {
+  "name": "SenseNova (Intl)"
+ },
+ "serper": {
+  "name": "Serper"
+ },
+ "siliconflow": {
+  "name": "SiliconFlow"
+ },
+ "stability-ai": {
+  "name": "Stability AI"
+ },
+ "synthetic": {
+  "name": "Synthetic",
+  "usage": true
+ },
+ "tavily": {
+  "name": "Tavily"
+ },
+ "tencent": {
+  "name": "Tencent Hunyuan"
+ },
+ "tinyfish": {
+  "name": "TinyFish"
+ },
+ "together": {
+  "name": "Together AI"
+ },
+ "tokenharbor": {
+  "name": "Token Harbor"
+ },
+ "tokenrouter": {
+  "name": "TokenRouter"
+ },
+ "topaz": {
+  "name": "Topaz"
+ },
+ "tortoise": {
+  "name": "Tortoise TTS"
+ },
+ "uc-web": {
+  "name": "UC Web"
+ },
+ "v1m": {
+  "name": "v1m (System One)"
+ },
+ "venice": {
+  "name": "Venice AI"
+ },
+ "veoaifree-web": {
+  "name": "Veo AI Free Web"
+ },
+ "vercel-ai-gateway": {
+  "name": "Vercel AI Gateway",
+  "usage": true
+ },
+ "vertex": {
+  "name": "Vertex AI"
+ },
+ "vertex-partner": {
+  "name": "Vertex Partner"
+ },
+ "volcengine-ark": {
+  "name": "Volcengine Ark"
+ },
+ "voyage-ai": {
+  "name": "Voyage AI"
+ },
+ "xai": {
+  "name": "xAI (Grok)"
+ },
+ "xiaomi-mimo": {
+  "name": "Xiaomi MiMo",
+  "usage": true
+ },
+ "xiaomi-tokenplan": {
+  "name": "Xiaomi MiMo (Token Plan)"
+ },
+ "xquik": {
+  "name": "Xquik"
+ },
+ "youcom": {
+  "name": "You.com Search"
+ },
+ "zed": {
+  "name": "Zed"
+ },
+ "gc": {
+  "name": "Gemini CLI"
+ },
+ "kr": {
+  "name": "Kiro AI"
+ },
+ "oc": {
+  "name": "OpenCode Free"
+ },
+ "bpm": {
+  "name": "BytePlus ModelArk"
+ },
+ "cf": {
+  "name": "Cloudflare"
+ },
+ "vx": {
+  "name": "Vertex AI"
+ },
+ "af": {
+  "name": "API.airforce"
+ },
+ "bzl": {
+  "name": "Bazaarlink"
+ },
+ "kgw": {
+  "name": "Kilo Gateway"
+ },
+ "ps": {
+  "name": "Poolside"
+ },
+ "ag": {
+  "name": "Antigravity"
+ },
+ "cc": {
+  "name": "Claude Code"
+ },
+ "cl": {
+  "name": "Cline"
+ },
+ "cbcn": {
+  "name": "CodeBuddy CN"
+ },
+ "cx": {
+  "name": "OpenAI Codex"
+ },
+ "cu": {
+  "name": "Cursor IDE"
+ },
+ "gh": {
+  "name": "GitHub Copilot"
+ },
+ "gcli": {
+  "name": "Grok CLI (Grok Build)"
+ },
+ "if": {
+  "name": "iFlow AI"
+ },
+ "kc": {
+  "name": "Kilo Code"
+ },
+ "qdcn": {
+  "name": "Qoder CN"
+ },
+ "qd": {
+  "name": "Qoder"
+ },
+ "mimo": {
+  "name": "Xiaomi MiMo"
+ },
+ "cbai": {
+  "name": "CodeBuddy"
+ },
+ "zd": {
+  "name": "Zed"
+ },
+ "mm": {
+  "name": "MiniMax Code"
+ },
+ "mmg": {
+  "name": "MiniMax Code (Global)"
+ },
+ "gaip": {
+  "name": "Google AI Ultra"
+ },
+ "cgt": {
+  "name": "ChatGPT (plan)"
+ },
+ "aai": {
+  "name": "AssemblyAI"
+ },
+ "polly": {
+  "name": "AWS Polly"
+ },
+ "bfl": {
+  "name": "Black Forest Labs"
+ },
+ "bb": {
+  "name": "Blackbox AI"
+ },
+ "brave": {
+  "name": "Brave Search"
+ },
+ "ch": {
+  "name": "Chutes AI"
+ },
+ "cmc": {
+  "name": "Command Code"
+ },
+ "dg": {
+  "name": "Deepgram"
+ },
+ "ds": {
+  "name": "DeepSeek"
+ },
+ "el": {
+  "name": "ElevenLabs"
+ },
+ "fal": {
+  "name": "Fal.ai"
+ },
+ "fl": {
+  "name": "Featherless"
+ },
+ "gpse": {
+  "name": "Google PSE"
+ },
+ "hf": {
+  "name": "HuggingFace"
+ },
+ "hyp": {
+  "name": "Hyperbolic"
+ },
+ "jina": {
+  "name": "Jina AI"
+ },
+ "nb": {
+  "name": "NanoBanana API"
+ },
+ "ocg": {
+  "name": "OpenCode Go"
+ },
+ "ocz": {
+  "name": "OpenCode Zen"
+ },
+ "pplx": {
+  "name": "Perplexity"
+ },
+ "pa": {
+  "name": "Perplexity Agent"
+ },
+ "runway": {
+  "name": "Runway ML"
+ },
+ "stability": {
+  "name": "Stability AI"
+ },
+ "vercel": {
+  "name": "Vercel AI Gateway"
+ },
+ "vxp": {
+  "name": "Vertex Partner"
+ },
+ "ark": {
+  "name": "Volcengine Ark"
+ },
+ "voyage": {
+  "name": "Voyage AI"
+ },
+ "xmtp": {
+  "name": "Xiaomi MiMo (Token Plan)"
+ },
+ "qianfan": {
+  "name": "Baidu Qianfan"
+ },
+ "bm": {
+  "name": "BluesMinds"
+ },
+ "samba": {
+  "name": "SambaNova"
+ },
+ "hunyuan": {
+  "name": "Tencent Hunyuan"
+ },
+ "fish": {
+  "name": "Fish Audio"
+ },
+ "br": {
+  "name": "AWS Bedrock"
+ },
+ "brx": {
+  "name": "AWS Bedrock (xAI)"
+ },
+ "veo-free": {
+  "name": "Veo AI Free Web"
+ },
+ "rc": {
+  "name": "Runcrate"
+ },
+ "syn": {
+  "name": "Synthetic"
+ },
+ "odg": {
+  "name": "OpenDesign Go"
+ },
+ "dr": {
+  "name": "DeepRelay"
+ },
+ "qc": {
+  "name": "QwenCloud"
+ },
+ "gw": {
+  "name": "Grok Web (Subscription)"
+ },
+ "pw": {
+  "name": "Perplexity Web (Pro/Max)"
+ },
+ "uc": {
+  "name": "UC Web"
+ }
+}

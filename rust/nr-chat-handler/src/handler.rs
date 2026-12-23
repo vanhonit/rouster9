@@ -25,6 +25,114 @@ fn default_headroom_url() -> String {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum HandlerOutcome {
     Response(Value),
+    /// Several models may serve the request: the caller drives [`crate::combo::ComboRun`] and
+    /// sends each member through [`handle_single_model`].
+    Combo(ComboPlan),
+}
+
+/// The arguments of `handleComboChat` (chat.js:134-184).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ComboPlan {
+    pub name: String,
+    pub models: Vec<String>,
+    pub strategy: String,
+    pub sticky_limit: Value,
+    /// The models the capacity adapter added: their request keeps less history.
+    pub adapters: Vec<String>,
+    pub api_key: Option<String>,
+}
+
+impl ComboPlan {
+    /// `withCapacityAdapterStripping` (capacityAdapter.js:164-179).
+    pub fn member_body(&self, body: &Value, model: &str) -> Result<Value, String> {
+        if !self.adapters.iter().any(|adapter| adapter == model) {
+            return Ok(body.clone());
+        }
+        let (provider, name) = model
+            .split_once('/')
+            .filter(|(provider, _)| !provider.is_empty())
+            .unwrap_or(("", model));
+        let capabilities = nr_xlate_shared::providers_capabilities::get_capabilities_for_model(
+            json!(provider),
+            json!(name),
+            None,
+        )?;
+        nr_xlate_shared::services_capacity_adapter::strip_history_for_context(
+            body.clone(),
+            capabilities["contextWindow"].clone(),
+        )
+    }
+}
+
+/// chat.js:105-184: the models that may serve the request, when there is more than one way.
+fn combo_plan(
+    body: &Value,
+    name: &str,
+    settings: &Value,
+    access: &Value,
+    api_key: Option<&str>,
+    seams: &mut HandlerSeams<'_>,
+) -> Result<Option<ComboPlan>, String> {
+    use nr_xlate_shared::services_capacity_adapter as adapter;
+    let required = nr_xlate_shared::services_combo::detect_required_capabilities(body.clone())?;
+    let combo = seams.models.get_combo_models(name);
+    let is_combo = combo.is_some();
+    let members = combo.unwrap_or_else(|| vec![name.to_owned()]);
+    let augmented = adapter::augment_models_with_capacity_adapter(
+        json!(members),
+        required.clone(),
+        settings.clone(),
+    )?;
+    let augmented: Vec<String> =
+        serde_json::from_value(augmented).map_err(|error| error.to_string())?;
+    let (mut models, mut adapters) = (Vec::new(), Vec::new());
+    for model in augmented {
+        if !members.contains(&model) {
+            // `filterAdapterModels`: a restricted key keeps the added models it may call.
+            if seams
+                .key_access
+                .enforce_key_access(access, &model)
+                .is_some()
+            {
+                continue;
+            }
+            adapters.push(model.clone());
+        }
+        models.push(model);
+    }
+    if !is_combo && adapters.is_empty() {
+        return Ok(None);
+    }
+    let (strategy, sticky_limit) = if is_combo {
+        let own = &settings["comboStrategies"][name]["fallbackStrategy"];
+        let global = js_or(settings.get("comboStrategy"), json!("fallback"));
+        let sticky = settings["comboStickyRoundRobinLimit"].clone();
+        (js_or(Some(own), global), sticky)
+    } else {
+        let strategy = adapter::get_active_adapter_strategy(required, settings.clone())?;
+        (strategy, json!(1))
+    };
+    Ok(Some(ComboPlan {
+        name: name.to_owned(),
+        models,
+        strategy: strategy.as_str().unwrap_or("fallback").to_owned(),
+        sticky_limit,
+        adapters,
+        api_key: api_key.map(str::to_owned),
+    }))
+}
+
+/// `clientRawRequest` as chat.js:49-56 builds it.
+pub fn client_raw_request(request: &Value) -> Value {
+    let endpoint = request["url"]
+        .as_str()
+        .and_then(|url| url::Url::parse(url).ok())
+        .map_or_else(
+            || "/v1/chat/completions".to_owned(),
+            |url| url.path().to_owned(),
+        );
+    let headers = js_or(request.get("headers"), json!({}));
+    json!({"endpoint": endpoint, "body": request["body"], "headers": headers})
 }
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum HandlerError {
@@ -45,7 +153,7 @@ pub fn handle_chat_with_seams(
     // generates a uuid and reads the clock once (sessionManager.js:46-48, :75); the app keeps the
     // value for its own session tagging and does NOT pass it to chatCore.
     let _app_session_id = format!("{}{}", seams.clock.uuid(), seams.clock.now_ms() as i64);
-    let raw = client_raw_request.unwrap_or_else(|| json!({"endpoint":"/v1/chat/completions", "body":body, "headers":request.get("headers").cloned().unwrap_or(json!({}))}));
+    let raw = client_raw_request.unwrap_or_else(|| self::client_raw_request(request));
     let model_raw = body.get("model").cloned().unwrap_or(Value::Null);
     let (model, _marker) = strip_marker(model_raw);
     let auth_header = request
@@ -129,26 +237,30 @@ pub fn handle_chat_with_seams(
             return Err(HandlerError::Unsupported(reason));
         }
     }
-    // `src/sse/handlers/chat.js:110-112`: combo names are handled before model info.
-    if seams.models.get_combo_models(model_str).is_some() {
-        return Err(HandlerError::Unsupported(format!(
-            "src/sse/handlers/chat.js:110 combo {model_str}"
-        )));
+    let plan = combo_plan(
+        &body,
+        model_str,
+        &settings,
+        &access,
+        api_key.as_deref(),
+        seams,
+    )
+    .map_err(HandlerError::Unsupported)?;
+    if let Some(plan) = plan {
+        return Ok(HandlerOutcome::Combo(plan));
     }
-    // chat.js:105 and :170-185: a request that needs a capability may be rerouted through the
-    // capacity adapter (combo path); that path is not ported, so any required capability
-    // falls back to the original.
-    let required = nr_xlate_shared::services_combo::detect_required_capabilities(body.clone())
-        .map_err(HandlerError::Unsupported)?;
-    let needs_capability = required
-        .get("$set")
-        .and_then(Value::as_array)
-        .is_none_or(|items| !items.is_empty());
-    if needs_capability {
-        return Err(HandlerError::Unsupported(
-            "open-sse/services/capacityAdapter.js:96 capability routing".into(),
-        ));
-    }
+    handle_single_model(request, &raw, &body, model_str, api_key.as_deref(), seams)
+}
+
+/// `handleSingleModelChat` (chat.js:213-420).
+pub fn handle_single_model(
+    request: &Value,
+    raw: &Value,
+    body: &Value,
+    model_str: &str,
+    api_key: Option<&str>,
+    seams: &mut HandlerSeams<'_>,
+) -> Result<HandlerOutcome, HandlerError> {
     let info = seams.models.get_model_info(model_str);
     let provider = info
         .get("provider")
@@ -267,7 +379,7 @@ pub fn handle_chat_with_seams(
             "ponytailEnabled": bool_setting("ponytailEnabled"), "ponytailLevel": js_or(chat_settings.get("ponytailLevel"), Value::String("full".into())),
             "customPromptEnabled": bool_setting("customPromptEnabled"), "customPrompt": js_or(chat_settings.get("customPrompt"), Value::String(String::new())),
             "reaAllowEnabled": bool_setting("reaAllowEnabled"), "pxpipeEnabled": bool_setting("pxpipeEnabled"), "pxpipeMinChars": chat_settings.get("pxpipeMinChars").cloned().unwrap_or(nr_jsw::undefined()), "pxpipeTimeoutMs": chat_settings.get("pxpipeTimeoutMs").cloned().unwrap_or(nr_jsw::undefined()),
-            "pxpipeTransform": nr_jsw::undefined(), "onPxpipeEvent": nr_jsw::undefined(), "sourceFormatOverride": request.get("url").and_then(Value::as_str).map(|url| url.split_at(url.find("/v1/").unwrap_or(0)).1.rsplit_once('?').map_or(url, |(p, _)| p).to_owned()).map(|path| nr_xlate_shared::formats::detect_format_by_endpoint(json!(path), body.clone())).transpose().ok().flatten().unwrap_or(Value::Null),
+            "pxpipeTransform": nr_jsw::undefined(), "onPxpipeEvent": nr_jsw::undefined(), "sourceFormatOverride": request.get("url").and_then(Value::as_str).and_then(|raw_url| url::Url::parse(raw_url).ok()).map(|url| url.path().to_owned()).map(|path| nr_xlate_shared::formats::detect_format_by_endpoint(json!(path), body.clone())).transpose().ok().flatten().unwrap_or(Value::Null),
             "providerThinking": provider_thinking, "providerOverrides": js_or(chat_settings.get("providerOverrides").filter(|v| nr_jsw::truthy(v)).and_then(|v| v.get(provider)), Value::Null), "onRequestSuccess": true, "onCredentialsRefreshed": nr_jsw::undefined(), "onDisconnect": nr_jsw::undefined()
         });
         let result = seams.chat_core.handle_chat_core(chat_call);

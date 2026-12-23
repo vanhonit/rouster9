@@ -1,23 +1,29 @@
 {
   "unit": "open-sse/config/",
-  "files": 185,
-  "fingerprint": "5aa2d1bd50fe1fe2",
+  "files": 188,
+  "fingerprint": "2bcd94e60bb71ef5",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
     "messages": false
   },
-  "cases": 4080,
-  "cases_hash": "9116b06b8f325ef6",
+  "cases": 4103,
+  "cases_hash": "1fa35397f9e03ebd",
   "coverage": {
-    "lines": 12069,
-    "reached": 11081,
+    "lines": 12330,
+    "reached": 11340,
     "files": [
       {
         "file": "open-sse/config/appConstants.js",
-        "lines": 256,
-        "reached": 247,
-        "missed": "69-71, 254-255, 266-267, 273-274"
+        "lines": 261,
+        "reached": 252,
+        "missed": "69-71, 260-261, 272-273, 279-280"
+      },
+      {
+        "file": "open-sse/config/chatgpt.js",
+        "lines": 18,
+        "reached": 16,
+        "missed": "19-20"
       },
       {
         "file": "open-sse/config/embeddingParams.js",
@@ -45,9 +51,9 @@
       },
       {
         "file": "open-sse/config/kiroConstants.js",
-        "lines": 431,
-        "reached": 415,
-        "missed": "98-99, 139-144, 231-232, 271, 447-448, 452-453, 480"
+        "lines": 446,
+        "reached": 430,
+        "missed": "100-101, 141-146, 233-234, 273, 463-464, 468-469, 496"
       },
       {
         "file": "open-sse/config/models.js",
@@ -69,21 +75,21 @@
       },
       {
         "file": "open-sse/config/runtimeConfig.js",
-        "lines": 132,
-        "reached": 128,
-        "missed": "38, 90-92"
+        "lines": 134,
+        "reached": 130,
+        "missed": "38, 93-95"
       },
       {
         "file": "open-sse/config/ttsModels.js",
-        "lines": 236,
-        "reached": 236,
+        "lines": 246,
+        "reached": 246,
         "missed": ""
       },
       {
         "file": "open-sse/providers/capabilities.js",
-        "lines": 933,
-        "reached": 802,
-        "missed": "84-85, 775-807, 835-837, 839-842, 854-856, 858-861, 867-868, 870-877, 879-884, 886-894, 896, 898-899, 929-937, 939, 941-942, 944-963, 965-970, 972-976, 978-983, 985-987, 991-992"
+        "lines": 941,
+        "reached": 810,
+        "missed": "84-85, 783-815, 843-845, 847-850, 862-864, 866-869, 875-876, 878-885, 887-892, 894-902, 904, 906-907, 937-945, 947, 949-950, 952-971, 973-978, 980-984, 986-991, 993-995, 999-1000"
       },
       {
         "file": "open-sse/providers/index.js",
@@ -111,9 +117,9 @@
       },
       {
         "file": "open-sse/providers/pricing.js",
-        "lines": 484,
-        "reached": 419,
-        "missed": "23-26, 422-424, 438, 440-443, 445-446, 448-451, 453-458, 460-461, 468-469, 477-479, 488, 490, 492-497, 499-504, 506, 508-510, 512-513, 515-518, 520-527, 529-530"
+        "lines": 494,
+        "reached": 429,
+        "missed": "23-26, 433-435, 449, 451-454, 456-457, 459-462, 464-469, 471-472, 479-480, 488-490, 499, 501, 503-508, 510-515, 517, 519-521, 523-524, 526-529, 531-538, 540-541"
       },
       {
         "file": "open-sse/providers/registry/agnes.js",
@@ -266,6 +272,12 @@
         "missed": ""
       },
       {
+        "file": "open-sse/providers/registry/chatgpt.js",
+        "lines": 63,
+        "reached": 63,
+        "missed": ""
+      },
+      {
         "file": "open-sse/providers/registry/chutes.js",
         "lines": 24,
         "reached": 24,
@@ -309,8 +321,8 @@
       },
       {
         "file": "open-sse/providers/registry/codex.js",
-        "lines": 129,
-        "reached": 129,
+        "lines": 132,
+        "reached": 132,
         "missed": ""
       },
       {
@@ -339,8 +351,8 @@
       },
       {
         "file": "open-sse/providers/registry/cursor.js",
-        "lines": 66,
-        "reached": 66,
+        "lines": 74,
+        "reached": 74,
         "missed": ""
       },
       {
@@ -470,6 +482,12 @@
         "missed": ""
       },
       {
+        "file": "open-sse/providers/registry/google-ai-plan.js",
+        "lines": 58,
+        "reached": 58,
+        "missed": ""
+      },
+      {
         "file": "open-sse/providers/registry/google-pse.js",
         "lines": 35,
         "reached": 35,
@@ -519,8 +537,8 @@
       },
       {
         "file": "open-sse/providers/registry/index.js",
-        "lines": 309,
-        "reached": 309,
+        "lines": 313,
+        "reached": 313,
         "missed": ""
       },
       {
@@ -597,8 +615,8 @@
       },
       {
         "file": "open-sse/providers/registry/minimax-cn.js",
-        "lines": 76,
-        "reached": 76,
+        "lines": 78,
+        "reached": 78,
         "missed": ""
       },
       {
@@ -615,8 +633,8 @@
       },
       {
         "file": "open-sse/providers/registry/minimax.js",
-        "lines": 83,
-        "reached": 83,
+        "lines": 88,
+        "reached": 88,
         "missed": ""
       },
       {
@@ -705,14 +723,14 @@
       },
       {
         "file": "open-sse/providers/registry/opencode-go.js",
-        "lines": 107,
-        "reached": 107,
+        "lines": 111,
+        "reached": 111,
         "missed": ""
       },
       {
         "file": "open-sse/providers/registry/opencode-zen.js",
-        "lines": 134,
-        "reached": 134,
+        "lines": 138,
+        "reached": 138,
         "missed": ""
       },
       {
@@ -723,14 +741,14 @@
       },
       {
         "file": "open-sse/providers/registry/opendesign-go.js",
-        "lines": 119,
-        "reached": 119,
+        "lines": 147,
+        "reached": 147,
         "missed": ""
       },
       {
         "file": "open-sse/providers/registry/openrouter.js",
-        "lines": 77,
-        "reached": 77,
+        "lines": 79,
+        "reached": 79,
         "missed": ""
       },
       {
@@ -1023,8 +1041,8 @@
       },
       {
         "file": "open-sse/providers/shared.js",
-        "lines": 104,
-        "reached": 88,
+        "lines": 116,
+        "reached": 100,
         "missed": "12-15, 21, 23-24, 81-82, 85-88, 91-93"
       },
       {
@@ -1077,7 +1095,7 @@
       }
     ]
   },
-  "generated": 4080,
+  "generated": 4103,
   "dropped": 0,
   "inapplicable": 0
 }

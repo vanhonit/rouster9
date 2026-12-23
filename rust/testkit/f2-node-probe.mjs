@@ -79,12 +79,20 @@ if (mode === "methods") {
     upstream: scenario.upstream ?? [],
   });
   const call = { exec: scenario.exec ?? "default", provider: scenario.provider, config: scenario.config, configPatch: scenario.configPatch };
-  const executor = makeExecutor(call, BaseExecutor, DefaultExecutor);
+  // "registry": select the executor the way the app does (index.js getExecutor).
+  const executor = call.exec === "registry"
+    ? scenario.provider === "claude"
+      ? new (await import("../../open-sse/executors/claude.js")).ClaudeExecutor()
+      : (await import("../../open-sse/executors/index.js")).getExecutor(scenario.provider)
+    : makeExecutor(call, BaseExecutor, DefaultExecutor);
+  if (call.exec === "registry" && call.configPatch) executor.config = { ...executor.config, ...shared.revive(call.configPatch) };
   const log = scenario.log
     ? Object.fromEntries(["debug", "info", "warn", "error"].map((level) => [level, (tag, msg) => emit({ ev: "log", level, tag, msg })]))
     : undefined;
-  const args = shared.revive(scenario.args ?? {});
-  if (log) args.log = log;
+  // One entry of `calls` per turn on the same executor (a scenario without it has one turn).
+  const turns = (scenario.calls ?? [scenario.args ?? {}]).map((turn) => shared.revive(turn));
+  const args = turns[0];
+  if (log) for (const turn of turns) turn.log = log;
   if (scenario.signal) {
     const controller = new AbortController();
     const reason = scenario.signal.name === "AbortError"
@@ -96,7 +104,6 @@ if (mode === "methods") {
   if (scenario.args?.directFetch) {
     args.directFetch = async () => { throw new Error("f2: directFetch was called"); };
   }
-  const promise = executor.execute(args);
   const traceResult = (r) => {
     const text = r.response.text();
     return text.then((body) => emit({
@@ -108,11 +115,15 @@ if (mode === "methods") {
       response: { status: r.response.status, ok: r.response.ok, headers: [...r.response.headers.entries()], body },
     }));
   };
-  try {
-    const result = await shared.drive(promise);
-    await shared.drive(traceResult(result));
-  } catch (error) {
-    emit({ ev: "result", ok: false, error: shared.errorShape(error) });
+  for (const turn of turns) {
+    try {
+      const result = await shared.drive(executor.execute(turn));
+      await shared.drive(traceResult(result));
+      // The Claude executor files a finished answer in the background: let it settle.
+      await shared.drive(new Promise((resolve) => setImmediate(resolve)));
+    } catch (error) {
+      emit({ ev: "result", ok: false, error: shared.errorShape(error) });
+    }
   }
   if (shared.F2.upstream.length !== 0) {
     throw new Error(`f2-node-probe: ${shared.F2.upstream.length} scripted upstream step(s) were not consumed`);

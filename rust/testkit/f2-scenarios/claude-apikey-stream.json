@@ -1,0 +1,18 @@
+{
+  "name": "claude-apikey-stream",
+  "exec": "registry",
+  "provider": "claude",
+  "args": {
+    "model": "claude-sonnet-4-5",
+    "body": { "model": "claude-sonnet-4-5", "max_tokens": 16, "stream": true, "messages": [{ "role": "user", "content": "hi" }] },
+    "stream": true,
+    "credentials": { "apiKey": "sk-test-key", "connectionId": "conn-test" },
+    "proxyOptions": null
+  },
+  "log": true,
+  "clockStart": 1700000000000,
+  "seed": 20261222,
+  "upstream": [
+    { "status": 200, "headers": { "content-type": "text/event-stream" }, "body": "data: {\"type\":\"message_start\",\"message\":{\"model\":\"claude-sonnet-4-5\"}}\n\n" }
+  ]
+}

@@ -1,0 +1,980 @@
+[
+ "alicode-intl",
+ "alicode",
+ "anthropic",
+ "ag",
+ "assemblyai",
+ "black-forest-labs",
+ "blackbox",
+ "byteplus",
+ "cerebras",
+ "cc",
+ "cl",
+ "clinepass",
+ "cloudflare-ai",
+ "cbcn",
+ "cx",
+ "cohere",
+ "comfyui",
+ "commandcode",
+ "cu",
+ "deepgram",
+ "deepseek",
+ "el",
+ "fal-ai",
+ "featherless",
+ "fireworks",
+ "gc",
+ "gemini",
+ "gh",
+ "glm-cn",
+ "glm",
+ "gcli",
+ "grok-web",
+ "groq",
+ "huggingface",
+ "hyperbolic",
+ "if",
+ "kc",
+ "kimchi",
+ "kimi",
+ "kr",
+ "mmf",
+ "minimax-cn",
+ "minimax",
+ "mistral",
+ "nanobanana",
+ "nebius",
+ "nvidia",
+ "ollama-local",
+ "ollama",
+ "qdcn",
+ "openai",
+ "opencode-go",
+ "ocz",
+ "oc",
+ "openrouter",
+ "perplexity-web",
+ "perplexity",
+ "perplexity-agent",
+ "qd",
+ "recraft",
+ "runwayml",
+ "sdwebui",
+ "siliconflow",
+ "sensenova",
+ "stability-ai",
+ "together",
+ "venice",
+ "vertex-partner",
+ "vertex",
+ "volcengine-ark",
+ "voyage-ai",
+ "xai",
+ "xiaomi-mimo",
+ "xiaomi-tokenplan",
+ "alims-intl",
+ "cbai",
+ "af",
+ "qianfan",
+ "bzl",
+ "bm",
+ "kgw",
+ "llm7",
+ "samba",
+ "hunyuan",
+ "morph",
+ "poolside",
+ "tokenrouter",
+ "selfhosted-stt",
+ "selfhosted-tts",
+ "selfhosted-embedding",
+ "alitp-intl",
+ "tokenharbor",
+ "dahl",
+ "atria",
+ "agnes",
+ "v1m",
+ "muse",
+ "mm",
+ "mmg",
+ "br",
+ "brx",
+ "nous",
+ "deepseek-web",
+ "gemini-web",
+ "muse-web",
+ "chatgpt-web",
+ "veo-free",
+ "uc",
+ "runcrate",
+ "nace",
+ "sensenova-intl",
+ "synthetic",
+ "opendesign-go",
+ "deeprelay",
+ "qwencloud",
+ "gaip",
+ "cgt",
+ {
+  "provider": "openai-tts-models",
+  "models": [
+   [
+    "gpt-4o-mini-tts",
+    "GPT-4o Mini TTS"
+   ],
+   [
+    "tts-1-hd",
+    "TTS-1 HD"
+   ],
+   [
+    "tts-1",
+    "TTS-1"
+   ]
+  ]
+ },
+ {
+  "provider": "openai-tts-voices",
+  "models": [
+   [
+    "alloy",
+    "Alloy"
+   ],
+   [
+    "ash",
+    "Ash"
+   ],
+   [
+    "ballad",
+    "Ballad"
+   ],
+   [
+    "cedar",
+    "Cedar"
+   ],
+   [
+    "coral",
+    "Coral"
+   ],
+   [
+    "echo",
+    "Echo"
+   ],
+   [
+    "fable",
+    "Fable"
+   ],
+   [
+    "marin",
+    "Marin"
+   ],
+   [
+    "nova",
+    "Nova"
+   ],
+   [
+    "onyx",
+    "Onyx"
+   ],
+   [
+    "sage",
+    "Sage"
+   ],
+   [
+    "shimmer",
+    "Shimmer"
+   ],
+   [
+    "verse",
+    "Verse"
+   ]
+  ]
+ },
+ {
+  "provider": "openrouter-tts-models",
+  "models": [
+   [
+    "elevenlabs/eleven-v4-turbo",
+    "Eleven v4 Turbo"
+   ],
+   [
+    "fish-audio/drama-3",
+    "Fish Audio Drama 3"
+   ],
+   [
+    "openai/gpt-4o-mini-tts",
+    "GPT-4o Mini TTS"
+   ],
+   [
+    "openai/tts-1-hd",
+    "TTS-1 HD"
+   ],
+   [
+    "openai/tts-1",
+    "TTS-1"
+   ]
+  ]
+ },
+ {
+  "provider": "openrouter-tts-voices",
+  "models": [
+   [
+    "alloy",
+    "Alloy"
+   ],
+   [
+    "ash",
+    "Ash"
+   ],
+   [
+    "ballad",
+    "Ballad"
+   ],
+   [
+    "cedar",
+    "Cedar"
+   ],
+   [
+    "coral",
+    "Coral"
+   ],
+   [
+    "echo",
+    "Echo"
+   ],
+   [
+    "fable",
+    "Fable"
+   ],
+   [
+    "marin",
+    "Marin"
+   ],
+   [
+    "nova",
+    "Nova"
+   ],
+   [
+    "onyx",
+    "Onyx"
+   ],
+   [
+    "sage",
+    "Sage"
+   ],
+   [
+    "shimmer",
+    "Shimmer"
+   ],
+   [
+    "verse",
+    "Verse"
+   ]
+  ]
+ },
+ {
+  "provider": "elevenlabs-tts-models",
+  "models": [
+   [
+    "eleven_v4",
+    "Eleven v4 (Best quality)"
+   ],
+   [
+    "eleven_v4_turbo",
+    "Eleven v4 Turbo (Realtime)"
+   ],
+   [
+    "eleven_flash_v2_5",
+    "Flash v2.5 (Fastest, cheap)"
+   ],
+   [
+    "eleven_flash_v2",
+    "Flash v2 (English)"
+   ],
+   [
+    "eleven_multilingual_v2",
+    "Multilingual v2 (Stable)"
+   ],
+   [
+    "eleven_v3",
+    "Eleven v3 (Previous gen)"
+   ]
+  ]
+ },
+ {
+  "provider": "edge-tts",
+  "models": [
+   [
+    "en-US-AriaNeural",
+    "Aria (en-US)"
+   ],
+   [
+    "en-US-GuyNeural",
+    "Guy (en-US)"
+   ],
+   [
+    "en-GB-SoniaNeural",
+    "Sonia (en-GB)"
+   ],
+   [
+    "vi-VN-HoaiMyNeural",
+    "Hoai My (vi-VN)"
+   ],
+   [
+    "vi-VN-NamMinhNeural",
+    "Nam Minh (vi-VN)"
+   ],
+   [
+    "zh-CN-XiaoxiaoNeural",
+    "Xiaoxiao (zh-CN)"
+   ],
+   [
+    "zh-CN-YunxiNeural",
+    "Yunxi (zh-CN)"
+   ],
+   [
+    "fr-FR-DeniseNeural",
+    "Denise (fr-FR)"
+   ],
+   [
+    "de-DE-KatjaNeural",
+    "Katja (de-DE)"
+   ],
+   [
+    "ja-JP-NanamiNeural",
+    "Nanami (ja-JP)"
+   ],
+   [
+    "ko-KR-SunHiNeural",
+    "SunHi (ko-KR)"
+   ]
+  ]
+ },
+ {
+  "provider": "local-device",
+  "models": [
+   [
+    "default",
+    "System Default Voice"
+   ]
+  ]
+ },
+ {
+  "provider": "google-tts",
+  "models": [
+   [
+    "af",
+    "Afrikaans"
+   ],
+   [
+    "ar",
+    "Arabic"
+   ],
+   [
+    "bg",
+    "Bulgarian"
+   ],
+   [
+    "bn",
+    "Bengali"
+   ],
+   [
+    "bs",
+    "Bosnian"
+   ],
+   [
+    "ca",
+    "Catalan"
+   ],
+   [
+    "cs",
+    "Czech"
+   ],
+   [
+    "cy",
+    "Welsh"
+   ],
+   [
+    "da",
+    "Danish"
+   ],
+   [
+    "de",
+    "German"
+   ],
+   [
+    "el",
+    "Greek"
+   ],
+   [
+    "en",
+    "English"
+   ],
+   [
+    "eo",
+    "Esperanto"
+   ],
+   [
+    "es",
+    "Spanish"
+   ],
+   [
+    "et",
+    "Estonian"
+   ],
+   [
+    "fi",
+    "Finnish"
+   ],
+   [
+    "fr",
+    "French"
+   ],
+   [
+    "gu",
+    "Gujarati"
+   ],
+   [
+    "hi",
+    "Hindi"
+   ],
+   [
+    "hr",
+    "Croatian"
+   ],
+   [
+    "hu",
+    "Hungarian"
+   ],
+   [
+    "hy",
+    "Armenian"
+   ],
+   [
+    "id",
+    "Indonesian"
+   ],
+   [
+    "is",
+    "Icelandic"
+   ],
+   [
+    "it",
+    "Italian"
+   ],
+   [
+    "ja",
+    "Japanese"
+   ],
+   [
+    "jw",
+    "Javanese"
+   ],
+   [
+    "km",
+    "Khmer"
+   ],
+   [
+    "kn",
+    "Kannada"
+   ],
+   [
+    "ko",
+    "Korean"
+   ],
+   [
+    "la",
+    "Latin"
+   ],
+   [
+    "lv",
+    "Latvian"
+   ],
+   [
+    "mk",
+    "Macedonian"
+   ],
+   [
+    "ml",
+    "Malayalam"
+   ],
+   [
+    "mr",
+    "Marathi"
+   ],
+   [
+    "my",
+    "Myanmar (Burmese)"
+   ],
+   [
+    "ne",
+    "Nepali"
+   ],
+   [
+    "nl",
+    "Dutch"
+   ],
+   [
+    "no",
+    "Norwegian"
+   ],
+   [
+    "pl",
+    "Polish"
+   ],
+   [
+    "pt",
+    "Portuguese"
+   ],
+   [
+    "ro",
+    "Romanian"
+   ],
+   [
+    "ru",
+    "Russian"
+   ],
+   [
+    "si",
+    "Sinhala"
+   ],
+   [
+    "sk",
+    "Slovak"
+   ],
+   [
+    "sq",
+    "Albanian"
+   ],
+   [
+    "sr",
+    "Serbian"
+   ],
+   [
+    "su",
+    "Sundanese"
+   ],
+   [
+    "sv",
+    "Swedish"
+   ],
+   [
+    "sw",
+    "Swahili"
+   ],
+   [
+    "ta",
+    "Tamil"
+   ],
+   [
+    "te",
+    "Telugu"
+   ],
+   [
+    "th",
+    "Thai"
+   ],
+   [
+    "tl",
+    "Filipino"
+   ],
+   [
+    "tr",
+    "Turkish"
+   ],
+   [
+    "uk",
+    "Ukrainian"
+   ],
+   [
+    "ur",
+    "Urdu"
+   ],
+   [
+    "vi",
+    "Vietnamese"
+   ],
+   [
+    "zh-CN",
+    "Chinese (Simplified)"
+   ],
+   [
+    "zh-TW",
+    "Chinese (Traditional)"
+   ]
+  ]
+ },
+ {
+  "provider": "gemini-tts-models",
+  "models": [
+   [
+    "gemini-3.1-flash-tts-preview",
+    "Gemini 3.1 Flash TTS"
+   ],
+   [
+    "gemini-2.5-flash-preview-tts",
+    "Gemini 2.5 Flash TTS"
+   ],
+   [
+    "gemini-2.5-pro-preview-tts",
+    "Gemini 2.5 Pro TTS"
+   ]
+  ]
+ },
+ {
+  "provider": "gemini-tts-voices",
+  "models": [
+   [
+    "Zephyr",
+    "Zephyr"
+   ],
+   [
+    "Puck",
+    "Puck"
+   ],
+   [
+    "Charon",
+    "Charon"
+   ],
+   [
+    "Kore",
+    "Kore"
+   ],
+   [
+    "Fenrir",
+    "Fenrir"
+   ],
+   [
+    "Leda",
+    "Leda"
+   ],
+   [
+    "Orus",
+    "Orus"
+   ],
+   [
+    "Aoede",
+    "Aoede"
+   ],
+   [
+    "Callirrhoe",
+    "Callirrhoe"
+   ],
+   [
+    "Autonoe",
+    "Autonoe"
+   ],
+   [
+    "Enceladus",
+    "Enceladus"
+   ],
+   [
+    "Iapetus",
+    "Iapetus"
+   ],
+   [
+    "Umbriel",
+    "Umbriel"
+   ],
+   [
+    "Algieba",
+    "Algieba"
+   ],
+   [
+    "Despina",
+    "Despina"
+   ],
+   [
+    "Erinome",
+    "Erinome"
+   ],
+   [
+    "Algenib",
+    "Algenib"
+   ],
+   [
+    "Rasalgethi",
+    "Rasalgethi"
+   ],
+   [
+    "Laomedeia",
+    "Laomedeia"
+   ],
+   [
+    "Achernar",
+    "Achernar"
+   ],
+   [
+    "Alnilam",
+    "Alnilam"
+   ],
+   [
+    "Schedar",
+    "Schedar"
+   ],
+   [
+    "Gacrux",
+    "Gacrux"
+   ],
+   [
+    "Pulcherrima",
+    "Pulcherrima"
+   ],
+   [
+    "Achird",
+    "Achird"
+   ],
+   [
+    "Zubenelgenubi",
+    "Zubenelgenubi"
+   ],
+   [
+    "Vindemiatrix",
+    "Vindemiatrix"
+   ],
+   [
+    "Sadachbia",
+    "Sadachbia"
+   ],
+   [
+    "Sadaltager",
+    "Sadaltager"
+   ],
+   [
+    "Sulafat",
+    "Sulafat"
+   ]
+  ]
+ },
+ {
+  "provider": "xiaomi-mimo-tts-models",
+  "models": [
+   [
+    "mimo-v2.5-tts",
+    "MiMo V2.5 TTS"
+   ]
+  ]
+ },
+ {
+  "provider": "ollama-local-tts-models",
+  "models": [
+   [
+    "phonon:latest",
+    "Phonon (Latest)"
+   ],
+   [
+    "phonon",
+    "Phonon"
+   ],
+   [
+    "phonon:multilingual",
+    "Phonon Multilingual"
+   ],
+   [
+    "phonon:40m-multilingual",
+    "Phonon 40M Multilingual"
+   ],
+   [
+    "phonon:en",
+    "Phonon English"
+   ],
+   [
+    "phonon:31m-en",
+    "Phonon 31M English"
+   ],
+   [
+    "phonon:40m-en",
+    "Phonon 40M English"
+   ],
+   [
+    "phonon:de",
+    "Phonon German"
+   ],
+   [
+    "phonon:40m-de",
+    "Phonon 40M German"
+   ],
+   [
+    "phonon:es",
+    "Phonon Spanish"
+   ],
+   [
+    "phonon:40m-es",
+    "Phonon 40M Spanish"
+   ],
+   [
+    "phonon:fr",
+    "Phonon French"
+   ],
+   [
+    "phonon:40m-fr",
+    "Phonon 40M French"
+   ],
+   [
+    "phonon:pt",
+    "Phonon Portuguese"
+   ],
+   [
+    "phonon:40m-pt",
+    "Phonon 40M Portuguese"
+   ]
+  ]
+ },
+ {
+  "provider": "ollama-local-tts-voices",
+  "models": [
+   [
+    "default",
+    "Default (Neutral)"
+   ],
+   [
+    "Zoey",
+    "Zoey (US Female)"
+   ],
+   [
+    "Juniper",
+    "Juniper (US Female)"
+   ],
+   [
+    "Everly",
+    "Everly (US Female)"
+   ],
+   [
+    "Harper",
+    "Harper (US Female)"
+   ],
+   [
+    "Hadley",
+    "Hadley (US Female)"
+   ],
+   [
+    "Delia",
+    "Delia (US Female)"
+   ],
+   [
+    "Easton",
+    "Easton (US Male)"
+   ],
+   [
+    "Micah",
+    "Micah (US Male)"
+   ],
+   [
+    "Trevor",
+    "Trevor (US Male)"
+   ],
+   [
+    "Russell",
+    "Russell (US Male)"
+   ],
+   [
+    "Preston",
+    "Preston (US Male)"
+   ],
+   [
+    "Miles",
+    "Miles (US Male)"
+   ],
+   [
+    "Maeve",
+    "Maeve (UK Female)"
+   ],
+   [
+    "Freya",
+    "Freya (UK Female)"
+   ],
+   [
+    "Pippa",
+    "Pippa (UK Female)"
+   ],
+   [
+    "Elodie-Rose",
+    "Elodie-Rose (UK Female)"
+   ],
+   [
+    "Imogen",
+    "Imogen (UK Female)"
+   ],
+   [
+    "Lottie",
+    "Lottie (UK Female)"
+   ],
+   [
+    "Bryony",
+    "Bryony (UK Female)"
+   ],
+   [
+    "Alfie",
+    "Alfie (UK Male)"
+   ],
+   [
+    "Hugh",
+    "Hugh (UK Male)"
+   ],
+   [
+    "Edwin",
+    "Edwin (UK Male)"
+   ],
+   [
+    "Spencer",
+    "Spencer (UK Male)"
+   ],
+   [
+    "Toby",
+    "Toby (UK Male)"
+   ],
+   [
+    "Teddy",
+    "Teddy (UK Male)"
+   ],
+   [
+    "Azgorath",
+    "Azgorath (Character)"
+   ],
+   [
+    "Captain Silas Blackwater",
+    "Captain Silas (Character)"
+   ],
+   [
+    "Fairy Godmother",
+    "Fairy Godmother (Character)"
+   ],
+   [
+    "Fennick the Young Elf",
+    "Fennick Elf (Character)"
+   ],
+   [
+    "Grub the Ogre",
+    "Grub the Ogre (Character)"
+   ],
+   [
+    "Master Aldric",
+    "Master Aldric (Character)"
+   ],
+   [
+    "Morwenna of the Deep",
+    "Morwenna (Character)"
+   ],
+   [
+    "Old Mortlake",
+    "Old Mortlake (Character)"
+   ],
+   [
+    "Sir Bramwell",
+    "Sir Bramwell (Character)"
+   ],
+   [
+    "The Snow Queen",
+    "Snow Queen (Character)"
+   ],
+   [
+    "The Thing Under the Stairs",
+    "Thing Under Stairs (Character)"
+   ],
+   [
+    "Vyrmathrax the Ancient",
+    "Vyrmathrax (Character)"
+   ]
+  ]
+ }
+]

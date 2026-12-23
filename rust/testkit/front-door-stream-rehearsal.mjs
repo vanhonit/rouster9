@@ -1,8 +1,13 @@
 // Rehearsal contract: POST /v1/chat/completions with stream:true must be
 // ANSWERED BY THE RUST FRONT DOOR with a real SSE stream, the upstream usage
-// frame must reach the client, and the sandbox DB must hold the usage row.
+// frame must reach the client, and the sandbox DB must hold the usage row —
+// and the SAME seeded node must then answer a TRANSLATED streaming request
+// (F7b d): an Anthropic-format client (POST /v1/messages, claude source
+// format) whose openai-compatible loopback upstream makes the Rust front door
+// run the F5 transform in translate mode (openai upstream SSE -> Anthropic
+// SSE), not passthrough.
 //
-// GREEN (all six must hold):
+// GREEN — passthrough contract (all six must hold):
 //   1. HTTP status 200
 //   2. content-type: text/event-stream
 //   3. the raw response body carries SSE frames ("data: ..." lines)
@@ -10,8 +15,25 @@
 //   5. a client SSE frame carries the mock upstream's usage numbers verbatim
 //      (stream_options include_usage shape: usage {prompt_tokens, completion_tokens, total_tokens})
 //   6. the sandbox DB (<DATA_DIR>/db/data.sqlite — Database::start_in via
-//      rust/nr-paths/src/db_paths.rs) holds exactly one usageHistory row and its
-//      promptTokens is nonzero (usage_repo.rs INSERT, camelCase columns)
+//      rust/nr-paths/src/db_paths.rs) holds the passthrough usageHistory row (id ASC
+//      first) with nonzero promptTokens (usage_repo.rs INSERT, camelCase columns)
+//
+// GREEN — translated contract (all six must hold):
+//   7. the /v1/messages request logged "[RUST-CHAT] answered by Rust" and NO
+//      "[RUST-CHAT] deferred to Node" line for it (the gate admits the loopback
+//      node, ADR-051; the handler owns POST /v1/messages, units/mod.rs route_9).
+//      A deferral is a port gap in rust/app — summary.translated.portGap carries
+//      the exact stderr reason; do not loosen this check to call that green.
+//   8. HTTP status 200 and content-type: text/event-stream
+//   9. the body carries the Anthropic event frames in order: message_start,
+//      content_block_start, content_block_delta x4, content_block_stop,
+//      message_delta, message_stop (open-sse/translator/response/openai-to-claude.js;
+//      frame shape per the F5 oracle scenario translate-claude-upstream-openai-client)
+//  10. every content_block_delta is a text_delta carrying the mock's content
+//      deltas (rust-stream-1 .. rust-stream-4) in upstream order
+//  11. the sequence ends with a message_stop terminal
+//  12. the sandbox DB holds the second usageHistory row for that request with
+//      nonzero promptTokens — usageHistoryRows incremented by the translated request
 //
 // The gate (rust/app/src/units/nr_chat_gate.rs) admits streaming only when every selected
 // connection's providerSpecificData.baseUrl host is a loopback literal; this rehearsal points
@@ -59,11 +81,27 @@ const providerKey = "sk-rehearsal-fake-key-not-a-secret";
 // client verbatim and land in the sandbox DB's usageHistory row — estimation must not
 // replace them.
 const upstreamUsage = { prompt_tokens: 7, completion_tokens: 5, total_tokens: 12 };
+// The mock's content deltas (index 1..4, one `data:` chunk each, before the finish chunk).
+const mockDeltas = [1, 2, 3, 4].map(index => `rust-stream-${index} `);
+// The translated Anthropic frame sequence (openai-to-claude.js): message_start on the first
+// chunk, content_block_start on the first text, one text_delta per content chunk,
+// content_block_stop + message_delta on the finish chunk, then the message_stop terminal.
+const expectedTranslatedTypes = [
+  "message_start",
+  "content_block_start",
+  "content_block_delta",
+  "content_block_delta",
+  "content_block_delta",
+  "content_block_delta",
+  "content_block_stop",
+  "message_delta",
+  "message_stop",
+];
 
 const summary = {
   script: "rust/testkit/front-door-stream-rehearsal.mjs",
   contract:
-    "stream:true chat on /v1/chat/completions is answered by Rust: 200 + text/event-stream + SSE frames + [RUST-CHAT] answered by Rust + the mock's usage frame forwarded verbatim + one sandbox-DB usageHistory row with nonzero promptTokens",
+    "stream:true chat on /v1/chat/completions is answered by Rust: 200 + text/event-stream + SSE frames + [RUST-CHAT] answered by Rust + the mock's usage frame forwarded verbatim + the passthrough sandbox-DB usageHistory row with nonzero promptTokens; then a TRANSLATED streaming request (POST /v1/messages, Anthropic client, claude format) on the same seeded node is answered by Rust through the F5 translate transform: 200 + text/event-stream + message_start/content_block_start/content_block_delta x4/content_block_stop/message_delta/message_stop in order, the mock's deltas inside text_delta fields, a message_stop terminal, and the second usageHistory row with nonzero promptTokens",
   pass: false,
   failure: null, // "contract" (red contract, incl. usage checks) | "infra" (sandbox could not run)
   checks: {
@@ -73,6 +111,12 @@ const summary = {
     rustAnswered: false,
     sseUsageFrame: false,
     usageRow: false,
+    translatedRustAnswered: false,
+    translatedStatus200: false,
+    translatedContentTypeEventStream: false,
+    translatedFrameSequence: false,
+    translatedContentDeltas: false,
+    translatedUsageRow: false,
   },
   request: { url: `${base}/v1/chat/completions`, model: clientModel, stream: true },
   http: { status: null, contentType: null, bytes: 0, sha256: null },
@@ -99,12 +143,32 @@ const summary = {
     modelRows: 0,
     promptTokens: null,
     completionTokens: null,
+    translatedPromptTokens: null,
+    translatedCompletionTokens: null,
     requestDetailsRows: null,
+  },
+  // The translated streaming request: an Anthropic-format client on the same seeded node.
+  translated: {
+    request: { url: `${base}/v1/messages`, model: clientModel, stream: true, maxTokens: 32 },
+    http: { status: null, contentType: null, bytes: 0, sha256: null },
+    sse: {
+      eventCount: 0,
+      events: [],
+      framesVerbatim: [],
+      seenDeltas: [],
+      deltaKindsTextOnly: null,
+      preview: "",
+    },
+    rustChat: { answered: false, deferred: false, lines: [], deferredLines: [] },
+    expectedTypes: expectedTranslatedTypes,
+    expectedDeltas: mockDeltas,
+    portGap: null, // exact "[RUST-CHAT] deferred to Node: <reason>" reason when the door defers
   },
   orphansAfter: [],
   errors: [],
 };
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+const countLines = (haystack, needle) => haystack.split(needle).length - 1;
 
 function finish() {
   console.log(JSON.stringify(summary, null, 2));
@@ -269,11 +333,11 @@ async function api(path, options = {}, retries = 30) {
 // Post-run, read-only look at the sandbox DB (runs after the launcher was stopped, so its
 // graceful close has checkpointed; a read-only connection walks the WAL too). The file is
 // where Database::start_in opens it: <DATA_DIR>/db/data.sqlite (DbPaths::new in
-// rust/nr-paths/src/db_paths.rs). usageHistory backs checks.usageRow (camelCase columns,
-// usage_repo.rs INSERT); requestDetails is report-only. The same file serves the Node
-// fallback, so a row alone does not prove which side wrote it — that is
-// checks.rustAnswered's job; this check proves the usage pipeline persisted one row with
-// real prompt tokens. A sandbox DB that cannot be opened is infra, not contract red.
+// rust/nr-paths/src/db_paths.rs). usageHistory backs checks.usageRow + checks.translatedUsageRow
+// (camelCase columns, usage_repo.rs INSERT); requestDetails is report-only. The same file
+// serves the Node fallback, so a row alone does not prove which side wrote it — that is
+// checks.rustAnswered's job; these checks prove the usage pipeline persisted one row per
+// request with real prompt tokens. A sandbox DB that cannot be opened is infra, not contract red.
 async function readSandboxUsage() {
   if (!summary.sandbox.data) return;
   const dbFile = `${summary.sandbox.data}/db/data.sqlite`;
@@ -292,6 +356,9 @@ async function readSandboxUsage() {
     return;
   }
   try {
+    // Row order identifies the two requests: the passthrough stream completes and its
+    // writes flush (5.5 s sleep) BEFORE the translated /v1/messages request starts, so
+    // id ASC (AUTOINCREMENT) puts the passthrough row first, the translated row second.
     const rows = db
       .prepare("SELECT provider, model, promptTokens, completionTokens, status FROM usageHistory ORDER BY id ASC")
       .all();
@@ -303,18 +370,28 @@ async function readSandboxUsage() {
       completionTokens: row.completionTokens,
       status: row.status,
     }));
-    const mine = rows.filter(row => row.model === model || row.model === clientModel);
-    summary.usage.modelRows = mine.length;
-    if (mine.length === 1) {
-      summary.usage.promptTokens = Number(mine[0].promptTokens);
-      summary.usage.completionTokens = Number(mine[0].completionTokens);
+    summary.usage.modelRows = rows.filter(
+      row => row.model === model || row.model === clientModel,
+    ).length;
+    const passthroughRow = rows[0] ?? null;
+    const translatedRow = rows[1] ?? null;
+    summary.usage.passthroughRowModel = passthroughRow?.model ?? null;
+    summary.usage.translatedRowModel = translatedRow?.model ?? null;
+    if (passthroughRow) {
+      summary.usage.promptTokens = Number(passthroughRow.promptTokens);
+      summary.usage.completionTokens = Number(passthroughRow.completionTokens);
+    }
+    if (translatedRow) {
+      summary.usage.translatedPromptTokens = Number(translatedRow.promptTokens);
+      summary.usage.translatedCompletionTokens = Number(translatedRow.completionTokens);
     }
     // streamingHandler.js:140-152: the completion row under the stream id carries the streamed
     // content (safeContent), type "streaming", status "success"; the start row's
     // "[Streaming in progress...]" placeholder (streamingHandler.js:113) must be gone.
+    // requestDetails.id is a UUID (not monotonic), so timestamp orders the two requests.
     const detailRows = db
       .prepare(
-        "SELECT data FROM requestDetails WHERE json_extract(data, '$.model') = ? OR json_extract(data, '$.model') = ?",
+        "SELECT data FROM requestDetails WHERE json_extract(data, '$.model') = ? OR json_extract(data, '$.model') = ? ORDER BY timestamp ASC",
       )
       .all(model, clientModel);
     summary.usage.requestDetailsRows = detailRows.length;
@@ -327,6 +404,14 @@ async function readSandboxUsage() {
           contentPreview: typeof detail.response?.content === "string" ? detail.response.content.slice(0, 40) : null,
         }
       : null;
+    const translatedDetail = detailRows[1] ? JSON.parse(detailRows[1].data) : null;
+    summary.usage.translatedRequestDetail = translatedDetail
+      ? {
+          type: translatedDetail.response?.type ?? null,
+          status: translatedDetail.status ?? null,
+          contentPreview: typeof translatedDetail.response?.content === "string" ? translatedDetail.response.content.slice(0, 40) : null,
+        }
+      : null;
     summary.usage.opened = true;
   } catch (error) {
     infra(`sandbox DB ${dbFile} could not be read: ${error.message}`);
@@ -334,10 +419,23 @@ async function readSandboxUsage() {
   } finally {
     db.close();
   }
-  summary.checks.usageRow = summary.usage.usageHistoryRows === 1 && (summary.usage.promptTokens ?? 0) > 0;
+  // Passthrough usage row: the first row (id ASC), seeded model, nonzero prompt tokens.
+  // The row TOTAL is gated in translatedUsageRow (=== 2): when the translated request is
+  // deferred to Node, the Node answer writes its own row and the total moves anyway —
+  // this check must stay green on the passthrough contract alone.
+  summary.checks.usageRow =
+    summary.usage.usageHistoryRows >= 1 &&
+    (summary.usage.passthroughRowModel === model || summary.usage.passthroughRowModel === clientModel) &&
+    (summary.usage.promptTokens ?? 0) > 0;
+  // Translated usage row: exactly one more usageHistory row for the /v1/messages request
+  // (usageHistoryRows incremented by it) with nonzero promptTokens.
+  summary.checks.translatedUsageRow =
+    summary.usage.usageHistoryRows === 2 &&
+    (summary.usage.translatedRowModel === model || summary.usage.translatedRowModel === clientModel) &&
+    (summary.usage.translatedPromptTokens ?? 0) > 0;
   const d = summary.usage.requestDetail;
   summary.checks.requestDetailRow =
-    summary.usage.requestDetailsRows === 1 &&
+    summary.usage.requestDetailsRows >= 1 &&
     !!d &&
     d.type === "streaming" &&
     d.status === "success" &&
@@ -532,10 +630,126 @@ async function main() {
       && summary.sse.usageFrame.promptTokens === upstreamUsage.prompt_tokens
       && summary.sse.usageFrame.completionTokens === upstreamUsage.completion_tokens
       && summary.sse.usageFrame.totalTokens === upstreamUsage.total_tokens;
-    // The detail repository batches writes on a 5 s timer. Allow the normal flush
-    // before stopping the launcher; do not rely on process termination to drain it.
+    // streamingHandler flush: the passthrough request's writes drain (5 s batching timer)
+    // BEFORE the second request starts, so usageHistory row order identifies the requests.
     await sleep(5500);
-    // checks.usageRow is decided after the launcher stopped, in readSandboxUsage().
+
+    // ---- THE TRANSLATED REQUEST: an Anthropic-format client on the same seeded node ----
+    // POST /v1/messages (claude source format) against the openai-compatible loopback node:
+    // the Rust handler owns this streaming-class route (units/mod.rs route_9), the gate must
+    // admit it (loopback baseUrl, ADR-051), and the live pump must run the F5 transform in
+    // translate mode (openai upstream SSE -> Anthropic SSE, openai-to-claude.js). A
+    // "[RUST-CHAT] deferred to Node" line here is a rust/app port gap, not a nuance: the
+    // exact reason lands in summary.translated.portGap and the checks stay red.
+    const answeredBefore = countLines(doorOutput, "[RUST-CHAT] answered by Rust");
+    const deferredBefore = countLines(doorOutput, "[RUST-CHAT] deferred to Node");
+    const outputBefore = doorOutput.length;
+    try {
+      const translated = await fetch(`${base}/v1/messages`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${gatewayKey}`,
+        },
+        body: JSON.stringify({
+          model: clientModel,
+          max_tokens: 32,
+          stream: true,
+          messages: [{ role: "user", content: "Rust translated rehearsal: say hi." }],
+        }),
+        signal: AbortSignal.timeout(60000),
+      });
+      const translatedRaw = Buffer.from(await translated.arrayBuffer());
+      const translatedText = translatedRaw.toString("utf8");
+      await sleep(300); // let the door's trailing stderr lines land before attribution
+
+      summary.translated.http.status = translated.status;
+      summary.translated.http.contentType = translated.headers.get("content-type");
+      summary.translated.http.bytes = translatedRaw.length;
+      summary.translated.http.sha256 = createHash("sha256").update(translatedRaw).digest("hex");
+
+      // The Anthropic frames are `event: <type>` + `data: <json>` pairs (formatSSE, claude
+      // format): collect them in order; a data-only frame falls back to its JSON `type`.
+      const events = [];
+      for (const frame of translatedText.split("\n\n")) {
+        if (!frame.trim()) continue;
+        let type = null;
+        let payload = null;
+        for (const line of frame.split("\n")) {
+          if (line.startsWith("event: ")) type = line.slice("event: ".length).trim();
+          else if (line.startsWith("data: ")) {
+            const data = line.slice("data: ".length);
+            try {
+              payload = JSON.parse(data);
+            } catch {
+              payload = null;
+            }
+          }
+        }
+        const resolved = type || (payload && typeof payload.type === "string" ? payload.type : null);
+        events.push({ type: resolved, data: payload, raw: frame });
+      }
+      const types = events.map(event => event.type);
+      summary.translated.sse.eventCount = events.length;
+      summary.translated.sse.events = types;
+      summary.translated.sse.framesVerbatim = events.slice(0, 12).map(event => event.raw);
+      summary.translated.sse.preview = translatedText.slice(0, 1200);
+      let deltaKindsTextOnly = true;
+      for (const event of events) {
+        if (event.type !== "content_block_delta") continue;
+        if (event.data?.delta?.type === "text_delta") {
+          summary.translated.sse.seenDeltas.push(event.data.delta.text);
+        } else {
+          deltaKindsTextOnly = false;
+        }
+      }
+      summary.translated.sse.deltaKindsTextOnly = deltaKindsTextOnly;
+
+      // Rust-chat attribution: the lines the door printed during THIS request only.
+      summary.translated.rustChat.lines = doorOutput
+        .slice(outputBefore)
+        .split("\n")
+        .filter(line => line.includes("[RUST-CHAT]"))
+        .map(line => line.trim());
+      summary.translated.rustChat.answered =
+        countLines(doorOutput, "[RUST-CHAT] answered by Rust") > answeredBefore;
+      summary.translated.rustChat.deferred =
+        countLines(doorOutput, "[RUST-CHAT] deferred to Node") > deferredBefore;
+      summary.translated.rustChat.deferredLines = [
+        ...doorOutput.slice(outputBefore).matchAll(/\[RUST-CHAT\] deferred to Node: (.+)/g),
+      ].map(match => match[1]);
+      const translatedAnswered = doorOutput
+        .slice(outputBefore)
+        .match(/\[RUST-CHAT\] answered by Rust: (.+)/);
+      if (translatedAnswered) {
+        summary.translated.rustChat.answeredLine = translatedAnswered[0].trim();
+      }
+      if (!summary.translated.rustChat.answered && summary.translated.rustChat.deferredLines.length > 0) {
+        summary.translated.portGap = summary.translated.rustChat.deferredLines[0];
+      }
+
+      summary.checks.translatedRustAnswered =
+        summary.translated.rustChat.answered && !summary.translated.rustChat.deferred;
+      summary.checks.translatedStatus200 = translated.status === 200;
+      summary.checks.translatedContentTypeEventStream = String(
+        summary.translated.http.contentType || "",
+      ).includes("text/event-stream");
+      summary.checks.translatedFrameSequence =
+        JSON.stringify(types) === JSON.stringify(expectedTranslatedTypes) &&
+        types[types.length - 1] === "message_stop";
+      summary.checks.translatedContentDeltas =
+        deltaKindsTextOnly &&
+        JSON.stringify(summary.translated.sse.seenDeltas) === JSON.stringify(mockDeltas);
+      // checks.translatedUsageRow is decided after the launcher stopped, in readSandboxUsage().
+    } catch (error) {
+      summary.failure = "contract";
+      summary.errors.push(`translated request: ${error?.name}: ${error?.message}`);
+    }
+
+    // Flush the translated request's writes too, before the launcher stops.
+    await sleep(5500);
+    // checks.usageRow + checks.translatedUsageRow are decided after the launcher stopped,
+    // in readSandboxUsage().
     summary.pass = Object.values(summary.checks).every(Boolean);
     if (!summary.pass) summary.failure = "contract";
   } catch (error) {

@@ -100,14 +100,22 @@ pub trait Executor {
     fn parse_error(&self, response: Value, body: Value) -> Result<Value, String>;
 }
 
+/// Which subclass the shared retry loop calls for `buildUrl`, `transformRequest`, `buildHeaders`.
+#[derive(Clone, Debug, Default)]
+pub enum Overrides {
+    #[default]
+    Base,
+    Default,
+    Codex(crate::codex::CodexTurn),
+}
+
 /// Constructor state and pure utility methods of `BaseExecutor`.
 #[derive(Clone)]
 pub struct BaseExecutor {
     pub provider: Value,
     pub config: Value,
     pub no_auth: bool,
-    /// Set only while DefaultExecutor drives the shared retry/transport loop.
-    pub default_overrides: bool,
+    pub overrides: Overrides,
 }
 
 impl BaseExecutor {
@@ -123,7 +131,7 @@ impl BaseExecutor {
             provider,
             config,
             no_auth,
-            default_overrides: false,
+            overrides: Overrides::Base,
         }
     }
 
@@ -332,7 +340,7 @@ impl BaseExecutor {
 }
 
 /// Retry constants from `open-sse/config/runtimeConfig.js:130-151`.
-fn retry_config(config: &Value) -> Map<String, Value> {
+pub(crate) fn retry_config(config: &Value) -> Map<String, Value> {
     let mut out = Map::new();
     out.insert("429".into(), json!({"attempts": 0, "delayMs": 0}));
     out.insert("502".into(), json!({"attempts": 3, "delayMs": 3000}));
@@ -347,7 +355,7 @@ fn retry_config(config: &Value) -> Map<String, Value> {
     out
 }
 
-fn resolve_retry_entry(entry: Option<&Value>) -> (f64, f64) {
+pub(crate) fn resolve_retry_entry(entry: Option<&Value>) -> (f64, f64) {
     let Some(entry) = entry else {
         return (0.0, 2000.0);
     };
@@ -373,7 +381,7 @@ fn resolve_retry_entry(entry: Option<&Value>) -> (f64, f64) {
     )
 }
 
-fn js_seconds(ms: f64) -> String {
+pub(crate) fn js_seconds(ms: f64) -> String {
     nr_jsw::number_to_string(ms / 1000.0)
 }
 
@@ -432,50 +440,56 @@ impl Executor for BaseExecutor {
             let mut url_index = 0usize;
             while url_index < fallback_count {
                 // base.js:129-131 calls `this.buildUrl/transformRequest/buildHeaders`: for a
-                // DefaultExecutor (`default_overrides`) those are the default.js overrides.
-                let url = if self.default_overrides {
-                    crate::default::default_build_url(
-                        self,
-                        model.clone(),
-                        stream.clone(),
-                        json!(url_index),
-                        credentials.clone(),
-                    )?
-                } else {
-                    self.build_url(
-                        model.clone(),
-                        stream.clone(),
-                        json!(url_index),
-                        credentials.clone(),
-                    )?
+                // subclass those are its overrides.
+                let build_url = match self.overrides {
+                    Overrides::Base => BaseExecutor::build_url,
+                    Overrides::Default => crate::default::default_build_url,
+                    Overrides::Codex(_) => crate::codex::request::build_url,
                 };
-                let transformed = if self.default_overrides {
-                    crate::default::default_transform_request(
+                let url = build_url(
+                    self,
+                    model.clone(),
+                    stream.clone(),
+                    json!(url_index),
+                    credentials.clone(),
+                )?;
+                let transformed = match self.overrides {
+                    Overrides::Base => body.clone(),
+                    Overrides::Default => crate::default::default_transform_request(
                         self,
                         model.clone(),
                         &mut body,
                         stream.clone(),
                         credentials.clone(),
-                    )
-                } else {
-                    self.transform_request(
-                        model.clone(),
-                        body.clone(),
-                        stream.clone(),
-                        credentials.clone(),
-                    )
+                    ),
+                    Overrides::Codex(_) => {
+                        crate::codex::request::transform_request(
+                            self,
+                            &model,
+                            &mut body,
+                            &credentials,
+                            hooks,
+                        )?;
+                        body.clone()
+                    }
                 };
-                let mut headers = if self.default_overrides {
-                    crate::default::default_build_headers(
+                let mut headers = match self.overrides {
+                    Overrides::Base => self.build_headers(credentials.clone(), stream.clone())?,
+                    Overrides::Default => crate::default::default_build_headers(
                         self,
                         credentials.clone(),
                         stream.clone(),
                         hooks,
                         &model,
                         &transformed,
-                    )?
-                } else {
-                    self.build_headers(credentials.clone(), stream.clone())?
+                    )?,
+                    Overrides::Codex(_) => crate::codex::request::build_headers(
+                        self,
+                        credentials.clone(),
+                        stream.clone(),
+                        &model,
+                        &transformed,
+                    )?,
                 };
                 if let Some(extra) = overrides.get("headers").and_then(Value::as_object)
                     && let Some(map) = headers.as_object_mut()
@@ -535,7 +549,7 @@ impl Executor for BaseExecutor {
                         "{} → {} | body={}B | connectTimeout={}ms",
                         nr_jsw::to_string(&self.provider).to_uppercase(),
                         nr_jsw::to_string(&url),
-                        body_str.len(),
+                        body_str.encode_utf16().count(),
                         nr_jsw::number_to_string(timeout_ms)
                     ),
                 );

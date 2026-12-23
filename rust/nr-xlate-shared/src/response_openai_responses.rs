@@ -1,1125 +1,944 @@
-//! Port of `open-sse/translator/response/openai-responses.js`.
+//! Port of `open-sse/translator/response/openai-responses.js`, function by function.
+//!
+//! The state is the caller's plain object and crosses many chunks, so every read keeps the
+//! source's truthiness (`""`, `null` and `undefined` are not the same as "absent"), the per-index
+//! tables are walked by KEY (`for...in`), and a write on a missing table throws as in V8. The
+//! whole-stream differential is rust/testkit/xlate-stream-diff.mjs.
 #![forbid(unsafe_code)]
 
 mod pinned;
+use nr_jsw::props::{nullish, opt};
+use nr_jsw::{keys, parse_int, to_number, to_string, truthy};
+use nr_xlate_consts::RESPONSES_ITEM as ITEM;
 use serde_json::{Value, json};
 
-fn u() -> Value {
+type Res<T> = Result<T, String>;
+type Events = Vec<Value>;
+
+fn undefined() -> Value {
     crate::js::undefined()
 }
-fn p(v: &Value, k: &str) -> Value {
-    nr_jsw::get_undefined(v, k)
-}
-fn s(v: &Value, k: &str) -> Option<String> {
-    p(v, k).as_str().map(str::to_owned)
-}
-fn b(v: &Value, k: &str) -> bool {
-    nr_jsw::truthy(&p(v, k))
-}
-fn put(v: &mut Value, k: &str, x: Value) {
-    nr_jsw::set(v, k, x);
-}
-fn state_read_error(state: &Value, key: &str) -> Option<String> {
-    if state.is_null() || crate::js::is_undefined(state) {
-        let kind = if state.is_null() { "null" } else { "undefined" };
-        return Some(format!(
-            "TypeError: Cannot read properties of {kind} (reading '{key}')"
-        ));
+
+/// The word V8 uses for a base that has no properties at all.
+fn no_base(v: &Value) -> Option<&'static str> {
+    if v.is_null() {
+        Some("null")
+    } else if crate::js::is_undefined(v) {
+        Some("undefined")
+    } else {
+        None
     }
-    None
 }
-fn state_write_error(state: &Value, key: &str) -> Option<String> {
-    if state.is_null() || crate::js::is_undefined(state) {
-        let kind = if state.is_null() { "null" } else { "undefined" };
-        return Some(format!(
+
+/// `v.key`.
+fn read(v: &Value, key: &str) -> Res<Value> {
+    match no_base(v) {
+        Some(kind) => Err(format!(
+            "TypeError: Cannot read properties of {kind} (reading '{key}')"
+        )),
+        None => Ok(match (v, key.parse::<usize>()) {
+            (Value::Array(items), Ok(i)) => items.get(i).cloned().unwrap_or_else(undefined),
+            _ => opt(v, key),
+        }),
+    }
+}
+
+/// `v.key = value` in strict mode.
+fn write(v: &mut Value, key: &str, value: Value) -> Res<()> {
+    if let Some(kind) = no_base(v) {
+        return Err(format!(
             "TypeError: Cannot set properties of {kind} (setting '{key}')"
         ));
     }
-    if !state.is_object() && !state.is_array() {
-        return Some(format!(
-            "TypeError: Cannot create property '{key}' on {} '{}'",
-            nr_jsw::props::typeof_(state),
-            nr_jsw::to_string(state)
-        ));
-    }
-    None
-}
-fn indexed_get(v: &Value, i: i64) -> Value {
     match v {
-        Value::Array(a) => a.get(i as usize).cloned().unwrap_or_else(u),
-        _ => nr_jsw::get_undefined(v, &i.to_string()),
-    }
-}
-fn indexed_bool(v: &Value, i: i64) -> bool {
-    nr_jsw::truthy(&indexed_get(v, i))
-}
-fn indexed_string(v: &Value, i: i64) -> String {
-    indexed_get(v, i).as_str().unwrap_or("").to_owned()
-}
-fn indexed_set(v: &mut Value, i: i64, x: Value) {
-    match v {
-        Value::Array(a) => {
-            let index = i as usize;
-            while a.len() <= index {
-                a.push(u());
-            }
-            if let Some(slot) = a.get_mut(index) {
-                *slot = x;
+        Value::Object(o) => {
+            o.insert(key.into(), value);
+        }
+        Value::Array(items) => {
+            // A named property of an array never shows in JSON; an index grows it.
+            if let Ok(i) = key.parse::<usize>() {
+                if items.len() <= i {
+                    items.resize(i + 1, undefined());
+                }
+                items[i] = value;
             }
         }
-        _ => {
-            nr_jsw::set(v, &i.to_string(), x);
+        other => {
+            return Err(format!(
+                "TypeError: Cannot create property '{key}' on {} '{}'",
+                nr_jsw::props::typeof_(other),
+                to_string(other)
+            ));
         }
-    }
-}
-fn arr(v: &Value, k: &str) -> Vec<Value> {
-    p(v, k).as_array().cloned().unwrap_or_default()
-}
-fn map_entries(v: &Value) -> Option<&Vec<Value>> {
-    v.get("$map")?.as_array()
-}
-fn map_get(v: &Value, key: &Value) -> Option<Value> {
-    map_entries(v)?.iter().find_map(|e| {
-        let a = e.as_array()?;
-        (a.first()? == key).then(|| a.get(1).cloned()).flatten()
-    })
-}
-fn map_set(v: &mut Value, key: Value, value: Value) {
-    if let Some(es) = v.get_mut("$map").and_then(Value::as_array_mut) {
-        if let Some(e) = es
-            .iter_mut()
-            .find(|e| e.as_array().and_then(|a| a.first()) == Some(&key))
-        {
-            e[1] = value;
-        } else {
-            es.push(json!([key, value]));
-        }
-    }
-}
-fn set_has(v: &Value, x: i64) -> bool {
-    v.get("$set")
-        .and_then(Value::as_array)
-        .is_some_and(|a| a.iter().any(|y| y.as_i64() == Some(x)))
-}
-fn set_add(v: &mut Value, x: Value) {
-    match v.get_mut("$set").and_then(Value::as_array_mut) {
-        Some(a) if !a.iter().any(|v| v == &x) => a.push(x),
-        _ => {}
-    }
-}
-fn num(v: &Value, k: &str) -> f64 {
-    p(v, k).as_f64().unwrap_or(0.0)
-}
-fn idx(v: &Value, k: &str) -> i64 {
-    p(v, k).as_i64().unwrap_or(0)
-}
-fn event(seq: &mut Value, out: &mut Vec<Value>, name: &str, mut data: Value) {
-    let previous = p(seq, "n");
-    let n = if crate::js::is_undefined(&previous) {
-        f64::NAN
-    } else if previous.is_null() {
-        1.0
-    } else {
-        previous.as_f64().map_or(f64::NAN, |x| x + 1.0)
-    };
-    put(seq, "n", crate::js::number(n));
-    if let Some(o) = data.as_object_mut() {
-        o.insert("sequence_number".into(), crate::js::number(n));
-    }
-    out.push(json!({"event": name, "data": data}));
-}
-fn state_array(state: &Value, key: &str) -> Value {
-    p(state, key)
-}
-fn ensure_array(state: &mut Value, key: &str) {
-    if crate::js::is_undefined(&p(state, key)) {
-        put(state, key, json!([]));
-    }
-}
-fn ensure_map(state: &mut Value, key: &str) {
-    if map_entries(&p(state, key)).is_none() {
-        put(state, key, json!({"$map": []}));
-    }
-}
-fn ensure_set(state: &mut Value, key: &str) {
-    if p(state, key).get("$set").is_none() {
-        put(state, key, json!({"$set": []}));
-    }
-}
-fn emit_tool_call(
-    state: &mut Value,
-    seq: &mut Value,
-    out: &mut Vec<Value>,
-    tc: &Value,
-) -> Result<(), String> {
-    let i = idx(tc, "index");
-    let function = p(tc, "function");
-    let name = s(&function, "name");
-    let id = s(tc, "id");
-    if let Some(x) = name.clone() {
-        put(
-            state,
-            "funcNames",
-            if crate::js::is_undefined(&p(state, "funcNames")) {
-                json!({i.to_string(): x})
-            } else {
-                let mut v = p(state, "funcNames");
-                put(&mut v, &i.to_string(), json!(x));
-                v
-            },
-        );
-    }
-    if let Some(x) = id.clone() {
-        put(
-            state,
-            "funcCallIds",
-            if crate::js::is_undefined(&p(state, "funcCallIds")) {
-                json!({i.to_string(): x})
-            } else {
-                let mut v = p(state, "funcCallIds");
-                put(&mut v, &i.to_string(), json!(x));
-                v
-            },
-        );
-    }
-    let call_id = indexed_get(&p(state, "funcCallIds"), i)
-        .as_str()
-        .map(str::to_owned);
-    let func_name = indexed_get(&p(state, "funcNames"), i)
-        .as_str()
-        .map(str::to_owned);
-    let added = indexed_bool(&p(state, "funcItemAdded"), i);
-    if !added && call_id.is_some() && func_name.is_some() {
-        if crate::js::is_undefined(&p(state, "funcItemAdded")) {
-            put(state, "funcItemAdded", json!({i.to_string(): true}));
-        } else {
-            let mut v = p(state, "funcItemAdded");
-            put(&mut v, &i.to_string(), json!(true));
-            put(state, "funcItemAdded", v);
-        }
-        let custom = p(state, "customToolNames")
-            .get("$set")
-            .and_then(Value::as_array)
-            .is_some_and(|a| a.iter().any(|v| v.as_str() == func_name.as_deref()));
-        let item = if custom {
-            json!({
-                "id": format!("ctc_{}", call_id.clone().unwrap_or_default()),
-                "type": "custom_tool_call",
-                "input": "",
-                "call_id": call_id.clone().unwrap_or_default(),
-                "name": func_name.clone().unwrap_or_default()
-            })
-        } else {
-            json!({
-                "id": format!("fc_{}", call_id.clone().unwrap_or_default()),
-                "type": "function_call",
-                "arguments": "",
-                "call_id": call_id.clone().unwrap_or_default(),
-                "name": func_name.clone().unwrap_or_default()
-            })
-        };
-        event(
-            seq,
-            out,
-            "response.output_item.added",
-            json!({"type":"response.output_item.added","output_index":i,"item":item}),
-        );
-    }
-    if crate::js::is_undefined(&p(state, "funcArgsBuf")) {
-        return Err(format!(
-            "TypeError: Cannot set properties of undefined (setting '{}')",
-            i
-        ));
-    }
-    let mut buffers = p(state, "funcArgsBuf");
-    let old = indexed_string(&buffers, i);
-    let args = s(&function, "arguments").unwrap_or_default();
-    indexed_set(&mut buffers, i, json!(format!("{old}{args}")));
-    put(state, "funcArgsBuf", buffers);
-    let custom = p(state, "customToolNames")
-        .get("$set")
-        .and_then(Value::as_array)
-        .is_some_and(|a| a.iter().any(|v| v.as_str() == func_name.as_deref()));
-    if !args.is_empty()
-        && indexed_bool(&p(state, "funcItemAdded"), i)
-        && call_id.is_some()
-        && !custom
-    {
-        event(
-            seq,
-            out,
-            "response.function_call_arguments.delta",
-            json!({
-                "type":"response.function_call_arguments.delta", "item_id":format!("fc_{}", call_id.unwrap_or_default()),
-                "output_index":i, "delta":args
-            }),
-        );
     }
     Ok(())
 }
 
-fn usage(raw: &Value) -> Option<Value> {
-    if !raw.is_object() || crate::js::is_undefined(raw) {
+/// `state.table[key]`.
+fn slot(state: &Value, table: &str, key: &str) -> Res<Value> {
+    read(&read(state, table)?, key)
+}
+
+/// `state.table[key] = value`.
+fn put_slot(state: &mut Value, table: &str, key: &str, value: Value) -> Res<()> {
+    match state.get_mut(table) {
+        Some(inner) => write(inner, key, value),
+        None => write(&mut undefined(), key, value),
+    }
+}
+
+/// `a || b`.
+fn or(a: Value, b: impl FnOnce() -> Value) -> Value {
+    if truthy(&a) { a } else { b() }
+}
+
+fn number(v: &Value) -> f64 {
+    v.as_f64().unwrap_or(f64::NAN)
+}
+
+/// `Number.isInteger(v)`, as the number.
+fn integer(v: &Value) -> Option<f64> {
+    v.as_f64().filter(|n| n.is_finite() && n.fract() == 0.0)
+}
+
+/// `[a, b].find(Number.isInteger)`.
+fn first_integer(candidates: [Value; 2]) -> Option<f64> {
+    candidates.iter().find_map(integer)
+}
+
+/// `emit` (:67-70): `sequence_number` is `++state.seq`.
+fn emit(state: &mut Value, out: &mut Events, name: &str, mut data: Value) -> Res<()> {
+    let previous = read(state, "seq")?;
+    let next = if previous.is_null() {
+        1.0
+    } else {
+        number(&previous) + 1.0
+    };
+    write(state, "seq", crate::js::number(next))?;
+    write(&mut data, "sequence_number", crate::js::number(next))?;
+    out.push(json!({"event": name, "data": data}));
+    Ok(())
+}
+
+fn map_entries(map: &Value) -> Option<&Vec<Value>> {
+    map.get("$map")?.as_array()
+}
+
+/// `map?.get(key)`: undefined when the map or the key is missing.
+fn map_get(map: &Value, key: &Value) -> Value {
+    map_entries(map)
+        .and_then(|entries| entries.iter().find(|entry| entry.get(0) == Some(key)))
+        .and_then(|entry| entry.get(1).cloned())
+        .unwrap_or_else(undefined)
+}
+
+/// `state.name ??= new Map()` (or `new Set()`), in the recorded form of the collection.
+fn ensure_collection(state: &mut Value, name: &str, marker: &str) -> Res<()> {
+    if no_base(&read(state, name)?).is_some() {
+        write(state, name, json!({ marker: [] }))?;
+    }
+    Ok(())
+}
+
+/// The members of `state.name`, created first when missing.
+fn collection<'a>(state: &'a mut Value, name: &str, marker: &str) -> Res<&'a mut Vec<Value>> {
+    ensure_collection(state, name, marker)?;
+    state
+        .get_mut(name)
+        .and_then(|c| c.get_mut(marker))
+        .and_then(Value::as_array_mut)
+        .ok_or_else(|| format!("TypeError: state.{name} is not a collection"))
+}
+
+fn map_set(state: &mut Value, name: &str, key: Value, value: Value) -> Res<()> {
+    let entries = collection(state, name, "$map")?;
+    match entries.iter_mut().find(|entry| entry.get(0) == Some(&key)) {
+        Some(entry) => entry[1] = value,
+        None => entries.push(json!([key, value])),
+    }
+    Ok(())
+}
+
+fn set_add(state: &mut Value, name: &str, value: Value) -> Res<()> {
+    let members = collection(state, name, "$set")?;
+    if !members.contains(&value) {
+        members.push(value);
+    }
+    Ok(())
+}
+
+fn set_has(set: &Value, value: &Value) -> bool {
+    set.get("$set")
+        .and_then(Value::as_array)
+        .is_some_and(|members| members.contains(value))
+}
+
+// openai-responses.js:27-48
+fn to_responses_usage(usage: &Value) -> Option<Value> {
+    if !nr_jsw::is_object(usage) {
         return None;
     }
-    let input = ["input_tokens", "prompt_tokens"]
-        .iter()
-        .find_map(|k| p(raw, k).as_i64());
-    let output = ["output_tokens", "completion_tokens"]
-        .iter()
-        .find_map(|k| p(raw, k).as_i64());
-    let (input, output) = (input?, output?);
-    if input + output <= 0 {
+    let field = |name: &str| opt(usage, name);
+    let detail = |group: &str, name: &str| opt(&opt(usage, group), name);
+    let input = first_integer([field("input_tokens"), field("prompt_tokens")])?;
+    let output = first_integer([field("output_tokens"), field("completion_tokens")])?;
+    if input + output <= 0.0 {
         return None;
     }
-    let mut x = json!({"input_tokens":input,"output_tokens":output,"total_tokens":input+output});
-    if let Some(n) = [
-        p(raw, "input_tokens_details")
-            .get("cached_tokens")
-            .cloned()
-            .unwrap_or_else(u),
-        p(raw, "prompt_tokens_details")
-            .get("cached_tokens")
-            .cloned()
-            .unwrap_or_else(u),
-    ]
-    .iter()
-    .find_map(Value::as_i64)
-    {
-        x["input_tokens_details"] = json!({"cached_tokens":n});
+    let mut out = json!({
+        "input_tokens": crate::js::number(input),
+        "output_tokens": crate::js::number(output),
+        "total_tokens": crate::js::number(input + output)
+    });
+    if let Some(cached) = first_integer([
+        detail("input_tokens_details", "cached_tokens"),
+        detail("prompt_tokens_details", "cached_tokens"),
+    ]) {
+        out["input_tokens_details"] = json!({"cached_tokens": crate::js::number(cached)});
     }
-    if let Some(n) = [
-        p(raw, "output_tokens_details")
-            .get("reasoning_tokens")
-            .cloned()
-            .unwrap_or_else(u),
-        p(raw, "completion_tokens_details")
-            .get("reasoning_tokens")
-            .cloned()
-            .unwrap_or_else(u),
-    ]
-    .iter()
-    .find_map(Value::as_i64)
-    {
-        x["output_tokens_details"] = json!({"reasoning_tokens":n});
+    if let Some(reasoning) = first_integer([
+        detail("output_tokens_details", "reasoning_tokens"),
+        detail("completion_tokens_details", "reasoning_tokens"),
+    ]) {
+        out["output_tokens_details"] = json!({"reasoning_tokens": crate::js::number(reasoning)});
     }
-    Some(x)
+    Some(out)
 }
-fn add_completed(state: &mut Value, i: i64, item: Value) {
-    ensure_map(state, "completedOutputItems");
-    map_set(&mut state["completedOutputItems"], json!(i), item);
-}
-fn completed(state: &Value) -> Vec<Value> {
-    let mut a: Vec<(i64, Value)> = map_entries(&p(state, "completedOutputItems"))
-        .unwrap_or(&Vec::new())
-        .iter()
-        .filter_map(|e| {
-            let a = e.as_array()?;
-            Some((a.first()?.as_i64()?, a.get(1)?.clone()))
-        })
-        .collect();
-    a.sort_by_key(|x| x.0);
-    a.into_iter().map(|x| x.1).collect()
-}
-fn close_reasoning(state: &mut Value, seq: &mut Value, out: &mut Vec<Value>) {
-    if !b(state, "reasoningId") || b(state, "reasoningDone") {
-        return;
+
+// openai-responses.js:50-176
+pub fn openai_to_open_ai_responses_response(chunk: Value, state: &mut Value) -> Res<Value> {
+    if !truthy(&chunk) {
+        return flush_events(state).map(Value::Array);
     }
-    put(state, "reasoningDone", json!(true));
-    let id = p(state, "reasoningId");
-    let oi = p(state, "reasoningIndex");
-    let text = s(state, "reasoningBuf").unwrap_or_default();
-    event(
-        seq,
+    if let Some(usage) = to_responses_usage(&opt(&chunk, "usage")) {
+        write(state, "responsesUsage", usage)?;
+    }
+    let choices = opt(&chunk, "choices");
+    if !truthy(&nr_jsw::props::length(&choices)) {
+        let complete =
+            truthy(&read(state, "completionPending")?) && truthy(&read(state, "responsesUsage")?);
+        let events = if complete {
+            flush_events(state)?
+        } else {
+            Vec::new()
+        };
+        return Ok(Value::Array(events));
+    }
+    let mut out = Vec::new();
+    let choice = read(&choices, "0")?;
+    let idx = or(read(&choice, "index")?, || json!(0));
+    let delta = or(read(&choice, "delta")?, || json!({}));
+
+    if !truthy(&read(state, "started")?) {
+        emit_start(state, &mut out, &chunk)?;
+    }
+    let reasoning = crate::concerns_reasoning::extract_reasoning_text(delta.clone())?;
+    if truthy(&reasoning) {
+        start_reasoning(state, &mut out, &idx)?;
+        emit_reasoning_delta(state, &mut out, &reasoning)?;
+    }
+    let content = opt(&delta, "content");
+    if truthy(&content) && emit_content(state, &mut out, &idx, content)? {
+        return Ok(Value::Array(out));
+    }
+    let tool_calls = opt(&delta, "tool_calls");
+    if truthy(&nr_jsw::props::length(&tool_calls)) {
+        close_reasoning(state, &mut out)?;
+        close_message(state, &mut out, &to_string(&idx))?;
+        for tool_call in nr_jsw::props::spread("delta.tool_calls", &tool_calls)? {
+            emit_tool_call(state, &mut out, &tool_call)?;
+        }
+    }
+    if truthy(&opt(&choice, "finish_reason")) {
+        close_everything(state, &mut out)?;
+        // Only the direct openai route sees the terminal null chunk, so only it may wait for a
+        // later usage chunk; an unknown (missing) format completes now (:159-172).
+        let flush_reaches_us = opt(state, "targetFormat") == "openai";
+        if truthy(&opt(state, "responsesUsage")) || !flush_reaches_us {
+            send_completed(state, &mut out)?;
+        } else {
+            write(state, "completionPending", json!(true))?;
+        }
+    }
+    Ok(Value::Array(out))
+}
+
+// openai-responses.js:77-103
+fn emit_start(state: &mut Value, out: &mut Events, chunk: &Value) -> Res<()> {
+    write(state, "started", json!(true))?;
+    let id = opt(chunk, "id");
+    if truthy(&id) {
+        let id = format!("resp_{}", to_string(&id));
+        write(state, "responseId", json!(id))?;
+    }
+    let created = json!({
+        "type": "response.created",
+        "response": {
+            "id": opt(state, "responseId"),
+            "object": "response",
+            "created_at": opt(state, "created"),
+            "status": "in_progress",
+            "background": false,
+            "error": null,
+            "output": []
+        }
+    });
+    emit(state, out, "response.created", created)?;
+    let in_progress = json!({
+        "type": "response.in_progress",
+        "response": {
+            "id": opt(state, "responseId"),
+            "object": "response",
+            "created_at": opt(state, "created"),
+            "status": "in_progress"
+        }
+    });
+    emit(state, out, "response.in_progress", in_progress)
+}
+
+/// openai-responses.js:113-143. True where the source returns from the whole function: text
+/// inside an open `<think>` ends the chunk, its finish_reason included.
+fn emit_content(state: &mut Value, out: &mut Events, idx: &Value, content: Value) -> Res<bool> {
+    let mut content = content;
+    if let Value::String(text) = &content {
+        let mut text = text.clone();
+        if text.contains("<think>") {
+            write(state, "inThinking", json!(true))?;
+            text = text.replacen("<think>", "", 1);
+            start_reasoning(state, out, idx)?;
+        }
+        if let Some((think, answer)) = text.clone().split_once("</think>") {
+            emit_reasoning_delta(state, out, &json!(think))?;
+            close_reasoning(state, out)?;
+            write(state, "inThinking", json!(false))?;
+            text = answer.to_owned();
+        }
+        content = json!(text);
+    } else if !content.is_array() {
+        return Err("TypeError: content.includes is not a function".to_owned());
+    }
+    if !truthy(&content) {
+        return Ok(false);
+    }
+    if truthy(&opt(state, "inThinking")) {
+        emit_reasoning_delta(state, out, &content)?;
+        return Ok(true);
+    }
+    close_reasoning(state, out)?;
+    emit_text_content(state, out, idx, content)?;
+    Ok(false)
+}
+
+// openai-responses.js:179-199
+fn start_reasoning(state: &mut Value, out: &mut Events, idx: &Value) -> Res<()> {
+    if truthy(&read(state, "reasoningId")?) {
+        return Ok(());
+    }
+    let id = format!(
+        "rs_{}_{}",
+        to_string(&opt(state, "responseId")),
+        to_string(idx)
+    );
+    write(state, "reasoningId", json!(id))?;
+    write(state, "reasoningIndex", idx.clone())?;
+    let added = json!({
+        "type": "response.output_item.added",
+        "output_index": idx,
+        "item": {"id": id, "type": ITEM::REASONING, "summary": []}
+    });
+    emit(state, out, "response.output_item.added", added)?;
+    let part = json!({
+        "type": "response.reasoning_summary_part.added",
+        "item_id": id,
+        "output_index": idx,
+        "summary_index": 0,
+        "part": {"type": ITEM::SUMMARY_TEXT, "text": ""}
+    });
+    emit(state, out, "response.reasoning_summary_part.added", part)?;
+    write(state, "reasoningPartAdded", json!(true))
+}
+
+// openai-responses.js:201-211
+fn emit_reasoning_delta(state: &mut Value, out: &mut Events, text: &Value) -> Res<()> {
+    if !truthy(text) {
+        return Ok(());
+    }
+    let buffer = format!(
+        "{}{}",
+        to_string(&read(state, "reasoningBuf")?),
+        to_string(text)
+    );
+    write(state, "reasoningBuf", json!(buffer))?;
+    let data = json!({
+        "type": "response.reasoning_summary_text.delta",
+        "item_id": opt(state, "reasoningId"),
+        "output_index": opt(state, "reasoningIndex"),
+        "summary_index": 0,
+        "delta": text
+    });
+    emit(state, out, "response.reasoning_summary_text.delta", data)
+}
+
+// openai-responses.js:213-247
+fn close_reasoning(state: &mut Value, out: &mut Events) -> Res<()> {
+    if !truthy(&read(state, "reasoningId")?) || truthy(&opt(state, "reasoningDone")) {
+        return Ok(());
+    }
+    write(state, "reasoningDone", json!(true))?;
+    let id = opt(state, "reasoningId");
+    let index = opt(state, "reasoningIndex");
+    let text = opt(state, "reasoningBuf");
+    let text_done = json!({
+        "type": "response.reasoning_summary_text.done",
+        "item_id": id,
+        "output_index": index,
+        "summary_index": 0,
+        "text": text
+    });
+    emit(
+        state,
         out,
         "response.reasoning_summary_text.done",
-        json!({"type":"response.reasoning_summary_text.done","item_id":id,"output_index":oi,"summary_index":0,"text":text}),
-    );
-    event(
-        seq,
+        text_done,
+    )?;
+    let part_done = json!({
+        "type": "response.reasoning_summary_part.done",
+        "item_id": id,
+        "output_index": index,
+        "summary_index": 0,
+        "part": {"type": ITEM::SUMMARY_TEXT, "text": text}
+    });
+    emit(
+        state,
         out,
         "response.reasoning_summary_part.done",
-        json!({
-            "type": "response.reasoning_summary_part.done",
-            "item_id": id,
-            "output_index": oi,
-            "summary_index": 0,
-            "part": {"type": "summary_text", "text": text}
-        }),
-    );
-    let item = json!({"id":id,"type":"reasoning","summary":[{"type":"summary_text","text":text}]});
-    event(
-        seq,
-        out,
-        "response.output_item.done",
-        json!({"type":"response.output_item.done","output_index":oi,"item":item}),
-    );
-    add_completed(state, oi.as_i64().unwrap_or(0), item);
-}
-fn close_message(state: &mut Value, seq: &mut Value, out: &mut Vec<Value>, i: i64) {
-    if !arr(&state_array(state, "msgItemAdded"), &i.to_string()).is_empty() { /* arrays are handled below */
-    }
-    let added = indexed_bool(&state_array(state, "msgItemAdded"), i);
-    let done = indexed_bool(&state_array(state, "msgItemDone"), i);
-    if !added || done {
-        return;
-    }
-    ensure_array(state, "msgItemDone");
-    indexed_set(&mut state["msgItemDone"], i, json!(true));
-    let id = format!("msg_{}_{}", s(state, "responseId").unwrap_or_default(), i);
-    let text = indexed_string(&state_array(state, "msgTextBuf"), i);
-    event(
-        seq,
-        out,
-        "response.output_text.done",
-        json!({"type":"response.output_text.done","item_id":id,"output_index":i,"content_index":0,"text":text,"logprobs":[]}),
-    );
-    event(
-        seq,
-        out,
-        "response.content_part.done",
-        json!({
-            "type": "response.content_part.done",
-            "item_id": id,
-            "output_index": i,
-            "content_index": 0,
-            "part": {
-                "type": "output_text",
-                "annotations": [],
-                "logprobs": [],
-                "text": text
-            }
-        }),
-    );
+        part_done,
+    )?;
     let item = json!({
         "id": id,
-        "type": "message",
-        "content": [{
-            "type": "output_text",
-            "annotations": [],
-            "logprobs": [],
-            "text": text
-        }],
-        "role": "assistant"
+        "type": ITEM::REASONING,
+        "summary": [{"type": ITEM::SUMMARY_TEXT, "text": text}]
     });
-    event(
-        seq,
-        out,
-        "response.output_item.done",
-        json!({"type":"response.output_item.done","output_index":i,"item":item}),
-    );
-    add_completed(state, i, item);
+    emit_item_done(state, out, index, item)
 }
-fn send_completed(state: &mut Value, seq: &mut Value, out: &mut Vec<Value>) {
-    if b(state, "completedSent") {
-        return;
+
+/// The `response.output_item.done` event and `recordCompletedOutputItem` (:447-451).
+fn emit_item_done(state: &mut Value, out: &mut Events, index: Value, item: Value) -> Res<()> {
+    let data = json!({"type": "response.output_item.done", "output_index": index, "item": item});
+    emit(state, out, "response.output_item.done", data)?;
+    let key = integer(&index).unwrap_or_else(|| {
+        let parsed = parse_int(&to_string(&index));
+        if parsed.is_nan() { 0.0 } else { parsed }
+    });
+    map_set(state, "completedOutputItems", crate::js::number(key), item)
+}
+
+// openai-responses.js:249-284
+fn emit_text_content(state: &mut Value, out: &mut Events, idx: &Value, content: Value) -> Res<()> {
+    let key = to_string(idx);
+    let id = format!("msg_{}_{key}", to_string(&opt(state, "responseId")));
+    if !truthy(&slot(state, "msgItemAdded", &key)?) {
+        put_slot(state, "msgItemAdded", &key, json!(true))?;
+        let data = json!({
+            "type": "response.output_item.added",
+            "output_index": idx,
+            "item": {"id": id, "type": ITEM::MESSAGE, "content": [], "role": "assistant"}
+        });
+        emit(state, out, "response.output_item.added", data)?;
     }
-    put(state, "completedSent", json!(true));
-    let mut r = json!({
-        "id": p(state, "responseId"),
+    if !truthy(&slot(state, "msgContentAdded", &key)?) {
+        put_slot(state, "msgContentAdded", &key, json!(true))?;
+        let data = json!({
+            "type": "response.content_part.added",
+            "item_id": id,
+            "output_index": idx,
+            "content_index": 0,
+            "part": {"type": ITEM::OUTPUT_TEXT, "annotations": [], "logprobs": [], "text": ""}
+        });
+        emit(state, out, "response.content_part.added", data)?;
+    }
+    let data = json!({
+        "type": "response.output_text.delta",
+        "item_id": id,
+        "output_index": idx,
+        "content_index": 0,
+        "delta": content,
+        "logprobs": []
+    });
+    emit(state, out, "response.output_text.delta", data)?;
+    let old = or(slot(state, "msgTextBuf", &key)?, || json!(""));
+    let text = format!("{}{}", to_string(&old), to_string(&content));
+    put_slot(state, "msgTextBuf", &key, json!(text))
+}
+
+// openai-responses.js:286-324
+fn close_message(state: &mut Value, out: &mut Events, key: &str) -> Res<()> {
+    if !truthy(&slot(state, "msgItemAdded", key)?) || truthy(&slot(state, "msgItemDone", key)?) {
+        return Ok(());
+    }
+    put_slot(state, "msgItemDone", key, json!(true))?;
+    let text = or(slot(state, "msgTextBuf", key)?, || json!(""));
+    let id = format!("msg_{}_{key}", to_string(&opt(state, "responseId")));
+    let index = crate::js::number(parse_int(key));
+    let part = json!({"type": ITEM::OUTPUT_TEXT, "annotations": [], "logprobs": [], "text": text});
+    let text_done = json!({
+        "type": "response.output_text.done",
+        "item_id": id,
+        "output_index": index,
+        "content_index": 0,
+        "text": text,
+        "logprobs": []
+    });
+    emit(state, out, "response.output_text.done", text_done)?;
+    let part_done = json!({
+        "type": "response.content_part.done",
+        "item_id": id,
+        "output_index": index,
+        "content_index": 0,
+        "part": part
+    });
+    emit(state, out, "response.content_part.done", part_done)?;
+    let item = json!({"id": id, "type": ITEM::MESSAGE, "content": [part], "role": "assistant"});
+    emit_item_done(state, out, index, item)
+}
+
+// openai-responses.js:326-328
+fn is_custom_tool(state: &Value, name: &Value) -> bool {
+    truthy(name) && set_has(&opt(state, "customToolNames"), name)
+}
+
+// openai-responses.js:330-337
+fn extract_custom_tool_input(arguments: &Value) -> Value {
+    let Some(text) = arguments.as_str() else {
+        return json!("");
+    };
+    match nr_jsw::parse(text).map(|parsed| opt(&parsed, "input")) {
+        Some(Value::String(input)) => Value::String(input),
+        _ => json!(text),
+    }
+}
+
+/// The function or custom tool item, `payload` under the key its type uses.
+fn tool_item(custom: bool, call_id: &Value, payload: Value, name: Value) -> Value {
+    let (prefix, kind, field) = if custom {
+        ("ctc", ITEM::CUSTOM_TOOL_CALL, "input")
+    } else {
+        ("fc", ITEM::FUNCTION_CALL, "arguments")
+    };
+    json!({
+        "id": format!("{prefix}_{}", to_string(call_id)),
+        "type": kind,
+        field: payload,
+        "call_id": call_id,
+        "name": name
+    })
+}
+
+// openai-responses.js:339-385
+fn emit_tool_call(state: &mut Value, out: &mut Events, tool_call: &Value) -> Res<()> {
+    let index = nullish(&read(tool_call, "index")?, &json!(0));
+    let key = to_string(&index);
+    let new_id = opt(tool_call, "id");
+    let function = opt(tool_call, "function");
+    let name = opt(&function, "name");
+    if truthy(&name) {
+        put_slot(state, "funcNames", &key, name)?;
+    }
+    if truthy(&new_id) {
+        put_slot(state, "funcCallIds", &key, new_id.clone())?;
+    }
+    let call_id = slot(state, "funcCallIds", &key)?;
+    if !truthy(&slot(state, "funcItemAdded", &key)?)
+        && truthy(&call_id)
+        && truthy(&slot(state, "funcNames", &key)?)
+    {
+        put_slot(state, "funcItemAdded", &key, json!(true))?;
+        let name = slot(state, "funcNames", &key)?;
+        let custom = is_custom_tool(state, &name);
+        let data = json!({
+            "type": "response.output_item.added",
+            "output_index": index,
+            "item": tool_item(custom, &call_id, json!(""), name)
+        });
+        emit(state, out, "response.output_item.added", data)?;
+    }
+    if !truthy(&slot(state, "funcArgsBuf", &key)?) {
+        put_slot(state, "funcArgsBuf", &key, json!(""))?;
+    }
+    let arguments = opt(&function, "arguments");
+    if !truthy(&arguments) {
+        return Ok(());
+    }
+    let reference = or(call_id, || new_id);
+    if truthy(&slot(state, "funcItemAdded", &key)?)
+        && truthy(&reference)
+        && !is_custom_tool(state, &slot(state, "funcNames", &key)?)
+    {
+        let data = json!({
+            "type": "response.function_call_arguments.delta",
+            "item_id": format!("fc_{}", to_string(&reference)),
+            "output_index": index,
+            "delta": arguments
+        });
+        emit(state, out, "response.function_call_arguments.delta", data)?;
+    }
+    // Custom input is emitted once at close, after its JSON wrapper can be parsed.
+    let buffer = to_string(&slot(state, "funcArgsBuf", &key)?);
+    let buffer = format!("{buffer}{}", to_string(&arguments));
+    put_slot(state, "funcArgsBuf", &key, json!(buffer))
+}
+
+// openai-responses.js:387-435
+fn close_tool_call(state: &mut Value, out: &mut Events, key: &str) -> Res<()> {
+    let call_id = slot(state, "funcCallIds", key)?;
+    if !truthy(&call_id) || truthy(&slot(state, "funcItemDone", key)?) {
+        return Ok(());
+    }
+    let arguments = or(slot(state, "funcArgsBuf", key)?, || json!("{}"));
+    let name = slot(state, "funcNames", key)?;
+    let custom = is_custom_tool(state, &name);
+    let index = crate::js::number(parse_int(key));
+    let payload = if custom {
+        extract_custom_tool_input(&arguments)
+    } else {
+        arguments
+    };
+    if custom {
+        let id = format!("ctc_{}", to_string(&call_id));
+        let delta = json!({
+            "type": "response.custom_tool_call_input.delta",
+            "item_id": id,
+            "output_index": index,
+            "delta": payload
+        });
+        emit(state, out, "response.custom_tool_call_input.delta", delta)?;
+        let done = json!({
+            "type": "response.custom_tool_call_input.done",
+            "item_id": id,
+            "output_index": index,
+            "input": payload
+        });
+        emit(state, out, "response.custom_tool_call_input.done", done)?;
+    } else {
+        let done = json!({
+            "type": "response.function_call_arguments.done",
+            "item_id": format!("fc_{}", to_string(&call_id)),
+            "output_index": index,
+            "arguments": payload
+        });
+        emit(state, out, "response.function_call_arguments.done", done)?;
+    }
+    let item = tool_item(custom, &call_id, payload, or(name, || json!("")));
+    emit_item_done(state, out, index, item)?;
+    put_slot(state, "funcItemDone", key, json!(true))?;
+    put_slot(state, "funcArgsDone", key, json!(true))
+}
+
+/// The keys `for (const key in state.table)` visits: none for null and undefined.
+fn table_keys(state: &Value, table: &str) -> Res<Vec<String>> {
+    let table = read(state, table)?;
+    Ok(if no_base(&table).is_some() {
+        Vec::new()
+    } else {
+        keys(&table)
+    })
+}
+
+/// The three closing loops of `finish_reason` (:156-158) and `flushEvents` (:490-492).
+fn close_everything(state: &mut Value, out: &mut Events) -> Res<()> {
+    for key in table_keys(state, "msgItemAdded")? {
+        close_message(state, out, &key)?;
+    }
+    close_reasoning(state, out)?;
+    for key in table_keys(state, "funcCallIds")? {
+        close_tool_call(state, out, &key)?;
+    }
+    Ok(())
+}
+
+// openai-responses.js:453-459
+fn collect_completed_output_items(state: &Value) -> Vec<Value> {
+    let recorded = opt(state, "completedOutputItems");
+    let mut entries = map_entries(&recorded).cloned().unwrap_or_default();
+    entries.sort_by(|left, right| number(&left[0]).total_cmp(&number(&right[0])));
+    entries.into_iter().map(|entry| entry[1].clone()).collect()
+}
+
+// openai-responses.js:461-478
+fn send_completed(state: &mut Value, out: &mut Events) -> Res<()> {
+    if truthy(&read(state, "completedSent")?) {
+        return Ok(());
+    }
+    write(state, "completedSent", json!(true))?;
+    let mut response = json!({
+        "id": opt(state, "responseId"),
         "object": "response",
-        "created_at": p(state, "created"),
+        "created_at": opt(state, "created"),
         "status": "completed",
         "background": false,
         "error": null,
-        "output": completed(state)
+        "output": collect_completed_output_items(state)
     });
-    if !crate::js::is_undefined(&p(state, "responsesUsage")) {
-        r["usage"] = p(state, "responsesUsage");
+    let usage = opt(state, "responsesUsage");
+    if truthy(&usage) {
+        response["usage"] = usage;
     }
-    event(
-        seq,
-        out,
-        "response.completed",
-        json!({"type":"response.completed","response":r}),
-    );
-}
-fn close_tool_call(
-    state: &mut Value,
-    seq: &mut Value,
-    out: &mut Vec<Value>,
-    i: i64,
-) -> Result<(), String> {
-    let call_id = indexed_get(&p(state, "funcCallIds"), i);
-    if !call_id.is_string() || indexed_bool(&p(state, "funcItemDone"), i) {
-        return Ok(());
-    }
-    let call_id = call_id.as_str().unwrap_or_default().to_owned();
-    let name = indexed_string(&p(state, "funcNames"), i);
-    let args = indexed_string(&p(state, "funcArgsBuf"), i);
-    let custom = p(state, "customToolNames")
-        .get("$set")
-        .and_then(Value::as_array)
-        .is_some_and(|a| a.iter().any(|v| v.as_str() == Some(&name)));
-    if custom {
-        let input = if let Ok(v) = serde_json::from_str::<Value>(&args) {
-            s(&v, "input").unwrap_or(args.clone())
-        } else {
-            args.clone()
-        };
-        event(
-            seq,
-            out,
-            "response.custom_tool_call_input.delta",
-            json!({
-                "type":"response.custom_tool_call_input.delta", "item_id":format!("ctc_{call_id}"),
-                "output_index":i, "delta":input
-            }),
-        );
-        event(
-            seq,
-            out,
-            "response.custom_tool_call_input.done",
-            json!({
-                "type":"response.custom_tool_call_input.done", "item_id":format!("ctc_{call_id}"),
-                "output_index":i, "input":input
-            }),
-        );
-    } else {
-        event(
-            seq,
-            out,
-            "response.function_call_arguments.done",
-            json!({
-                "type":"response.function_call_arguments.done", "item_id":format!("fc_{call_id}"),
-                "output_index":i, "arguments":args
-            }),
-        );
-    }
-    let item_type = if custom {
-        "custom_tool_call"
-    } else {
-        "function_call"
-    };
-    let item_id = format!("{}_{}", if custom { "ctc" } else { "fc" }, call_id);
-    let item = if custom {
-        let input = if let Ok(v) = serde_json::from_str::<Value>(&args) {
-            s(&v, "input").unwrap_or(args.clone())
-        } else {
-            args.clone()
-        };
-        json!({"id":item_id,"type":item_type,"input":input,"call_id":call_id,"name":name})
-    } else {
-        json!({"id":item_id,"type":item_type,"arguments":args,"call_id":call_id,"name":name})
-    };
-    event(
-        seq,
-        out,
-        "response.output_item.done",
-        json!({
-            "type":"response.output_item.done", "output_index":i, "item":item
-        }),
-    );
-    add_completed(state, i, item);
-    let mut done = p(state, "funcItemDone");
-    indexed_set(&mut done, i, json!(true));
-    put(state, "funcItemDone", done);
-    if crate::js::is_undefined(&p(state, "funcArgsDone")) {
-        put(state, "seq", p(seq, "n"));
-        return Err("TypeError: Cannot set properties of undefined (setting '0')".into());
-    }
-    let mut args_done = p(state, "funcArgsDone");
-    indexed_set(&mut args_done, i, json!(true));
-    put(state, "funcArgsDone", args_done);
-    Ok(())
+    let data = json!({"type": "response.completed", "response": response});
+    emit(state, out, "response.completed", data)
 }
 
-fn flush(state: &mut Value) -> Value {
+// openai-responses.js:480-496
+fn flush_events(state: &mut Value) -> Res<Events> {
     let mut out = Vec::new();
-    if b(state, "completedSent") {
-        return json!(out);
+    if truthy(&read(state, "completedSent")?) {
+        return Ok(out);
     }
-    let mut seq = json!({"n":p(state,"seq")});
-    let n = match state_array(state, "msgItemAdded") {
-        Value::Array(a) => a.len(),
-        Value::Object(o) => o.len(),
-        _ => 0,
-    };
-    for i in 0..n {
-        close_message(state, &mut seq, &mut out, i as i64);
-    }
-    close_reasoning(state, &mut seq, &mut out);
-    let n = match state_array(state, "funcCallIds") {
-        Value::Array(a) => a.len(),
-        Value::Object(o) => o.len(),
-        _ => 0,
-    };
-    for i in 0..n {
-        let _ = close_tool_call(state, &mut seq, &mut out, i as i64);
-    }
-    send_completed(state, &mut seq, &mut out);
-    put(state, "seq", p(&seq, "n"));
-    json!(out)
+    close_everything(state, &mut out)?;
+    send_completed(state, &mut out)?;
+    Ok(out)
 }
 
-// open-sse/translator/response/openai-responses.js:50-175
-pub fn openai_to_open_ai_responses_response(
-    chunk: Value,
-    state: &mut Value,
-) -> Result<Value, String> {
-    if !nr_jsw::truthy(&chunk) {
-        if let Some(error) = state_read_error(state, "completedSent") {
-            return Err(error);
-        }
-        if !state.is_object() && !state.is_array() && !b(state, "completedSent") {
-            return Err(state_write_error(state, "completedSent").unwrap_or_default());
-        }
-        return Ok(flush(state));
+// openai-responses.js:500-504
+fn compute_finish_reason(state: &Value) -> &'static str {
+    let calls = opt(state, "toolCallIndex");
+    if nr_jsw::props::gt_zero(&calls) || truthy(&opt(state, "currentToolCallId")) {
+        "tool_calls"
+    } else {
+        "stop"
     }
-    if let Some(x) = usage(&p(&chunk, "usage")) {
-        put(state, "responsesUsage", x);
-    }
-    let choices = arr(&chunk, "choices");
-    if choices.is_empty() {
-        if let Some(error) = state_read_error(state, "completionPending") {
-            return Err(error);
-        }
-        return Ok(
-            if b(state, "completionPending")
-                && !crate::js::is_undefined(&p(state, "responsesUsage"))
-            {
-                flush(state)
-            } else {
-                json!([])
-            },
-        );
-    }
-    let mut out = Vec::new();
-    let mut seq = json!({"n":p(state,"seq")});
-    let choice = &choices[0];
-    let i = idx(choice, "index");
-    let delta = p(choice, "delta");
-    if !b(state, "started") {
-        put(state, "started", json!(true));
-        if let Some(id) = s(&chunk, "id") {
-            put(state, "responseId", json!(format!("resp_{id}")));
-        }
-        event(
-            &mut seq,
-            &mut out,
-            "response.created",
-            json!({
-                "type": "response.created",
-                "response": {
-                    "id": p(state, "responseId"),
-                    "object": "response",
-                    "created_at": p(state, "created"),
-                    "status": "in_progress",
-                    "background": false,
-                    "error": null,
-                    "output": []
-                }
-            }),
-        );
-        event(
-            &mut seq,
-            &mut out,
-            "response.in_progress",
-            json!({
-                "type": "response.in_progress",
-                "response": {
-                    "id": p(state, "responseId"),
-                    "object": "response",
-                    "created_at": p(state, "created"),
-                    "status": "in_progress"
-                }
-            }),
-        );
-    }
-    let reasoning = crate::concerns_reasoning::extract_reasoning_text(delta.clone())?;
-    if let Some(t) = reasoning.as_str().filter(|x| !x.is_empty()) {
-        if crate::js::is_undefined(&p(state, "reasoningId")) {
-            put(
-                state,
-                "reasoningId",
-                json!(format!(
-                    "rs_{}_{}",
-                    s(state, "responseId").unwrap_or_default(),
-                    i
-                )),
-            );
-            put(state, "reasoningIndex", json!(i));
-            event(
-                &mut seq,
-                &mut out,
-                "response.output_item.added",
-                json!({
-                    "type": "response.output_item.added",
-                    "output_index": i,
-                    "item": {"id": p(state, "reasoningId"), "type": "reasoning", "summary": []}
-                }),
-            );
-            event(
-                &mut seq,
-                &mut out,
-                "response.reasoning_summary_part.added",
-                json!({
-                    "type": "response.reasoning_summary_part.added",
-                    "item_id": p(state, "reasoningId"),
-                    "output_index": i,
-                    "summary_index": 0,
-                    "part": {"type": "summary_text", "text": ""}
-                }),
-            );
-            put(state, "reasoningPartAdded", json!(true));
-        }
-        let old = s(state, "reasoningBuf").unwrap_or_default();
-        put(state, "reasoningBuf", json!(format!("{old}{t}")));
-        event(
-            &mut seq,
-            &mut out,
-            "response.reasoning_summary_text.delta",
-            json!({
-                "type": "response.reasoning_summary_text.delta",
-                "item_id": p(state, "reasoningId"),
-                "output_index": p(state, "reasoningIndex"),
-                "summary_index": 0,
-                "delta": t
-            }),
-        );
-    }
-    if let Some(mut text) = s(&delta, "content") {
-        if text.contains("<think>") {
-            put(state, "inThinking", json!(true));
-            if crate::js::is_undefined(&p(state, "reasoningId")) {
-                put(
-                    state,
-                    "reasoningId",
-                    json!(format!(
-                        "rs_{}_{}",
-                        s(state, "responseId").unwrap_or_default(),
-                        i
-                    )),
-                );
-                put(state, "reasoningIndex", json!(i));
-                event(
-                    &mut seq,
-                    &mut out,
-                    "response.output_item.added",
-                    json!({
-                        "type": "response.output_item.added",
-                        "output_index": i,
-                        "item": {"id": p(state, "reasoningId"), "type": "reasoning", "summary": []}
-                    }),
-                );
-                event(
-                    &mut seq,
-                    &mut out,
-                    "response.reasoning_summary_part.added",
-                    json!({
-                        "type": "response.reasoning_summary_part.added",
-                        "item_id": p(state, "reasoningId"),
-                        "output_index": i,
-                        "summary_index": 0,
-                        "part": {"type": "summary_text", "text": ""}
-                    }),
-                );
-                put(state, "reasoningPartAdded", json!(true));
-            }
-            text = text.replacen("<think>", "", 1);
-        }
-        if text.contains("</think>") {
-            let parts: Vec<_> = text.split("</think>").map(str::to_owned).collect();
-            if !parts[0].is_empty() {
-                let old = s(state, "reasoningBuf").unwrap_or_default();
-                put(state, "reasoningBuf", json!(format!("{old}{}", parts[0])));
-                event(
-                    &mut seq,
-                    &mut out,
-                    "response.reasoning_summary_text.delta",
-                    json!({
-                        "type": "response.reasoning_summary_text.delta",
-                        "item_id": p(state, "reasoningId"),
-                        "output_index": p(state, "reasoningIndex"),
-                        "summary_index": 0,
-                        "delta": parts[0]
-                    }),
-                );
-            }
-            close_reasoning(state, &mut seq, &mut out);
-            put(state, "inThinking", json!(false));
-            text = parts[1..].join("</think>");
-        }
-        if b(state, "inThinking") && !text.is_empty() {
-            let old = s(state, "reasoningBuf").unwrap_or_default();
-            put(state, "reasoningBuf", json!(format!("{old}{text}")));
-            event(
-                &mut seq,
-                &mut out,
-                "response.reasoning_summary_text.delta",
-                json!({
-                    "type": "response.reasoning_summary_text.delta",
-                    "item_id": p(state, "reasoningId"),
-                    "output_index": p(state, "reasoningIndex"),
-                    "summary_index": 0,
-                    "delta": text
-                }),
-            );
-        } else if !text.is_empty() {
-            close_reasoning(state, &mut seq, &mut out);
-            ensure_array(state, "msgItemAdded");
-            if !indexed_bool(&state["msgItemAdded"], i) {
-                indexed_set(&mut state["msgItemAdded"], i, json!(true));
-                event(
-                    &mut seq,
-                    &mut out,
-                    "response.output_item.added",
-                    json!({
-                        "type": "response.output_item.added",
-                        "output_index": i,
-                        "item": {
-                            "id": format!("msg_{}_{}", s(state, "responseId").unwrap_or_default(), i),
-                            "type": "message",
-                            "content": [],
-                            "role": "assistant"
-                        }
-                    }),
-                );
-            }
-            ensure_array(state, "msgContentAdded");
-            if !indexed_bool(&state["msgContentAdded"], i) {
-                indexed_set(&mut state["msgContentAdded"], i, json!(true));
-                event(
-                    &mut seq,
-                    &mut out,
-                    "response.content_part.added",
-                    json!({
-                        "type": "response.content_part.added",
-                        "item_id": format!(
-                            "msg_{}_{}",
-                            s(state, "responseId").unwrap_or_default(),
-                            i
-                        ),
-                        "output_index": i,
-                        "content_index": 0,
-                        "part": {
-                            "type": "output_text",
-                            "annotations": [],
-                            "logprobs": [],
-                            "text": ""
-                        }
-                    }),
-                );
-            }
-            event(
-                &mut seq,
-                &mut out,
-                "response.output_text.delta",
-                json!({
-                    "type": "response.output_text.delta",
-                    "item_id": format!(
-                        "msg_{}_{}",
-                        s(state, "responseId").unwrap_or_default(),
-                        i
-                    ),
-                    "output_index": i,
-                    "content_index": 0,
-                    "delta": text,
-                    "logprobs": []
-                }),
-            );
-            ensure_array(state, "msgTextBuf");
-            let old = indexed_string(&state["msgTextBuf"], i);
-            indexed_set(&mut state["msgTextBuf"], i, json!(format!("{old}{text}")));
-        }
-    }
-    if let Some(tool_calls) = p(&delta, "tool_calls").as_array() {
-        if tool_calls.is_empty() {
-            // No tool call to emit.
-        } else {
-            close_reasoning(state, &mut seq, &mut out);
-            for tc in tool_calls {
-                emit_tool_call(state, &mut seq, &mut out, tc)?;
-            }
-        }
-    }
-    if let Some(fr) = s(choice, "finish_reason") {
-        let n = match state_array(state, "msgItemAdded") {
-            Value::Array(a) => a.len(),
-            Value::Object(o) => o.len(),
-            _ => 0,
-        };
-        for j in 0..n {
-            close_message(state, &mut seq, &mut out, j as i64);
-        }
-        close_reasoning(state, &mut seq, &mut out);
-        let n = match state_array(state, "funcCallIds") {
-            Value::Array(a) => a.len(),
-            Value::Object(o) => o.len(),
-            _ => 0,
-        };
-        for j in 0..n {
-            close_tool_call(state, &mut seq, &mut out, j as i64)?;
-        }
-        if b(state, "responsesUsage") {
-            send_completed(state, &mut seq, &mut out);
-        } else {
-            put(state, "completionPending", json!(true));
-            if s(state, "targetFormat").is_some_and(|x| x != "openai") {
-                send_completed(state, &mut seq, &mut out);
-            }
-        }
-        let _ = fr;
-    }
-    put(state, "seq", p(&seq, "n"));
-    Ok(json!(out))
 }
 
-// open-sse/translator/response/openai-responses.js:510-703
-pub fn openai_responses_to_open_ai_response(
-    chunk: Value,
-    state: &mut Value,
-) -> Result<Value, String> {
-    if !nr_jsw::truthy(&chunk) {
-        if let Some(error) = state_read_error(state, "finishReasonSent") {
-            return Err(error);
-        }
-        if b(state, "finishReasonSent") || !b(state, "started") {
+/// `{ id: state.chatId, created: state.created, model: state.model || MODEL_FALLBACK }`.
+fn chunk_meta(state: &Value) -> Value {
+    json!({
+        "id": opt(state, "chatId"),
+        "created": opt(state, "created"),
+        "model": or(opt(state, "model"), || json!(nr_xlate_consts::MODEL_FALLBACK))
+    })
+}
+
+/// The same with the id and time a stream that never started gets (:521, :684).
+fn late_chunk_meta(state: &Value) -> Value {
+    let mut meta = chunk_meta(state);
+    meta["id"] = or(opt(state, "chatId"), || json!(new_chat_id()));
+    meta["created"] = or(opt(state, "created"), now_seconds);
+    meta
+}
+
+fn new_chat_id() -> String {
+    format!("chatcmpl-{}", pinned::now_ms() as i64)
+}
+
+fn now_seconds() -> Value {
+    json!((pinned::now_ms() / 1000.0).floor() as i64)
+}
+
+fn chunk_of(meta: Value, delta: Value, finish: Value) -> Res<Value> {
+    crate::concerns_chunk::build_chunk(meta, delta, finish)
+}
+
+/// The final chunk, with `state.usage` when it is an object (:520-530, :656-667).
+fn final_chunk(state: &mut Value, late: bool) -> Res<Value> {
+    let finish = compute_finish_reason(state);
+    write(state, "finishReasonSent", json!(true))?;
+    write(state, "finishReason", json!(finish))?;
+    let meta = if late {
+        late_chunk_meta(state)
+    } else {
+        chunk_meta(state)
+    };
+    let mut chunk = chunk_of(meta, json!({}), json!(finish))?;
+    let usage = opt(state, "usage");
+    if nr_jsw::is_object(&usage) {
+        chunk["usage"] = usage;
+    }
+    Ok(chunk)
+}
+
+/// `Math.max(0, (state.toolCallIndex || 1) - 1)`.
+fn last_tool_index(state: &Value) -> Value {
+    let calls = or(opt(state, "toolCallIndex"), || json!(1));
+    crate::js::number((to_number(&calls) - 1.0).max(0.0))
+}
+
+// openai-responses.js:510-704
+pub fn openai_responses_to_open_ai_response(chunk: Value, state: &mut Value) -> Res<Value> {
+    if !truthy(&chunk) {
+        if truthy(&read(state, "finishReasonSent")?) || !truthy(&opt(state, "started")) {
             return Ok(Value::Null);
         }
-        let fr = if idx(state, "toolCallIndex") > 0
-            || !crate::js::is_undefined(&p(state, "currentToolCallId"))
-                && !p(state, "currentToolCallId").is_null()
-        {
-            "tool_calls"
-        } else {
-            "stop"
-        };
-        put(state, "finishReasonSent", json!(true));
-        put(state, "finishReason", json!(fr));
-        let now = pinned::now_ms();
-        let created =
-            if crate::js::is_undefined(&p(state, "created")) || p(state, "created").is_null() {
-                (now / 1000.0).floor()
-            } else {
-                num(state, "created")
-            };
-        let mut x = crate::concerns_chunk::build_chunk(
-            json!({
-                "id": s(state, "chatId")
-                    .unwrap_or_else(|| format!("chatcmpl-{}", now as i64)),
-                "created": created,
-                "model": s(state, "model")
-                    .unwrap_or_else(|| nr_xlate_consts::MODEL_FALLBACK.into())
-            }),
-            json!({}),
-            json!(fr),
-        )?;
-        if usage_is_object(state) {
-            x["usage"] = p(state, "usage");
-        }
-        return Ok(x);
+        return final_chunk(state, true);
     }
-    if let Some(error) = state_read_error(state, "started") {
-        return Err(error);
+    let kind = or(opt(&chunk, "type"), || opt(&chunk, "event"));
+    let data = or(opt(&chunk, "data"), || chunk.clone());
+    if !truthy(&read(state, "started")?) {
+        write(state, "started", json!(true))?;
+        write(state, "chatId", json!(new_chat_id()))?;
+        write(state, "created", now_seconds())?;
+        write(state, "toolCallIndex", json!(0))?;
+        write(state, "currentToolCallId", Value::Null)?;
+        ensure_collection(state, "respToolChatIndex", "$map")?;
+        ensure_collection(state, "respToolArgsEmitted", "$set")?;
     }
-    if let Some(error) = state_write_error(state, "started") {
-        return Err(error);
-    }
-    let typ = s(&chunk, "type").or_else(|| s(&chunk, "event"));
-    let data = if !crate::js::is_undefined(&p(&chunk, "data")) {
-        p(&chunk, "data")
-    } else {
-        chunk.clone()
-    };
-    if !b(state, "started") {
-        put(state, "started", json!(true));
-        put(
-            state,
-            "chatId",
-            json!(format!("chatcmpl-{}", pinned::now_ms() as i64)),
-        );
-        put(
-            state,
-            "created",
-            json!((pinned::now_ms() / 1000.0).floor() as i64),
-        );
-        put(state, "toolCallIndex", json!(0));
-        put(state, "currentToolCallId", Value::Null);
-        ensure_map(state, "respToolChatIndex");
-        ensure_set(state, "respToolArgsEmitted");
-    }
-    let meta = json!({
-        "id": p(state, "chatId"),
-        "created": p(state, "created"),
-        "model": s(state, "model")
-            .unwrap_or_else(|| nr_xlate_consts::MODEL_FALLBACK.into())
-    });
-    match typ.as_deref() {
-        Some("response.output_text.delta") => {
-            let d = s(&data, "delta").unwrap_or_default();
-            if d.is_empty() {
-                Ok(Value::Null)
-            } else {
-                Ok(crate::concerns_chunk::build_chunk(
-                    meta,
-                    json!({"content":d}),
-                    u(),
-                )?)
-            }
+    let item = opt(&data, "item");
+    let item_kind = opt(&item, "type");
+    let is_call = item_kind == ITEM::FUNCTION_CALL || item_kind == ITEM::CUSTOM_TOOL_CALL;
+    match kind.as_str().unwrap_or_default() {
+        "response.output_text.delta" => {
+            text_delta(state, &data, |delta| Ok(json!({"content": delta})))
         }
-        Some("response.output_text.done") => Ok(Value::Null),
-        Some("response.output_item.added")
-            if [
-                Some(nr_xlate_consts::RESPONSES_ITEM::FUNCTION_CALL),
-                Some(nr_xlate_consts::RESPONSES_ITEM::CUSTOM_TOOL_CALL),
-            ]
-            .contains(&s(&p(&data, "item"), "type").as_deref()) =>
-        {
-            let item = p(&data, "item");
-            let id = s(&item, "call_id").unwrap_or_else(|| "call_0".into());
-            put(state, "currentToolCallId", json!(id));
-            let key = s(&item, "id").unwrap_or_else(|| id.clone());
-            ensure_map(state, "respToolChatIndex");
-            let ix = map_get(&state["respToolChatIndex"], &json!(key))
-                .and_then(|v| v.as_i64())
-                .unwrap_or_else(|| {
-                    let n = idx(state, "toolCallIndex");
-                    put(state, "toolCallIndex", json!(n + 1));
-                    map_set(&mut state["respToolChatIndex"], json!(key), json!(n));
-                    n
-                });
-            Ok(crate::concerns_chunk::build_chunk(
-                meta,
-                json!({
-                    "tool_calls": [{
-                        "index": ix,
-                        "id": id,
-                        "type": "function",
-                        "function": {
-                            "name": s(&item, "name").unwrap_or_default(),
-                            "arguments": ""
-                        }
-                    }]
-                }),
-                u(),
-            )?)
+        "response.output_item.added" if is_call => tool_added(state, &data, &item),
+        "response.function_call_arguments.delta" | "response.custom_tool_call_input.delta" => {
+            tool_arguments_delta(state, &data)
         }
-        Some("response.function_call_arguments.delta")
-        | Some("response.custom_tool_call_input.delta") => {
-            let d = s(&data, "delta").unwrap_or_default();
-            if d.is_empty() {
-                Ok(Value::Null)
-            } else {
-                let ix = map_get(
-                    &state["respToolChatIndex"],
-                    &json!(s(&data, "item_id").unwrap_or_default()),
-                )
-                .and_then(|v| v.as_i64())
-                .unwrap_or_else(|| (idx(state, "toolCallIndex") - 1).max(0));
-                set_add(&mut state["respToolArgsEmitted"], json!(ix));
-                Ok(crate::concerns_chunk::build_chunk(
-                    meta,
-                    json!({"tool_calls":[{"index":ix,"function":{"arguments":d}}]}),
-                    u(),
-                )?)
-            }
-        }
-        Some("response.output_item.done") => {
-            let item = p(&data, "item");
-            let key = s(&item, "id").or_else(|| s(&data, "item_id"));
-            let ix = key
-                .as_ref()
-                .and_then(|k| map_get(&p(state, "respToolChatIndex"), &json!(k)))
-                .and_then(|v| v.as_i64())
-                .unwrap_or_else(|| (idx(state, "toolCallIndex") - 1).max(0));
-            let args = s(&item, "arguments").unwrap_or_default();
-            if !args.is_empty() && !set_has(&p(state, "respToolArgsEmitted"), ix) {
-                set_add(&mut state["respToolArgsEmitted"], json!(ix));
-                Ok(crate::concerns_chunk::build_chunk(
-                    meta,
-                    json!({"tool_calls":[{"index":ix,"function":{"arguments":args}}]}),
-                    u(),
-                )?)
-            } else {
-                Ok(Value::Null)
-            }
-        }
-        Some("response.reasoning_summary_text.delta") => {
-            let d = s(&data, "delta").unwrap_or_default();
-            if d.is_empty() {
-                Ok(Value::Null)
-            } else {
-                Ok(crate::concerns_chunk::build_chunk(
-                    meta,
-                    crate::concerns_reasoning::reasoning_delta(json!(d), json!(false))?,
-                    u(),
-                )?)
-            }
-        }
-        Some("response.completed") | Some("response.done") => {
-            let r = p(&data, "response");
-            let us = p(&r, "usage");
-            if us.is_object() && !crate::js::is_undefined(&p(&r, "usage")) {
-                let input = num(&us, "input_tokens").max(num(&us, "prompt_tokens"));
-                let output = num(&us, "output_tokens").max(num(&us, "completion_tokens"));
-                put(
-                    state,
-                    "usage",
-                    crate::concerns_usage::build_usage(json!({
-                        "promptTokens": input,
-                        "completionTokens": output,
-                        "totalTokens": input + output,
-                        "cachedTokens": num(
-                            &p(&us, "input_tokens_details"),
-                            "cached_tokens"
-                        )
-                    }))?,
-                );
-            }
-            if b(state, "finishReasonSent") {
-                Ok(Value::Null)
-            } else {
-                let fr = if idx(state, "toolCallIndex") > 0 {
-                    "tool_calls"
-                } else {
-                    "stop"
-                };
-                put(state, "finishReasonSent", json!(true));
-                put(state, "finishReason", json!(fr));
-                let mut x = crate::concerns_chunk::build_chunk(meta, json!({}), json!(fr))?;
-                if usage_is_object(state) {
-                    x["usage"] = p(state, "usage");
-                }
-                Ok(x)
-            }
-        }
-        Some("error") | Some("response.failed") => {
-            if b(state, "finishReasonSent") {
-                Ok(Value::Null)
-            } else {
-                let e = if let Some(error) = data.get("error") {
-                    if error.is_object() {
-                        error.clone()
-                    } else {
-                        u()
-                    }
-                } else {
-                    chunk
-                        .as_object()
-                        .and_then(|v| v.get("response"))
-                        .and_then(|v| v.get("error"))
-                        .cloned()
-                        .unwrap_or_else(u)
-                };
-                put(state, "error", e.clone());
-                put(state, "finishReasonSent", json!(true));
-                let msg = s(&e, "message")
-                    .unwrap_or_else(|| serde_json::to_string(&e).unwrap_or_default());
-                Ok(crate::concerns_chunk::build_chunk(
-                    meta,
-                    json!({"content":format!("[Error] {msg}")}),
-                    json!("stop"),
-                )?)
-            }
-        }
+        "response.output_item.done" if is_call => tool_done(state, &data, &item),
+        "response.completed" | "response.done" => completed(state, &data),
+        "error" | "response.failed" => failed(state, &data),
+        "response.reasoning_summary_text.delta" => text_delta(state, &data, |delta| {
+            crate::concerns_reasoning::reasoning_delta(delta, json!(false))
+        }),
         _ => Ok(Value::Null),
     }
 }
 
-/// `state.usage && typeof state.usage === "object"` (file.js:526, 663): null, undefined and
-/// primitives are skipped.
-fn usage_is_object(state: &Value) -> bool {
-    let usage = p(state, "usage");
-    (usage.is_object() && !crate::js::is_undefined(&usage)) || usage.is_array()
+/// `data.delta || ""`, nothing for an empty one (:554-562, :693-700).
+fn text_delta(state: &Value, data: &Value, wrap: impl FnOnce(Value) -> Res<Value>) -> Res<Value> {
+    let delta = opt(data, "delta");
+    if !truthy(&delta) {
+        return Ok(Value::Null);
+    }
+    chunk_of(chunk_meta(state), wrap(delta)?, undefined())
+}
+
+fn tool_chunk(state: &Value, call: Value) -> Res<Value> {
+    chunk_of(
+        chunk_meta(state),
+        json!({"tool_calls": [call]}),
+        undefined(),
+    )
+}
+
+// openai-responses.js:574-598
+fn tool_added(state: &mut Value, data: &Value, item: &Value) -> Res<Value> {
+    let call_id = or(opt(item, "call_id"), || {
+        json!(format!("call_{}", pinned::now_ms() as i64))
+    });
+    write(state, "currentToolCallId", call_id.clone())?;
+    collection(state, "respToolChatIndex", "$map")?;
+    let key = or(opt(item, "id"), || {
+        or(opt(data, "item_id"), || call_id.clone())
+    });
+    let known = map_get(&opt(state, "respToolChatIndex"), &key);
+    let index = if no_base(&known).is_none() {
+        known
+    } else {
+        let next = to_number(&opt(state, "toolCallIndex"));
+        write(state, "toolCallIndex", crate::js::number(next + 1.0))?;
+        let index = crate::js::number(next);
+        map_set(state, "respToolChatIndex", key, index.clone())?;
+        index
+    };
+    let name = or(opt(item, "name"), || json!(""));
+    tool_chunk(
+        state,
+        json!({
+            "index": index,
+            "id": call_id,
+            "type": "function",
+            "function": {"name": name, "arguments": ""}
+        }),
+    )
+}
+
+// openai-responses.js:602-614
+fn tool_arguments_delta(state: &mut Value, data: &Value) -> Res<Value> {
+    let delta = opt(data, "delta");
+    if !truthy(&delta) {
+        return Ok(Value::Null);
+    }
+    let item_id = opt(data, "item_id");
+    let known = if truthy(&item_id) {
+        map_get(&opt(state, "respToolChatIndex"), &item_id)
+    } else {
+        undefined()
+    };
+    let index = nullish(&known, &last_tool_index(state));
+    set_add(state, "respToolArgsEmitted", index.clone())?;
+    tool_chunk(
+        state,
+        json!({"index": index, "function": {"arguments": delta}}),
+    )
+}
+
+// openai-responses.js:619-634
+fn tool_done(state: &mut Value, data: &Value, item: &Value) -> Res<Value> {
+    let key = or(opt(item, "id"), || opt(data, "item_id"));
+    // `(key && map?.get(key)) ?? last`: a falsy key that is not nullish stays the index.
+    let known = if truthy(&key) {
+        map_get(&opt(state, "respToolChatIndex"), &key)
+    } else {
+        key
+    };
+    let index = nullish(&known, &last_tool_index(state));
+    let arguments = opt(item, "arguments");
+    if !arguments.is_string() || !truthy(&arguments) {
+        return Ok(Value::Null);
+    }
+    if set_has(&opt(state, "respToolArgsEmitted"), &index) {
+        return Ok(Value::Null);
+    }
+    set_add(state, "respToolArgsEmitted", index.clone())?;
+    tool_chunk(
+        state,
+        json!({"index": index, "function": {"arguments": arguments}}),
+    )
+}
+
+// openai-responses.js:637-670
+fn completed(state: &mut Value, data: &Value) -> Res<Value> {
+    let usage = opt(&opt(data, "response"), "usage");
+    if nr_jsw::is_object(&usage) {
+        let pick = |a: &str, b: &str| or(opt(&usage, a), || or(opt(&usage, b), || json!(0)));
+        let input = pick("input_tokens", "prompt_tokens");
+        let output = pick("output_tokens", "completion_tokens");
+        let cached = or(
+            opt(&opt(&usage, "input_tokens_details"), "cached_tokens"),
+            || or(opt(&usage, "cache_read_input_tokens"), || json!(0)),
+        );
+        let total = if input.is_number() && output.is_number() {
+            crate::js::number(number(&input) + number(&output))
+        } else {
+            json!(format!("{}{}", to_string(&input), to_string(&output)))
+        };
+        let built = crate::concerns_usage::build_usage(json!({
+            "promptTokens": input,
+            "completionTokens": output,
+            "totalTokens": total,
+            "cachedTokens": cached
+        }))?;
+        write(state, "usage", built)?;
+    }
+    if truthy(&opt(state, "finishReasonSent")) {
+        return Ok(Value::Null);
+    }
+    final_chunk(state, false)
+}
+
+// openai-responses.js:673-690
+fn failed(state: &mut Value, data: &Value) -> Res<Value> {
+    if truthy(&opt(state, "finishReasonSent")) {
+        return Ok(Value::Null);
+    }
+    let error = or(opt(data, "error"), || opt(&opt(data, "response"), "error"));
+    if !truthy(&error) {
+        return Ok(Value::Null);
+    }
+    write(state, "error", error.clone())?;
+    write(state, "finishReasonSent", json!(true))?;
+    let message = or(opt(&error, "message"), || json!(nr_jsw::stringify(&error)));
+    chunk_of(
+        late_chunk_meta(state),
+        json!({"content": format!("[Error] {}", to_string(&message))}),
+        json!("stop"),
+    )
 }

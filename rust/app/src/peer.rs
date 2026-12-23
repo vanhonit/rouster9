@@ -36,12 +36,23 @@ fn first_forwarded(value: &str) -> Option<&str> {
         .filter(|v| !v.is_empty())
 }
 
+/// route.js 216-218: another 9router is reading our model list. It only asks for less work, so
+/// it may come from a client; without it two gateways would read each other's list forever.
+pub(crate) const INTERNAL_MODELS_FETCH_HEADER: &str = "x-9r-internal-models-fetch";
+
+fn is_peer_header(name: &str) -> bool {
+    name.starts_with("x-9r-") && ![INTERNAL_MODELS_FETCH_HEADER, PASSWORD_HEADER].contains(&name)
+}
+
+/// The password of a backup. It claims nothing: the route checks it like a login.
+const PASSWORD_HEADER: &str = "x-9r-password";
+
 fn strip_peer_headers(headers: &mut HeaderMap) {
     headers.remove("x-forwarded-for");
     headers.remove("x-real-ip");
     let names: Vec<HeaderName> = headers
         .keys()
-        .filter(|name| name.as_str().starts_with("x-9r-"))
+        .filter(|name| is_peer_header(name.as_str()))
         .cloned()
         .collect();
     for name in names {
@@ -52,7 +63,11 @@ fn strip_peer_headers(headers: &mut HeaderMap) {
 pub(crate) fn normalize(headers: &mut HeaderMap, peer: SocketAddr) -> PeerContext {
     let forwarded = header_text(headers, "x-forwarded-for");
     let real = header_text(headers, "x-real-ip");
-    let via_proxy = forwarded.is_some() || real.is_some();
+    // Presence, not the converted text: a forwarding header whose value is not valid
+    // visible ASCII (`to_str` fails) is still a proxy tell the client DID send. Dropping
+    // the marker with the unreadable value would let a proxy hop pass for a direct peer,
+    // so the marker follows the header, the trusted IP text only follows a readable one.
+    let via_proxy = headers.contains_key("x-forwarded-for") || headers.contains_key("x-real-ip");
     let socket_ip = peer.ip().to_string();
     let effective_client_ip = if is_loopback_text(&socket_ip) {
         real.as_deref()
@@ -115,7 +130,7 @@ pub(crate) fn should_inject_fallback(context: &PeerContext) -> bool {
 }
 
 pub(crate) fn is_sensitive_forwarding_header(name: &HeaderName) -> bool {
-    matches!(name.as_str(), "x-forwarded-for" | "x-real-ip") || name.as_str().starts_with("x-9r-")
+    matches!(name.as_str(), "x-forwarded-for" | "x-real-ip") || is_peer_header(name.as_str())
 }
 
 pub(crate) fn fallback_ip_header(context: &PeerContext) -> Option<HeaderValue> {
@@ -202,6 +217,23 @@ mod tests {
         let context = normalize(&mut headers, peer("::ffff:127.0.0.1"));
         assert_eq!(context.effective_client_ip, "198.51.100.7");
         assert!(context.via_proxy);
+    }
+
+    #[test]
+    fn non_text_forwarding_value_still_marks_the_proxy_hop() {
+        // obs-text bytes fail `to_str`, so the value can never be trusted as an IP — but
+        // the header is present, and a proxy hop must not pass for a direct peer just
+        // because its XFF view is unreadable.
+        let mut headers = HeaderMap::new();
+        headers.insert(
+            HeaderName::from_static("x-forwarded-for"),
+            HeaderValue::from_bytes(&b"198.51.100.2\xff"[..]).unwrap(),
+        );
+        let context = normalize(&mut headers, peer("127.0.0.1"));
+        assert!(context.via_proxy);
+        assert_eq!(context.effective_client_ip, "127.0.0.1");
+        assert!(should_inject_fallback(&context));
+        assert!(headers.is_empty());
     }
 
     #[test]

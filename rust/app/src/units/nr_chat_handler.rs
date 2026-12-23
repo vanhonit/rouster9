@@ -19,31 +19,48 @@ use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
 use futures_util::StreamExt;
 use nr_chat_core::live_stream::{DEBUG_TAG, LiveStream};
-use nr_chat_core::request_detail::{build_request_detail, extract_request_config};
 use nr_chat_core::seams::{Hooks as CoreHooks, Logger as PumpLogger, UsageStore as PumpUsageStore};
 use nr_chat_core::sse_stream::{SseIo, SseStreamOptions};
 use nr_chat_core::stream_controller::{PipeEffect, StreamError};
+use nr_executors::error::ExecFailure;
+use nr_executors::token_refresh::refresh_provider_credentials;
 use nr_executors::transport::BodyStream;
 use serde_json::{Map, Value, json};
 
 use self::nr_chat_live::{
-    DbUsage, LiveCoreHooks, LiveExecutor, LiveTrace, NoBypass, NoRefresh, NoSavers, NoSink,
-    StdoutLogger,
+    DbUsage, LiveCoreHooks, LiveExecHooks, LiveExecutor, LiveTrace, NoBypass, NoRefresh, NoSavers,
+    NoSink, ReqwestTransport, StdoutLogger,
 };
 use crate::db::Database;
 use crate::original::{self, Original};
+use crate::peer::{self, PeerContext};
+use crate::standalone::{chat_local, remote_refusal};
 
 // Declared here, not in the generated units/mod.rs (rewritten by `rust-anything app wire`).
+#[path = "nr_chat_combo.rs"]
+mod nr_chat_combo;
 #[path = "nr_chat_gate.rs"]
 mod nr_chat_gate;
+pub(crate) use nr_chat_gate::{owns_logins, takes_api_key};
+pub(super) use nr_chat_live::{ReqwestTransport as DirectTransport, uuid_v4};
 #[path = "nr_chat_live.rs"]
 pub(super) mod nr_chat_live;
 
 const VARY_BODY: &str = "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding";
 const MAX_BODY: usize = 64 * 1024 * 1024;
 
-async fn fallback(req: Request) -> Response {
+const READ_FAILED: &str = "a database read failed before the commit point";
+
+fn standalone(req: &Request) -> bool {
+    req.extensions()
+        .get::<Original>()
+        .is_some_and(Original::is_standalone)
+}
+
+/// Hybrid: Node answers. Standalone: 501 carrying `reason`.
+async fn fallback(req: Request, reason: &str) -> Response {
     match req.extensions().get::<Original>().cloned() {
+        Some(original) if original.is_standalone() => original::port_gap(reason),
         Some(original) => original::proxy(axum::extract::State(original), req).await,
         None => StatusCode::INTERNAL_SERVER_ERROR.into_response(),
     }
@@ -78,14 +95,17 @@ fn response_from_handler(value: Value) -> Response {
         }
     }
     builder = builder.header("vary", VARY_BODY);
-    // Error responses carry a JSON value; bypass responses already carry exact raw JSON/SSE text.
-    let body = value["body"].as_str().map_or_else(
+    builder
+        .body(Body::from(body_text(&value)))
+        .unwrap_or_else(|_| StatusCode::INTERNAL_SERVER_ERROR.into_response())
+}
+
+/// Error responses carry a JSON value; bypass responses already carry exact raw JSON/SSE text.
+fn body_text(value: &Value) -> String {
+    value["body"].as_str().map_or_else(
         || serde_json::to_string(&value["body"]).unwrap_or_else(|_| "{}".to_owned()),
         str::to_owned,
-    );
-    builder
-        .body(Body::from(body))
-        .unwrap_or_else(|_| StatusCode::INTERNAL_SERVER_ERROR.into_response())
+    )
 }
 
 /// `response_from_handler` for a streaming answer: the same status and header handling
@@ -134,6 +154,15 @@ struct PumpCtx {
     /// `chatCore.js:358` `pending`: the handle the pre-pump core started; the pump's
     /// `onTerminal: trackDone` (chatCore.js:563) finishes it at the stream's terminal.
     pending_handle: Option<nr_db::repos::usage_repo::PendingHandle>,
+    /// `chatCore.js:559-562`: `{source, target, toolNameMap, customToolNames}` of the streaming
+    /// call, as the core's outcome carries them; `None` on the stubbed path. The pump picks
+    /// `translate` iff `source !== target` (streamingHandler.js:38 `needsTranslation`).
+    stream_formats: Option<Value>,
+    /// `chatCore.js:559-562` `credentials`: the credentials after chatCore's mutations, as the
+    /// core's outcome carries them (`value.credentials`); the translate transform reads them.
+    credentials: Value,
+    /// chat.js `userAgent`: `buildTransformStream` reads it.
+    user_agent: String,
 }
 
 /// The pump context plus the retained upstream body: one committed streaming request.
@@ -171,6 +200,8 @@ struct Live {
     live_response: Option<Value>,
     /// The `sharedCtx` captured at the live handoff, moved into the pump with the body.
     live_ctx: Option<PumpCtx>,
+    /// Why the gate refused; standalone answers it in its 501.
+    deferred: Option<String>,
 }
 
 /// What the gate reads from the process, captured once by `handle`.
@@ -178,13 +209,16 @@ struct Live {
 struct GateEnv {
     enabled: bool,
     env_proxy: bool,
+    logins: bool,
+    /// No Node behind this server.
+    alone: bool,
     handle: tokio::runtime::Handle,
     committed: Arc<AtomicBool>,
 }
 
 type Shared = Rc<RefCell<Live>>;
 
-struct DbCall<'a>(&'a Database);
+pub(super) struct DbCall<'a>(pub(super) &'a Database);
 impl nr_chat_seams::Db for DbCall<'_> {
     fn call(&mut self, name: &str, args: &[Value]) -> Result<Value, String> {
         match self.0.call(name, args) {
@@ -259,6 +293,7 @@ fn gate(
     Ok(nr_chat_gate::eligible(&nr_chat_gate::GateInput {
         enabled: live.gate.enabled,
         env_proxy: live.gate.env_proxy,
+        logins: live.gate.logins,
         url: &live.url,
         body: &live.body,
         settings: &settings,
@@ -303,6 +338,7 @@ impl nr_chat_handler::seams::AuthProvider for Auth {
                 Some(Err(reason)) => {
                     eprintln!("[RUST-CHAT] deferred to Node: {reason}");
                     live.phase = Phase::Deferred;
+                    live.deferred = Some(reason);
                 }
                 // A failed read already marked the request for Node.
                 None => live.phase = Phase::Deferred,
@@ -400,16 +436,29 @@ impl nr_chat_handler::seams::ModelService for Models {
     }
 }
 
-/// OAuth refresh transports are not ported; the gate admits API-key connections only, whose
-/// `shouldRefreshCredentials` is false, so these are never reached on an admitted request.
-struct NoRefreshClients;
-impl nr_chat_seams::RefreshClients for NoRefreshClients {
+/// The refresh before a request (`checkAndRefreshToken`). Codex is ported; another provider's
+/// login ends the request. A refresh token is single use, and Node's background refresh would spend
+/// the same one: the gate admits a login only when this process owns it (`owns_logins`).
+pub(super) struct LiveRefreshClients(pub(super) tokio::runtime::Handle);
+impl nr_chat_seams::RefreshClients for LiveRefreshClients {
     fn refresh_provider_credentials(
         &mut self,
         provider: &str,
-        _credentials: &Value,
+        credentials: &Value,
     ) -> Result<Option<Value>, String> {
-        Err(format!("token refresh for {provider} is not ported"))
+        let mut transport = ReqwestTransport::new()?;
+        let mut hooks = LiveExecHooks::new(self.0.clone());
+        let refreshed = self.0.block_on(refresh_provider_credentials(
+            provider,
+            credentials,
+            &mut hooks,
+            &mut transport,
+        ));
+        match refreshed {
+            Ok(value) => Ok((!value.is_null()).then_some(value)),
+            Err(ExecFailure::Thrown(error)) => Err(error.to_string_js()),
+            Err(ExecFailure::Unsupported(reason)) => Err(reason),
+        }
     }
     fn refresh_copilot_token(&mut self, _token: &Value) -> Option<Value> {
         None
@@ -424,10 +473,10 @@ impl nr_chat_handler::seams::TokenRefresh for Refresh {
             return credentials;
         }
         let fallback = credentials.clone();
-        with_db(&self.0, fallback, |db, _| {
+        with_db(&self.0, fallback, |db, live| {
             nr_chat_seams::check_and_refresh_token(
                 db,
-                &mut NoRefreshClients,
+                &mut LiveRefreshClients(live.gate.handle.clone()),
                 provider,
                 &credentials,
                 &json!({}),
@@ -482,8 +531,9 @@ struct KeyAccess(Shared);
 impl nr_chat_handler::seams::KeyAccess for KeyAccess {
     fn get_key_access_context(&mut self, request: &Value) -> Value {
         with_db(&self.0, Value::Null, |db, live| {
+            let now = now_ms() as i64;
             live.key_access =
-                nr_chat_seams::get_key_access_context(db, &request["headers"], &live.url)?;
+                nr_chat_seams::get_key_access_context(db, &request["headers"], &live.url, now)?;
             Ok(Value::Null)
         })
     }
@@ -492,10 +542,11 @@ impl nr_chat_handler::seams::KeyAccess for KeyAccess {
             let requested = Value::String(model.to_owned());
             let denied =
                 nr_chat_seams::enforce_key_access(db, live.key_access.as_mut(), &requested)?;
-            Ok(
-                denied
-                    .map(|denied| nr_chat_handler::error_response(denied.status, &denied.message)),
-            )
+            Ok(denied.map(|denied| {
+                denied.limit_response().unwrap_or_else(|| {
+                    nr_chat_handler::error_response(denied.status, &denied.message)
+                })
+            }))
         })
     }
 }
@@ -588,9 +639,12 @@ impl nr_chat_handler::seams::ChatCore for Core {
                 .get("connectionId")
                 .cloned()
                 .unwrap_or_else(nr_jsw::undefined),
+            // chat.js:89: the client's gateway key. `credentials.apiKey` is the upstream
+            // provider's secret and must never reach usage rows. An empty key is keyless
+            // (requestDetail.js:146 `apiKey || undefined`).
             api_key: args
-                .get("credentials")
-                .and_then(|credentials| credentials.get("apiKey"))
+                .get("apiKey")
+                .filter(|key| nr_jsw::truthy(key))
                 .cloned()
                 .unwrap_or(Value::Null),
             request_body: args.get("body").cloned().unwrap_or(Value::Null),
@@ -602,6 +656,12 @@ impl nr_chat_handler::seams::ChatCore for Core {
             started_at_ms: self.0.borrow().started_at_ms,
             detail_id: None,
             pending_handle: None,
+            stream_formats: None,
+            credentials: Value::Null,
+            user_agent: args["clientRawRequest"]["headers"]["user-agent"]
+                .as_str()
+                .unwrap_or("")
+                .to_owned(),
         };
         // chatCore.js:146-148 classes a body as streaming unless `stream` is exactly false —
         // the same test the gate applies (`nr_chat_gate::non_streaming`). Only such a body
@@ -661,6 +721,9 @@ impl nr_chat_handler::seams::ChatCore for Core {
                     // chatCore.js:563 `onTerminal: trackDone`: the pump finishes the handle
                     // the core started; the seam captured it during the start.
                     ctx.pending_handle = usage.last_pending_handle.take();
+                    // chatCore.js:559-562: the streaming call's format facts and credentials.
+                    ctx.stream_formats = value.get("streamFormats").cloned();
+                    ctx.credentials = value.get("credentials").cloned().unwrap_or(Value::Null);
                     let mut live = self.0.borrow_mut();
                     live.live_stream = Some(body);
                     live.live_abort = executor.request_abort_controller();
@@ -727,37 +790,56 @@ impl nr_chat_handler::seams::Clock for Clock {
 /// How one handler run ended.
 enum RunOutcome {
     /// Node answers: the gate refused, a pre-commit read failed, or a seam is unsupported.
-    Original,
+    /// Carries the reason, which standalone reports instead.
+    Original(String),
     /// Rust answers with this handler response.
     Answer(Value),
     /// Rust answers with this handler response streamed through the F5/F6 pump over the
     /// retained upstream body (`pipeWithDisconnect`, streamHandler.js:195-259).
     Stream(Value, Box<PumpJob>),
+    /// Rust answers through the combo loop of `nr_chat_combo`; nothing is sent yet.
+    Combo(nr_chat_handler::ComboPlan),
+}
+
+/// One member of an admitted combo: `handleSingleModelChat(body, model, ...)`.
+struct Member {
+    body: Value,
+    model: String,
+    api_key: Option<String>,
 }
 
 /// The handler's answer. Before the commit point any failure proxies to Node; after it the
-/// request is Rust's and every failure is a Rust 500.
+/// request is Rust's and every failure is a Rust 500. A combo `member` is past that point.
 fn run_handler(
     database: Arc<Database>,
     url: String,
     input: &Value,
     gate_env: GateEnv,
+    member: Option<Member>,
 ) -> RunOutcome {
+    let alone = gate_env.alone;
     let started_at_ms = now_ms();
+    let body = member.as_ref().map_or(&input["body"], |m| &m.body).clone();
+    let phase = if member.is_some() {
+        Phase::Committed
+    } else {
+        Phase::Pending
+    };
     let shared: Shared = Rc::new(RefCell::new(Live {
         database,
         url,
         key_access: None,
         failed: false,
         gate: gate_env,
-        body: input["body"].clone(),
-        phase: Phase::Pending,
+        body,
+        phase,
         fatal: None,
         started_at_ms,
         live_stream: None,
         live_abort: None,
         live_response: None,
         live_ctx: None,
+        deferred: None,
     }));
     let mut auth = Auth(Rc::clone(&shared));
     let mut settings = Settings(Rc::clone(&shared));
@@ -783,7 +865,29 @@ fn run_handler(
         chat_core: &mut core,
         clock: &mut clock,
     };
-    let outcome = nr_chat_handler::handle_chat_with_seams(input, None, &mut seams);
+    let outcome = match &member {
+        None => nr_chat_handler::handle_chat_with_seams(input, None, &mut seams),
+        Some(member) => nr_chat_handler::handle_single_model(
+            input,
+            &nr_chat_handler::client_raw_request(input),
+            &member.body,
+            &member.model,
+            member.api_key.as_deref(),
+            &mut seams,
+        ),
+    };
+    if member.is_none()
+        && let Ok(nr_chat_handler::HandlerOutcome::Combo(plan)) = outcome
+    {
+        return match nr_chat_combo::admit(&shared, plan, alone) {
+            _ if shared.borrow().failed => RunOutcome::Original(READ_FAILED.to_owned()),
+            Ok(plan) => RunOutcome::Combo(plan),
+            Err(reason) => {
+                eprintln!("[RUST-CHAT] deferred to Node: {reason}");
+                RunOutcome::Original(reason)
+            }
+        };
+    }
     let mut live = shared.borrow_mut();
     let stream = live.live_stream.take();
     let abort = live.live_abort.take();
@@ -816,20 +920,32 @@ fn run_handler(
                                     started_at_ms,
                                     detail_id: None,
                                     pending_handle: None,
+                                    stream_formats: None,
+                                    credentials: Value::Null,
+                                    user_agent: String::new(),
                                 }),
                             }),
                         );
                     }
                     RunOutcome::Answer(value)
                 }
+                Ok(nr_chat_handler::HandlerOutcome::Combo(plan)) => RunOutcome::Combo(plan),
                 Err(error) => committed_failure(&format!("{error:?}")),
             }
         }
-        Phase::Deferred => RunOutcome::Original,
-        Phase::Pending if live.failed => RunOutcome::Original,
+        Phase::Deferred => RunOutcome::Original(
+            live.deferred
+                .take()
+                .unwrap_or_else(|| READ_FAILED.to_owned()),
+        ),
+        Phase::Pending if live.failed => RunOutcome::Original(READ_FAILED.to_owned()),
         Phase::Pending => match outcome {
             Ok(nr_chat_handler::HandlerOutcome::Response(value)) => RunOutcome::Answer(value),
-            Err(_) => RunOutcome::Original,
+            Ok(nr_chat_handler::HandlerOutcome::Combo(plan)) => RunOutcome::Combo(plan),
+            Err(nr_chat_handler::HandlerError::Unsupported(reason)) => RunOutcome::Original(reason),
+            Err(nr_chat_handler::HandlerError::InvalidJson) => {
+                RunOutcome::Original("invalid request body".to_owned())
+            }
         },
     }
 }
@@ -911,15 +1027,45 @@ fn streaming_body(job: PumpJob, logger: SendLogger) -> Body {
         };
         let provider = nr_jsw::js_to_string(&ctx.provider);
         let model = nr_jsw::js_to_string(&ctx.model);
-        let options = SseStreamOptions::passthrough(
-            ctx.provider.clone(),
-            ctx.model.clone(),
-            ctx.connection_id.clone(),
-            ctx.request_body.clone(),
-            ctx.api_key.clone(),
-            json!({"$map": []}),
-            STREAM_DEBUG_ENABLED,
-        );
+        // `streamingHandler.js:38` `needsTranslation(targetFormat, sourceFormat)` =
+        // `sourceFormat !== targetFormat`: the transform translates iff the client format
+        // differs from the provider's response format; otherwise the passthrough transform
+        // (which has no tool-name map, :42).
+        let options = match &ctx.stream_formats {
+            Some(formats)
+                if nr_chat_core::streaming::translates_stream(
+                    &provider,
+                    formats,
+                    &ctx.user_agent,
+                ) =>
+            {
+                SseStreamOptions::translate(
+                    formats.get("target").cloned().unwrap_or(Value::Null),
+                    formats.get("source").cloned().unwrap_or(Value::Null),
+                    ctx.provider.clone(),
+                    formats.get("toolNameMap").cloned().unwrap_or(Value::Null),
+                    ctx.model.clone(),
+                    ctx.connection_id.clone(),
+                    ctx.request_body.clone(),
+                    ctx.api_key.clone(),
+                    formats
+                        .get("customToolNames")
+                        .cloned()
+                        .unwrap_or(Value::Null),
+                    ctx.credentials.clone(),
+                    STREAM_DEBUG_ENABLED,
+                )
+            }
+            _ => SseStreamOptions::passthrough(
+                ctx.provider.clone(),
+                ctx.model.clone(),
+                ctx.connection_id.clone(),
+                ctx.request_body.clone(),
+                ctx.api_key.clone(),
+                json!({"$map": []}),
+                STREAM_DEBUG_ENABLED,
+            ),
+        };
         let live = match LiveStream::new(
             options,
             &provider,
@@ -928,9 +1074,33 @@ fn streaming_body(job: PumpJob, logger: SendLogger) -> Body {
             &mut hooks,
         ) {
             Ok(mut live) => {
-                // streamingHandler.js:100-104: the abort terminal of a non-Responses
-                // passthrough is `buildStreamErrorBytes(504, message, "openai")`.
-                live.set_terminal(Box::new(stream_error_bytes));
+                let client_format = ctx
+                    .stream_formats
+                    .as_ref()
+                    .and_then(|formats| formats.get("source"))
+                    .cloned()
+                    .unwrap_or_else(|| json!("openai"));
+                // streamingHandler.js:99-102: Responses on both sides ends in `response.failed`.
+                let responses = client_format == "openai-responses"
+                    && ctx
+                        .stream_formats
+                        .as_ref()
+                        .is_some_and(|f| f["target"] == client_format);
+                live.set_terminal(Box::new(move |message| {
+                    if responses {
+                        aborted_responses_bytes()
+                    } else {
+                        stream_error_bytes_for_format(message, &client_format)
+                    }
+                }));
+                if let Some(handle) = ctx.pending_handle {
+                    let mut finish = DbUsage::new(Arc::clone(&database));
+                    let mut activity = DbUsage::new(Arc::clone(&database));
+                    live.controller.set_callbacks(
+                        Some(Box::new(move || finish.finish_handle(handle, false))),
+                        Some(Box::new(move || activity.touch_handle(handle))),
+                    );
+                }
                 live
             }
             Err(error) => {
@@ -957,6 +1127,7 @@ fn streaming_body(job: PumpJob, logger: SendLogger) -> Body {
             },
             done_line: None,
             logger,
+            sink_logger: SendLogger(Box::new(StdoutLogger)),
             debug_enabled: STREAM_DEBUG_ENABLED,
             tx,
             request_abort: abort,
@@ -1100,6 +1271,10 @@ struct PumpRun {
     done: DoneCtx,
     done_line: Option<String>,
     logger: SendLogger,
+    /// The tap sink's own logger handle: the machine call holds `logger` while the sink
+    /// dispatches. Both are `StdoutLogger` (the pump's one injected logger), so the
+    /// sink's rows print exactly as `run_effects` prints them.
+    sink_logger: SendLogger,
     debug_enabled: bool,
     tx: tokio::sync::mpsc::Sender<Result<Bytes, std::io::Error>>,
     request_abort: nr_executors::AbortController,
@@ -1113,6 +1288,16 @@ impl PumpRun {
             PumpMsg::Eof | PumpMsg::Disconnected | PumpMsg::ReadError { .. }
         );
         let mut out: Vec<String> = Vec::new();
+        // The tap effects dispatch synchronously through the sink, in the order the JS
+        // pipe observes them: a chunk's dbg/clear/arm before the transform runs
+        // (streamHandler.js:238-254), the EOF dbg/clear before the F5 flush (:253), and
+        // the complete dbg/clear before the controller's onFinish (:229). The sink hands
+        // an `ArmTimer`'s pump id back and the machine records it on the watchdog BEFORE
+        // the transform runs, so a transform error's clear names the freshly armed
+        // deadline (a post-call acknowledgement leaked the new timer into an
+        // already-errored stream). Effects the sink cannot dispatch run through
+        // `run_effects` afterwards.
+        let mut deferred: Vec<PipeEffect> = Vec::new();
         let effects = {
             let PumpRun {
                 live,
@@ -1123,6 +1308,7 @@ impl PumpRun {
                 done,
                 done_line,
                 logger,
+                sink_logger,
                 debug_enabled,
                 ..
             } = self;
@@ -1156,14 +1342,33 @@ impl PumpRun {
                 time_string: &mut time,
                 on_terminal: Some(&mut terminal),
             };
+            // The sink borrows its own timer-table handle: the machine call holds `hooks`
+            // meanwhile, and the table and channel are shared state, so both instances arm
+            // and cancel the same timers in one sequence.
+            let sink_hooks = PumpHooks {
+                table: Arc::clone(&hooks.table),
+                fire: hooks.fire.clone(),
+                handle: hooks.handle.clone(),
+            };
+            let mut sink =
+                |effect: PipeEffect| match dispatch_tap_effect(effect, &sink_hooks, sink_logger) {
+                    TapDispatch::Armed(id) => Some(id),
+                    TapDispatch::Handled => None,
+                    TapDispatch::Deferred(effect) => {
+                        deferred.push(effect);
+                        None
+                    }
+                };
             match message {
                 PumpMsg::Chunk(chunk) => {
-                    live.on_raw_chunk(&chunk, &mut io, &mut out, hooks, logger)
+                    live.on_raw_chunk_with(&chunk, &mut io, &mut out, hooks, logger, &mut sink)
                 }
                 PumpMsg::Timer { id, generation } => {
                     live.on_timer(id, generation, &mut io, &mut out, hooks, logger)
                 }
-                PumpMsg::Eof => live.on_upstream_eof(&mut io, &mut out, hooks, logger),
+                PumpMsg::Eof => {
+                    live.on_upstream_eof_with(&mut io, &mut out, hooks, logger, &mut sink)
+                }
                 PumpMsg::Disconnected => live.on_disconnect("client_closed", hooks, logger),
                 PumpMsg::ReadError { name, message } => {
                     let error = StreamError {
@@ -1175,7 +1380,9 @@ impl PumpRun {
                 }
             }
         };
-        run_effects(effects, self);
+        let mut late = deferred;
+        late.extend(effects);
+        run_effects(late, self);
         // buildOnStreamComplete's log line (streamingHandler.js:156); kept out of the closure
         // so the one injected logger stays free for the machine's calls.
         if let Some(line) = self.done_line.take() {
@@ -1190,121 +1397,87 @@ impl PumpRun {
 
 /// `buildOnStreamComplete` (open-sse/handlers/chatCore/streamingHandler.js:132-157): the
 /// latency, the completion's requestDetails row update (`:140-152`, F7b a), the silent usage
-/// save, the `📊 DONE` line.
+/// save, the `📊 DONE` line. The math and the exact clock reads (falsy-`ttftAt` latency read,
+/// `total`, the detail timestamp, the silent-usage timestamp) live in
+/// [`nr_chat_core::streaming::stream_completion`]; this closure only hands it the real clock
+/// and writes the results through the pump's saver.
 fn done_callback<'a>(
     done: &'a DoneCtx,
     complete_usage: &'a mut DbUsage,
     slot: &'a mut Option<String>,
 ) -> impl FnMut(Value, Value, Value) + 'a {
     move |content: Value, tokens: Value, ttft: Value| {
-        let now = now_ms();
-        let total = now - done.started_at_ms;
-        let ttft_ms = if nr_jsw::truthy(&ttft) {
-            ttft.as_f64().unwrap_or(0.0) - done.started_at_ms
-        } else {
-            total
-        };
-        // streamingHandler.js:141 `safeContent = contentObj?.content || "[Empty streaming
-        // response]"` and `safeThinking = contentObj?.thinking || null`.
-        let raw_content = content.get("content").cloned().unwrap_or(Value::Null);
-        let safe_content = if nr_jsw::truthy(&raw_content) {
-            raw_content
-        } else {
-            json!("[Empty streaming response]")
-        };
-        let raw_thinking = content.get("thinking").cloned().unwrap_or(Value::Null);
-        let safe_thinking = if nr_jsw::truthy(&raw_thinking) {
-            raw_thinking
-        } else {
-            Value::Null
-        };
-        if let Some(id) = &done.detail_id {
-            // streamingHandler.js:140-152: the completion row update — `buildRequestDetail`
-            // re-saved under the SAME `streamDetailId` row (1) was saved under
-            // (streaming.rs:112-134), so the placeholder is replaced, not duplicated.
-            // streamingHandler.js:142 `usage || {prompt_tokens: 0, completion_tokens: 0}`.
-            let detail_tokens = if nr_jsw::truthy(&tokens) {
-                tokens.clone()
-            } else {
-                json!({"prompt_tokens": 0, "completion_tokens": 0})
-            };
-            let detail = build_request_detail(
-                json!({
-                    "provider": done.provider,
-                    "model": done.model,
-                    "connectionId": done.connection_id,
-                    "latency": {"ttft": js_number(ttft_ms), "total": js_number(total)},
-                    "tokens": detail_tokens,
-                    "request": extract_request_config(
-                        &done.translated_body,
-                        &done.model,
-                        &done.provider,
-                        // chatCore.js:146-148: a pumped body is always classed streaming.
-                        true,
-                    ),
-                    "providerRequest": done.translated_body.clone(),
-                    "providerResponse": safe_content.clone(),
-                    "response": {
-                        "content": safe_content,
-                        "thinking": safe_thinking,
-                        "type": "streaming"
-                    },
-                    "pxpipe": nr_jsw::undefined(),
-                    "status": "success"
-                }),
-                iso_timestamp(now),
-                nr_jsw::undefined(),
-                json!(id),
-            );
-            complete_usage.save_request_detail(json!([detail]));
+        let completion = nr_chat_core::streaming::stream_completion(
+            &nr_chat_core::streaming::StreamCompletionCtx {
+                provider: done.provider.clone(),
+                model: done.model.clone(),
+                connection_id: done.connection_id.clone(),
+                api_key: done.api_key.clone(),
+                endpoint: done.endpoint.clone(),
+                translated_body: done.translated_body.clone(),
+                detail_id: done.detail_id.clone(),
+                started_at_ms: done.started_at_ms,
+            },
+            &content,
+            &tokens,
+            &ttft,
+            &mut || now_ms(),
+        );
+        if done.detail_id.is_some() {
+            complete_usage.save_request_detail(json!([completion.detail]));
         }
-        let in_tokens = usage_option(&tokens, &["prompt_tokens", "input_tokens"]).unwrap_or(0.0);
-        let out_tokens =
-            usage_option(&tokens, &["completion_tokens", "output_tokens"]).unwrap_or(0.0);
-        // streamingHandler.js:155 `saveUsageStats(..., silent)` → requestDetail.js:119-147
-        // `saveRequestUsage`; the zero-token skip is requestDetail.js:120-125.
-        if in_tokens != 0.0 || out_tokens != 0.0 {
-            let cached = usage_option(&tokens, &["cached_tokens", "cache_read_input_tokens"])
-                .or_else(|| {
-                    tokens
-                        .get("prompt_tokens_details")
-                        .and_then(|details| details.get("cached_tokens"))
-                        .filter(|value| !value.is_null())
-                        .and_then(Value::as_f64)
-                })
-                .unwrap_or(0.0);
-            let cache_creation =
-                usage_option(&tokens, &["cache_creation_input_tokens"]).unwrap_or(0.0);
-            let mut saved = json!({
-                "prompt_tokens": js_number(in_tokens),
-                "completion_tokens": js_number(out_tokens),
-                "total_tokens": js_number(in_tokens + out_tokens),
-                "cached_tokens": js_number(cached),
-                "cache_creation_input_tokens": js_number(cache_creation),
-            });
-            if let Some(reasoning) = tokens
-                .get("reasoning_tokens")
-                .filter(|value| !value.is_null())
-            {
-                saved["reasoning_tokens"] = reasoning.clone();
-            }
-            complete_usage.save_request_usage(json!([json!({
-                "provider": done.provider,
-                "model": done.model,
-                "tokens": saved,
-                "timestamp": iso_timestamp(now),
-                "connectionId": done.connection_id,
-                "apiKey": done.api_key,
-                "endpoint": done.endpoint,
-            })]));
+        if let Some(usage_row) = completion.usage {
+            complete_usage.save_request_usage(json!([usage_row]));
         }
-        // streamingHandler.js:156 `log.line(reqTag, "📊", formatDoneLine({usage, latency}))`
-        // (requestDetail.js:102-117).
-        *slot = Some(format_done_line(&tokens, total, ttft_ms));
+        // streamingHandler.js:156 `log.line(reqTag, "📊", formatDoneLine({usage, latency}))`;
+        // kept out of the closure body so the one injected logger stays free.
+        *slot = Some(completion.done_line);
+    }
+}
+
+/// The result of dispatching one tap effect over the disjoint pump fields.
+enum TapDispatch {
+    /// An `ArmTimer` created pump timer `id`, handed back through the sink so the
+    /// machine records it on the watchdog before the transform runs (`ArmTimer` never
+    /// comes back from `run_effects` in practice; the `Some` there is defensive).
+    Armed(u64),
+    /// Dispatched.
+    Handled,
+    /// Not a tap effect: `run_effects` owns the error/abort/terminal paths.
+    Deferred(PipeEffect),
+}
+
+/// Dispatches one tap effect (`Debug`/`Activity`/`ClearTimer`/`ArmTimer`, the only
+/// effects `raw_chunk_effects`, `eof_effects` and `complete_effects` produce) against the
+/// disjoint `hooks`/`logger` fields; shared with `run_effects`, which applies the same
+/// arms over the whole `PumpRun`.
+fn dispatch_tap_effect(
+    effect: PipeEffect,
+    hooks: &PumpHooks,
+    logger: &mut SendLogger,
+) -> TapDispatch {
+    match effect {
+        PipeEffect::Debug(message) => {
+            logger.debug(DEBUG_TAG, &message);
+            TapDispatch::Handled
+        }
+        PipeEffect::ArmTimer {
+            generation,
+            delay_ms,
+        } => TapDispatch::Armed(hooks.arm(delay_ms as f64, generation)),
+        PipeEffect::ClearTimer(id) => {
+            hooks.cancel(id);
+            TapDispatch::Handled
+        }
+        // Activity already ran through the controller before the transform.
+        PipeEffect::Activity => TapDispatch::Handled,
+        other => TapDispatch::Deferred(other),
     }
 }
 
 /// Executes the machine's effects against the real world (streamHandler.js:249-259 wiring).
+/// The tap effects share [`dispatch_tap_effect`]; only the machine's own error/abort/
+/// terminal effects are handled here.
 fn run_effects(effects: Vec<PipeEffect>, run: &mut PumpRun) {
     let PumpRun {
         live,
@@ -1315,163 +1488,65 @@ fn run_effects(effects: Vec<PipeEffect>, run: &mut PumpRun) {
         ..
     } = run;
     for effect in effects {
-        match effect {
-            PipeEffect::Debug(message) => logger.debug(DEBUG_TAG, &message),
-            PipeEffect::ArmTimer {
-                generation,
-                delay_ms,
-            } => {
-                let id = hooks.arm(delay_ms as f64, generation);
-                live.watchdog.timer_armed(id);
-            }
-            PipeEffect::ClearTimer(id) => hooks.cancel(id),
-            // streamHandler.js:225-227: the wrapped handleError already ran inside the machine
-            // (its status line and its own signal); `AbortWriter` is the upstream writable.
-            // `streamHandler.js:240` `streamController.onActivity?.()`: chatCore passes no
-            // `onActivity` on the live path, so the effect is observational only here.
-            PipeEffect::Activity | PipeEffect::HandleError | PipeEffect::AbortWriter => {}
-            // The executor's controller owns the request signal the upstream body listens on.
-            PipeEffect::Abort | PipeEffect::CancelReader => request_abort.abort_default(),
-            PipeEffect::EmitTerminal => {
-                if let Some(terminal) = live.take_terminal() {
-                    let message = live.watchdog.abort_message().to_owned();
-                    let _ = tx.blocking_send(Ok(Bytes::from(terminal(&message))));
+        match dispatch_tap_effect(effect, hooks, logger) {
+            TapDispatch::Armed(id) => live.watchdog.timer_armed(id),
+            TapDispatch::Handled => {}
+            TapDispatch::Deferred(effect) => match effect {
+                // `streamHandler.js:225-227`: handleError already ran inside the machine;
+                // AbortWriter is the upstream writable, separately closed by Abort.
+                PipeEffect::HandleError | PipeEffect::AbortWriter => {}
+                // The executor's controller owns the request signal the upstream body listens on.
+                PipeEffect::Abort | PipeEffect::CancelReader => request_abort.abort_default(),
+                PipeEffect::EmitTerminal => {
+                    if let Some(terminal) = live.take_terminal() {
+                        let message = live.watchdog.abort_message().to_owned();
+                        let _ = tx.blocking_send(Ok(Bytes::from(terminal(&message))));
+                    }
                 }
-            }
-            PipeEffect::CloseOutput => {}
-            PipeEffect::ErrorOutput => {
-                let _ = tx.blocking_send(Err(std::io::Error::other("upstream stream error")));
-            }
+                PipeEffect::CloseOutput => {}
+                PipeEffect::ErrorOutput => {
+                    let _ = tx.blocking_send(Err(std::io::Error::other("upstream stream error")));
+                }
+                // The four tap effects are dispatched by `dispatch_tap_effect` above.
+                PipeEffect::Debug(_)
+                | PipeEffect::Activity
+                | PipeEffect::ClearTimer(_)
+                | PipeEffect::ArmTimer { .. } => {}
+            },
         }
     }
 }
 
-/// streamingHandler.js:100-104 terminal for a non-Responses passthrough:
-/// `buildStreamErrorBytes(504, message, "openai")` (streamHelpers.js:184, `SSE_DONE` of
-/// sseConstants.js:2); errorConfig.js:13 maps 504 to server_error/gateway_timeout.
-fn stream_error_bytes(message: &str) -> Vec<u8> {
-    let escaped = serde_json::to_string(message).unwrap_or_else(|_| "\"stream error\"".to_owned());
-    format!(
-        "data: {{\"error\":{{\"message\":{escaped},\"type\":\"server_error\",\"code\":\"gateway_timeout\"}}}}\n\ndata: [DONE]\n\n"
-    )
-    .into_bytes()
+fn aborted_responses_bytes() -> Vec<u8> {
+    let value =
+        nr_xlate_shared::utils_responses_stream_helpers::build_aborted_responses_terminal_bytes();
+    byte_values(value.unwrap_or(Value::Null))
 }
 
-/// requestDetail.js:102-117 `formatDoneLine`:
-/// `DONE {total}ms[ · TTFT {ttft}ms] · IN {in}[ (CACHE ↻{read} +{create})] · OUT {out}`.
-fn format_done_line(tokens: &Value, total_ms: f64, ttft_ms: f64) -> String {
-    let in_tokens = usage_option(tokens, &["prompt_tokens", "input_tokens"]).unwrap_or(0.0);
-    let out_tokens = usage_option(tokens, &["completion_tokens", "output_tokens"]).unwrap_or(0.0);
-    let cache_read = usage_option(tokens, &["cached_tokens", "cache_read_input_tokens"])
-        .or_else(|| {
-            tokens
-                .get("prompt_tokens_details")
-                .and_then(|details| details.get("cached_tokens"))
-                .filter(|value| !value.is_null())
-                .and_then(Value::as_f64)
+/// The bytes of a `{"$bytes": [...]}` value.
+fn byte_values(value: Value) -> Vec<u8> {
+    let bytes = value["$bytes"].as_array();
+    let byte = |byte: &Value| byte.as_u64().and_then(|n| u8::try_from(n).ok());
+    bytes.into_iter().flatten().filter_map(byte).collect()
+}
+
+/// streamingHandler.js:102 uses the effective client format for terminal errors.
+fn stream_error_bytes_for_format(message: &str, client_format: &Value) -> Vec<u8> {
+    nr_xlate_shared::utils_stream_helpers::build_stream_error_bytes(
+        json!(504),
+        json!(message),
+        client_format.clone(),
+    )
+    .ok()
+    .and_then(|value| {
+        value.get("$bytes").and_then(Value::as_array).map(|bytes| {
+            bytes
+                .iter()
+                .filter_map(|byte| byte.as_u64().and_then(|n| u8::try_from(n).ok()))
+                .collect()
         })
-        .unwrap_or(0.0);
-    let cache_creation = usage_option(tokens, &["cache_creation_input_tokens"]).unwrap_or(0.0);
-    let mut in_str = format!("IN {}", js_number_text(in_tokens));
-    if cache_read != 0.0 || cache_creation != 0.0 {
-        let mut parts = Vec::new();
-        if cache_read != 0.0 {
-            parts.push(format!("↻{}", js_number_text(cache_read)));
-        }
-        if cache_creation != 0.0 {
-            parts.push(format!("+{}", js_number_text(cache_creation)));
-        }
-        in_str.push_str(&format!(" (CACHE {})", parts.join(" ")));
-    }
-    let ttft_str = if ttft_ms > 0.0 {
-        format!(" · TTFT {}ms", js_number_text(ttft_ms))
-    } else {
-        String::new()
-    };
-    format!(
-        "DONE {}ms{ttft_str} · {in_str} · OUT {}",
-        js_number_text(total_ms),
-        js_number_text(out_tokens)
-    )
-}
-
-/// The first present, non-null numeric field of `keys` (JS `??`, null coalescing only).
-fn usage_option(usage: &Value, keys: &[&str]) -> Option<f64> {
-    keys.iter().find_map(|key| {
-        usage
-            .get(*key)
-            .filter(|value| !value.is_null())
-            .and_then(Value::as_f64)
     })
-}
-
-/// JS number formatting for saved tokens and log lines (integral values stay integral).
-fn js_number(value: f64) -> Value {
-    if value.fract() == 0.0 && value.abs() < 9_007_199_254_740_992.0 {
-        json!(value as i64)
-    } else {
-        serde_json::Number::from_f64(value)
-            .map(Value::Number)
-            .unwrap_or(Value::Null)
-    }
-}
-
-fn js_number_text(value: f64) -> String {
-    if value.fract() == 0.0 && value.abs() < 9_007_199_254_740_992.0 {
-        format!("{}", value as i64)
-    } else {
-        format!("{value}")
-    }
-}
-
-/// `new Date().toISOString()` for the usage row's timestamp: the same civil-time conversion
-/// as nr-chat-core core.rs:107 `iso_ms` (crate-private there).
-fn iso_timestamp(ms: f64) -> String {
-    let seconds = (ms / 1000.0).floor() as i64;
-    let millis = (ms - (seconds as f64 * 1000.0)).round() as i64;
-    let days = seconds.div_euclid(86_400);
-    let rem = seconds.rem_euclid(86_400);
-    let mut year = 1970;
-    let mut day = days;
-    loop {
-        let leap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
-        let len = if leap { 366 } else { 365 };
-        if day < len {
-            break;
-        }
-        day -= len;
-        year += 1;
-    }
-    let leap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
-    let months = [
-        31,
-        if leap { 29 } else { 28 },
-        31,
-        30,
-        31,
-        30,
-        31,
-        31,
-        30,
-        31,
-        30,
-        31,
-    ];
-    let mut month = 1;
-    let mut month_day = day + 1;
-    for len in months {
-        if month_day <= len {
-            break;
-        }
-        month_day -= len;
-        month += 1;
-    }
-    format!(
-        "{year:04}-{month:02}-{month_day:02}T{:02}:{:02}:{:02}.{millis:03}Z",
-        rem / 3600,
-        (rem / 60) % 60,
-        rem % 60
-    )
+    .unwrap_or_default()
 }
 
 /// streamHandler.js:6-8 `getTimeString` (HH:MM:SS); the launcher logs in UTC.
@@ -1496,15 +1571,34 @@ fn env_proxy_set() -> bool {
 }
 
 pub async fn handle(route: &str, params: HashMap<String, String>, req: Request) -> Response {
-    handle_with(route, params, req, rust_chat_enabled(), env_proxy_set()).await
+    // Locality admission before dispatch (closes the hybrid-chat remote-auth bypass): a
+    // Rust chat answer — including the OPTIONS preflight — is for verified local callers
+    // only. Everything else (remote peer, proxy hop, hostile Origin, no PeerContext) falls
+    // back to the original BEFORE any body parse or Rust response, so the original's
+    // middleware keeps owning remote auth exactly as in the pure-Node deployment: it
+    // re-derives locality from the injected x-real-ip and answers 401 itself.
+    // Standalone (ADR-055) has no original middleware: it answers the 401 itself, and its
+    // Rust chat path is on without NR_RUST_CHAT.
+    let standalone = standalone(&req);
+    if !chat_local(&req) {
+        if standalone {
+            return remote_refusal();
+        }
+        return fallback(req, "").await;
+    }
+    let enabled = standalone || rust_chat_enabled();
+    let switch = std::env::var("NR_RUST_LOGINS").ok();
+    let logins = nr_chat_gate::owns_logins(standalone, switch.as_deref());
+    handle_switched(route, params, req, enabled, env_proxy_set(), logins).await
 }
 
-async fn handle_with(
+async fn handle_switched(
     route: &str,
     _params: HashMap<String, String>,
     req: Request,
     enabled: bool,
     env_proxy: bool,
+    logins: bool,
 ) -> Response {
     if route == "OPTIONS /v1/chat/completions" {
         return Response::builder()
@@ -1518,7 +1612,10 @@ async fn handle_with(
     let (parts, body) = req.into_parts();
     let bytes = match to_bytes(body, MAX_BODY).await {
         Ok(bytes) => bytes,
-        Err(_) => return fallback(Request::from_parts(parts, Body::empty())).await,
+        Err(_) => {
+            let req = Request::from_parts(parts, Body::empty());
+            return fallback(req, "request body too large or unreadable").await;
+        }
     };
     let request = Request::from_parts(parts.clone(), Body::from(bytes.clone()));
     let headers = headers_value(&request);
@@ -1531,7 +1628,8 @@ async fn handle_with(
     };
     // chat.js:58 reads `body.model`: a JSON `null` body throws there in the original.
     if body_json.is_null() {
-        return fallback(Request::from_parts(parts, Body::from(bytes))).await;
+        let req = Request::from_parts(parts, Body::from(bytes));
+        return fallback(req, "null request body").await;
     }
     // No database (or a failed open): the original holds the ground truth.
     let database = request
@@ -1542,32 +1640,54 @@ async fn handle_with(
     // `request.url` is absolute in the original (keyAccess.js:59 reads its `?key=`).
     let host = headers["host"].as_str().filter(|host| !host.is_empty());
     let (Some(database), Some(host)) = (database, host) else {
-        return fallback(Request::from_parts(parts, Body::from(bytes))).await;
+        let req = Request::from_parts(parts, Body::from(bytes));
+        return fallback(req, "chat needs a database and a Host header").await;
     };
     let url = format!("http://{host}{}", request.uri());
-    let input = json!({"body":body_json,"headers":headers,"url":url});
+    let input = Arc::new(json!({"body":body_json,"headers":headers,"url":url}));
     let committed = Arc::new(AtomicBool::new(false));
     let gate_env = GateEnv {
         enabled,
         env_proxy,
+        logins,
+        alone: standalone(&request),
         handle: tokio::runtime::Handle::current(),
         committed: Arc::clone(&committed),
     };
-    let answer =
-        tokio::task::spawn_blocking(move || run_handler(database, url, &input, gate_env)).await;
+    let answer = tokio::task::spawn_blocking({
+        let (database, url) = (Arc::clone(&database), url.clone());
+        let (input, gate_env) = (Arc::clone(&input), gate_env.clone());
+        move || run_handler(database, url, &input, gate_env, None)
+    })
+    .await;
     match answer {
+        Ok(RunOutcome::Combo(plan)) => {
+            nr_chat_combo::serve(nr_chat_combo::ComboJob {
+                database,
+                url,
+                input,
+                gate: gate_env,
+                plan,
+            })
+            .await
+        }
         Ok(RunOutcome::Answer(value)) => response_from_handler(value),
         Ok(RunOutcome::Stream(value, job)) => response_from_stream(
             value,
             streaming_body(*job, SendLogger(Box::new(StdoutLogger))),
         ),
-        Ok(RunOutcome::Original) => fallback(Request::from_parts(parts, Body::from(bytes))).await,
+        Ok(RunOutcome::Original(reason)) => {
+            fallback(Request::from_parts(parts, Body::from(bytes)), &reason).await
+        }
         // A panic after the commit point must not hand the request to Node a second time.
         Err(_) if committed.load(Ordering::SeqCst) => {
             eprintln!("[RUST-CHAT] internal failure after commit: handler panicked");
             response_from_handler(nr_chat_handler::error_response(500, "Internal error"))
         }
-        Err(_) => fallback(Request::from_parts(parts, Body::from(bytes))).await,
+        Err(_) => {
+            let req = Request::from_parts(parts, Body::from(bytes));
+            fallback(req, "the Rust chat handler failed before the commit point").await
+        }
     }
 }
 
@@ -1589,6 +1709,9 @@ mod tests {
         }
         let mut request = builder.body(Body::from(body.to_owned())).unwrap();
         request.extensions_mut().insert(database.map(Arc::new));
+        request
+            .extensions_mut()
+            .insert(peer_context("127.0.0.1", false));
         let response = handle("POST /v1/chat/completions", HashMap::new(), request).await;
         let status = response.status().as_u16();
         let bytes = to_bytes(response.into_body(), usize::MAX).await.unwrap();
@@ -1597,6 +1720,22 @@ mod tests {
 
     fn database(temp: &tempfile::TempDir) -> Database {
         Database::start_in(Some(temp.path().to_string_lossy().into_owned())).unwrap()
+    }
+
+    /// The PeerContext `peer::normalize_request` derives for a real connection on the
+    /// front door's listener. Tests that exercise the production `handle` entry must
+    /// present one, exactly as the wired middleware does for every HTTP request.
+    fn peer_context(ip: &str, via_proxy: bool) -> crate::peer::PeerContext {
+        let tcp_peer: std::net::SocketAddr = if ip.contains(':') {
+            format!("[{ip}]:51000").parse().unwrap()
+        } else {
+            format!("{ip}:51000").parse().unwrap()
+        };
+        crate::peer::PeerContext {
+            tcp_peer,
+            effective_client_ip: ip.to_owned(),
+            via_proxy,
+        }
     }
 
     // Without an `Original` extension a fallback answers a bare 500 with an empty body: the
@@ -1697,6 +1836,9 @@ mod tests {
                 .body(Body::from(body))
                 .unwrap();
             request.extensions_mut().insert(Some(Arc::clone(&db)));
+            request
+                .extensions_mut()
+                .insert(peer_context("127.0.0.1", false));
             let response = handle("POST /v1/chat/completions", HashMap::new(), request).await;
             let status = response.status().as_u16();
             let bytes = to_bytes(response.into_body(), usize::MAX).await.unwrap();
@@ -1713,6 +1855,866 @@ mod tests {
     async fn no_database_goes_to_the_original() {
         let (status, body) = post(None, &[], "{}").await;
         assert_eq!((status, body.as_str()), PROXIED);
+    }
+
+    // ---- Standalone (ADR-055) ----------------------------------------------------
+
+    const REMOTE_401: &str = r#"{"error":"API key required for remote API access"}"#;
+
+    /// One request through the generated router with a standalone `Original`, as `serve`
+    /// wires it.
+    async fn standalone_send(
+        database: Option<Arc<Database>>,
+        method: &str,
+        uri: &str,
+        peer: &str,
+        body: &str,
+    ) -> (u16, String) {
+        use tower::ServiceExt;
+        let original = Original::standalone();
+        let mut request = Request::builder()
+            .method(method)
+            .uri(uri)
+            .header("host", "127.0.0.1:20440")
+            .body(Body::from(body.to_owned()))
+            .unwrap();
+        request.extensions_mut().insert(original.clone());
+        request.extensions_mut().insert(database);
+        request.extensions_mut().insert(peer_context(peer, false));
+        let router = crate::units::router().with_state(original);
+        outcome(router.oneshot(request).await.unwrap()).await
+    }
+
+    fn assert_gap(answer: &(u16, String), reason: &str) {
+        assert_eq!(answer.0, 501, "{}", answer.1);
+        let body: Value = serde_json::from_str(&answer.1).unwrap();
+        assert_eq!(body["error"]["type"], "not_implemented");
+        assert_eq!(body["error"]["code"], "rust_port_gap");
+        let message = body["error"]["message"].as_str().unwrap();
+        assert!(message.contains(reason), "{message}");
+    }
+
+    #[tokio::test]
+    async fn standalone_answers_a_remote_chat_with_401_before_the_body() {
+        for path in ["/v1/chat/completions", "/v1/messages", "/v1/responses"] {
+            for method in ["POST", "OPTIONS"] {
+                let answer = standalone_send(None, method, path, "203.0.113.7", "not json").await;
+                assert_eq!(
+                    (answer.0, answer.1.as_str()),
+                    (401, REMOTE_401),
+                    "{method} {path}"
+                );
+            }
+        }
+    }
+
+    #[tokio::test]
+    async fn standalone_answers_an_unported_route_with_501_without_the_query() {
+        for peer in ["127.0.0.1", "203.0.113.7"] {
+            let answer = standalone_send(
+                None,
+                "GET",
+                "/api/headroom/status?key=fake-query-value",
+                peer,
+                "",
+            )
+            .await;
+            // The pages show `error` as it is, so it is text.
+            let body: Value = serde_json::from_str(&answer.1).unwrap();
+            let told = "Not available in the Rust server yet: GET /api/headroom/status";
+            assert_eq!((answer.0, &body["error"]), (501, &json!(told)));
+            assert!(!answer.1.contains("fake-query-value"), "{}", answer.1);
+        }
+    }
+
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn standalone_runs_the_rust_chat_path_and_reports_the_refusal() {
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let db = Arc::new(database(&temp));
+        db.call("updateSettings", &[json!({"requireApiKey": false})])
+            .unwrap()
+            .unwrap();
+        // No NR_RUST_CHAT: the reason comes from past the switch.
+        let answer = standalone_send(
+            Some(Arc::clone(&db)),
+            "POST",
+            "/v1/chat/completions",
+            "127.0.0.1",
+            r#"{"model":"gpt-4o"}"#,
+        )
+        .await;
+        assert_gap(&answer, "not ported in standalone mode: ");
+        assert!(!answer.1.contains("disabled"), "{}", answer.1);
+        nr_db::runtime::reset();
+    }
+
+    // ---- Locality admission (dashboardGuard parity) -------------------------------
+    // The tests below need no database: the guard answers before any body parse or DB
+    // read, and the fallback (no `Original` extension) is the bare 500 the suite reads
+    // as "the original owns this request".
+
+    fn guard_request(
+        headers: &[(&str, &str)],
+        peer: Option<crate::peer::PeerContext>,
+        body: &'static str,
+    ) -> Request {
+        let mut builder = Request::builder()
+            .method("POST")
+            .uri("/v1/chat/completions")
+            .header("host", "127.0.0.1:20440");
+        for (name, value) in headers {
+            builder = builder.header(*name, *value);
+        }
+        let mut request = builder.body(Body::from(body)).unwrap();
+        if let Some(peer) = peer {
+            request.extensions_mut().insert(peer);
+        }
+        request
+    }
+
+    /// Status first, then the body: `into_body` consumes the response.
+    async fn outcome(response: Response) -> (u16, String) {
+        let status = response.status().as_u16();
+        let bytes = to_bytes(response.into_body(), usize::MAX).await.unwrap();
+        (status, String::from_utf8(bytes.to_vec()).unwrap())
+    }
+
+    #[tokio::test]
+    async fn a_request_without_a_peer_context_goes_to_the_original() {
+        // In the deployed front door `peer::normalize_request` puts a PeerContext on
+        // every real connection; a request without one has no peer proof and must not be
+        // answered by Rust.
+        let request = guard_request(&[], None, r#"{"model":"gpt-4o"}"#);
+        let (status, body) =
+            outcome(handle("POST /v1/chat/completions", HashMap::new(), request).await).await;
+        assert_eq!((status, body.as_str()), PROXIED);
+    }
+
+    #[test]
+    fn a_remote_peer_goes_to_the_original_even_with_a_loopback_origin() {
+        // A plain test that drives its own runtime: the process-wide database turn is held
+        // around `block_on`, never across an await point.
+        let _turn = crate::db::take_turn();
+        let runtime = tokio::runtime::Builder::new_multi_thread()
+            .worker_threads(2)
+            .enable_all()
+            .build()
+            .unwrap();
+        let (status, body) = runtime.block_on(async {
+            let temp = tempfile::tempdir().unwrap();
+            let db = Arc::new(database(&temp));
+            // The database extension is present, so a fallback here can only come from the
+            // guard: the remote peer is denied despite the loopback Origin it claims.
+            let mut request = guard_request(
+                &[("origin", "http://127.0.0.1:5173")],
+                Some(peer_context("203.0.113.9", false)),
+                r#"{"model":"gpt-4o"}"#,
+            );
+            request.extensions_mut().insert(Some(Arc::clone(&db)));
+            let answer = handle("POST /v1/chat/completions", HashMap::new(), request).await;
+            let answer = outcome(answer).await;
+            nr_db::runtime::reset();
+            answer
+        });
+        assert_eq!((status, body.as_str()), PROXIED);
+    }
+
+    #[tokio::test]
+    async fn a_loopback_proxy_hop_goes_to_the_original() {
+        // Loopback TCP but through a proxy: exactly the shape the Node middleware reads
+        // as remote (custom-server.js stamps x-9r-via-proxy=1).
+        let request = guard_request(
+            &[],
+            Some(peer_context("127.0.0.1", true)),
+            r#"{"model":"gpt-4o"}"#,
+        );
+        let (status, body) =
+            outcome(handle("POST /v1/chat/completions", HashMap::new(), request).await).await;
+        assert_eq!((status, body.as_str()), PROXIED);
+        // A loopback peer claiming the proxy's XFF view is remote the same way.
+        let forwarded = guard_request(
+            &[("x-forwarded-for", "203.0.113.9")],
+            Some(peer_context("127.0.0.1", true)),
+            r#"{"model":"gpt-4o"}"#,
+        );
+        let (status, body) =
+            outcome(handle("POST /v1/chat/completions", HashMap::new(), forwarded).await).await;
+        assert_eq!((status, body.as_str()), PROXIED);
+    }
+
+    #[tokio::test]
+    async fn a_loopback_peer_with_a_hostile_origin_goes_to_the_original() {
+        for origin in [
+            "https://evil.example",
+            "http://localhost.evil.example:8443",
+            "not-a-url",
+        ] {
+            let request = guard_request(
+                &[("origin", origin)],
+                Some(peer_context("127.0.0.1", false)),
+                r#"{"model":"gpt-4o"}"#,
+            );
+            let (status, body) =
+                outcome(handle("POST /v1/chat/completions", HashMap::new(), request).await).await;
+            assert_eq!((status, body.as_str()), PROXIED, "origin={origin}");
+        }
+    }
+
+    #[tokio::test]
+    async fn duplicate_origin_values_are_never_local() {
+        // The hostile duplicate rides behind a loopback first value: reading only the
+        // first value (or the merged view) must not admit the request. Both orders are
+        // the shapes a raw HTTP/1.1 client can send.
+        for first in ["http://127.0.0.1:5173", "https://evil.example"] {
+            let second = if first == "https://evil.example" {
+                "http://127.0.0.1:5173"
+            } else {
+                "https://evil.example"
+            };
+            let mut request = Request::builder()
+                .method("POST")
+                .uri("/v1/chat/completions")
+                .header("host", "127.0.0.1:20440")
+                .header("origin", first)
+                .header("origin", second)
+                .body(Body::from(r#"{"model":"gpt-4o"}"#))
+                .unwrap();
+            request
+                .extensions_mut()
+                .insert(peer_context("127.0.0.1", false));
+            let (status, body) =
+                outcome(handle("POST /v1/chat/completions", HashMap::new(), request).await).await;
+            assert_eq!((status, body.as_str()), PROXIED, "first={first}");
+        }
+    }
+
+    #[tokio::test]
+    async fn an_unreadable_origin_value_is_never_local() {
+        // obs-text bytes fail `to_str`: guard_headers would skip the value and the guard
+        // would classify the request as having no Origin at all — the admission must fail
+        // closed instead, even when the unreadable value looks loopback-shaped.
+        let mut request = Request::builder()
+            .method("POST")
+            .uri("/v1/chat/completions")
+            .header("host", "127.0.0.1:20440")
+            .header(
+                "origin",
+                axum::http::HeaderValue::from_bytes(&b"http://127.0.0.1:5173/\xff"[..]).unwrap(),
+            )
+            .body(Body::from(r#"{"model":"gpt-4o"}"#))
+            .unwrap();
+        request
+            .extensions_mut()
+            .insert(peer_context("127.0.0.1", false));
+        let (status, body) =
+            outcome(handle("POST /v1/chat/completions", HashMap::new(), request).await).await;
+        assert_eq!((status, body.as_str()), PROXIED);
+    }
+
+    #[tokio::test]
+    async fn forged_proof_headers_cannot_make_a_remote_request_local() {
+        // The guard reads the stamps from the PeerContext, never from the client: the
+        // forged loopback proof of a remote peer is overwritten and still denied.
+        let forged = guard_request(
+            &[
+                ("x-9r-real-ip", "127.0.0.1"),
+                ("x-9r-peer-token", &"a".repeat(48)),
+            ],
+            Some(peer_context("203.0.113.9", false)),
+            r#"{"model":"gpt-4o"}"#,
+        );
+        let (status, body) =
+            outcome(handle("POST /v1/chat/completions", HashMap::new(), forged).await).await;
+        assert_eq!((status, body.as_str()), PROXIED);
+        // A forged proxy marker on a direct local peer can only deny, never admit: the
+        // guard conservatively reads the request as remote and hands it to the original.
+        let marked = guard_request(
+            &[("x-9r-via-proxy", "1")],
+            Some(peer_context("127.0.0.1", false)),
+            r#"{"model":"gpt-4o"}"#,
+        );
+        let (status, body) =
+            outcome(handle("POST /v1/chat/completions", HashMap::new(), marked).await).await;
+        assert_eq!((status, body.as_str()), PROXIED);
+    }
+
+    #[tokio::test]
+    async fn options_preflight_is_admitted_only_for_a_local_peer() {
+        // Local preflight keeps the permissive CORS answer.
+        let local = guard_request(&[], Some(peer_context("127.0.0.1", false)), "");
+        let response = handle("OPTIONS /v1/chat/completions", HashMap::new(), local).await;
+        assert_eq!(response.status().as_u16(), 200);
+        assert_eq!(
+            response
+                .headers()
+                .get("access-control-allow-origin")
+                .and_then(|value| value.to_str().ok()),
+            Some("*")
+        );
+        // Remote and proof-less preflights reach the original instead: its middleware
+        // answers them (401 for a remote peer), never the Rust CORS branch.
+        for peer in [
+            None,
+            Some(peer_context("203.0.113.9", false)),
+            Some(peer_context("127.0.0.1", true)),
+        ] {
+            let request = guard_request(&[], peer, "");
+            let (status, body) =
+                outcome(handle("OPTIONS /v1/chat/completions", HashMap::new(), request).await)
+                    .await;
+            assert_eq!((status, body.as_str()), PROXIED);
+        }
+    }
+
+    #[tokio::test]
+    async fn malformed_json_still_reaches_the_rust_400_only_when_local() {
+        // Local: the 400 before any auth logic is unchanged.
+        let local = guard_request(&[], Some(peer_context("127.0.0.1", false)), "not json {");
+        let response = handle("POST /v1/chat/completions", HashMap::new(), local).await;
+        assert_eq!(response.status().as_u16(), 400);
+        let bytes = to_bytes(response.into_body(), usize::MAX).await.unwrap();
+        let body = String::from_utf8(bytes.to_vec()).unwrap();
+        assert!(body.contains("Invalid JSON body"), "{body}");
+        // Remote: the guard fires before the parse, so the original owns the answer.
+        let remote = guard_request(&[], Some(peer_context("203.0.113.9", false)), "not json {");
+        let (status, body) =
+            outcome(handle("POST /v1/chat/completions", HashMap::new(), remote).await).await;
+        assert_eq!((status, body.as_str()), PROXIED);
+    }
+
+    async fn handle_with(
+        route: &str,
+        params: HashMap<String, String>,
+        req: Request,
+        enabled: bool,
+        env_proxy: bool,
+    ) -> Response {
+        handle_switched(route, params, req, enabled, env_proxy, false).await
+    }
+
+    // ---- Codex login over HTTP, against a fake OpenAI ----
+
+    /// The login server and the Codex backend: only `new-at` is accepted by the backend.
+    async fn fake_openai(
+        State(seen): State<Seen>,
+        headers: axum::http::HeaderMap,
+        uri: axum::http::Uri,
+        payload: Bytes,
+    ) -> Response {
+        let token = headers.get("authorization").and_then(|v| v.to_str().ok());
+        let body: Value = serde_json::from_slice(&payload).unwrap_or(Value::Null);
+        // Each answer has its own token count: usageRepo.js:259-281 drops a row that equals
+        // another one of the same millisecond.
+        let input_tokens = {
+            let mut seen = seen.lock().unwrap();
+            seen.push(json!({
+                "path": uri.path(), "authorization": token, "refresh": body["refresh_token"],
+            }));
+            7 + seen.len()
+        };
+        let (status, kind, text) = if uri.path() == "/oauth/token" {
+            // Long enough for the other request of a pair to arrive.
+            tokio::time::sleep(Duration::from_millis(100)).await;
+            let fresh =
+                json!({"access_token": "new-at", "refresh_token": "new-rt", "expires_in": 864_000});
+            (200, "application/json", fresh.to_string())
+        } else if uri.path() == QUOTA && token == Some("Bearer new-at") {
+            let quota = json!({"plan_type": "plus", "rate_limit": {"primary_window": {"used_percent": 25}}});
+            (200, "application/json", quota.to_string())
+        } else if matches!(token, Some("Bearer new-at" | "Bearer signed-in-at")) {
+            let events = [
+                json!({"type": "response.created", "response": {"id": "resp_1"}}),
+                json!({"type": "response.output_text.delta", "output_index": 0, "item_id": "m", "delta": "hello codex"}),
+                json!({"type": "response.output_item.done", "output_index": 0, "item": {"type": "message", "id": "m", "role": "assistant", "content": [{"type": "output_text", "text": "hello codex"}]}}),
+                json!({"type": "response.completed", "response": {"id": "resp_1", "status": "completed", "usage": {"input_tokens": input_tokens, "output_tokens": 3, "total_tokens": input_tokens + 3}}}),
+            ];
+            let text = events
+                .iter()
+                .map(|event| {
+                    format!(
+                        "event: {}\ndata: {event}\n\n",
+                        event["type"].as_str().unwrap()
+                    )
+                })
+                .collect();
+            (200, "text/event-stream", text)
+        } else {
+            (
+                401,
+                "application/json",
+                r#"{"detail":"expired"}"#.to_owned(),
+            )
+        };
+        Response::builder()
+            .status(status)
+            .header("content-type", kind)
+            .body(Body::from(text))
+            .unwrap()
+    }
+
+    async fn codex_setup(
+        temp: &tempfile::TempDir,
+        token: &str,
+        expires_at: &str,
+    ) -> (Arc<Database>, String, Seen) {
+        let seen: Seen = Arc::default();
+        let app = axum::Router::new()
+            .fallback(fake_openai)
+            .with_state(Arc::clone(&seen));
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+        *nr_chat_live::tests_redirect::TARGET.lock().unwrap() = Some(format!("http://{address}"));
+        let db = Arc::new(database(temp));
+        let call = |name: &str, value: Value| db.call(name, &[value]).unwrap().unwrap();
+        call("updateSettings", json!({"requireApiKey": false}));
+        let row = call(
+            "createProviderConnection",
+            json!({
+                "provider": "codex", "authType": "oauth", "email": "a@example.test",
+                "accessToken": "old-at", "refreshToken": token, "isActive": true,
+                "expiresAt": expires_at, "lastRefreshAt": iso_now(),
+            }),
+        );
+        let id = row["id"].as_str().unwrap().to_owned();
+        (db, id, seen)
+    }
+
+    /// Now, in a form the stored timestamps use.
+    fn iso_now() -> String {
+        nr_db::js::iso_string(now_ms() as i64)
+    }
+
+    async fn post_codex(db: &Arc<Database>, stream: bool, logins: bool) -> (u16, String) {
+        let body = json!({
+            "model": "codex/gpt-6-astra", "stream": stream,
+            "messages": [{"role": "user", "content": "hi"}],
+        });
+        let mut request = Request::builder()
+            .method("POST")
+            .uri("/v1/chat/completions")
+            .header("host", "127.0.0.1:20440")
+            .body(Body::from(body.to_string()))
+            .unwrap();
+        request.extensions_mut().insert(Some(Arc::clone(db)));
+        let route = "POST /v1/chat/completions";
+        outcome(handle_switched(route, HashMap::new(), request, true, false, logins).await).await
+    }
+
+    fn paths(seen: &Seen) -> Vec<String> {
+        let seen = seen.lock().unwrap();
+        seen.iter()
+            .map(|row| row["path"].as_str().unwrap().to_owned())
+            .collect()
+    }
+
+    const LOGIN: &str = "/oauth/token";
+    const BACKEND: &str = "/backend-api/codex/responses";
+    const QUOTA: &str = "/backend-api/wham/usage";
+
+    fn assert_saved(db: &Database, id: &str) {
+        let row = connection(db, id);
+        assert_eq!(row["accessToken"], "new-at");
+        assert_eq!(row["refreshToken"], "new-rt");
+    }
+
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+    async fn codex_refreshes_an_expired_login_once_for_two_requests() {
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let (db, id, seen) = codex_setup(&temp, "old-rt", "2020-01-01T00:00:00.000Z").await;
+        // Not the owner of the login: nothing is sent.
+        let refused = post_codex(&db, true, false).await;
+        assert_eq!((refused.0, refused.1.as_str()), PROXIED);
+        assert!(paths(&seen).is_empty());
+
+        let (first, second) =
+            tokio::join!(post_codex(&db, true, true), post_codex(&db, false, true));
+        for (status, body) in [&first, &second] {
+            assert_eq!(*status, 200, "{body}");
+            assert!(body.contains("hello codex"), "{body}");
+        }
+        assert_eq!(paths(&seen), [LOGIN, BACKEND, BACKEND]);
+        assert_eq!(seen.lock().unwrap()[0]["refresh"], "old-rt");
+        assert_saved(&db, &id);
+        // The saved login serves the next request without another refresh.
+        assert_eq!(post_codex(&db, true, true).await.0, 200);
+        assert_eq!(paths(&seen).iter().filter(|path| *path == LOGIN).count(), 1);
+        assert_eq!(usage_rows(&db), 3);
+        *nr_chat_live::tests_redirect::TARGET.lock().unwrap() = None;
+        nr_db::runtime::reset();
+    }
+
+    /// The quota page and a chat may need a new token at the same moment; the old one is spent once.
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+    async fn quota_and_chat_renew_an_expired_login_once() {
+        use crate::units::nr_quota::tests::get;
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let (db, id, seen) = codex_setup(&temp, "quota-rt", "2020-01-01T00:00:00.000Z").await;
+        // Not the owner of the login: nothing is sent.
+        assert_eq!(get(&db, &id, false).await.0, 500);
+        assert!(paths(&seen).is_empty());
+
+        let (first, chat, second) = tokio::join!(
+            get(&db, &id, true),
+            post_codex(&db, true, true),
+            get(&db, &id, true)
+        );
+        assert_eq!(chat.0, 200, "{}", chat.1);
+        for (status, quota) in [&first, &second] {
+            assert_eq!(*status, 200, "{quota}");
+            assert_eq!(quota["quotas"]["session"]["remaining"], 75);
+        }
+        let logins = || paths(&seen).iter().filter(|path| *path == LOGIN).count();
+        assert_eq!(logins(), 1);
+        assert_saved(&db, &id);
+        assert_eq!(get(&db, &id, true).await.0, 200);
+        assert_eq!(logins(), 1);
+        assert_eq!(get(&db, "none", true).await.0, 404);
+        *nr_chat_live::tests_redirect::TARGET.lock().unwrap() = None;
+        nr_db::runtime::reset();
+    }
+
+    /// The saved time says the token is good, the provider says it is not: one renewal, one retry.
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+    async fn quota_renews_a_login_the_provider_refuses() {
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let (db, id, seen) = codex_setup(&temp, "refused-rt", "2099-01-01T00:00:00.000Z").await;
+        let (status, quota) = crate::units::nr_quota::tests::get(&db, &id, true).await;
+        assert_eq!((status, &quota["plan"]), (200, &json!("plus")));
+        assert_eq!(paths(&seen), [QUOTA, LOGIN, QUOTA]);
+        assert_saved(&db, &id);
+        *nr_chat_live::tests_redirect::TARGET.lock().unwrap() = None;
+        nr_db::runtime::reset();
+    }
+
+    /// The Test button: a login the provider refuses is renewed once, saved and marked as working.
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+    async fn testing_a_login_renews_it_once() {
+        use crate::units::nr_probe::tests::ask;
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let (db, id, seen) = codex_setup(&temp, "probe-rt", "2099-01-01T00:00:00.000Z").await;
+        let url = format!("/api/providers/{id}/test");
+        let good = |refreshed| json!({"valid": true, "error": null, "refreshed": refreshed});
+        assert_eq!(ask(&db, "POST", &url).await, (200, good(true)));
+        assert_eq!(paths(&seen), [BACKEND, LOGIN, BACKEND]);
+        assert_saved(&db, &id);
+        assert_eq!(ask(&db, "POST", &url).await, (200, good(false)));
+        assert_eq!(paths(&seen).iter().filter(|path| *path == LOGIN).count(), 1);
+        let row = db
+            .call("getProviderConnectionById", &[json!(id)])
+            .unwrap()
+            .unwrap();
+        assert_eq!(row["testStatus"], "active");
+        assert_eq!(ask(&db, "POST", "/api/providers/none/test").await.0, 404);
+        *nr_chat_live::tests_redirect::TARGET.lock().unwrap() = None;
+        nr_db::runtime::reset();
+    }
+
+    /// Browser sign-in, then a chat with the account it saved: no refresh, the new token is used.
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+    async fn codex_chats_with_an_account_from_the_browser_sign_in() {
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let (db, old, seen) = codex_setup(&temp, "unused-rt", &iso_now()).await;
+        db.call("deleteProviderConnection", &[json!(old)])
+            .unwrap()
+            .unwrap();
+        let id = crate::units::nr_oauth::tests::connect(&db).await;
+        assert_eq!(connection(&db, &id)["accessToken"], "signed-in-at");
+        let (status, body) = post_codex(&db, true, true).await;
+        assert_eq!(status, 200, "{body}");
+        assert!(body.contains("hello codex"), "{body}");
+        assert_eq!(paths(&seen), [BACKEND]);
+        *nr_chat_live::tests_redirect::TARGET.lock().unwrap() = None;
+        nr_db::runtime::reset();
+    }
+
+    /// What the Codex CLI sends to `/v1/responses`, answered in its own event format.
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn the_codex_cli_is_served_on_v1_responses() {
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let (db, id, seen) = codex_setup(&temp, "old-rt-cli", "2099-01-01T00:00:00.000Z").await;
+        let body = json!({
+            "model": "codex/gpt-6-astra", "stream": true, "store": false,
+            "instructions": "Be short.", "tool_choice": "auto", "parallel_tool_calls": true,
+            "reasoning": {"effort": "high", "summary": "auto"},
+            "include": ["reasoning.encrypted_content"],
+            "input": [{"type": "message", "role": "user", "content": [{"type": "input_text", "text": "hi"}]}],
+            "tools": [
+                {"type": "function", "name": "shell", "parameters": {"type": "object", "properties": {}}},
+                {"type": "web_search"},
+            ],
+        });
+        let mut request = Request::builder()
+            .method("POST")
+            .uri("/v1/responses")
+            .header("host", "127.0.0.1:20440")
+            .header("user-agent", "codex_cli_rs/0.130.0 (Mac OS 26.0; arm64)")
+            .header("originator", "codex_cli_rs")
+            .body(Body::from(body.to_string()))
+            .unwrap();
+        request.extensions_mut().insert(Some(Arc::clone(&db)));
+        let route = "POST /v1/responses";
+        let (status, body) =
+            outcome(handle_switched(route, HashMap::new(), request, true, false, true).await).await;
+        assert_eq!(status, 200, "{body}");
+        for part in [
+            "event: response.output_text.delta",
+            "hello codex",
+            "event: response.completed",
+        ] {
+            assert!(body.contains(part), "{part}: {body}");
+        }
+        assert!(!body.contains("response.failed"), "{body}");
+        assert_eq!(paths(&seen), [BACKEND, LOGIN, BACKEND]);
+        assert_saved(&db, &id);
+        assert_eq!(usage_rows(&db), 1);
+        *nr_chat_live::tests_redirect::TARGET.lock().unwrap() = None;
+        nr_db::runtime::reset();
+    }
+
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn codex_refreshes_after_a_401_and_saves_the_new_login() {
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let (db, id, seen) = codex_setup(&temp, "old-rt-401", "2099-01-01T00:00:00.000Z").await;
+        let (status, body) = post_codex(&db, true, true).await;
+        assert_eq!(status, 200, "{body}");
+        assert!(body.contains("hello codex"), "{body}");
+        assert_eq!(paths(&seen), [BACKEND, LOGIN, BACKEND]);
+        assert_saved(&db, &id);
+        *nr_chat_live::tests_redirect::TARGET.lock().unwrap() = None;
+        nr_db::runtime::reset();
+    }
+
+    // ---- Combos ----
+
+    const COMBO: [&str; 2] = ["openai-compatible-one", "openai-compatible-two"];
+
+    /// A combo `team` over two fake providers, `one/gpt-test` then `two/gpt-test`.
+    fn combo_database(temp: &tempfile::TempDir, bases: [&str; 2], strategy: &str) -> Arc<Database> {
+        let db = Arc::new(database(temp));
+        let call = |name: &str, value: Value| db.call(name, &[value]).unwrap().unwrap();
+        call(
+            "updateSettings",
+            json!({"requireApiKey": false, "comboStrategy": strategy}),
+        );
+        for (id, base) in COMBO.into_iter().zip(bases) {
+            let url = format!("{base}/v1");
+            call(
+                "createProviderConnection",
+                json!({
+                    "provider": id, "authType": "apikey", "name": id, "apiKey": FAKE_KEY,
+                    "isActive": true, "providerSpecificData": {"baseUrl": url},
+                }),
+            );
+            call(
+                "createProviderNode",
+                json!({
+                    "id": id, "type": "openai-compatible", "name": id, "apiType": "chat",
+                    "prefix": id.trim_start_matches("openai-compatible-"), "baseUrl": url,
+                }),
+            );
+        }
+        let models = json!(["one/gpt-test", "two/gpt-test"]);
+        call("createCombo", json!({"name": "team", "models": models}));
+        db
+    }
+
+    fn combo_body(stream: bool) -> Value {
+        json!({"model": "team", "stream": stream, "messages": [{"role": "user", "content": "hi"}]})
+    }
+
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_combo_goes_to_the_next_model_when_one_fails() {
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let refusal = r#"{"error":{"message":"no such key"}}"#;
+        let (bad, bad_seen) = fake_upstream(401, refusal).await;
+        let (good, good_seen) = fake_upstream(200, &completion()).await;
+        let db = combo_database(&temp, [&bad, &good], "fallback");
+        // Switched off, everything stays with Node and nothing is sent.
+        let off = post_live(&db, false, combo_body(false)).await;
+        assert_eq!((off.0, off.1.as_str()), PROXIED);
+        assert!(bad_seen.lock().unwrap().is_empty());
+
+        let (status, body) = post_live(&db, true, combo_body(false)).await;
+        assert_eq!(status, 200, "{body}");
+        assert!(body.contains("hello from upstream"), "{body}");
+        assert_eq!(bad_seen.lock().unwrap().len(), 1);
+        assert_eq!(good_seen.lock().unwrap().len(), 1);
+        assert_eq!(usage_rows(&db), 1);
+        nr_db::runtime::reset();
+    }
+
+    /// An empty stream is not an answer; the served stream arrives whole, from its first byte.
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+    async fn a_combo_goes_past_an_empty_stream() {
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let chunk = |delta: Value, finish: Value| {
+            let choice = json!({"index": 0, "delta": delta, "finish_reason": finish});
+            let value = json!({"id": "c", "object": "chat.completion.chunk", "choices": [choice]});
+            format!("data: {value}\n\n")
+        };
+        let end = || chunk(json!({}), json!("stop")) + "data: [DONE]\n\n";
+        let role = chunk(json!({"role": "assistant"}), Value::Null);
+        let empty = sse_upstream(role.clone(), end(), 20).await;
+        let words = role + &chunk(json!({"content": "first "}), Value::Null);
+        let rest = chunk(json!({"content": "second"}), Value::Null) + &end();
+        let good = sse_upstream(words, rest, 50).await;
+        let db = combo_database(&temp, [&empty, &good], "fallback");
+        let (status, body) = post_live(&db, true, combo_body(true)).await;
+        assert_eq!(status, 200, "{body}");
+        let first = body.find("first ").expect("the first words");
+        let second = body.find("second").expect("the last words");
+        assert!(first < second, "{body}");
+        assert_eq!(body.matches("first ").count(), 1, "{body}");
+        assert!(body.trim_end().ends_with("data: [DONE]"), "{body}");
+        nr_db::runtime::reset();
+    }
+
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_round_robin_combo_takes_turns() {
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let (one, one_seen) = fake_upstream(200, &completion()).await;
+        let (two, two_seen) = fake_upstream(200, &completion()).await;
+        let db = combo_database(&temp, [&one, &two], "round-robin");
+        for turn in 1..=4 {
+            assert_eq!(post_live(&db, true, combo_body(false)).await.0, 200);
+            let counts = [&one_seen, &two_seen].map(|seen| seen.lock().unwrap().len());
+            assert_eq!(counts.iter().sum::<usize>(), turn);
+            assert!(counts[0].abs_diff(counts[1]) <= 1, "{counts:?}");
+        }
+        nr_db::runtime::reset();
+    }
+
+    /// One member Rust cannot serve: Node gets the whole combo, and no member was called.
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_combo_with_a_member_or_strategy_rust_cannot_serve_sends_nothing() {
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let (one, seen) = fake_upstream(200, &completion()).await;
+        let db = combo_database(&temp, [&one, &one], "fallback");
+        let call = |name: &str, value: Value| db.call(name, &[value]).unwrap().unwrap();
+        let models = json!(["one/gpt-test", "claude/claude-sonnet-4-5"]);
+        call("createCombo", json!({"name": "mixed", "models": models}));
+        let mut mixed = combo_body(false);
+        mixed["model"] = json!("mixed");
+        let answer = post_live(&db, true, mixed).await;
+        assert_eq!((answer.0, answer.1.as_str()), PROXIED);
+        for strategy in ["smart", "fusion"] {
+            call("updateSettings", json!({"comboStrategy": strategy}));
+            let answer = post_live(&db, true, combo_body(false)).await;
+            assert_eq!((answer.0, answer.1.as_str()), PROXIED, "{strategy}");
+        }
+        assert!(seen.lock().unwrap().is_empty());
+        nr_db::runtime::reset();
+    }
+
+    /// Without Node, a combo is served by the members Rust can serve, and an Anthropic API key
+    /// serves a Claude model.
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+    async fn a_standalone_combo_leaves_out_what_rust_cannot_serve() {
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let (one, seen) = fake_upstream(200, &completion()).await;
+        let db = combo_database(&temp, [&one, &one], "fallback");
+        let call = |name: &str, value: Value| db.call(name, &[value]).unwrap().unwrap();
+        for (provider, kind, field) in [
+            ("claude", "oauth", "accessToken"),
+            ("anthropic", "apikey", "apiKey"),
+        ] {
+            let mut row =
+                json!({"provider": provider, "authType": kind, "name": provider, "isActive": true});
+            row[field] = json!(FAKE_KEY);
+            call("createProviderConnection", row);
+        }
+        let claude = "cc/claude-opus-5-5";
+        for (name, models) in [
+            ("mixed", json!([claude, "one/gpt-test"])),
+            ("only", json!([claude])),
+        ] {
+            call("createCombo", json!({"name": name, "models": models}));
+        }
+        let send = async |model: &str| {
+            let mut body = combo_body(false);
+            body["model"] = json!(model);
+            let (db, body) = (Some(Arc::clone(&db)), body.to_string());
+            standalone_send(db, "POST", "/v1/chat/completions", "127.0.0.1", &body).await
+        };
+        let answer = send("mixed").await;
+        assert_eq!(answer.0, 200, "{}", answer.1);
+        assert_eq!(paths(&seen), ["/v1/chat/completions"]);
+        assert_gap(&send("only").await, "combo member cc/claude-opus-5-5");
+        assert_eq!(seen.lock().unwrap().len(), 1);
+
+        *nr_chat_live::tests_redirect::TARGET.lock().unwrap() = Some(one);
+        send("anthropic/claude-opus-5-5").await;
+        *nr_chat_live::tests_redirect::TARGET.lock().unwrap() = None;
+        assert_eq!(paths(&seen)[1], "/v1/messages");
+        let sent = seen.lock().unwrap()[1]["body"].as_str().unwrap().to_owned();
+        assert!(sent.contains("\"model\":\"claude-opus-5-5\""), "{sent}");
+        nr_db::runtime::reset();
     }
 
     // ---- Live path (NR_RUST_CHAT) ----
@@ -2007,14 +3009,6 @@ mod tests {
         let (base, seen) = fake_upstream(200, &completion()).await;
         let (db, id) = live_database(&temp, PROVIDER, &base, json!({}));
         let before = selection_state(&connection(&db, &id));
-        // chatCore.js:148: an absent `stream` means streaming, and the gate admits streaming
-        // only when every connection is loopback — this one is not, so Node answers untouched.
-        let mut streaming = chat_body(PROVIDER);
-        streaming.as_object_mut().unwrap().remove("stream");
-        let outside = "http://example.invalid/v1/chat/completions";
-        let (outside_db, _outside_id) = live_database(&temp, PROVIDER, outside, json!({}));
-        let answer = post_live(&outside_db, true, streaming).await;
-        assert_eq!((answer.0, answer.1.as_str()), PROXIED);
         // A token saver the Rust core does not run.
         db.call("updateSettings", &[json!({"headroomEnabled": true})])
             .unwrap()
@@ -2048,11 +3042,11 @@ mod tests {
         assert_eq!(selection_state(&connection(&db, &id)), before);
         db.call(
             "createProviderConnection",
-            &[json!({"provider": "openai", "authType": "apikey", "name": "plain", "apiKey": FAKE_KEY, "isActive": true})],
+            &[json!({"provider": "claude", "authType": "apikey", "name": "plain", "apiKey": FAKE_KEY, "isActive": true})],
         )
         .unwrap()
         .unwrap();
-        let answer = post_live(&db, true, chat_body("openai")).await;
+        let answer = post_live(&db, true, chat_body("claude")).await;
         assert_eq!((answer.0, answer.1.as_str()), PROXIED);
         assert_eq!(seen.lock().unwrap().len(), 0);
         nr_db::runtime::reset();
@@ -2072,7 +3066,11 @@ mod tests {
         // chat.js:284-289, 387-395: the 429 locks the only account for this model, the retry
         // finds every account locked and answers 503 with the last error.
         assert_eq!(status, 503, "{body}");
-        assert!(body.contains("[429]: slow down"), "{body}");
+        // `parseError` of base.js:96 keeps the raw body, as the original answers.
+        assert!(
+            body.contains(r#"[429]: {\"error\":{\"message\":\"slow down\"}}"#),
+            "{body}"
+        );
         assert_eq!(seen.lock().unwrap().len(), 1);
         let row = connection(&db, &id);
         assert!(
@@ -2329,6 +3327,249 @@ mod tests {
             "the flushed usage must land as exactly one row: {history:?} (received: {received})"
         );
         assert_eq!(history[0]["model"], "gpt-test", "{history:?}");
+        nr_db::runtime::reset();
+    }
+
+    /// One pumped streaming request against a connection holding `FAKE_KEY`; returns the
+    /// single usage row it persisted. chat.js:89 attributes usage to the CLIENT's gateway
+    /// key, never to the selected connection's upstream credential.
+    async fn pumped_usage_row(authorization: Option<&str>) -> Value {
+        let temp = tempfile::tempdir().unwrap();
+        let first = "data: {\"choices\":[{\"delta\":{\"content\":\"hi\"}}]}\n\n".to_owned();
+        let base = sse_upstream(first, "data: [DONE]\n\n".to_owned(), 10).await;
+        let (db, _id) = live_database(&temp, PROVIDER, &base, json!({}));
+        let mut body = chat_body(PROVIDER);
+        body["stream"] = json!(true);
+        let mut request = Request::builder()
+            .method("POST")
+            .uri("/v1/chat/completions")
+            .header("host", "127.0.0.1:20442")
+            .header("content-type", "application/json");
+        if let Some(value) = authorization {
+            request = request.header("authorization", value);
+        }
+        let mut request = request.body(Body::from(body.to_string())).unwrap();
+        request.extensions_mut().insert(Some(Arc::clone(&db)));
+        let response = handle_with(
+            "POST /v1/chat/completions",
+            HashMap::new(),
+            request,
+            true,
+            false,
+        )
+        .await;
+        assert_eq!(response.status().as_u16(), 200);
+        tokio::time::timeout(
+            Duration::from_secs(2),
+            to_bytes(response.into_body(), usize::MAX),
+        )
+        .await
+        .expect("stream did not end")
+        .unwrap();
+        let mut history = usage_history(&db);
+        assert_eq!(history.len(), 1, "{history:?}");
+        nr_db::runtime::reset();
+        history.remove(0)
+    }
+
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn live_pumped_stream_usage_is_attributed_to_the_client_key() {
+        let _turn = crate::db::take_turn();
+        let row = pumped_usage_row(Some("Bearer client-gateway-key")).await;
+        // getUsageHistory exposes the masked key only (usageRepo.js:6-12).
+        assert_eq!(row["apiKeyMasked"], "client-g***-key", "{row}");
+    }
+
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn live_pumped_stream_keyless_usage_has_no_api_key() {
+        let _turn = crate::db::take_turn();
+        let row = pumped_usage_row(None).await;
+        assert_eq!(row.get("apiKeyMasked"), Some(&Value::Null), "{row}");
+    }
+
+    /// A test logger: machine and tap-sink handles record into one shared log, so a test
+    /// can assert the real dispatch order of the effects.
+    struct RecordingLogger {
+        log: Arc<Mutex<Vec<String>>>,
+    }
+
+    impl PumpLogger for RecordingLogger {
+        fn debug(&mut self, tag: &str, message: &str) {
+            self.log
+                .lock()
+                .expect("test log")
+                .push(format!("dbg {tag} {message}"));
+        }
+        fn line(&mut self, req_tag: &str, icon: &str, text: &str) {
+            self.log
+                .lock()
+                .expect("test log")
+                .push(format!("line {req_tag} {icon} {text}"));
+        }
+        fn error_line(&mut self, req_tag: &str, icon: &str, text: &str) {
+            self.log
+                .lock()
+                .expect("test log")
+                .push(format!("error {req_tag} {icon} {text}"));
+        }
+        fn fmt_think(&self, _thinking: &Value) -> String {
+            String::new()
+        }
+        fn tag_for_session(&self, seed: &str) -> String {
+            seed.to_owned()
+        }
+    }
+
+    /// Pump-level ordering: the chunk tap's dbg row and the EOF tap's dbg/clear rows go
+    /// through the synchronous sink in the JS order (streamHandler.js:238-254 chunk before
+    /// the transform, :253 EOF before the flush, :229 complete before the controller's
+    /// onFinish). Both logger handles record into one shared log, so the assertions are the
+    /// real dispatch order, and the armed ids reported back cancel every pump timer through
+    /// the sink's own table handle.
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn pump_dispatches_tap_effects_through_the_sink_in_js_order() {
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let database = Arc::new(database(&temp));
+        let log: Arc<Mutex<Vec<String>>> = Arc::default();
+        let log_for_assert = Arc::clone(&log);
+        let (sink_tx, mut sink_rx) =
+            tokio::sync::mpsc::channel::<Result<Bytes, std::io::Error>>(64);
+        tokio::task::spawn_blocking(move || {
+            let (pump_tx, _pump_rx) = tokio::sync::mpsc::unbounded_channel::<PumpMsg>();
+            let table = Arc::new(Mutex::new(TimerTable {
+                next: 1,
+                tasks: HashMap::new(),
+            }));
+            let table_left = Arc::clone(&table);
+            let mut hooks = PumpHooks {
+                table: Arc::clone(&table),
+                fire: pump_tx.clone(),
+                handle: tokio::runtime::Handle::current(),
+            };
+            let io_hooks = PumpHooks {
+                table,
+                fire: pump_tx,
+                handle: tokio::runtime::Handle::current(),
+            };
+            let options = SseStreamOptions::passthrough(
+                json!("openai"),
+                json!("gpt-test"),
+                json!("conn-1"),
+                json!({"model": "gpt-test"}),
+                json!("sk-test"),
+                json!({"$map": []}),
+                false,
+            );
+            let mut live =
+                LiveStream::new(options, "openai", "gpt-test", 10_000.0, &mut hooks).unwrap();
+            let finish_log = Arc::clone(&log);
+            live.controller.set_callbacks(
+                Some(Box::new(move || {
+                    finish_log
+                        .lock()
+                        .expect("test log")
+                        .push("controller_on_finish".to_owned());
+                })),
+                None,
+            );
+            let mut run = PumpRun {
+                live,
+                hooks,
+                io_hooks,
+                usage: DbUsage::new(Arc::clone(&database)),
+                complete_usage: DbUsage::new(Arc::clone(&database)),
+                done: DoneCtx {
+                    provider: json!("openai"),
+                    model: json!("gpt-test"),
+                    connection_id: json!("conn-1"),
+                    api_key: json!("sk-test"),
+                    endpoint: json!("/v1/chat/completions"),
+                    started_at_ms: 1_000.0,
+                    detail_id: None,
+                    pending_handle: None,
+                    translated_body: json!({}),
+                },
+                done_line: None,
+                logger: SendLogger(Box::new(RecordingLogger {
+                    log: Arc::clone(&log),
+                })),
+                sink_logger: SendLogger(Box::new(RecordingLogger {
+                    log: Arc::clone(&log),
+                })),
+                debug_enabled: false,
+                tx: sink_tx,
+                request_abort: nr_executors::AbortController::default(),
+            };
+            // streamHandler.js:230-231: armStall before piping, then the pipe-start debug.
+            let start = run.live.start(&mut run.hooks, &mut run.logger);
+            run_effects(start, &mut run);
+            let chunk = b"data: {\"choices\":[{\"delta\":{\"content\":\"he\"}}]}\n\n".to_vec();
+            assert!(run.process(PumpMsg::Chunk(chunk)));
+            assert!(!run.process(PumpMsg::Eof));
+            // The armed ids were reported back: both timers (the pipe-start stall deadline
+            // and the chunk's) were cancelled through the sink's own table handle.
+            assert!(
+                table_left
+                    .lock()
+                    .expect("pump timer table")
+                    .tasks
+                    .is_empty(),
+                "armed timers must be cancelled through the sink"
+            );
+        })
+        .await
+        .unwrap();
+        let rows = log_for_assert.lock().expect("test log").clone();
+        let find = |needle: &str| {
+            rows.iter()
+                .position(|row| row.starts_with(needle))
+                .unwrap_or_else(|| panic!("no row {needle} in {rows:?}"))
+        };
+        let pipe_start = find("dbg STREAM pipe start");
+        let chunk_dbg = find("dbg STREAM chunk #1");
+        let eof_dbg = find("dbg STREAM upstream EOF");
+        let complete_dbg = find("dbg STREAM complete");
+        let on_finish = find("controller_on_finish");
+        let done_at = rows
+            .iter()
+            .position(|row| row.contains("📊"))
+            .unwrap_or_else(|| panic!("no done line in {rows:?}"));
+        // The tap dispatch precedes the flush's completion: the chunk debug precedes the
+        // EOF debug, the EOF debug precedes the complete debug, the complete debug precedes
+        // the controller's onFinish, and onFinish precedes the 📊 line the done callback's
+        // slot produced.
+        assert!(pipe_start < chunk_dbg, "{rows:?}");
+        assert!(chunk_dbg < eof_dbg, "{rows:?}");
+        assert!(eof_dbg < complete_dbg, "{rows:?}");
+        assert!(complete_dbg < on_finish, "{rows:?}");
+        assert!(on_finish < done_at, "{rows:?}");
+        // The transform's own output reached the client sink: the delta content, then
+        // [DONE] from the flush.
+        let mut received = Vec::new();
+        while let Ok(item) = sink_rx.try_recv() {
+            received.push(String::from_utf8_lossy(&item.unwrap()).into_owned());
+        }
+        let received = received.join("");
+        let content_at = received
+            .find("\"content\":\"he\"")
+            .expect("the delta content must reach the client");
+        let done_sentinel = received
+            .find("data: [DONE]")
+            .expect("the flush must end the stream with [DONE]");
+        assert!(content_at < done_sentinel, "{received}");
         nr_db::runtime::reset();
     }
 

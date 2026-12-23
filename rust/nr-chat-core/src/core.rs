@@ -98,7 +98,9 @@ fn compress_messages(body: &mut Value, enabled: bool) -> Value {
     )
 }
 
-pub(crate) fn iso_ms_for_stream(ms: f64) -> String {
+/// The app pump's usage-row timestamp (streamingHandler.js:146,151) reads the same civil-time
+/// conversion as `iso_ms`; public because the F7b completion builder lives in streaming.rs.
+pub fn iso_ms_for_stream(ms: f64) -> String {
     iso_ms(ms)
 }
 
@@ -177,6 +179,54 @@ fn resolved_model(provider: &Value, requested: &Value) -> Value {
     Value::String(format!("{upstream}{suffix}"))
 }
 
+/// Providers whose unknown models take their formats from a family table that is not ported
+/// (`opencodeFamilyFormats`); they keep the provider's default endpoint.
+const OPENCODE_IDS: [&str; 6] = [
+    "oc",
+    "opencode",
+    "ocg",
+    "opencode-go",
+    "ocz",
+    "opencode-zen",
+];
+
+/// `chatCore.js:85-114`: the endpoint of a multi-endpoint provider that speaks the client's
+/// format (`null` when there is none), and the model's own target format.
+fn select_transport(
+    provider: &Value,
+    model: &Value,
+    source: &Value,
+) -> Result<(Value, Option<String>), ChatCoreError> {
+    let (Some(id), Some(name)) = (provider.as_str(), model.as_str()) else {
+        return Ok((Value::Null, None));
+    };
+    if OPENCODE_IDS.contains(&id) {
+        return Ok((Value::Null, None));
+    }
+    let base = name
+        .find('(')
+        .map_or(name, |index| name[..index].trim_end());
+    let catalog = nr_xlate_shared::catalog::Catalog::load().ok();
+    let declared = catalog
+        .as_ref()
+        .and_then(|catalog| catalog.provider_by_id_or_alias(id))
+        .and_then(|entry| entry.models.iter().find(|m| m.id == name || m.id == base));
+    let model_target = declared.and_then(|m| m.target_format.clone());
+    let supported = declared.and_then(|m| m.supported_formats.as_ref());
+    let source_allowed =
+        supported.is_none_or(|formats| formats.iter().any(|f| source.as_str() == Some(f)));
+    let wanted = if source_allowed {
+        source.clone()
+    } else {
+        model_target
+            .as_ref()
+            .map_or(Value::Null, |format| json!(format))
+    };
+    let transport = nr_xlate_shared::services_provider::resolve_transport(provider.clone(), wanted)
+        .map_err(ChatCoreError)?;
+    Ok((transport, model_target))
+}
+
 fn provider_requires_streaming(provider: &Value) -> bool {
     provider
         .as_str()
@@ -217,17 +267,7 @@ fn is_image_generation_model(provider: &Value, model: &Value) -> bool {
     is_image_gen && (provider == "antigravity" || provider == "gemini-cli")
 }
 
-fn compute_stream(
-    provider: &Value,
-    source: &Value,
-    body: &Value,
-    headers: &Value,
-    model: &Value,
-) -> bool {
-    let _client_requested_streaming = body.get("stream") == Some(&Value::Bool(true))
-        || source == &json!("antigravity")
-        || source == &json!("gemini")
-        || source == &json!("gemini-cli");
+fn compute_stream(provider: &Value, body: &Value, headers: &Value, model: &Value) -> bool {
     let provider_requires_streaming = provider_requires_streaming(provider);
     let mut stream = if provider_requires_streaming {
         true
@@ -285,14 +325,22 @@ fn handle_chat_core_with_logger(
     let connection_for_session = prop(&call, "connectionId");
     // chatCore.js:62 `resolveSessionIdentity({headers, body, connectionId})` -> deriveSessionId.
     let _core_session_id = crate::session_store::derive_session_id(&connection_for_session, hooks);
-    let _stream_controller_start = hooks.now_ms();
+    // `open-sse/handlers/chatCore.js:365-370`: `createStreamController`'s `startTime` read
+    // (the read table pins it here, right after the session reads). A live pump that builds
+    // the controller itself starts from this value, handed out with the deferred placeholder.
+    let stream_controller_start = hooks.now_ms();
     let mut body = prop(&call, "body");
     let model_info = prop(&call, "modelInfo");
     if let Some(answer) = bypass.bypass() {
         return Ok(answer);
     }
-    let source =
-        nr_xlate_shared::services_provider::detect_format(body.clone()).map_err(ChatCoreError)?;
+    // `chatCore.js:79`: endpoint-derived source format overrides body detection when truthy.
+    let source_override = prop(&call, "sourceFormatOverride");
+    let source = if nr_jsw::truthy(&source_override) {
+        source_override
+    } else {
+        nr_xlate_shared::services_provider::detect_format(body.clone()).map_err(ChatCoreError)?
+    };
     let provider = prop(&model_info, "provider");
     let requested_model = prop(&model_info, "model");
     let model = resolved_model(&provider, &requested_model);
@@ -333,14 +381,30 @@ fn handle_chat_core_with_logger(
     }
     let raw = prop(&call, "clientRawRequest");
     let headers = prop(&raw, "headers");
-    let target = nr_xlate_shared::services_provider::get_target_format(
-        provider.clone(),
-        credentials.clone(),
-    )
-    .map_err(ChatCoreError)?;
+    let (transport, model_target) = select_transport(&provider, &requested_model, &source)?;
+    let transport_format = nr_jsw::props::opt(&transport, "format");
+    let target = if nr_jsw::truthy(&transport_format) {
+        transport_format
+    } else if let Some(format) = model_target {
+        json!(format)
+    } else {
+        nr_xlate_shared::services_provider::get_target_format(provider.clone(), credentials.clone())
+            .map_err(ChatCoreError)?
+    };
+    if nr_jsw::truthy(&transport)
+        && let Some(object) = credentials.as_object_mut()
+    {
+        object.insert("runtimeTransport".into(), transport);
+    }
     // `open-sse/handlers/chatCore.js:172`: the client row logs `clientRawRequest.body`.
     let client_log_body = prop(&raw, "body");
-    let stream = compute_stream(&provider, &source, &body, &headers, &model);
+    let stream = compute_stream(&provider, &body, &headers, &model);
+    // `chatCore.js:146`.
+    let client_requested_streaming = body.get("stream") == Some(&Value::Bool(true))
+        || matches!(
+            source.as_str(),
+            Some("antigravity" | "gemini" | "gemini-cli")
+        );
     trace.record(
         "logClientRawRequest",
         json!([text(&raw, "endpoint"), client_log_body, headers]),
@@ -441,6 +505,17 @@ fn handle_chat_core_with_logger(
     if let Some(object) = credentials.as_object_mut() {
         object.insert("_clientSessionId".into(), Value::String(captured));
     }
+    // `chatCore.js:228-229`: the hub writes `_toolNameMap` / `_customToolNames` onto the
+    // translated body and chatCore lifts them off before the executor call (`:435` may widen
+    // the map with renamed tool names). The live transform reads them (streamingHandler.js:39).
+    let tool_name_map = translated
+        .get("_toolNameMap")
+        .cloned()
+        .unwrap_or_else(|| json!(null));
+    let custom_tool_names = translated
+        .get("_customToolNames")
+        .cloned()
+        .unwrap_or_else(|| json!(null));
     if let Some(o) = translated.as_object_mut() {
         o.remove("_toolNameMap");
         o.remove("_customToolNames");
@@ -611,7 +686,7 @@ fn handle_chat_core_with_logger(
         "proxyPoolId": pd.get("connectionProxyPoolId").cloned().unwrap_or(Value::Null),
         "strictProxy": pd.get("strictProxy").and_then(Value::as_bool).unwrap_or(false)
     });
-    let exec_args = json!({"model":model,"body":translated,"stream":stream,"credentials":credentials,"providerSessionId":connection,"clientTool":client_tool,"signal":nr_jsw::undefined(),"log":nr_jsw::undefined(),"proxyOptions":proxy,"providerOverrides":prop(&call,"providerOverrides")});
+    let exec_args = json!({"model":model,"body":translated,"stream":stream,"clientRequestedStreaming":client_requested_streaming,"credentials":credentials,"providerSessionId":connection,"clientTool":client_tool,"signal":nr_jsw::undefined(),"log":nr_jsw::undefined(),"proxyOptions":proxy,"providerOverrides":prop(&call,"providerOverrides")});
     let mut result = match executor.execute(exec_args.clone()) {
         Ok(result) => result,
         Err(error) => {
@@ -683,23 +758,25 @@ fn handle_chat_core_with_logger(
     // `open-sse/handlers/chatCore.js:453-499`; retry only for auth failures and auth-capable executors.
     if !executor.no_auth() && (status == 401 || status == 403) {
         let mut refresh = || executor.refresh_credentials();
-        if let Some(new_credentials) = _refresh.refresh_with_retry(&mut refresh) {
-            if new_credentials.get("accessToken").is_some()
-                || new_credentials.get("copilotToken").is_some()
-            {
-                if let Some(log) = logger.as_deref_mut() {
-                    log.line(
-                        &log.tag_for_session(""),
-                        "🔑",
-                        &format!(
-                            "TOKEN REFRESHED · {}/{}",
-                            provider.as_str().unwrap_or(""),
-                            model.as_str().unwrap_or("")
-                        ),
-                    );
-                }
-                callbacks.on_credentials_refreshed(&new_credentials);
+        let mut wait = |ms| hooks.sleep(ms);
+        let refreshed = _refresh.refresh_with_retry(&mut refresh, &mut wait);
+        // A refused login answers `{error}`: nothing is merged and the request is not sent again.
+        let refreshed = refreshed.filter(|new| {
+            nr_jsw::truthy(&prop(new, "accessToken")) || nr_jsw::truthy(&prop(new, "copilotToken"))
+        });
+        if let Some(new_credentials) = refreshed {
+            if let Some(log) = logger.as_deref_mut() {
+                log.line(
+                    &log.tag_for_session(""),
+                    "🔑",
+                    &format!(
+                        "TOKEN REFRESHED · {}/{}",
+                        provider.as_str().unwrap_or(""),
+                        model.as_str().unwrap_or("")
+                    ),
+                );
             }
+            callbacks.on_credentials_refreshed(&new_credentials);
             if let (Some(object), Some(new_object)) =
                 (credentials.as_object_mut(), new_credentials.as_object())
             {
@@ -707,7 +784,7 @@ fn handle_chat_core_with_logger(
                     object.insert(key.clone(), value.clone());
                 }
             }
-            let retry_args = json!({"model":model,"body":translated,"stream":stream,"credentials":credentials,"providerSessionId":connection,"clientTool":client_tool,"signal":nr_jsw::undefined(),"log":nr_jsw::undefined(),"proxyOptions":proxy,"providerOverrides":prop(&call,"providerOverrides")});
+            let retry_args = json!({"model":model,"body":translated,"stream":stream,"clientRequestedStreaming":client_requested_streaming,"credentials":credentials,"providerSessionId":connection,"clientTool":client_tool,"signal":nr_jsw::undefined(),"log":nr_jsw::undefined(),"proxyOptions":proxy,"providerOverrides":prop(&call,"providerOverrides")});
             if let Ok(retry_result) = executor.execute(retry_args) {
                 let retry_response = retry_result
                     .get("response")
@@ -730,7 +807,9 @@ fn handle_chat_core_with_logger(
         // `open-sse/handlers/chatCore.js:503-527`; parse, persist, log, and return provider errors.
         // `chatCore.js:513-515`: the pending row is finished as failed when `parseUpstreamError`
         // settles — its `.finally` runs after the parse, before the FAILED log below.
-        let (status_code, message, resets_at_ms) = parse_upstream_error(&response, None);
+        let mut parse = |response: &Value| executor.parse_error(response);
+        let (status_code, message, resets_at_ms) =
+            parse_upstream_error(&response, Some(&mut parse));
         if let Some(handle) = pending {
             usage.pending_finish(handle.id, true);
         }
@@ -774,84 +853,54 @@ fn handle_chat_core_with_logger(
     if let Some(handle) = pending {
         usage.pending_touch(handle.id);
     }
-    if stream {
-        // `open-sse/handlers/chatCore/sseToJsonHandler.js:194`: forced streaming
-        // upstreams still mark completion before this typed Unsupported boundary.
-        let content_type = response
-            .get("headers")
-            .and_then(|headers| headers.get("content-type"))
-            .and_then(Value::as_str)
-            .unwrap_or("")
-            .to_ascii_lowercase();
-        if body.get("stream") == Some(&Value::Bool(false))
-            && content_type.starts_with("text/event-stream")
-        {
-            let chunks = result
-                .get("response")
-                .and_then(|r| r.get("chunks"))
-                .and_then(Value::as_array)
-                .cloned()
-                .unwrap_or_default();
-            let converted = crate::stream_to_json::convert_responses_stream_to_json(&chunks, hooks);
-            let usage_value = converted.get("usage").cloned().unwrap_or_else(|| json!({}));
-            usage.append_request_log(json!([json!({"model":model,"provider":provider,"connectionId":connection,"tokens":usage_value,"status":"200 OK"})]));
-            let in_tokens = usage_value
-                .get("input_tokens")
-                .and_then(Value::as_i64)
-                .unwrap_or(0);
-            let out_tokens = usage_value
-                .get("output_tokens")
-                .and_then(Value::as_i64)
-                .unwrap_or(0);
-            let usage_timestamp = hooks.now_ms();
-            usage.save_request_usage(json!([json!({"provider":provider,"model":model,"tokens":{"prompt_tokens":in_tokens,"completion_tokens":out_tokens,"total_tokens":in_tokens + out_tokens,"cached_tokens":0,"cache_creation_input_tokens":0},"timestamp":iso_ms(usage_timestamp),"connectionId":connection,"apiKey":nr_jsw::undefined(),"endpoint":prop(&raw,"endpoint")})]));
-            let latency = hooks.now_ms() - request_start_time;
-            let detail_timestamp = hooks.now_ms();
-            let text_content = Value::Null;
-            let detail = build_request_detail(
-                json!({"provider":provider,"model":model,"connectionId":connection,"latency":{"ttft":latency,"total":latency},"tokens":{"prompt_tokens":in_tokens,"completion_tokens":out_tokens},"request":extract_request_config(&request_body, &model, &provider, stream),"providerRequest":result.get("transformedBody").cloned().unwrap_or_else(|| translated.clone()),"providerResponse":Value::Null,"response":{"content":text_content,"thinking":Value::Null,"finish_reason":converted.get("status").cloned().unwrap_or_else(|| json!("unknown"))},"pxpipe":nr_jsw::undefined(),"status":"success"}),
-                iso_ms(detail_timestamp),
-                prop(&raw, "endpoint"),
-                nr_jsw::undefined(),
-            );
-            usage.save_request_detail(json!([detail]));
-            // `sseToJsonHandler.js:196`: `readForcedSSE(options).finally(options.trackDone)`
-            // runs after the read returned its rows.
+    // `chatCore.js:432`: `result.responseFormat || targetFormat`.
+    let response_format = prop(&result, "responseFormat");
+    let target = if nr_jsw::truthy(&response_format) {
+        response_format
+    } else {
+        target
+    };
+    // `chatCore.js:541-549`: the upstream streams although the client did not ask for it.
+    if !client_requested_streaming
+        && (provider_requires_streaming(&provider) || target == "openai-responses")
+    {
+        let final_body = prop(&result, "transformedBody");
+        let api_key = prop(&call, "apiKey");
+        let endpoint = prop(&raw, "endpoint");
+        let forced = crate::forced_sse::ForcedSse {
+            response: &response,
+            provider: &provider,
+            model: &model,
+            source: &source,
+            target: &target,
+            connection: &connection,
+            api_key: &api_key,
+            endpoint: &endpoint,
+            credentials: &credentials,
+            request: extract_request_config(&request_body, &model, &provider, stream),
+            provider_request: if nr_jsw::truthy(&final_body) {
+                final_body
+            } else {
+                translated.clone()
+            },
+            tool_name_map: &tool_name_map,
+            custom_tool_names: &custom_tool_names,
+            started_at: request_start_time,
+        };
+        if forced.handles() {
+            let answer = forced.read(hooks, usage, callbacks, logger);
+            // `.finally(options.trackDone)`, then `streamController.handleComplete()`.
             if let Some(handle) = pending {
                 usage.pending_finish(handle.id, false);
             }
-            // `chatCore.js:547`: `if (result) { streamController.handleComplete(); return result; }`
-            // — the stubbed controller's `handleComplete` is the `sink close` marker, and its
-            // `onFinish` is `trackDone`: a second `pending.finish()` (a no-op on the real handle,
-            // recorded by the fake) AFTER the marker.
             _sink.close();
             if let Some(handle) = pending {
                 usage.pending_finish(handle.id, false);
             }
-            let response_id = converted
-                .get("id")
-                .cloned()
-                .unwrap_or_else(nr_jsw::undefined);
-            let created = converted
-                .get("created_at")
-                .cloned()
-                .unwrap_or_else(|| json!(0));
-            let chat_response = json!({"id":response_id,"object":"chat.completion","created":created,"model":model,"choices":[{"index":0,"message":{"role":"assistant","content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":in_tokens,"completion_tokens":out_tokens,"total_tokens":in_tokens + out_tokens}});
-            let headers = vec![
-                ("access-control-allow-origin".to_owned(), "*".to_owned()),
-                ("content-type".to_owned(), "application/json".to_owned()),
-            ];
-            return Ok(crate::seams::ChatCoreOutcome {
-                success: true,
-                response: crate::seams::HandlerResponse {
-                    status: 200,
-                    headers,
-                    body: json!(nr_jsw::stringify(&chat_response)),
-                },
-                credentials: credentials.clone(),
-            }
-            .value());
+            return Ok(answer);
         }
+    }
+    if stream {
         // `open-sse/handlers/chatCore.js:553-556`: build the completion callback, then
         // enter handleStreamingResponse. The loader makes pipeWithDisconnect return body,
         // so the streamController callbacks (:559) and `onTerminal: trackDone` (:563) are
@@ -865,8 +914,20 @@ fn handle_chat_core_with_logger(
             stream,
             &translated,
             &credentials,
+            // chatCore.js:559-562: `sourceFormat`, `targetFormat: providerResponseFormat`,
+            // `toolNameMap`, `customToolNames`.
+            &source,
+            &target,
+            &tool_name_map,
+            &custom_tool_names,
             result.get("finalBody"),
             request_start_time,
+            // The deferred store's live pump builds its controller from the pinned
+            // `createStreamController` read (`chatCore.js:365`); the stubbed loader never
+            // builds one, so the value rides out only when the placeholder is deferred.
+            usage
+                .defer_stream_placeholder()
+                .then_some(stream_controller_start),
             &prop(&raw, "endpoint"),
             hooks,
             usage,
@@ -883,6 +944,14 @@ fn handle_chat_core_with_logger(
         {
             usage.pending_finish(handle.id, true);
         }
+        // `streamingHandler.js:94`: a blocked page ends through `handleError`, whose `onFinish`
+        // finishes the pending row.
+        if let Ok(outcome) = &streamed
+            && outcome.get("success") == Some(&json!(false))
+            && let Some(handle) = pending
+        {
+            usage.pending_finish(handle.id, false);
+        }
         return streamed;
     }
 
@@ -892,13 +961,53 @@ fn handle_chat_core_with_logger(
     // pending row: the finish is the LAST row of this tail on both exits.
     let raw_response = response.get("body").cloned().unwrap_or_else(|| json!(""));
     let response_text = raw_response.as_str().unwrap_or("");
-    let mut response_body = match serde_json::from_str::<Value>(response_text) {
-        Ok(body) => body,
-        Err(_) => {
+    // nonStreamingHandler.js:243-270: an upstream may answer a `stream: false` request with
+    // SSE anyway; it is aggregated into one completion. Both unreadable shapes are 502 results.
+    let content_type = response
+        .get("headers")
+        .and_then(|headers| headers.get("content-type"))
+        .and_then(Value::as_str)
+        .unwrap_or("");
+    let parsed = if content_type.contains("text/event-stream") {
+        match crate::non_streaming::parse_sse_to_openai_response(response_text, &model, hooks) {
+            None => Err((
+                502,
+                "Invalid SSE response for non-streaming request".to_owned(),
+            )),
+            Some(body) => match body.get("error") {
+                Some(error) => Err(crate::non_streaming::sse_stream_error(error)),
+                None => Ok(body),
+            },
+        }
+    } else {
+        serde_json::from_str::<Value>(response_text).map_err(|_| {
+            (
+                502,
+                format!(
+                    "Invalid JSON response from {}",
+                    provider.as_str().unwrap_or("")
+                ),
+            )
+        })
+    };
+    let response_body = match parsed {
+        // `nonStreamingHandler.js:274`.
+        Ok(body) => nr_xlate_shared::shared_cline_envelope::unwrap_cline_envelope(
+            body,
+            provider.as_str().unwrap_or("").to_owned(),
+        )
+        .map_err(ChatCoreError)?,
+        Err((status_code, message)) => {
+            usage.append_request_log(json!([json!({"model":model,"provider":provider,"connectionId":connection,"status":format!("FAILED {status_code}")})]));
+            // `.finally(trackDone)`, then chatCore.js:552-553 completes any returned result.
             if let Some(handle) = pending {
                 usage.pending_finish(handle.id, false);
             }
-            return Err(ChatCoreError("Unsupported: chatCore.js:407".to_owned()));
+            _sink.close();
+            if let Some(handle) = pending {
+                usage.pending_finish(handle.id, false);
+            }
+            return Ok(create_error_result(status_code, &message, None, None));
         }
     };
     // nonStreamingHandler.js:273 logs `providerResponse.headers`: the executor result's response.
@@ -920,87 +1029,46 @@ fn handle_chat_core_with_logger(
         "logProviderResponse",
         json!([status, "", {"$headers": header_pairs}, response_body.clone()]),
     );
-    if response_body.get("choices").is_some() {
-        if let Some(choice) = response_body
-            .get_mut("choices")
-            .and_then(Value::as_array_mut)
-            .and_then(|v| v.first_mut())
-        {
-            if choice
-                .get("message")
-                .and_then(|m| m.get("tool_calls"))
-                .and_then(Value::as_array)
-                .is_some_and(|v| !v.is_empty())
-                && choice.get("finish_reason").and_then(Value::as_str) != Some("tool_calls")
-            {
-                choice["finish_reason"] = json!("tool_calls");
-            }
-        }
-    }
 
     let usage_tokens = usage_tokens_from_response(&response_body);
-    let input_tokens = usage_tokens
-        .get("prompt_tokens")
-        .and_then(Value::as_i64)
-        .unwrap_or(0);
-    let output_tokens = usage_tokens
-        .get("completion_tokens")
-        .and_then(Value::as_i64)
-        .unwrap_or(0);
-    let mut saved_tokens = json!({
-        "prompt_tokens": input_tokens,
-        "completion_tokens": output_tokens,
-        "total_tokens": input_tokens + output_tokens,
-        "cached_tokens": if usage_tokens.get("cached_tokens").is_some_and(|v| !nr_jsw::is_undefined(v)) { usage_tokens["cached_tokens"].clone() } else { json!(0) },
-        "cache_creation_input_tokens": if usage_tokens.get("cache_creation_input_tokens").is_some_and(|v| !nr_jsw::is_undefined(v)) { usage_tokens["cache_creation_input_tokens"].clone() } else { json!(0) },
-    });
-    if let Some(reasoning) = usage_tokens.get("reasoning_tokens") {
-        if !nr_jsw::is_undefined(reasoning) {
-            saved_tokens["reasoning_tokens"] = reasoning.clone();
-        }
-    }
+    let counted = ["prompt_tokens", "completion_tokens"]
+        .iter()
+        .any(|key| nr_jsw::truthy(&prop(&usage_tokens, key)));
     // `open-sse/handlers/chatCore/nonStreamingHandler.js:285-288`.
     usage.append_request_log(json!([json!({"model":model,"provider":provider,"connectionId":connection,"tokens":usage_tokens,"status":"200 OK"})]));
-    // `open-sse/handlers/chatCore/requestDetail.js:140-146`: saveUsageStats forwards apiKey to saveRequestUsage.
-    let usage_timestamp = hooks.now_ms();
-
-    // Read indices are pinned by the non-streaming path counting-hook test below.
-    usage.save_request_usage(json!([json!({
-        "provider":provider,"model":model,
-        "tokens":saved_tokens.clone(),
-        "timestamp": iso_ms(usage_timestamp), "connectionId":connection,"apiKey":prop(&call,"apiKey"),"endpoint":prop(&raw,"endpoint")
-    })]));
+    // requestDetail.js:119-148 `saveUsageStats`: an answer without token counts saves no row.
+    if counted {
+        let usage_timestamp = hooks.now_ms();
+        // Read indices are pinned by the non-streaming path counting-hook test below.
+        usage.save_request_usage(json!([json!({
+            "provider":provider,"model":model,
+            "tokens":crate::usage_tracking::canonicalize_usage(&usage_tokens),
+            "timestamp": iso_ms(usage_timestamp), "connectionId":connection,"apiKey":prop(&call,"apiKey"),"endpoint":prop(&raw,"endpoint")
+        })]));
+    }
 
     // `open-sse/handlers/chatCore/nonStreamingHandler.js:288`: logger guard and Date.now() read.
     if let Some(log) = logger.as_mut() {
-        let done_line_clock = hooks.now_ms();
-        let cache = usage_tokens
-            .get("cached_tokens")
-            .and_then(Value::as_i64)
-            .filter(|v| *v != 0)
-            .map(|v| format!(" (CACHE ↻{v})"))
-            .unwrap_or_default();
-        log.line(
-            &log.tag_for_session(""),
-            "📊",
-            &format!(
-                "DONE {}ms · IN {input_tokens}{cache} · OUT {output_tokens}",
-                done_line_clock - request_start_time
-            ),
-        );
+        let total = hooks.now_ms() - request_start_time;
+        let line = crate::streaming::format_done_line(&usage_tokens, total, 0.0);
+        log.line(&log.tag_for_session(""), "📊", &line);
     }
-    let conversion_clock = hooks.now_ms();
-    let mut converted = response_body.clone();
-    if source != target {
-        converted = crate::non_streaming::translate_non_streaming_response(
-            response_body.clone(),
-            source.as_str().unwrap_or(""),
-            target.as_str().unwrap_or(""),
-            conversion_clock,
-        )
-        .map_err(ChatCoreError)?;
-    }
-    let latency_end = hooks.now_ms();
+    let translated_answer = crate::non_streaming::translate_non_streaming_response(
+        &response_body,
+        target.as_str().unwrap_or(""),
+        source.as_str().unwrap_or(""),
+        &custom_tool_names,
+        &mut || hooks.now_ms(),
+    )
+    .map_err(|error| {
+        if let Some(handle) = pending {
+            usage.pending_finish(handle.id, false);
+        }
+        ChatCoreError(error)
+    })?;
+    // Untranslated, the source edits the upstream body itself: the request detail shows the edits.
+    let answer_is_upstream_body = translated_answer.is_none();
+    let mut converted = translated_answer.unwrap_or_else(|| response_body.clone());
     if let Some(choice) = converted
         .get_mut("choices")
         .and_then(Value::as_array_mut)
@@ -1018,12 +1086,15 @@ fn handle_chat_core_with_logger(
     }
     let is_claude = source.as_str() == Some("claude")
         && converted.get("type").and_then(Value::as_str) == Some("message");
-    if !is_claude {
-        if converted.get("object").is_none() {
+    // A Responses answer has no `choices`: the Chat Completions edits below skip it too.
+    let is_responses = source == "openai-responses" && prop(&converted, "object") == "response";
+    let is_chat = !is_claude && !is_responses;
+    if is_chat {
+        if !nr_jsw::truthy(&prop(&converted, "object")) {
             converted["object"] = json!("chat.completion");
         }
-        if converted.get("created").is_none() {
-            converted["created"] = json!((request_start_time / 1000.0).floor());
+        if !nr_jsw::truthy(&prop(&converted, "created")) {
+            converted["created"] = json!((hooks.now_ms() / 1000.0).floor());
         }
         converted
             .as_object_mut()
@@ -1037,19 +1108,48 @@ fn handle_chat_core_with_logger(
         }
     }
     if converted.get("usage").is_some() {
-        converted["usage"] = add_buffer_to_usage(&converted["usage"]);
+        converted["usage"] = crate::usage_tracking::filter_usage_for_format(
+            &add_buffer_to_usage(&converted["usage"]),
+            &source,
+        );
+    }
+    // nonStreamingHandler.js:329-335: reasoning is kept only when there is no visible content.
+    if is_chat && let Some(choices) = converted.get_mut("choices").and_then(Value::as_array_mut) {
+        for message in choices.iter_mut().filter_map(|c| c.get_mut("message")) {
+            if nr_jsw::truthy(&message["reasoning_content"])
+                && nr_jsw::truthy(&message["content"])
+                && let Some(message) = message.as_object_mut()
+            {
+                message.remove("reasoning_content");
+            }
+        }
     }
     // `open-sse/handlers/chatCore/nonStreamingHandler.js:337`.
     trace.record("logConvertedResponse", json!([converted.clone()]));
-    let detail_provider_response = if target.as_str() == Some("claude") {
-        response_body.clone()
-    } else {
+    let latency_end = hooks.now_ms();
+    let detail_provider_response = if answer_is_upstream_body {
         converted.clone()
+    } else {
+        response_body.clone()
     };
+    let first_choice = &converted["choices"][0];
+    let detail_content = [&first_choice["message"]["content"], &converted["content"]]
+        .into_iter()
+        .find(|v| nr_jsw::truthy(v));
+    let detail_thinking = [
+        &first_choice["message"]["reasoning_content"],
+        &converted["reasoning_content"],
+    ]
+    .into_iter()
+    .find(|v| nr_jsw::truthy(v));
+    let detail_finish = Some(&first_choice["finish_reason"])
+        .filter(|v| nr_jsw::truthy(v))
+        .cloned()
+        .unwrap_or_else(|| json!("unknown"));
     // `open-sse/handlers/chatCore/nonStreamingHandler.js:339`: detail timestamp follows latency end.
     let detail_timestamp = hooks.now_ms();
     let detail = build_request_detail(
-        json!({"provider":provider,"model":model,"connectionId":connection,"latency":{"ttft":latency_end-request_start_time,"total":latency_end-request_start_time},"tokens":usage_tokens,"request":extract_request_config(&request_body, &model, &provider, stream),"providerRequest":result.get("transformedBody").cloned().unwrap_or(nr_jsw::undefined()),"providerResponse":detail_provider_response,"response":{"content":converted["choices"][0]["message"]["content"],"thinking":Value::Null,"finish_reason":converted["choices"][0]["finish_reason"]},"pxpipe":nr_jsw::undefined(),"status":"success"}),
+        json!({"provider":provider,"model":model,"connectionId":connection,"latency":{"ttft":latency_end-request_start_time,"total":latency_end-request_start_time},"tokens":usage_tokens,"request":extract_request_config(&request_body, &model, &provider, stream),"providerRequest":result.get("transformedBody").cloned().unwrap_or(nr_jsw::undefined()),"providerResponse":detail_provider_response,"response":{"content":detail_content,"thinking":detail_thinking,"finish_reason":detail_finish},"pxpipe":nr_jsw::undefined(),"status":"success"}),
         iso_ms(detail_timestamp),
         prop(&raw, "endpoint"),
         nr_jsw::undefined(),
@@ -1093,6 +1193,8 @@ fn handle_chat_core_with_logger(
             body: json!(nr_jsw::stringify(&converted)),
         },
         credentials: credentials.clone(),
+        stream_formats: None,
+        placeholder: None,
     };
     Ok(outcome.value())
 }
@@ -1169,7 +1271,6 @@ mod tests {
     fn forced_provider_streaming_ignores_false_body_flag() {
         assert!(compute_stream(
             &json!("openai"),
-            &json!("openai"),
             &json!({"stream": false}),
             &json!({}),
             &json!("model"),
@@ -1180,14 +1281,12 @@ mod tests {
     fn json_accept_disables_streaming_for_non_forced_provider() {
         assert!(!compute_stream(
             &json!("claude"),
-            &json!("openai"),
             &json!({"stream": false}),
             &json!({"accept": "application/json"}),
             &json!("model"),
         ));
         assert!(!compute_stream(
             &json!("claude"),
-            &json!("openai"),
             &json!({}),
             &json!({"accept": "application/json"}),
             &json!("model"),
@@ -1197,7 +1296,6 @@ mod tests {
     #[test]
     fn forced_provider_streaming_wins_over_json_accept() {
         assert!(compute_stream(
-            &json!("openai"),
             &json!("openai"),
             &json!({}),
             &json!({"accept": "application/json"}),
@@ -1209,7 +1307,6 @@ mod tests {
     fn deepseek_tui_without_explicit_stream_uses_json() {
         assert!(!compute_stream(
             &json!("claude"),
-            &json!("openai"),
             &json!({}),
             &json!({"user-agent": "deepseek-tui"}),
             &json!("model"),
@@ -1284,6 +1381,83 @@ mod tests {
         }
     }
 
+    /// nonStreamingHandler.js:243-270: SSE answered to a `stream: false` request.
+    #[test]
+    fn non_streaming_aggregates_an_sse_upstream() {
+        let run_body = |content_type: &str, body: String| {
+            let trace = crate::recorders::Trace(Arc::new(Mutex::new(Vec::new())));
+            let scenario = json!({"upstream": [{
+                "headers": {"content-type": content_type},
+                "body": body,
+            }]});
+            run_pending_probe(scenario, &trace).expect("core call")
+        };
+        let run = |events: &[Value]| {
+            let body: String = events
+                .iter()
+                .map(|event| format!("data: {event}\n\n"))
+                .chain(["data: [DONE]\n\n".to_owned()])
+                .collect();
+            run_body("text/event-stream; charset=utf-8", body)
+        };
+        let completion = |result: &Value| -> Value {
+            serde_json::from_str(result["response"]["body"].as_str().expect("body")).expect("json")
+        };
+
+        let result = run(&[
+            json!({"id":"c1","created":7,"model":"m","choices":[{"delta":{"reasoning":"think","content":"hel"}}]}),
+            json!({"choices":[{"delta":{"content":"lo"},"finish_reason":"length"}]}),
+            json!({"choices":[],"usage":{"prompt_tokens":3,"completion_tokens":5,"total_tokens":8}}),
+        ]);
+        assert_eq!(result["success"], json!(true));
+        let body = completion(&result);
+        assert_eq!(body["id"], json!("c1"));
+        assert_eq!(body["object"], json!("chat.completion"));
+        assert_eq!(
+            body["choices"][0],
+            json!({"index":0,"message":{"role":"assistant","content":"hello"},"finish_reason":"length"})
+        );
+        assert_eq!(body["usage"]["completion_tokens"], json!(5));
+
+        let thinking = completion(&run(&[
+            json!({"choices":[{"delta":{"reasoning_content":"only"}}]}),
+        ]));
+        assert_eq!(
+            thinking["choices"][0]["message"]["reasoning_content"],
+            json!("only")
+        );
+
+        let tools = completion(&run(&[
+            json!({"choices":[{"delta":{"tool_calls":[{"index":0,"id":"t","function":{"name":"f","arguments":"{"}}]}}]}),
+            json!({"choices":[{"delta":{"tool_calls":[{"index":0,"function":{"arguments":"}"}}]}}]}),
+        ]));
+        assert_eq!(tools["choices"][0]["message"]["content"], Value::Null);
+        assert_eq!(
+            tools["choices"][0]["message"]["tool_calls"],
+            json!([{"id":"t","type":"function","function":{"name":"f","arguments":"{}"}}])
+        );
+        assert_eq!(tools["choices"][0]["finish_reason"], json!("tool_calls"));
+
+        let failed = run(&[json!({"error":{"status":429,"message":"slow down"}})]);
+        assert_eq!(failed["success"], json!(false));
+        assert_eq!(failed["status"], json!(429));
+        assert_eq!(failed["error"], json!("slow down"));
+        let failed = run(&[json!({"error":{"status":200}})]);
+        assert_eq!(failed["status"], json!(502));
+        assert_eq!(failed["error"], json!("Upstream SSE stream failed"));
+        assert_eq!(
+            run(&[])["error"],
+            json!("Invalid SSE response for non-streaming request")
+        );
+        let not_json = run_body("application/json", "<html>".to_owned());
+        assert_eq!(not_json["status"], json!(502));
+        assert!(
+            not_json["error"]
+                .as_str()
+                .is_some_and(|e| e.starts_with("Invalid JSON response from "))
+        );
+    }
+
     /// chatCore.js:358-360: the PENDING `appendRequestLog` row sits between the
     /// `trackPendingRequest` start and the executor call.
     #[test]
@@ -1316,17 +1490,16 @@ mod tests {
     /// nonStreamingHandler.js:238 `.finally(options.trackDone)` then chatCore.js:553
     /// `streamController.handleComplete()` → `onFinish` (= `trackDone`): on a parseable 200
     /// body the handle is finished TWICE (the second is a no-op on the real handle, recorded
-    /// by the fake) with the `sink close` marker between them; on an unreadable body the
-    /// handler throws before :553, so exactly one finish and no marker.
+    /// by the fake) with the `sink close` marker between them. An unreadable body returns a
+    /// 502 result, which chatCore.js completes the same way.
     #[test]
     fn non_streaming_finishes_the_pending_row_once_on_both_outcomes() {
         let ok_body = json!({"choices":[{"message":{"role":"assistant","content":"x"},"finish_reason":"stop"}]}).to_string();
         for (body, expected_finishes, expect_marker) in
-            [(ok_body, 2, true), (String::new(), 1, false)]
+            [(ok_body, 2, true), (String::new(), 2, true)]
         {
             let trace = crate::recorders::Trace(Arc::new(Mutex::new(Vec::new())));
             let scenario = json!({"upstream": [{"body": body}]});
-            // The unreadable body mirrors the handler's throw; `.finally` still runs.
             let _ = run_pending_probe(scenario, &trace);
             let rows = trace.0.lock().expect("trace lock");
             let kinds: Vec<&str> = rows.iter().filter_map(row_kind).collect();

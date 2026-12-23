@@ -539,6 +539,9 @@ fn main() {
         Ok(HandlerOutcome::Response(response)) => {
             json!({"ev":"result","ok":true,"status":response.get("status"),"headers":response.get("headers"),"body":response.get("body").map(|body| match body { Value::Array(chunks) => chunks.iter().filter_map(Value::as_str).collect::<String>(), Value::String(text) => text.clone(), other => nr_jsw::stringify(other) })})
         }
+        Ok(HandlerOutcome::Combo(plan)) => {
+            json!({"ev":"result","ok":false,"error":{"name":"Combo","message":plan.name}})
+        }
         Err(HandlerError::Unsupported(message)) => {
             json!({"ev":"result","ok":false,"error":{"name":"Unsupported","message":message}})
         }

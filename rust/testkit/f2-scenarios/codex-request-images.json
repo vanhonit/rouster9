@@ -1,0 +1,72 @@
+{
+ "name": "codex-request-images",
+ "exec": "registry",
+ "provider": "codex",
+ "log": true,
+ "clockStart": 1700000000000,
+ "seed": 20261222,
+ "calls": [
+  {
+   "model": "gpt-5.6-sol",
+   "body": {
+    "model": "gpt-5.6-sol",
+    "input": [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "image_url",
+        "image_url": "data:image/png;base64,AA=="
+       },
+       {
+        "type": "image_url",
+        "image_url": {
+         "url": "data:image/png;base64,AB==",
+         "detail": "low"
+        }
+       },
+       {
+        "type": "image_url",
+        "image_url": {}
+       },
+       {
+        "type": "image_url"
+       },
+       {
+        "type": "input_text",
+        "text": "t"
+       }
+      ]
+     },
+     {
+      "type": "message",
+      "role": "user",
+      "content": "text"
+     }
+    ]
+   },
+   "stream": true,
+   "credentials": {
+    "accessToken": "test-access",
+    "connectionId": "conn-1",
+    "rawHeaders": {
+     "x-session-id": "client-session"
+    },
+    "providerSpecificData": {
+     "chatgptAccountId": "acct-1"
+    }
+   },
+   "proxyOptions": null
+  }
+ ],
+ "upstream": [
+  {
+   "status": 200,
+   "headers": {
+    "content-type": "text/event-stream; charset=utf-8"
+   },
+   "body": "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_1\",\"output\":[]}}\n\n"
+  }
+ ]
+}

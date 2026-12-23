@@ -10,8 +10,10 @@ serde_json = "1"
 nr-chat-core = { path = "../nr-chat-core" }
 nr-xlate-shared = { path = "../nr-xlate-shared" }
 nr-jsw = { path = "../nr-jsw" }
+url = "2"
 
 [dev-dependencies]
+nr-chat-seams = { path = "../nr-chat-seams" }
 
 [workspace]
 

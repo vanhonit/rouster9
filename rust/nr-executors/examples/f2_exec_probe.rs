@@ -86,6 +86,11 @@ impl Hooks for ScenarioHooks {
         "00000000-0000-4000-8000-000000000000".into()
     }
     fn tls_ready(&mut self) -> bool {
+        self.0
+            .lock()
+            .unwrap()
+            .trace
+            .push(serde_json::json!({"ev":"tls_ready","value":false}));
         false
     }
     fn set_timer(&mut self, delay: f64, callback: OnFire) -> u64 {
@@ -146,7 +151,65 @@ impl Hooks for MethodHooks {
     }
 }
 
+/// `chunkedBody` of f2-shared.mjs: one item per read, traced and timed when it is read.
+fn chunked_body(
+    chunks: Vec<Value>,
+    state: Arc<Mutex<ScenarioState>>,
+) -> nr_executors::transport::BodyStream {
+    let read = move |(mut rest, count): (std::vec::IntoIter<Value>, u64)| {
+        let state = state.clone();
+        async move {
+            let trace = |row| state.lock().unwrap().trace.push(row);
+            let Some(chunk) = rest.next() else {
+                trace(serde_json::json!({"ev":"read","done":true}));
+                return None;
+            };
+            let count = count + 1;
+            if let Some(ms) = chunk.get("advanceMs").and_then(Value::as_f64) {
+                state.lock().unwrap().clock += ms;
+            }
+            trace(serde_json::json!({"ev":"read","chunk":count}));
+            if chunk.get("stall").is_some() {
+                std::future::pending::<()>().await;
+            }
+            let item = if let Some(message) = chunk.get("error").and_then(Value::as_str) {
+                Err(ExecError::error(message))
+            } else if let Some(bytes) = chunk.get("b64").and_then(Value::as_str) {
+                Ok(from_base64(bytes))
+            } else {
+                let text = chunk.get("text").and_then(Value::as_str).unwrap_or("");
+                Ok(text.as_bytes().to_vec())
+            };
+            Some((item, (rest, count)))
+        }
+    };
+    Box::pin(futures_util::StreamExt::fuse(stream::unfold(
+        (chunks.into_iter(), 0),
+        read,
+    )))
+}
+
+/// Standard base64 of the scenario files (padding ignored).
+fn from_base64(text: &str) -> Vec<u8> {
+    const ALPHABET: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = Vec::new();
+    let (mut bits, mut held) = (0u32, 0);
+    for byte in text.bytes() {
+        let Some(value) = ALPHABET.iter().position(|a| *a == byte) else {
+            continue;
+        };
+        bits = (bits << 6) | value as u32;
+        held += 6;
+        if held >= 8 {
+            held -= 8;
+            out.push((bits >> held) as u8);
+        }
+    }
+    out
+}
+
 struct ScriptTransport {
+    state: Arc<Mutex<ScenarioState>>,
     trace: Trace,
     steps: Arc<Mutex<VecDeque<Value>>>,
 }
@@ -161,6 +224,7 @@ impl Transport for ScriptTransport {
     {
         let trace = self.trace.clone();
         let steps = self.steps.clone();
+        let state = self.state.clone();
         Box::pin(async move {
             let headers: Vec<Value> = request
                 .headers
@@ -203,16 +267,17 @@ impl Transport for ScriptTransport {
                 .flat_map(|m| m.iter())
                 .map(|(k, v)| (k.clone(), v.as_str().unwrap_or("").into()))
                 .collect::<Vec<_>>();
-            let body = step
-                .get("body")
-                .and_then(Value::as_str)
-                .unwrap_or("")
-                .as_bytes()
-                .to_vec();
+            let body = if let Some(chunks) = step.get("chunks").and_then(Value::as_array) {
+                chunked_body(chunks.clone(), state)
+            } else {
+                let text = step.get("body").and_then(Value::as_str).unwrap_or("");
+                let bytes = text.as_bytes().to_vec();
+                Box::pin(stream::once(async move { Ok(bytes) }))
+            };
             Ok(UpstreamResponse {
                 status,
                 headers: nr_executors::headers::normalize_response_headers(&pairs),
-                body: Box::pin(stream::once(async move { Ok(body) })),
+                body,
             })
         })
     }
@@ -374,6 +439,29 @@ fn method_row(call: &Value, now_ms: Option<f64>, rng: &mut nr_executors::hooks::
     Value::Object(row)
 }
 
+/// The `result` row of an answered call.
+fn result_row(value: &nr_executors::ExecuteOutput, body: &[u8]) -> Value {
+    let response = &value.response;
+    let headers: Vec<Value> = response
+        .headers
+        .iter()
+        .map(|(k, v)| serde_json::json!([k, v]))
+        .collect();
+    serde_json::json!({
+        "ev": "result",
+        "ok": true,
+        "url": value.url,
+        "headers": value.headers,
+        "transformedBody": value.transformed_body,
+        "response": {
+            "status": response.status,
+            "ok": response.ok(),
+            "headers": headers,
+            "body": String::from_utf8_lossy(body),
+        },
+    })
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut it = env::args().skip(1);
     let first = it.next().ok_or("missing mode")?;
@@ -433,6 +521,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .collect(),
         ));
         let mut transport = ScriptTransport {
+            state: state.clone(),
             trace: trace.clone(),
             steps: steps.clone(),
         };
@@ -454,6 +543,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 base.config = nr_jsw::spread(&base.config, patch);
             }
             Box::new(base)
+        } else if exec == "registry" && provider == "claude" {
+            Box::new(nr_executors::ClaudeExecutor::default())
+        } else if exec == "registry" && provider == "codex" {
+            let mut codex = nr_executors::CodexExecutor::default();
+            if let Some(patch) = patch {
+                codex.base.config = nr_jsw::spread(&codex.base.config, patch);
+            }
+            Box::new(codex)
         } else {
             let mut default = DefaultExecutor::new(provider.as_str().unwrap_or("openai"));
             if let Some(patch) = patch {
@@ -461,82 +558,95 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
             Box::new(default)
         };
-        let mut args = input
-            .get("args")
+        // One entry of `calls` per turn on the same executor (a scenario without it has one turn).
+        let calls = input
+            .get("calls")
+            .and_then(Value::as_array)
             .cloned()
-            .unwrap_or_else(|| serde_json::json!({}));
-        if input.get("log").and_then(Value::as_bool).unwrap_or(false) {
-            args["log"] = serde_json::json!(true);
-        }
-        if let Some(signal) = input.get("signal").and_then(Value::as_object) {
-            let controller = nr_executors::AbortController::new();
-            let sig = controller.signal();
-            let name = signal
-                .get("name")
-                .and_then(Value::as_str)
-                .unwrap_or("Error")
-                .to_owned();
-            let message = signal
-                .get("message")
-                .and_then(Value::as_str)
-                .unwrap_or(if name == "AbortError" {
-                    "Aborted"
-                } else {
-                    "aborted"
-                })
-                .to_owned();
-            let trace2 = trace.clone();
-            let c = controller.clone();
-            hooks.set_timer(
-                signal
-                    .get("abortAfterMs")
-                    .and_then(Value::as_f64)
-                    .unwrap_or(0.0),
-                Box::new(move || {
-                    trace2.push(
-                        serde_json::json!({"ev":"caller_abort","name":name,"message":message}),
-                    );
-                    c.abort(if name == "AbortError" {
-                        ExecError::abort(message)
-                    } else {
-                        ExecError::error(message)
-                    });
-                }),
-            );
-            caller_signal = Some(sig);
-        }
-        let result = tokio::runtime::Builder::new_current_thread()
-            .enable_time()
-            .build()?
-            .block_on(async {
-                let mut future = Box::pin(executor.execute(
-                    nr_executors::ExecuteArgs { value: args.clone(), signal: caller_signal },
-                    &mut hooks,
-                    &mut transport,
-                ));
-                let waker = Waker::noop();
-                let mut cx = Context::from_waker(waker);
-                loop {
-                    match future.as_mut().poll(&mut cx) {
-                        Poll::Ready(Ok(mut value)) => {
-                            let body = nr_executors::transport::read_body(&mut value.response).await?;
-                            let response_headers = value.response.headers.iter()
-                                .map(|(k, v)| serde_json::json!([k, v])).collect::<Vec<_>>();
-                            break Ok(serde_json::json!({"ev":"result","ok":true,"url":value.url,"headers":value.headers,"transformedBody":value.transformed_body,"response":{"status":value.response.status,"ok":value.response.ok(),"headers":response_headers,"body":String::from_utf8_lossy(&body)}}));
-                        }
-                        Poll::Ready(Err(e)) => break Err(match e {
-                            nr_executors::ExecFailure::Thrown(e) => e,
-                            nr_executors::ExecFailure::Unsupported(message) => ExecError::error(message),
-                        }),
-                        Poll::Pending => state.lock().unwrap().fire_next()?,
-                    }
-                }
+            .unwrap_or_else(|| {
+                let args = input.get("args").cloned();
+                vec![args.unwrap_or_else(|| serde_json::json!({}))]
             });
-        match result {
+        for mut args in calls {
+            if input.get("log").and_then(Value::as_bool).unwrap_or(false) {
+                args["log"] = serde_json::json!(true);
+            }
+            if let Some(signal) = input.get("signal").and_then(Value::as_object) {
+                let controller = nr_executors::AbortController::new();
+                let sig = controller.signal();
+                let name = signal
+                    .get("name")
+                    .and_then(Value::as_str)
+                    .unwrap_or("Error")
+                    .to_owned();
+                let message = signal
+                    .get("message")
+                    .and_then(Value::as_str)
+                    .unwrap_or(if name == "AbortError" {
+                        "Aborted"
+                    } else {
+                        "aborted"
+                    })
+                    .to_owned();
+                let trace2 = trace.clone();
+                let c = controller.clone();
+                hooks.set_timer(
+                    signal
+                        .get("abortAfterMs")
+                        .and_then(Value::as_f64)
+                        .unwrap_or(0.0),
+                    Box::new(move || {
+                        trace2.push(
+                            serde_json::json!({"ev":"caller_abort","name":name,"message":message}),
+                        );
+                        c.abort(if name == "AbortError" {
+                            ExecError::abort(message)
+                        } else {
+                            ExecError::error(message)
+                        });
+                    }),
+                );
+                caller_signal = Some(sig);
+            }
+            let result = tokio::runtime::Builder::new_current_thread()
+                .enable_time()
+                .build()?
+                .block_on(async {
+                    // The body is read inside the driven future: a stalled read waits for a timer too.
+                    let call = nr_executors::ExecuteArgs {
+                        value: args.clone(),
+                        signal: caller_signal.take(),
+                    };
+                    let mut future = Box::pin(async {
+                        let mut value =
+                            match executor.execute(call, &mut hooks, &mut transport).await {
+                                Ok(value) => value,
+                                Err(ExecFailure::Thrown(error)) => return Err(error),
+                                Err(ExecFailure::Unsupported(text)) => {
+                                    return Err(ExecError::error(text));
+                                }
+                            };
+                        let body = nr_executors::transport::read_body(&mut value.response).await?;
+                        Ok(result_row(&value, &body))
+                    });
+                    let mut cx = Context::from_waker(Waker::noop());
+                    loop {
+                        match future.as_mut().poll(&mut cx) {
+                            Poll::Ready(done) => break done,
+                            Poll::Pending => {
+                                if let Err(error) = state.lock().unwrap().fire_next() {
+                                    break Err(error);
+                                }
+                            }
+                        }
+                    }
+                });
+            match result {
             Ok(row) => trace.push(row),
             Err(e) => trace.push(
                 serde_json::json!({"ev":"result","ok":false,"error":{"name":e.name,"message":e.message}}),
             ),
+        }
         }
         for row in trace.0.lock().unwrap().iter() {
             output.push_str(&nr_jsw::stringify(row));

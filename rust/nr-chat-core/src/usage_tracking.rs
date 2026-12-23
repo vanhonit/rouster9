@@ -688,6 +688,78 @@ pub fn log_usage(provider: &Value, usage: &Value, connection_id: &Value, time: &
     println!("{message}");
 }
 
+/// `Number.isFinite(Number(v)) ? Number(v) : 0` of `a ?? b`.
+fn finite(first: &Value, second: &Value) -> f64 {
+    let value = if first.is_null() || nr_jsw::is_undefined(first) {
+        second
+    } else {
+        first
+    };
+    match value {
+        Value::Number(n) => n.as_f64().unwrap_or(0.0),
+        Value::String(s) => s
+            .trim()
+            .parse()
+            .ok()
+            .filter(|n: &f64| n.is_finite())
+            .unwrap_or(0.0),
+        Value::Bool(true) => 1.0,
+        _ => 0.0,
+    }
+}
+
+/// usageTracking.js:165-214 `canonicalizeUsage`: one storage convention, with `prompt_tokens`
+/// including the cache.
+pub fn canonicalize_usage(usage: &Value) -> Value {
+    let undefined = nr_jsw::undefined();
+    if !usage.is_object() || nr_jsw::is_undefined(usage) {
+        return Value::Null;
+    }
+    let get = |key: &str| nr_jsw::props::opt(usage, key);
+    let details = get("prompt_tokens_details");
+    let detail = |key: &str| nr_jsw::props::opt(&details, key);
+    let whole = |n: f64| {
+        if n.fract() == 0.0 {
+            json!(n as i64)
+        } else {
+            json!(n)
+        }
+    };
+    let completion = finite(&get("completion_tokens"), &get("output_tokens"));
+    let reasoning = finite(&get("reasoning_tokens"), &undefined);
+    let creation = finite(
+        &get("cache_creation_input_tokens"),
+        &detail("cache_creation_tokens"),
+    );
+    let mut prompt = finite(&get("prompt_tokens"), &get("input_tokens"));
+    let excludes_cache = nr_jsw::is_undefined(&get("cached_tokens"))
+        && (!nr_jsw::is_undefined(&get("cache_read_input_tokens"))
+            || !nr_jsw::is_undefined(&get("cache_creation_input_tokens")));
+    let cached = if excludes_cache {
+        let read = finite(&get("cache_read_input_tokens"), &undefined);
+        prompt += read + creation;
+        read
+    } else {
+        finite(&get("cached_tokens"), &detail("cached_tokens"))
+    };
+    let mut result = json!({
+        "prompt_tokens": whole(prompt),
+        "completion_tokens": whole(completion),
+        "total_tokens": whole(prompt + completion),
+        "cached_tokens": whole(cached),
+        "cache_creation_input_tokens": whole(creation),
+    });
+    let hour = nr_jsw::props::opt(&get("cache_creation"), "ephemeral_1h_input_tokens");
+    let hour = finite(&get("cache_creation_1h_input_tokens"), &hour).min(creation);
+    if hour > 0.0 {
+        result["cache_creation_1h_input_tokens"] = whole(hour);
+    }
+    if reasoning > 0.0 {
+        result["reasoning_tokens"] = whole(reasoning);
+    }
+    result
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

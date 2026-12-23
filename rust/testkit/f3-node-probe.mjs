@@ -2,6 +2,11 @@ import { readFileSync, writeFileSync } from "node:fs";
 import * as shared from "./f3-shared.mjs";
 const scenario = JSON.parse(readFileSync(process.argv[2], "utf8"));
 const output = process.argv[3];
+// F7b(c): `--unstubbed-stream` or scenario.unstubbedStream runs the REAL streamHandler/stream
+// chain. The loader reads globalThis.__F3_UNSTUBBED_STREAM at swap time — this must be set
+// before the chatCore import below (the loader module body runs earlier via --import).
+const unstubbedStream = scenario.unstubbedStream === true || process.argv.includes("--unstubbed-stream");
+globalThis.__F3_UNSTUBBED_STREAM = unstubbedStream;
 for (const [name, value] of Object.entries(scenario.env || {})) { if (value === null) delete process.env[name]; else process.env[name] = String(value); }
 globalThis.fetch = () => Promise.reject(new Error("f3: offline"));
 shared.installFakeRuntime();
@@ -24,9 +29,15 @@ async function driveSink(body) {
   for (;;) {
     const { done, value } = await reader.read();
     if (done) {
-      emit({ ev:"sink", op:"close" });
-      const usageRow = usage ? { ev:"usage", fn:"saveUsageStats", args:[{tokens:usage}] } : { ev:"usage", fn:"appendRequestLog", args:[{status:"200 OK",tokens:null}] };
-      emit(usageRow);
+      // Unstubbed: the real controller owns the terminal rows — handleComplete fires the
+      // wrapper's {ev:"sink",op:"close"} row, finalizeStream (stream.js:112-138) fires the real
+      // usage/finish rows, and a disconnect/error path emits its own row instead. Emitting the
+      // stub-mode close/usage rows here too would duplicate them.
+      if (!unstubbedStream) {
+        emit({ ev:"sink", op:"close" });
+        const usageRow = usage ? { ev:"usage", fn:"saveUsageStats", args:[{tokens:usage}] } : { ev:"usage", fn:"appendRequestLog", args:[{status:"200 OK",tokens:null}] };
+        emit(usageRow);
+      }
       return { content };
     }
     const text = shared.textDecoder.decode(value);

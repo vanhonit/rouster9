@@ -855,10 +855,12 @@ dependencies = [
 name = "nr-chat-core"
 version = "0.1.0"
 dependencies = [
+ "futures-util",
  "nr-executors",
  "nr-jsw",
  "nr-xlate-shared",
  "serde_json",
+ "tokio",
 ]
 
 [[package]]

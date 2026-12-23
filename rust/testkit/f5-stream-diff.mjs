@@ -35,7 +35,7 @@ function main() {
     if (seen.has(signature)) throw new Error(`duplicate scenario content: ${seen.get(signature)} and ${file}`);
     seen.set(signature, file);
   }
-  if (list.length !== 8) throw new Error(`expected 8 scenarios, found ${list.length}`);
+  if (list.length !== 9) throw new Error(`expected 9 scenarios, found ${list.length}`);
   if (process.argv.includes("--selftest")) {
     for (const file of list) {
       const input = join(dir, file);

@@ -257,7 +257,7 @@ pub fn openai_to_claude_response(chunk: Value, state: &mut Value) -> Result<Valu
     if let Some(arr) = calls.as_array() {
         let mut entries = map_entries(state, "toolCalls")?;
         for tc in arr {
-            let idx = prop(tc, "index");
+            let idx = nr_jsw::props::nullish(&prop(tc, "index"), &json!(0));
             if truthy(&prop(tc, "id")) && !map_has(&entries, &idx) {
                 stop_thinking(state, &mut results);
                 stop_text(state, &mut results);

@@ -1,0 +1,18 @@
+{
+  "name": "deepseek-apikey",
+  "exec": "registry",
+  "provider": "deepseek",
+  "args": {
+    "model": "deepseek-v4-pro-max",
+    "body": { "model": "deepseek-v4-pro-max", "messages": [{ "role": "user", "content": "hi" }, { "role": "assistant", "content": "yo" }], "stream_options": { "include_usage": true } },
+    "stream": false,
+    "credentials": { "apiKey": "sk-test-key" },
+    "proxyOptions": null
+  },
+  "log": true,
+  "clockStart": 1700000000000,
+  "seed": 20261222,
+  "upstream": [
+    { "status": 200, "headers": { "content-type": "application/json" }, "body": "{}" }
+  ]
+}

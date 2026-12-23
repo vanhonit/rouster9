@@ -77,6 +77,30 @@ const MIMO_VOICES: &[Pair] = &[
     ("Milo", "Milo"),
     ("Dean", "Dean"),
 ];
+// ttsModels.js:104-108 OPENROUTER_ELEVENLABS_VOICES
+const OPENROUTER_ELEVENLABS_VOICES: &[Pair] = &[
+    ("george", "George"),
+    ("sarah", "Sarah"),
+    ("adam", "Adam"),
+    ("alice", "Alice"),
+    ("bella", "Bella"),
+    ("bill", "Bill"),
+    ("brian", "Brian"),
+    ("callum", "Callum"),
+    ("charlie", "Charlie"),
+    ("chris", "Chris"),
+    ("daniel", "Daniel"),
+    ("eric", "Eric"),
+    ("harry", "Harry"),
+    ("jessica", "Jessica"),
+    ("laura", "Laura"),
+    ("liam", "Liam"),
+    ("lily", "Lily"),
+    ("matilda", "Matilda"),
+    ("river", "River"),
+    ("roger", "Roger"),
+    ("will", "Will"),
+];
 // ttsModels.js:52-96 PHONON_VOICES_FULL
 const PHONON_VOICES_FULL: &[Pair] = &[
     ("default", "Default (Neutral)"),
@@ -230,11 +254,19 @@ const CONFIG: &[Provider] = &[
     Provider {
         name: "openrouter",
         models: Some(&[
+            ("elevenlabs/eleven-v4-turbo", "Eleven v4 Turbo"),
+            ("fish-audio/drama-3", "Fish Audio Drama 3"),
             ("openai/gpt-4o-mini-tts", "GPT-4o Mini TTS"),
             ("openai/tts-1-hd", "TTS-1 HD"),
             ("openai/tts-1", "TTS-1"),
         ]),
         voices: &[
+            (
+                "elevenlabs/eleven-v4-turbo",
+                List::Pairs(OPENROUTER_ELEVENLABS_VOICES),
+            ),
+            // An empty array is truthy in JS: no voices, not the fallback list.
+            ("fish-audio/drama-3", List::Pairs(&[])),
             ("openai/gpt-4o-mini-tts", FULL),
             ("openai/tts-1", STD),
             ("openai/tts-1-hd", STD),

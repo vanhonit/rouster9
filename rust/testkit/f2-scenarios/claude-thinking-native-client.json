@@ -1,0 +1,94 @@
+{
+  "name": "claude-thinking-native-client",
+  "exec": "registry",
+  "provider": "claude",
+  "calls": [
+    {
+      "model": "claude-sonnet-4-5",
+      "body": {
+        "model": "claude-sonnet-4-5",
+        "max_tokens": 16,
+        "stream": true,
+        "messages": [
+          {
+            "role": "user",
+            "content": "read it"
+          }
+        ]
+      },
+      "stream": true,
+      "credentials": {
+        "apiKey": "sk-test-key",
+        "connectionId": "conn-test"
+      },
+      "proxyOptions": null,
+      "clientTool": "claude"
+    },
+    {
+      "model": "claude-sonnet-4-5",
+      "body": {
+        "model": "claude-sonnet-4-5",
+        "max_tokens": 16,
+        "stream": false,
+        "messages": [
+          {
+            "role": "user",
+            "content": "read it"
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "thinking": "look at the file",
+                "signature": "c2lnbmVk"
+              },
+              {
+                "type": "tool_use",
+                "id": "toolu_1",
+                "name": "read",
+                "input": {}
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "toolu_1",
+                "content": "text"
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "credentials": {
+        "apiKey": "sk-test-key",
+        "connectionId": "conn-test"
+      },
+      "proxyOptions": null,
+      "clientTool": "claude"
+    }
+  ],
+  "log": true,
+  "clockStart": 1700000000000,
+  "seed": 20261222,
+  "upstream": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream; charset=utf-8"
+      },
+      "body": "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"model\":\"claude-sonnet-4-5-20250929\"}}\n\nevent: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\"}}\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"look at \"}}\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"the file\"}}\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"signature_delta\",\"signature\":\"c2lnbmVk\"}}\n\nevent: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"tool_use\",\"id\":\"toolu_1\",\"name\":\"read\",\"input\":{}}}\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"{}\"}}\n\nevent: message_stop\ndata: {\"type\":\"message_stop\"}\n\n"
+    },
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "{\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"messages.1.content.0: Invalid `signature` in `thinking` block\"}}"
+    }
+  ]
+}

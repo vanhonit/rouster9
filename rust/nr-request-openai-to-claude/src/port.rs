@@ -437,7 +437,7 @@ fn request(model: Value, body: &mut Value, stream: Value) -> Result<Value, Strin
             ));
         } else if format.get("type").and_then(Value::as_str) == Some("json_schema") {
             if let Some(schema) = format.get("json_schema").and_then(|v| v.get("schema")) {
-                let text = serde_json::to_string_pretty(schema).map_err(|e| e.to_string())?;
+                let text = nr_jsw::stringify_pretty(schema);
                 system_parts.push(json!(format!(
                     "You must respond with valid JSON that strictly follows this JSON schema:\n```json\n{text}\n```\nRespond ONLY with the JSON object, no other text."
                 )));

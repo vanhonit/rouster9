@@ -1,0 +1,36 @@
+{
+  "name": "glm-cn-apikey",
+  "exec": "registry",
+  "provider": "glm-cn",
+  "args": {
+    "model": "glm-5",
+    "body": {
+      "model": "glm-5",
+      "max_tokens": 16,
+      "stream": false,
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ]
+    },
+    "stream": false,
+    "credentials": {
+      "apiKey": "sk-test-key"
+    },
+    "proxyOptions": null
+  },
+  "log": true,
+  "clockStart": 1700000000000,
+  "seed": 20261222,
+  "upstream": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "{\"choices\":[]}"
+    }
+  ]
+}

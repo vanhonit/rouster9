@@ -14,6 +14,9 @@ use axum::response::{IntoResponse, Response};
 use serde_json::Value;
 
 use crate::db::Database;
+use crate::guard_inputs::{
+    cli_token, guard_settings, has_mimo_login_cookie, jwt_secret, parse_cookies, query_value,
+};
 use crate::original::{self, Original};
 use crate::peer;
 
@@ -30,80 +33,17 @@ fn now_ms() -> i64 {
         .map_or(0, |duration| duration.as_millis() as i64)
 }
 
-/// `dashboardSession.js` keeps the secret in a module variable: load it once per process,
-/// from `JWT_SECRET` or the data directory (`dashboard_session::load_jwt_secret_os`).
-/// `None` means the load failed and the original (whose own module load would have failed
-/// the same way) must answer.
-fn jwt_secret(data_dir: &str) -> Option<String> {
-    static SECRET: OnceLock<Result<String, ()>> = OnceLock::new();
-    SECRET
-        .get_or_init(|| {
-            nr_auth::dashboard_session::load_jwt_secret_os(
-                std::env::var("JWT_SECRET").ok().as_deref(),
-                std::path::Path::new(data_dir),
-            )
-            .map_err(|_| ())
-        })
-        .as_ref()
-        .ok()
-        .cloned()
-}
-
-/// `getConsistentMachineId("9r-cli-auth")` (machineId.js:49-54), cached per process like
-/// the original's `cachedCliToken` module variable.
-fn cli_token(host: &nr_paths::Host, data_dir: &str) -> Option<String> {
-    static TOKEN: OnceLock<Result<String, ()>> = OnceLock::new();
-    TOKEN
-        .get_or_init(|| {
-            nr_paths::MachineIdentity::new(host.clone(), data_dir)
-                .get_consistent_machine_id(Some(nr_paths::machine_id::CLI_AUTH_SALT))
-                .map_err(|_| ())
-        })
-        .as_ref()
-        .ok()
-        .cloned()
-}
-
-/// src/proxy.js: any `9r_mimo_login` cookie means the request takes the mimo branch, which
-/// also appends a clearing Set-Cookie header — the branch is not ported, so the original
-/// must answer.
-fn has_mimo_login_cookie(cookie_header: &str) -> bool {
-    cookie_header.contains("9r_mimo_login=")
-}
-
-/// The `cookie` header as `request.cookies`: `name=value` pairs separated by `;`,
-/// whitespace around a pair ignored.
-fn parse_cookies(cookie_header: &str) -> HashMap<String, String> {
-    let mut cookies = HashMap::new();
-    for pair in cookie_header.split(';') {
-        let pair = pair.trim();
-        if let Some((name, value)) = pair.split_once('=')
-            && !name.is_empty()
-        {
-            cookies.insert(name.to_owned(), value.to_owned());
-        }
-    }
-    cookies
-}
-
-/// `nextUrl.searchParams.get(name)` of a raw query string, first occurrence wins, a name
-/// without `=` is the empty string. The value stays percent-encoded: the four wired routes
-/// carry no query, and the only reader (`extractApiKey`'s `?key=` fallback) sits behind
-/// paths these routes never take.
-fn query_value(query: &str, name: &str) -> Option<String> {
-    query.split('&').find_map(|pair| {
-        let (key, value) = match pair.split_once('=') {
-            Some((key, value)) => (key, value),
-            None => (pair, ""),
-        };
-        (key == name).then(|| value.to_owned())
-    })
-}
-
 /// Defers the request to the original (one fallback, journalled). The `Original` extension
 /// is always present in production (`main.rs` inserts the layer); only a front door built
 /// without its fallback lacks it, and then there is no ground truth to defer to.
 async fn fallback(req: Request) -> Response {
+    if req
+        .extensions()
+        .get::<Original>()
+        .is_some_and(Original::is_standalone)
+    {
+        return original::page_gap(req.uri().path());
+    }
     match req.extensions().get::<Original>().cloned() {
         Some(original) => original::proxy(State(original), req).await,
         None => (
@@ -164,26 +104,6 @@ fn guard_decides_next(
         api_key_lookup: &lookup,
     };
     nr_auth::guard::decide(&request, settings, &env) == nr_auth::guard::Decision::Next
-}
-
-/// The settings flags the guard reads, exactly like the probe example's `guard_settings`.
-fn guard_settings(settings: &Value) -> nr_auth::guard::GuardSettings {
-    nr_auth::guard::GuardSettings {
-        require_login: settings.get("requireLogin").and_then(Value::as_bool),
-        tunnel_dashboard_access: settings
-            .get("tunnelDashboardAccess")
-            .and_then(Value::as_bool),
-        tunnel_url: settings
-            .get("tunnelUrl")
-            .and_then(Value::as_str)
-            .unwrap_or("")
-            .to_owned(),
-        tailscale_url: settings
-            .get("tailscaleUrl")
-            .and_then(Value::as_str)
-            .unwrap_or("")
-            .to_owned(),
-    }
 }
 
 /// `GET /api/settings/require-login`: `Ok` on a row, the catch path on a read failure —

@@ -202,8 +202,20 @@ pub(super) fn utf16_slice(text: &str, start: usize, end: usize) -> String {
     String::from_utf16_lossy(slice)
 }
 
+type StatsListener = Box<dyn Fn(&'static str) + Send + Sync>;
+static STATS_LISTENER: std::sync::OnceLock<StatsListener> = std::sync::OnceLock::new();
+
+/// `statsEmitter.on(...)` for all three events, `update`, `pending` and `activity`. One listener
+/// for the process, set once; it may run with the repository's lock held, so it must not call back.
+pub fn on_stats_event(listener: StatsListener) {
+    let _ = STATS_LISTENER.set(listener);
+}
+
 /// usageRepo.js:45 `statsEmitter.emit(event)`: a trace line, as the Node probe records it.
 fn emit_event(event: &'static str) {
+    if let Some(listener) = STATS_LISTENER.get() {
+        listener(event);
+    }
     tracing::event!(target: "stats_event", tracing::Level::INFO, event = event);
 }
 

@@ -30,9 +30,16 @@ pub struct StreamController {
 
 impl StreamController {
     pub fn new(hooks: &mut dyn Hooks) -> Self {
+        Self::with_start_time(hooks.now_ms())
+    }
+
+    /// `createStreamController` from a `startTime` its caller already read at the JS
+    /// position (`chatCore.js:365`, before the executor and `pending?.touch()`): a live
+    /// pump built after the core call must not start its `dur=` clock late.
+    pub fn with_start_time(start_time: f64) -> Self {
         Self {
             abort: AbortController::new(),
-            start_time: hooks.now_ms(),
+            start_time,
             disconnected: false,
             abort_timer: None,
             on_finish: None,
@@ -224,13 +231,18 @@ pub struct RawByteWatchdog {
     generation: u64,
     chunks: u64,
     bytes: u64,
+    /// streamHandler.js:204 `let lastChunkAt = Date.now()` — the pipe's OWN read, before `t0`.
     last_chunk_at: f64,
+    /// streamHandler.js:206 `const t0 = Date.now()` — the base of every `dur=` the pipe logs
+    /// (`:229-231,:253`), NOT the controller's earlier `startTime` (`:20`).
+    t0: f64,
     active: bool,
     terminal_emitted: bool,
     abort_message: String,
 }
 
 impl RawByteWatchdog {
+    /// `now_ms` is the `:204` `lastChunkAt` read.
     pub fn new(timeout_ms: f64, now_ms: f64) -> Self {
         Self {
             timeout_ms,
@@ -239,15 +251,23 @@ impl RawByteWatchdog {
             chunks: 0,
             bytes: 0,
             last_chunk_at: now_ms,
+            t0: now_ms,
             active: true,
             terminal_emitted: false,
             abort_message: "upstream connection lost".into(),
         }
     }
 
+    /// The pipe's `t0` (`:206`), set by `start_effects`.
+    pub fn t0(&self) -> f64 {
+        self.t0
+    }
+
+    /// `now_ms` is the `:206` `t0` read; `lastChunkAt` keeps its own (`:204`) value so the
+    /// first chunk's `gap` counts the reads between the two, as the JS pipe does.
     pub fn start_effects(&mut self, now_ms: f64) -> Vec<PipeEffect> {
         self.active = true;
-        self.last_chunk_at = now_ms;
+        self.t0 = now_ms;
         self.terminal_emitted = false;
         self.abort_message = "upstream connection lost".into();
         self.generation += 1;

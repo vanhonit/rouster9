@@ -1,0 +1,18 @@
+{
+  "name": "cloudflare-account-id",
+  "exec": "registry",
+  "provider": "cloudflare-ai",
+  "args": {
+    "model": "test-model",
+    "body": { "model": "test-model", "messages": [{ "role": "user", "content": "hi" }] },
+    "stream": false,
+    "credentials": { "apiKey": "test-fake-key", "providerSpecificData": { "accountId": "acct-test" } },
+    "proxyOptions": null
+  },
+  "log": true,
+  "clockStart": 1700000000000,
+  "seed": 20261222,
+  "upstream": [
+    { "status": 200, "headers": { "content-type": "application/json" }, "body": "{}" }
+  ]
+}

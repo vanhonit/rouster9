@@ -200,6 +200,11 @@ pub fn clear_cookie_action() -> CookieAction {
     CookieAction::Delete { name: COOKIE_NAME }
 }
 
+/// `bcrypt.hash(password, await bcrypt.genSalt(10))`
+pub fn hash_password(password: &str) -> Option<String> {
+    bcrypt::hash(password, 10).ok()
+}
+
 pub fn verify_password(
     password: Option<&str>,
     stored_hash: Option<&str>,

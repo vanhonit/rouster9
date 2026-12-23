@@ -10,17 +10,40 @@ pub struct HandlerResponse {
     pub body: Value,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct ChatCoreOutcome {
     pub success: bool,
     pub response: HandlerResponse,
     /// Credentials after chatCore and translateRequest mutations (`rawHeaders`, `_clientSessionId`).
     pub credentials: Value,
+    /// `chatCore.js:559-562`: the streaming branch's `sourceFormat` and `targetFormat`
+    /// (`providerResponseFormat`, :432 `result.responseFormat || targetFormat`) — the two
+    /// values `buildTransformStream` reads to pick passthrough or translate
+    /// (streamingHandler.js:38 `needsTranslation(targetFormat, sourceFormat)` =
+    /// `sourceFormat !== targetFormat`) — and the `toolNameMap` / `customToolNames` the
+    /// transform then runs with (chatCore.js:228-229, lifted off the translated body). The F3
+    /// stubbed pipe never varies them, so the live pump reads them here; `None` on every other
+    /// outcome, and `value()` omits the key then (the recorded rows stay byte-identical).
+    pub stream_formats: Option<StreamFormats>,
+    /// streamingHandler.js:106: the placeholder row, NOT yet computed, when the store asked
+    /// `handle_streaming_response` to defer it (`UsageStore::defer_stream_placeholder`) — the
+    /// live pump computes and saves it after its pipe start (JS order: pipe `:104`, save `:106`).
+    /// `None` on every stubbed-path outcome; `value()` emits `"$streamPlaceholder"` only then.
+    pub placeholder: Option<crate::streaming::StreamPlaceholder>,
+}
+
+/// The streaming call's format facts (chatCore.js:559-562).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct StreamFormats {
+    pub source: Value,
+    pub target: Value,
+    pub tool_name_map: Value,
+    pub custom_tool_names: Value,
 }
 
 impl ChatCoreOutcome {
     pub fn value(&self) -> Value {
-        serde_json::json!({
+        let mut value = serde_json::json!({
             "success": self.success,
             "response": {
                 "status": self.response.status,
@@ -28,7 +51,19 @@ impl ChatCoreOutcome {
                 "body": self.response.body,
             },
             "credentials": self.credentials,
-        })
+        });
+        if let Some(formats) = &self.stream_formats {
+            value["streamFormats"] = serde_json::json!({
+                "source": formats.source,
+                "target": formats.target,
+                "toolNameMap": formats.tool_name_map,
+                "customToolNames": formats.custom_tool_names,
+            });
+        }
+        if let Some(placeholder) = &self.placeholder {
+            value["$streamPlaceholder"] = placeholder.to_value();
+        }
+        value
     }
 }
 
@@ -53,6 +88,13 @@ pub trait UsageStore {
     fn save_request_detail(&mut self, args: Value);
     fn save_request_usage(&mut self, args: Value);
     fn save_usage_stats(&mut self, args: Value);
+    // streamingHandler.js:104 then :106: on the real path the pipe starts before the
+    // placeholder row's two clock reads. `true` = the caller owns the pipe and will save
+    // the placeholder (carried out on the outcome) after its pipe start; the F3 loader
+    // stubs the pipe, so every store keeps the default and the row is saved in place.
+    fn defer_stream_placeholder(&mut self) -> bool {
+        false
+    }
 }
 pub trait RequestTrace {
     // `open-sse/handlers/chatCore.js:172-175,429,448-450,519-525` request logger methods.
@@ -67,8 +109,12 @@ pub trait Logger {
     fn tag_for_session(&self, seed: &str) -> String;
 }
 pub trait CredentialRefresher {
-    fn refresh_with_retry(&mut self, refresh: &mut dyn FnMut() -> Option<Value>) -> Option<Value> {
-        crate::token_refresh::refresh_with_retry(refresh)
+    fn refresh_with_retry(
+        &mut self,
+        refresh: &mut dyn FnMut() -> Option<Value>,
+        wait: &mut dyn FnMut(f64),
+    ) -> Option<Value> {
+        crate::token_refresh::refresh_with_retry(refresh, wait)
     }
 }
 pub trait StreamSink {
@@ -146,6 +192,8 @@ mod outcome_tests {
                 body: serde_json::json!("{\"choices\":[]}"),
             },
             credentials: serde_json::json!({}),
+            stream_formats: None,
+            placeholder: None,
         };
         let value = outcome.value();
         assert_eq!(value["response"]["body"], "{\"choices\":[]}");

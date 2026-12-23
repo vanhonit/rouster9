@@ -1,0 +1,380 @@
+[
+ {
+  "provider": "codex",
+  "status": 200,
+  "text": "{}",
+  "answer": "{\"plan\":\"unknown\",\"limitReached\":false,\"reviewLimitReached\":false,\"sparkLimitReached\":false,\"resetCredits\":{\"availableCount\":0},\"quotas\":{}}"
+ },
+ {
+  "provider": "codex",
+  "status": 200,
+  "text": "[]",
+  "answer": "{\"plan\":\"unknown\",\"limitReached\":false,\"reviewLimitReached\":false,\"sparkLimitReached\":false,\"resetCredits\":{\"availableCount\":0},\"quotas\":{}}"
+ },
+ {
+  "provider": "codex",
+  "status": 200,
+  "text": "5",
+  "answer": "{\"plan\":\"unknown\",\"limitReached\":false,\"reviewLimitReached\":false,\"sparkLimitReached\":false,\"resetCredits\":{\"availableCount\":0},\"quotas\":{}}"
+ },
+ {
+  "provider": "codex",
+  "status": 200,
+  "text": "\"x\"",
+  "answer": "{\"plan\":\"unknown\",\"limitReached\":false,\"reviewLimitReached\":false,\"sparkLimitReached\":false,\"resetCredits\":{\"availableCount\":0},\"quotas\":{}}"
+ },
+ {
+  "provider": "codex",
+  "status": 200,
+  "text": "{\"plan_type\":\"plus\",\"rate_limit\":{\"primary_window\":{\"used_percent\":12.5,\"reset_at\":1790000000},\"secondary_window\":{\"used_percent\":80,\"reset_at\":1790000000000},\"limit_reached\":false}}",
+  "answer": "{\"plan\":\"plus\",\"limitReached\":false,\"reviewLimitReached\":false,\"sparkLimitReached\":false,\"resetCredits\":{\"availableCount\":0},\"quotas\":{\"session\":{\"used\":12.5,\"total\":100,\"remaining\":87.5,\"resetAt\":\"2026-09-21T14:13:20.000Z\",\"unlimited\":false},\"weekly\":{\"used\":80,\"total\":100,\"remaining\":20,\"resetAt\":\"2026-09-21T14:13:20.000Z\",\"unlimited\":false}}}"
+ },
+ {
+  "provider": "codex",
+  "status": 200,
+  "text": "{\"summary\":{\"plan\":\"team\"},\"rate_limits\":{\"primary\":{\"percent_used\":\"33\",\"resets_at\":\"1790000000\"},\"secondary\":{\"percent_used\":\"x\",\"resetAt\":\"2027-01-01T00:00:00Z\"}}}",
+  "answer": "{\"plan\":\"team\",\"limitReached\":false,\"reviewLimitReached\":false,\"sparkLimitReached\":false,\"resetCredits\":{\"availableCount\":0},\"quotas\":{\"session\":{\"used\":33,\"total\":100,\"remaining\":67,\"resetAt\":\"2026-09-21T14:13:20.000Z\",\"unlimited\":false},\"weekly\":{\"used\":0,\"total\":100,\"remaining\":100,\"resetAt\":\"2027-01-01T00:00:00.000Z\",\"unlimited\":false}}}"
+ },
+ {
+  "provider": "codex",
+  "status": 200,
+  "text": "{\"rate_limits_by_limit_id\":{\"codex\":{\"primary\":{\"used_percent\":150,\"reset_at\":0}},\"code_review\":{\"primary\":{\"used_percent\":-5,\"reset_at\":null}},\"spark\":{\"rate_limit\":{\"primary_window\":{\"used_percent\":1},\"limit_reached\":true}}}}",
+  "answer": "{\"plan\":\"unknown\",\"limitReached\":false,\"reviewLimitReached\":false,\"sparkLimitReached\":true,\"resetCredits\":{\"availableCount\":0},\"quotas\":{\"session\":{\"used\":100,\"total\":100,\"remaining\":0,\"resetAt\":null,\"unlimited\":false},\"review_session\":{\"used\":0,\"total\":100,\"remaining\":100,\"resetAt\":null,\"unlimited\":false},\"spark_session\":{\"used\":1,\"total\":100,\"remaining\":99,\"resetAt\":null,\"unlimited\":false}}}"
+ },
+ {
+  "provider": "codex",
+  "status": 200,
+  "text": "{\"rate_limit\":{\"rate_limit\":{\"primary\":{\"used_percent\":7},\"limit_reached\":true},\"secondary\":{\"used_percent\":9}}}",
+  "answer": "{\"plan\":\"unknown\",\"limitReached\":true,\"reviewLimitReached\":false,\"sparkLimitReached\":false,\"resetCredits\":{\"availableCount\":0},\"quotas\":{\"session\":{\"used\":7,\"total\":100,\"remaining\":93,\"resetAt\":null,\"unlimited\":false},\"weekly\":{\"used\":9,\"total\":100,\"remaining\":91,\"resetAt\":null,\"unlimited\":false}}}"
+ },
+ {
+  "provider": "codex",
+  "status": 200,
+  "text": "{\"rate_limit\":{\"limit_reached\":true,\"primary_window\":null},\"code_review_rate_limit\":{\"primary_window\":{\"used_percent\":3,\"reset_at\":1790000000.5}},\"spark_rate_limit\":{\"secondary\":{\"used_percent\":4}}}",
+  "answer": "{\"plan\":\"unknown\",\"limitReached\":true,\"reviewLimitReached\":false,\"sparkLimitReached\":false,\"resetCredits\":{\"availableCount\":0},\"quotas\":{\"review_session\":{\"used\":3,\"total\":100,\"remaining\":97,\"resetAt\":\"2026-09-21T14:13:20.500Z\",\"unlimited\":false},\"spark_weekly\":{\"used\":4,\"total\":100,\"remaining\":96,\"resetAt\":null,\"unlimited\":false}}}"
+ },
+ {
+  "provider": "codex",
+  "status": 200,
+  "text": "{\"review_rate_limit\":{\"primary\":{\"used_percent\":5}},\"gpt_5_3_codex_spark_rate_limit\":{\"primary\":{\"used_percent\":6}}}",
+  "answer": "{\"plan\":\"unknown\",\"limitReached\":false,\"reviewLimitReached\":false,\"sparkLimitReached\":false,\"resetCredits\":{\"availableCount\":0},\"quotas\":{\"review_session\":{\"used\":5,\"total\":100,\"remaining\":95,\"resetAt\":null,\"unlimited\":false},\"spark_session\":{\"used\":6,\"total\":100,\"remaining\":94,\"resetAt\":null,\"unlimited\":false}}}"
+ },
+ {
+  "provider": "codex",
+  "status": 200,
+  "text": "{\"additional_rate_limits\":[null,{\"id\":\"other\"},{\"limit_name\":\"Codex_Review\",\"rate_limit\":{\"primary_window\":{\"used_percent\":21}}},{\"metered_feature\":\"GPT-5.3-Codex-Spark\",\"rate_limit\":{\"primary_window\":{\"used_percent\":22},\"secondary_window\":{\"used_percent\":23}}}]}",
+  "answer": "{\"plan\":\"unknown\",\"limitReached\":false,\"reviewLimitReached\":false,\"sparkLimitReached\":false,\"resetCredits\":{\"availableCount\":0},\"quotas\":{\"review_session\":{\"used\":21,\"total\":100,\"remaining\":79,\"resetAt\":null,\"unlimited\":false},\"spark_session\":{\"used\":22,\"total\":100,\"remaining\":78,\"resetAt\":null,\"unlimited\":false},\"spark_weekly\":{\"used\":23,\"total\":100,\"remaining\":77,\"resetAt\":null,\"unlimited\":false}}}"
+ },
+ {
+  "provider": "codex",
+  "status": 200,
+  "text": "{\"rate_limit\":{\"primary\":{\"used_percent\":1,\"reset_at\":\"2027-01-01T00:00:00.5Z\"},\"secondary\":{\"used_percent\":2,\"reset_at\":\"2027-01-01T07:00:00+00:00\"}}}",
+  "answer": "{\"plan\":\"unknown\",\"limitReached\":false,\"reviewLimitReached\":false,\"sparkLimitReached\":false,\"resetCredits\":{\"availableCount\":0},\"quotas\":{\"session\":{\"used\":1,\"total\":100,\"remaining\":99,\"resetAt\":\"2027-01-01T00:00:00.500Z\",\"unlimited\":false},\"weekly\":{\"used\":2,\"total\":100,\"remaining\":98,\"resetAt\":\"2027-01-01T07:00:00.000Z\",\"unlimited\":false}}}"
+ },
+ {
+  "provider": "codex",
+  "status": 200,
+  "text": "{\"rate_limit\":{\"primary\":{\"used_percent\":1,\"reset_at\":\"soon\"}}}",
+  "answer": "{\"plan\":\"unknown\",\"limitReached\":false,\"reviewLimitReached\":false,\"sparkLimitReached\":false,\"resetCredits\":{\"availableCount\":0},\"quotas\":{\"session\":{\"used\":1,\"total\":100,\"remaining\":99,\"resetAt\":null,\"unlimited\":false}}}"
+ },
+ {
+  "provider": "codex",
+  "status": 200,
+  "text": "{\"rate_limits_by_limit_id\":[],\"additional_rate_limits\":\"x\",\"rate_limit\":[{\"used_percent\":1}]}",
+  "answer": "{\"plan\":\"unknown\",\"limitReached\":false,\"reviewLimitReached\":false,\"sparkLimitReached\":false,\"resetCredits\":{\"availableCount\":0},\"quotas\":{}}"
+ },
+ {
+  "provider": "codex",
+  "status": 200,
+  "text": "{\"rate_limit\":\"text\"}",
+  "answer": "{\"plan\":\"unknown\",\"limitReached\":false,\"reviewLimitReached\":false,\"sparkLimitReached\":false,\"resetCredits\":{\"availableCount\":0},\"quotas\":{}}"
+ },
+ {
+  "provider": "codex",
+  "status": 200,
+  "text": "{\"rate_limit\":{\"primary\":\"text\",\"secondary\":5}}",
+  "answer": "{\"plan\":\"unknown\",\"limitReached\":false,\"reviewLimitReached\":false,\"sparkLimitReached\":false,\"resetCredits\":{\"availableCount\":0},\"quotas\":{\"session\":{\"used\":0,\"total\":100,\"remaining\":100,\"resetAt\":null,\"unlimited\":false},\"weekly\":{\"used\":0,\"total\":100,\"remaining\":100,\"resetAt\":null,\"unlimited\":false}}}"
+ },
+ {
+  "provider": "codex",
+  "status": 200,
+  "text": "{\"rate_limit_reset_credits\":{\"available_count\":2}}",
+  "answer": "{\"plan\":\"unknown\",\"limitReached\":false,\"reviewLimitReached\":false,\"sparkLimitReached\":false,\"resetCredits\":{\"availableCount\":2},\"quotas\":{}}"
+ },
+ {
+  "provider": "codex",
+  "status": 200,
+  "text": "{\"rate_limit_reset_credits\":{\"available_count\":\"3\"}}",
+  "answer": "{\"plan\":\"unknown\",\"limitReached\":false,\"reviewLimitReached\":false,\"sparkLimitReached\":false,\"resetCredits\":{\"availableCount\":3},\"quotas\":{}}"
+ },
+ {
+  "provider": "codex",
+  "status": 200,
+  "text": "{\"rate_limit_reset_credits\":{\"available_count\":-1}}",
+  "answer": "{\"plan\":\"unknown\",\"limitReached\":false,\"reviewLimitReached\":false,\"sparkLimitReached\":false,\"resetCredits\":{\"availableCount\":0},\"quotas\":{}}"
+ },
+ {
+  "provider": "codex",
+  "status": 200,
+  "text": "{\"rate_limit\":{\"primary\":{\"used_percent\":null,\"percent_used\":44,\"reset_at\":null,\"resets_at\":1790000000}}}",
+  "answer": "{\"plan\":\"unknown\",\"limitReached\":false,\"reviewLimitReached\":false,\"sparkLimitReached\":false,\"resetCredits\":{\"availableCount\":0},\"quotas\":{\"session\":{\"used\":44,\"total\":100,\"remaining\":56,\"resetAt\":\"2026-09-21T14:13:20.000Z\",\"unlimited\":false}}}"
+ },
+ {
+  "provider": "codex",
+  "status": 200,
+  "text": "{\"plan_type\":5}",
+  "answer": "{\"plan\":5,\"limitReached\":false,\"reviewLimitReached\":false,\"sparkLimitReached\":false,\"resetCredits\":{\"availableCount\":0},\"quotas\":{}}"
+ },
+ {
+  "provider": "codex",
+  "status": 400,
+  "text": "denied",
+  "answer": "{\"message\":\"Codex connected. Usage API temporarily unavailable (400).\"}"
+ },
+ {
+  "provider": "codex",
+  "status": 401,
+  "text": "denied",
+  "answer": "{\"message\":\"Codex connected. Usage API temporarily unavailable (401).\"}"
+ },
+ {
+  "provider": "codex",
+  "status": 403,
+  "text": "denied",
+  "answer": "{\"message\":\"Codex connected. Usage API temporarily unavailable (403).\"}"
+ },
+ {
+  "provider": "codex",
+  "status": 429,
+  "text": "denied",
+  "answer": "{\"message\":\"Codex connected. Usage API temporarily unavailable (429).\"}"
+ },
+ {
+  "provider": "codex",
+  "status": 500,
+  "text": "denied",
+  "answer": "{\"message\":\"Codex connected. Usage API temporarily unavailable (500).\"}"
+ },
+ {
+  "provider": "codex",
+  "status": 503,
+  "text": "denied",
+  "answer": "{\"message\":\"Codex connected. Usage API temporarily unavailable (503).\"}"
+ },
+ {
+  "provider": "codex",
+  "status": 500,
+  "text": "",
+  "answer": "{\"message\":\"Codex connected. Usage API temporarily unavailable (500).\"}"
+ },
+ {
+  "provider": "codex",
+  "status": 500,
+  "text": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+  "answer": "{\"message\":\"Codex connected. Usage API temporarily unavailable (500).\"}"
+ },
+ {
+  "provider": "glm",
+  "status": 200,
+  "text": "{}",
+  "answer": "{\"plan\":\"Unknown\",\"quotas\":{}}"
+ },
+ {
+  "provider": "glm",
+  "status": 200,
+  "text": "null",
+  "answer": "{\"plan\":\"Unknown\",\"quotas\":{}}"
+ },
+ {
+  "provider": "glm",
+  "status": 200,
+  "text": "5",
+  "answer": "{\"plan\":\"Unknown\",\"quotas\":{}}"
+ },
+ {
+  "provider": "glm",
+  "status": 200,
+  "text": "{\"data\":null}",
+  "answer": "{\"plan\":\"Unknown\",\"quotas\":{}}"
+ },
+ {
+  "provider": "glm",
+  "status": 200,
+  "text": "{\"data\":{\"level\":\"PRO\",\"limits\":[{\"type\":\"TOKENS_LIMIT\",\"unit\":3,\"number\":5,\"percentage\":40,\"nextResetTime\":1790000000000},{\"type\":\"TOKENS_LIMIT\",\"unit\":6,\"number\":1,\"percentage\":\"12.5\"}]}}",
+  "answer": "{\"plan\":\"Pro\",\"quotas\":{\"Session (5h)\":{\"used\":40,\"total\":100,\"remaining\":60,\"remainingPercentage\":60,\"resetAt\":\"2026-09-21T14:13:20.000Z\",\"unlimited\":false},\"Weekly (7d)\":{\"used\":12.5,\"total\":100,\"remaining\":87.5,\"remainingPercentage\":87.5,\"resetAt\":null,\"unlimited\":false}}}"
+ },
+ {
+  "provider": "glm",
+  "status": 200,
+  "text": "{\"data\":{\"level\":\"lite\",\"limits\":[{\"type\":\"CREDIT_LIMIT\",\"number\":9,\"percentage\":130},{\"type\":\"TOKENS_LIMIT\",\"unit\":1},{\"type\":\"TIME_LIMIT\",\"percentage\":1},null,5]}}",
+  "answer": "{\"plan\":\"Lite\",\"quotas\":{\"Limit (9)\":{\"used\":130,\"total\":100,\"remaining\":0,\"remainingPercentage\":0,\"resetAt\":null,\"unlimited\":false},\"Tokens\":{\"used\":0,\"total\":100,\"remaining\":100,\"remainingPercentage\":100,\"resetAt\":null,\"unlimited\":false}}}"
+ },
+ {
+  "provider": "glm",
+  "status": 200,
+  "text": "{\"data\":{\"level\":5,\"limits\":[{\"type\":\"CREDIT_LIMIT\",\"percentage\":\"x\",\"nextResetTime\":\"1790000000000\"},{\"type\":\"CREDIT_LIMIT\",\"unit\":3,\"percentage\":null}]}}",
+  "answer": "{\"plan\":\"Unknown\",\"quotas\":{\"Limit (undefined)\":{\"used\":0,\"total\":100,\"remaining\":100,\"remainingPercentage\":100,\"resetAt\":\"2026-09-21T14:13:20.000Z\",\"unlimited\":false},\"Session (undefinedh)\":{\"used\":0,\"total\":100,\"remaining\":100,\"remainingPercentage\":100,\"resetAt\":null,\"unlimited\":false}}}"
+ },
+ {
+  "provider": "glm",
+  "status": 200,
+  "text": "{\"data\":{\"level\":\"éCOLE\",\"limits\":\"x\"}}",
+  "answer": "{\"plan\":\"École\",\"quotas\":{}}"
+ },
+ {
+  "provider": "glm",
+  "status": 200,
+  "text": "{\"data\":{\"limits\":[{\"type\":\"TOKENS_LIMIT\",\"unit\":\"3\",\"number\":5}]}}",
+  "answer": "{\"plan\":\"Unknown\",\"quotas\":{\"Tokens\":{\"used\":0,\"total\":100,\"remaining\":100,\"remainingPercentage\":100,\"resetAt\":null,\"unlimited\":false}}}"
+ },
+ {
+  "provider": "glm",
+  "status": 400,
+  "text": "denied",
+  "answer": "{\"message\":\"GLM quota API error (400).\"}"
+ },
+ {
+  "provider": "glm",
+  "status": 401,
+  "text": "denied",
+  "answer": "{\"message\":\"GLM API key invalid or expired.\"}"
+ },
+ {
+  "provider": "glm",
+  "status": 403,
+  "text": "denied",
+  "answer": "{\"message\":\"GLM quota API error (403).\"}"
+ },
+ {
+  "provider": "glm",
+  "status": 429,
+  "text": "denied",
+  "answer": "{\"message\":\"GLM quota API error (429).\"}"
+ },
+ {
+  "provider": "glm",
+  "status": 500,
+  "text": "denied",
+  "answer": "{\"message\":\"GLM quota API error (500).\"}"
+ },
+ {
+  "provider": "glm",
+  "status": 503,
+  "text": "denied",
+  "answer": "{\"message\":\"GLM quota API error (503).\"}"
+ },
+ {
+  "provider": "glm",
+  "status": 500,
+  "text": "",
+  "answer": "{\"message\":\"GLM quota API error (500).\"}"
+ },
+ {
+  "provider": "glm",
+  "status": 500,
+  "text": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+  "answer": "{\"message\":\"GLM quota API error (500).\"}"
+ },
+ {
+  "provider": "deepseek",
+  "status": 200,
+  "text": "{}",
+  "answer": "{\"plan\":\"DeepSeek\",\"message\":\"DeepSeek connected. No balance data returned.\"}"
+ },
+ {
+  "provider": "deepseek",
+  "status": 200,
+  "text": "[]",
+  "answer": "{\"plan\":\"DeepSeek\",\"message\":\"DeepSeek connected. No balance data returned.\"}"
+ },
+ {
+  "provider": "deepseek",
+  "status": 200,
+  "text": "null",
+  "answer": "{\"message\":\"DeepSeek balance response was not JSON.\"}"
+ },
+ {
+  "provider": "deepseek",
+  "status": 200,
+  "text": "5",
+  "answer": "{\"message\":\"DeepSeek balance response was not JSON.\"}"
+ },
+ {
+  "provider": "deepseek",
+  "status": 200,
+  "text": "\"x\"",
+  "answer": "{\"message\":\"DeepSeek balance response was not JSON.\"}"
+ },
+ {
+  "provider": "deepseek",
+  "status": 200,
+  "text": "{\"is_available\":true,\"balance_infos\":[{\"currency\":\"usd\",\"total_balance\":\"10.50\",\"granted_balance\":\"0\",\"topped_up_balance\":\"10.50\"},{\"currency\":\"CNY\",\"total_balance\":\"0.00\"}]}",
+  "answer": "{\"plan\":\"DeepSeek\",\"quotas\":{\"Balance (USD)\":{\"used\":0,\"total\":10.5,\"remainingPercentage\":100,\"resetAt\":null,\"unlimited\":false,\"isCreditBalance\":true,\"currency\":\"USD\"},\"Balance (CNY)\":{\"used\":0,\"total\":0,\"remainingPercentage\":0,\"resetAt\":null,\"unlimited\":false,\"isCreditBalance\":true,\"currency\":\"CNY\"}}}"
+ },
+ {
+  "provider": "deepseek",
+  "status": 200,
+  "text": "{\"is_available\":false,\"balance_infos\":[{\"currency\":\"USD\",\"total_balance\":\"-1\"}]}",
+  "answer": "{\"plan\":\"DeepSeek (Insufficient Balance)\",\"quotas\":{\"Balance (USD)\":{\"used\":0,\"total\":0,\"remainingPercentage\":0,\"resetAt\":null,\"unlimited\":false,\"isCreditBalance\":true,\"currency\":\"USD\"}}}"
+ },
+ {
+  "provider": "deepseek",
+  "status": 200,
+  "text": "{\"isAvailable\":true,\"balance_infos\":[{\"currency\":\"EUR\",\"totalBalance\":3},null,5,{\"currency\":5},{\"currency\":\"\"}]}",
+  "answer": "{\"plan\":\"DeepSeek\",\"quotas\":{\"Balance (EUR)\":{\"used\":0,\"total\":3,\"remainingPercentage\":100,\"resetAt\":null,\"unlimited\":false,\"isCreditBalance\":true,\"currency\":\"EUR\"}}}"
+ },
+ {
+  "provider": "deepseek",
+  "status": 200,
+  "text": "{\"balance_infos\":\"x\"}",
+  "answer": "{\"plan\":\"DeepSeek\",\"message\":\"DeepSeek connected. No balance data returned.\"}"
+ },
+ {
+  "provider": "deepseek",
+  "status": 400,
+  "text": "denied",
+  "answer": "{\"plan\":\"DeepSeek\",\"message\":\"DeepSeek balance API error (400): denied\"}"
+ },
+ {
+  "provider": "deepseek",
+  "status": 401,
+  "text": "denied",
+  "answer": "{\"plan\":\"DeepSeek\",\"message\":\"DeepSeek authentication failed. Check the API key.\"}"
+ },
+ {
+  "provider": "deepseek",
+  "status": 403,
+  "text": "denied",
+  "answer": "{\"plan\":\"DeepSeek\",\"message\":\"DeepSeek authentication failed. Check the API key.\"}"
+ },
+ {
+  "provider": "deepseek",
+  "status": 429,
+  "text": "denied",
+  "answer": "{\"plan\":\"DeepSeek\",\"message\":\"DeepSeek balance API error (429): denied\"}"
+ },
+ {
+  "provider": "deepseek",
+  "status": 500,
+  "text": "denied",
+  "answer": "{\"plan\":\"DeepSeek\",\"message\":\"DeepSeek balance API error (500): denied\"}"
+ },
+ {
+  "provider": "deepseek",
+  "status": 503,
+  "text": "denied",
+  "answer": "{\"plan\":\"DeepSeek\",\"message\":\"DeepSeek balance API error (503): denied\"}"
+ },
+ {
+  "provider": "deepseek",
+  "status": 500,
+  "text": "",
+  "answer": "{\"plan\":\"DeepSeek\",\"message\":\"DeepSeek balance API error (500)\"}"
+ },
+ {
+  "provider": "deepseek",
+  "status": 500,
+  "text": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+  "answer": "{\"plan\":\"DeepSeek\",\"message\":\"DeepSeek balance API error (500): éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\"}"
+ }
+]

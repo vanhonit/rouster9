@@ -92,7 +92,7 @@
 {"fn":"applyKiroThinkingOverride","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Prefixed older model id should not get adaptive fields"}]},null]}
 {"fn":"applyKiroThinkingOverride","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Prefixed non-Claude alias should not get adaptive fields"}]},null]}
 {"fn":"applyKiroThinkingOverride","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Non-Claude aliases should not get Claude adaptive fields"}]},null]}
-{"fn":"applyKiroThinkingOverride","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Future model id should get adaptive fields"}]},null]}
+{"fn":"applyKiroThinkingOverride","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Future model id should get a thinking budget"}]},null]}
 {"fn":"applyKiroThinkingOverride","args":[{"reasoning_effort":"max","messages":[{"role":"user","content":"Think as much as possible"}]},null]}
 {"fn":"applyKiroThinkingOverride","args":[{"reasoning":{"effort":"xhigh"},"messages":[{"role":"user","content":"Think extra deeply"}]},null]}
 {"fn":"applyKiroThinkingOverride","args":[{"thinking":{"type":"enabled","budget_tokens":4096},"messages":[{"role":"user","content":"Use a fixed budget"}]},null]}
@@ -195,7 +195,7 @@
 {"fn":"buildKiroAdditionalModelRequestFields","args":[{"reasoning":{"effort":"disabled"},"messages":[{"role":"user","content":"Do not reason"}]},"reasoning","gpt-5.6-luna"]}
 {"fn":"buildKiroAdditionalModelRequestFields","args":[{"reasoning":{"effort":""},"messages":[{"role":"user","content":"Use the thinking alias"}]},"reasoning","gpt-5.6-sol"]}
 {"fn":"buildKiroAdditionalModelRequestFields","args":[{"messages":[{"role":"user","content":"hello"}],"output_config":{"effort":"high"}},"output_config","claude-sonnet-5"]}
-{"fn":"buildKiroAdditionalModelRequestFields","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Future model id should get adaptive fields"}]},"output_config","claude-sonnet-4.6"]}
+{"fn":"buildKiroAdditionalModelRequestFields","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Future model id should get a thinking budget"}]},"output_config","claude-sonnet-4.6"]}
 {"fn":"buildKiroAdditionalModelRequestFields","args":[{"reasoning_effort":"max","messages":[{"role":"user","content":"Think as much as possible"}]},"output_config","claude-sonnet-4.6"]}
 {"fn":"buildKiroAdditionalModelRequestFields","args":[{"reasoning":{"effort":"xhigh"},"messages":[{"role":"user","content":"Think extra deeply"}]},"output_config","claude-sonnet-4.6"]}
 {"fn":"buildKiroAdditionalModelRequestFields","args":[{"thinking":{"type":"enabled","budget_tokens":4096},"messages":[{"role":"user","content":"Use a fixed budget"}]},"output_config","claude-sonnet-4.6"]}
@@ -228,6 +228,13 @@
 {"fn":"buildKiroAdditionalModelRequestFields","args":[{"output_config":{"effort":"xhigh"}},"output_config","claude-sonnet-5"]}
 {"fn":"buildKiroAdditionalModelRequestFields","args":[{"output_config":{"effort":"max"}},"output_config","claude-opus-4.6"]}
 {"fn":"buildKiroAdditionalModelRequestFields","args":[{"output_config":{"effort":"xhigh"}},"output_config","claude-opus-4.6"]}
+{"fn":"buildKiroAdditionalModelRequestFields","args":[{"reasoning_effort":"high"},"output_config","claude-opus-5.5"]}
+{"fn":"buildKiroAdditionalModelRequestFields","args":[{"reasoning_effort":"max"},"output_config","claude-opus-5.5"]}
+{"fn":"buildKiroAdditionalModelRequestFields","args":[{"output_config":{"effort":"xhigh"},"reasoning_effort":"low"},"output_config","claude-sonnet-5"]}
+{"fn":"buildKiroAdditionalModelRequestFields","args":[{"output_config":{"effort":"xhigh"},"reasoning":{"effort":"medium"}},"output_config","claude-sonnet-5"]}
+{"fn":"buildKiroAdditionalModelRequestFields","args":[{"thinking":{"type":"enabled","budget_tokens":2048}},"output_config","claude-opus-5.5"]}
+{"fn":"buildKiroAdditionalModelRequestFields","args":[{"reasoning_effort":"high"},"reasoning","gpt-5.6-sol"]}
+{"fn":"buildKiroAdditionalModelRequestFields","args":[{},"output_config","claude-opus-5.5"]}
 {"fn":"buildKiroAdditionalModelRequestFieldsForModel","args":[{"model":"claude-opus-5.5","stream":true,"max_tokens":64,"messages":[{"role":"system","content":"You are a helper."},{"role":"user","content":[{"type":"text","text":"Hello"},{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},"claude-opus-5.5"]}
 {"fn":"buildKiroAdditionalModelRequestFieldsForModel","args":[{"model":"claude-opus-5.5-thinking","stream":true,"max_tokens":64,"messages":[{"role":"system","content":"You are a helper."},{"role":"user","content":[{"type":"text","text":"Hello"},{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},"claude-opus-5.5"]}
 {"fn":"buildKiroAdditionalModelRequestFieldsForModel","args":[{"model":"claude-opus-5.5-agentic","stream":true,"max_tokens":64,"messages":[{"role":"system","content":"You are a helper."},{"role":"user","content":[{"type":"text","text":"Hello"},{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},"claude-opus-5.5"]}
@@ -323,7 +330,7 @@
 {"fn":"buildKiroAdditionalModelRequestFieldsForModel","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Prefixed older model id should not get adaptive fields"}]},"claude-sonnet-4.5"]}
 {"fn":"buildKiroAdditionalModelRequestFieldsForModel","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Prefixed non-Claude alias should not get adaptive fields"}]},"kiro/gpt-4o"]}
 {"fn":"buildKiroAdditionalModelRequestFieldsForModel","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Non-Claude aliases should not get Claude adaptive fields"}]},"gpt-4o"]}
-{"fn":"buildKiroAdditionalModelRequestFieldsForModel","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Future model id should get adaptive fields"}]},"claude-sonnet-4.6"]}
+{"fn":"buildKiroAdditionalModelRequestFieldsForModel","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Future model id should get a thinking budget"}]},"claude-sonnet-4.6"]}
 {"fn":"buildKiroAdditionalModelRequestFieldsForModel","args":[{"reasoning_effort":"max","messages":[{"role":"user","content":"Think as much as possible"}]},"claude-sonnet-4.6"]}
 {"fn":"buildKiroAdditionalModelRequestFieldsForModel","args":[{"reasoning":{"effort":"xhigh"},"messages":[{"role":"user","content":"Think extra deeply"}]},"claude-sonnet-4.6"]}
 {"fn":"buildKiroAdditionalModelRequestFieldsForModel","args":[{"thinking":{"type":"enabled","budget_tokens":4096},"messages":[{"role":"user","content":"Use a fixed budget"}]},"claude-sonnet-4.6"]}
@@ -374,6 +381,7 @@
 {"fn":"buildThinkingSystemPrefix","args":[128000]}
 {"fn":"buildThinkingSystemPrefix","args":[32768]}
 {"fn":"buildThinkingSystemPrefix","args":[4096]}
+{"fn":"buildThinkingSystemPrefix","args":[]}
 {"fn":"buildTtsProviderModels","args":[]}
 {"fn":"extractKiroEffortLevel","args":[{"model":"claude-opus-5.5","stream":true,"max_tokens":64,"messages":[{"role":"system","content":"You are a helper."},{"role":"user","content":[{"type":"text","text":"Hello"},{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},"claude-opus-5.5"]}
 {"fn":"extractKiroEffortLevel","args":[{"model":"claude-opus-5.5-thinking","stream":true,"max_tokens":64,"messages":[{"role":"system","content":"You are a helper."},{"role":"user","content":[{"type":"text","text":"Hello"},{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}],"tools":[{"type":"function","function":{"name":"get_time","description":"x","parameters":{"type":"object","properties":{}}}}]},"claude-opus-5.5"]}
@@ -409,7 +417,7 @@
 {"fn":"extractKiroEffortLevel","args":[{"reasoning_effort":"low","messages":[{"role":"user","content":"Think lightly"}]},"claude-sonnet-4.6"]}
 {"fn":"extractKiroEffortLevel","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Think deeply"}]},"claude-sonnet-4.6"]}
 {"fn":"extractKiroEffortLevel","args":[{"messages":[{"role":"user","content":"hello"}],"output_config":{"effort":"high"}},"claude-sonnet-5"]}
-{"fn":"extractKiroEffortLevel","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Future model id should get adaptive fields"}]},"claude-sonnet-4.6"]}
+{"fn":"extractKiroEffortLevel","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Future model id should get a thinking budget"}]},"claude-sonnet-4.6"]}
 {"fn":"extractKiroEffortLevel","args":[{"reasoning_effort":"max","messages":[{"role":"user","content":"Think as much as possible"}]},"claude-sonnet-4.6"]}
 {"fn":"extractKiroEffortLevel","args":[{"reasoning":{"effort":"xhigh"},"messages":[{"role":"user","content":"Think extra deeply"}]},"claude-sonnet-4.6"]}
 {"fn":"extractKiroEffortLevel","args":[{"thinking":{"type":"enabled","budget_tokens":4096},"messages":[{"role":"user","content":"Use a fixed budget"}]},"claude-sonnet-4.6"]}
@@ -434,6 +442,14 @@
 {"fn":"extractKiroEffortLevel","args":[{"output_config":{"effort":"xhigh"}},"claude-sonnet-5"]}
 {"fn":"extractKiroEffortLevel","args":[{"output_config":{"effort":"max"}},"claude-opus-4.6"]}
 {"fn":"extractKiroEffortLevel","args":[{"output_config":{"effort":"xhigh"}},"claude-opus-4.6"]}
+{"fn":"extractKiroEffortLevel","args":[{"reasoning_effort":"high"},"claude-opus-5.5"]}
+{"fn":"extractKiroEffortLevel","args":[{"reasoning_effort":"max"},"claude-opus-5.5"]}
+{"fn":"extractKiroEffortLevel","args":[{"output_config":{"effort":"xhigh"},"reasoning_effort":"low"},"claude-sonnet-5"]}
+{"fn":"extractKiroEffortLevel","args":[{"output_config":{"effort":"xhigh"},"reasoning":{"effort":"medium"}},"claude-sonnet-5"]}
+{"fn":"extractKiroEffortLevel","args":[{"thinking":{"type":"enabled","budget_tokens":2048}},"claude-opus-5.5"]}
+{"fn":"extractKiroEffortLevel","args":[{},"claude-opus-5.5"]}
+{"fn":"getTtsVoicesForModel","args":["openrouter","elevenlabs/eleven-v4-turbo"]}
+{"fn":"getTtsVoicesForModel","args":["openrouter","fish-audio/drama-3"]}
 {"fn":"getTtsVoicesForModel","args":["ollama-local","phonon:40m-en"]}
 {"fn":"getTtsVoicesForModel","args":["ollama-local","phonon:de"]}
 {"fn":"getTtsVoicesForModel","args":["xiaomi-mimo","mimo-v2.5-tts"]}
@@ -814,7 +830,9 @@
 {"fn":"resolveKiroThinkingBudget","args":[{"messages":[{"role":"user","content":"Read the file"},{"role":"assistant","content":null,"tool_calls":[{"id":"call_1","type":"function","function":{"name":"read_file","arguments":"{\"path\":\"a.txt\"}"}}]},{"role":"tool","tool_call_id":"call_1","content":"file contents here"},{"role":"user","content":"Summarize it"}],"tools":[{"type":"function","function":{"name":"read_file","description":"Read a file","parameters":{"type":"object","properties":{"path":{"type":"string"}},"required":["path"]}}}]},{"$undefined":true},"claude-sonnet-4.6"]}
 {"fn":"resolveKiroThinkingBudget","args":[{"messages":[{"role":"user","content":"Start"},{"role":"user","content":[{"type":"tool_result","tool_use_id":"orphan_call","content":"important orphaned output"}]},{"role":"user","content":"Now continue"}],"tools":[{"type":"function","function":{"name":"some_tool","description":"x","parameters":{"type":"object","properties":{},"required":[]}}}]},{"$undefined":true},"claude-sonnet-4.6"]}
 {"fn":"resolveKiroThinkingBudget","args":[{"reasoning_effort":"low","messages":[{"role":"user","content":"Think lightly"}]},{"$undefined":true},"claude-sonnet-4.6"]}
+{"fn":"resolveKiroThinkingBudget","args":[{"reasoning_effort":"low","messages":[{"role":"user","content":"Think lightly"}]}]}
 {"fn":"resolveKiroThinkingBudget","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Think deeply"}]},{"$undefined":true},"claude-sonnet-4.6"]}
+{"fn":"resolveKiroThinkingBudget","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Think deeply"}]}]}
 {"fn":"resolveKiroThinkingBudget","args":[{"reasoning":{"effort":"high"},"messages":[{"role":"user","content":"Use the requested effort"}]},{"$undefined":true},"gpt-5.6-sol"]}
 {"fn":"resolveKiroThinkingBudget","args":[{"reasoning":{"effort":"medium"},"messages":[{"role":"user","content":"Use the requested effort"}]},{"$undefined":true},"kiro/gpt-5.6-terra"]}
 {"fn":"resolveKiroThinkingBudget","args":[{"reasoning":{"effort":"low"},"messages":[{"role":"user","content":"Use the requested effort"}]},{"$undefined":true},"gpt-5.6-luna"]}
@@ -837,9 +855,12 @@
 {"fn":"resolveKiroThinkingBudget","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Prefixed older model id should not get adaptive fields"}]},{"$undefined":true},"kiro/claude-3-7-sonnet-20250219"]}
 {"fn":"resolveKiroThinkingBudget","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Prefixed non-Claude alias should not get adaptive fields"}]},{"$undefined":true},"kiro/gpt-4o"]}
 {"fn":"resolveKiroThinkingBudget","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Non-Claude aliases should not get Claude adaptive fields"}]},{"$undefined":true},"gpt-4o"]}
-{"fn":"resolveKiroThinkingBudget","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Future model id should get adaptive fields"}]},{"$undefined":true},"claude-sonnet-4.60"]}
+{"fn":"resolveKiroThinkingBudget","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Future model id should get a thinking budget"}]},{"$undefined":true},"claude-sonnet-4.60"]}
+{"fn":"resolveKiroThinkingBudget","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Future model id should get a thinking budget"}]}]}
 {"fn":"resolveKiroThinkingBudget","args":[{"reasoning_effort":"max","messages":[{"role":"user","content":"Think as much as possible"}]},{"$undefined":true},"claude-sonnet-4.6"]}
+{"fn":"resolveKiroThinkingBudget","args":[{"reasoning_effort":"max","messages":[{"role":"user","content":"Think as much as possible"}]}]}
 {"fn":"resolveKiroThinkingBudget","args":[{"reasoning":{"effort":"xhigh"},"messages":[{"role":"user","content":"Think extra deeply"}]},{"$undefined":true},"claude-sonnet-4.6"]}
+{"fn":"resolveKiroThinkingBudget","args":[{"reasoning":{"effort":"xhigh"},"messages":[{"role":"user","content":"Think extra deeply"}]}]}
 {"fn":"resolveKiroThinkingBudget","args":[{"thinking":{"type":"enabled","budget_tokens":4096},"messages":[{"role":"user","content":"Use a fixed budget"}]},{"$undefined":true},"claude-sonnet-4.6"]}
 {"fn":"resolveKiroThinkingBudget","args":[{"messages":[{"role":"user","content":"Think by model suffix"}]},{"$undefined":true},"claude-sonnet-4.6-thinking"]}
 {"fn":"resolveKiroThinkingBudget","args":[{"messages":[{"role":"user","content":"first"}]},{"$undefined":true},"claude-sonnet-4.6-thinking"]}
@@ -878,6 +899,8 @@
 {"fn":"resolveKiroThinkingBudget","args":[{"tools":[{"name":"get_weather","description":"Get weather","input_schema":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"]}}],"messages":[{"role":"user","content":"The secret word is PINEAPPLE. Weather in Jakarta?"},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_1","name":"get_weather","input":{"city":"Jakarta"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_1","content":"32C, humid"}]}]},{"$undefined":true},"claude-sonnet-4.6"]}
 {"fn":"resolveKiroThinkingBudget","args":[{"tools":[{"name":"get_weather","description":"Get weather","input_schema":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"]}}],"messages":[{"role":"user","content":"Weather in Jakarta?"},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_1","name":"get_weather","input":{"city":"Jakarta"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_1","content":"32C"},{"type":"text","text":"Now answer in one word."}]}]},{"$undefined":true},"claude-sonnet-4.6"]}
 {"fn":"resolveKiroThinkingBudget","args":[{"messages":[{"role":"user","content":"hello"}]},{"$undefined":true},"kiro/claude-sonnet-4.5"]}
+{"fn":"resolveKiroThinkingBudget","args":[{"reasoning_effort":"high"}]}
+{"fn":"resolveKiroThinkingBudget","args":[{"reasoning_effort":"max"}]}
 {"fn":"resolveOllamaLocalHost","args":[{}]}
 {"fn":"resolveOllamaLocalHost","args":[{"providerSpecificData":{"baseUrl":"http://192.168.1.100:11434"}}]}
 {"fn":"resolveOllamaLocalHost","args":[{"providerSpecificData":{"baseUrl":"http://192.168.1.100:11434///"}}]}
@@ -1033,7 +1056,7 @@
 {"fn":"usesKiroNativeGptEffort","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Prefixed older model id should not get adaptive fields"}]},"claude-sonnet-4.5"]}
 {"fn":"usesKiroNativeGptEffort","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Prefixed non-Claude alias should not get adaptive fields"}]},"kiro/gpt-4o"]}
 {"fn":"usesKiroNativeGptEffort","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Non-Claude aliases should not get Claude adaptive fields"}]},"gpt-4o"]}
-{"fn":"usesKiroNativeGptEffort","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Future model id should get adaptive fields"}]},"claude-sonnet-4.6"]}
+{"fn":"usesKiroNativeGptEffort","args":[{"reasoning_effort":"high","messages":[{"role":"user","content":"Future model id should get a thinking budget"}]},"claude-sonnet-4.6"]}
 {"fn":"usesKiroNativeGptEffort","args":[{"reasoning_effort":"max","messages":[{"role":"user","content":"Think as much as possible"}]},"claude-sonnet-4.6"]}
 {"fn":"usesKiroNativeGptEffort","args":[{"reasoning":{"effort":"xhigh"},"messages":[{"role":"user","content":"Think extra deeply"}]},"claude-sonnet-4.6"]}
 {"fn":"usesKiroNativeGptEffort","args":[{"thinking":{"type":"enabled","budget_tokens":4096},"messages":[{"role":"user","content":"Use a fixed budget"}]},"claude-sonnet-4.6"]}

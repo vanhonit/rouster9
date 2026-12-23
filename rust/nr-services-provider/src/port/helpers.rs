@@ -148,16 +148,14 @@ pub fn target_format(provider: &Value, credentials: &Value) -> Value {
     let Some(name) = string(provider) else {
         return json!("openai");
     };
-    let format = match name {
-        "codex" => Some("openai-responses"),
-        "anthropic" | "claude" => Some("claude"),
-        "gemini" => Some("gemini"),
-        "commandcode" => Some("commandcode"),
-        "antigravity" => Some("antigravity"),
-        "cursor" => Some("cursor"),
-        _ => None,
-    };
-    json!(format.unwrap_or("openai"))
+    // file.js:131,142: `(PROVIDERS[provider] || PROVIDERS.openai).format || "openai"`.
+    let entry = nr_xlate_shared::providers_registry::provider(name);
+    let format = prop(&entry, "format");
+    if nr_jsw::truthy(format) {
+        format.clone()
+    } else {
+        json!("openai")
+    }
 }
 
 pub fn transport(provider: &Value, source: &Value) -> Value {

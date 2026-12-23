@@ -23,63 +23,26 @@ fn process(message: &str, state: &mut State) {
     };
     match event {
         "response.created" => {
-            if let Some(id) = parsed.get("response").and_then(|v| v.get("id")) {
-                state.response_id = id.as_str().unwrap_or_default().to_owned();
+            let id = &parsed["response"]["id"];
+            if nr_jsw::truthy(id) {
+                state.response_id = nr_jsw::to_string(id);
             }
-            if let Some(created) = parsed.get("response").and_then(|v| v.get("created_at")) {
+            let created = &parsed["response"]["created_at"];
+            if nr_jsw::truthy(created) {
                 state.created = created.as_i64().unwrap_or(state.created);
             }
         }
-        "response.output_text.delta" => {
-            let text = parsed
-                .get("delta")
-                .and_then(Value::as_str)
-                .unwrap_or_default();
-            let item = state.items.entry(0).or_insert_with(|| json!({"type":"message","role":"assistant","content":[{"type":"output_text","text":""}]}));
-            if let Some(content) = item
-                .get_mut("content")
-                .and_then(Value::as_array_mut)
-                .and_then(|v| v.first_mut())
-            {
-                let old = content
-                    .get("text")
-                    .and_then(Value::as_str)
-                    .unwrap_or_default()
-                    .to_owned();
-                content["text"] = json!(format!("{old}{text}"));
-            }
-        }
         "response.output_item.done" => {
-            let index = parsed
-                .get("output_index")
-                .and_then(Value::as_u64)
-                .unwrap_or(0) as usize;
-            state.items.insert(
-                index,
-                parsed.get("item").cloned().unwrap_or_else(|| json!(null)),
-            );
+            let index = parsed["output_index"].as_u64().unwrap_or(0) as usize;
+            state.items.insert(index, parsed["item"].clone());
         }
         "response.completed" | "response.done" => {
             state.status = "completed".to_owned();
-            if let Some(usage) = parsed.get("response").and_then(|v| v.get("usage")) {
-                state.usage["input_tokens"] = json!(
-                    usage
-                        .get("input_tokens")
-                        .and_then(Value::as_i64)
-                        .unwrap_or(0)
-                );
-                state.usage["output_tokens"] = json!(
-                    usage
-                        .get("output_tokens")
-                        .and_then(Value::as_i64)
-                        .unwrap_or(0)
-                );
-                state.usage["total_tokens"] = json!(
-                    usage
-                        .get("total_tokens")
-                        .and_then(Value::as_i64)
-                        .unwrap_or(0)
-                );
+            let usage = &parsed["response"]["usage"];
+            if nr_jsw::truthy(usage) {
+                for key in ["input_tokens", "output_tokens", "total_tokens"] {
+                    state.usage[key] = json!(usage[key].as_i64().unwrap_or(0));
+                }
             }
         }
         "response.failed" => state.status = "failed".to_owned(),
@@ -136,7 +99,17 @@ pub fn convert_responses_stream_to_json(chunks: &[Value], hooks: &mut dyn Hooks)
     if !buffer.trim().is_empty() {
         process(&buffer, &mut state);
     }
-    let output = state.items.into_values().collect::<Vec<_>>();
+    // `streamToJsonConverter.js:88-92`: a gap is an empty message.
+    let last = state.items.keys().next_back().map_or(0, |index| index + 1);
+    let output: Vec<Value> = (0..last)
+        .map(|index| {
+            state
+                .items
+                .remove(&index)
+                .filter(nr_jsw::truthy)
+                .unwrap_or_else(|| json!({"type":"message","content":[],"role":"assistant"}))
+        })
+        .collect();
     let id = if state.response_id.is_empty() {
         // `streamToJsonConverter.js:96`: Date.now() then Math.random() build the fallback ID.
         let now = hooks.now_ms() as i64;

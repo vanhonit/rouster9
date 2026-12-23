@@ -4,9 +4,6 @@
 
 use serde_json::{Map, Value};
 
-const APP_VERSION: &str = "0.5.131";
-// package.json "version" at the reference commit 4dc4d3d2 (lift obligation: the binary's own version)
-
 /// Object spread of a JS string: its own enumerable index properties are UTF-16 code units, not
 /// Rust Unicode scalar values. A lone surrogate remains the wire's `$utf16` marker.
 fn string_spread(value: &Value) -> Vec<(String, Value)> {
@@ -95,7 +92,7 @@ pub fn build_cline_headers(token: Value, extra_headers: Value) -> Result<Value, 
     headers.insert("X-Title".into(), Value::String("Cline".into()));
     headers.insert(
         "User-Agent".into(),
-        Value::String(format!("9Router/{APP_VERSION}")),
+        Value::String(format!("9Router/{}", nr_jsw::env::app_version())),
     );
     headers.insert(
         "X-PLATFORM".into(),
@@ -106,8 +103,14 @@ pub fn build_cline_headers(token: Value, extra_headers: Value) -> Result<Value, 
         Value::String(nr_jsw::env::node_version().to_owned()),
     );
     headers.insert("X-CLIENT-TYPE".into(), Value::String("9router".into()));
-    headers.insert("X-CLIENT-VERSION".into(), Value::String(APP_VERSION.into()));
-    headers.insert("X-CORE-VERSION".into(), Value::String(APP_VERSION.into()));
+    headers.insert(
+        "X-CLIENT-VERSION".into(),
+        Value::String(nr_jsw::env::app_version().into()),
+    );
+    headers.insert(
+        "X-CORE-VERSION".into(),
+        Value::String(nr_jsw::env::app_version().into()),
+    );
     headers.insert("X-IS-MULTIROOT".into(), Value::String("false".into()));
     for (key, value) in spread_headers(&extra_headers) {
         headers.insert(key, value);

@@ -89,8 +89,6 @@ const DEFAULT_PROFILE_SOCIAL: &str =
     "arn:aws:codewhisperer:us-east-1:699475941385:profile/EHGA3GRVQMUK";
 const KIRO_AGENTIC_SUFFIX: &str = "-agentic";
 const KIRO_THINKING_SUFFIX: &str = "-thinking";
-// package.json "version" read at runtime by getAppPackageVersion (appConstants.js:247-257); the lifted binary must source this from its own build metadata
-const APP_PACKAGE_VERSION: &str = "0.5.131";
 
 pub fn gemini_cli_user_agent(model: Option<String>) -> Result<Value, String> {
     Ok(json!(format!(
@@ -137,7 +135,7 @@ pub fn build_kimi_headers(device_id: Value) -> Result<Value, String> {
         .map(|x| x.to_string())
         .unwrap_or_else(|| format!("kimi-{}", crate::js::number_to_string(pinned::now_ms())));
     Ok(
-        json!({"X-Msh-Platform":"9router","X-Msh-Version":APP_PACKAGE_VERSION,"X-Msh-Device-Name":hostname::get().ok().and_then(|x| x.into_string().ok()).filter(|x| !x.is_empty()).unwrap_or_else(|| "unknown".into()),"X-Msh-Device-Model":dm,"X-Msh-Device-Id":id}),
+        json!({"X-Msh-Platform":"9router","X-Msh-Version":nr_jsw::env::app_version(),"X-Msh-Device-Name":hostname::get().ok().and_then(|x| x.into_string().ok()).filter(|x| !x.is_empty()).unwrap_or_else(|| "unknown".into()),"X-Msh-Device-Model":dm,"X-Msh-Device-Id":id}),
     )
 }
 pub fn resolve_input_type(p: Vec<String>, v: Value) -> Result<Option<String>, String> {
@@ -496,6 +494,16 @@ fn gpt_effort(body: &Value) -> Option<String> {
         }
     })
 }
+/// `clampKiroThinkingBudget` (kiroConstants.js:445): `Number(budget) || 16000` in 1..=32000.
+fn clamp_kiro_budget(budget: Option<f64>) -> Value {
+    let wanted = budget.filter(|b| !b.is_nan() && *b != 0.).unwrap_or(16000.);
+    let clamped = wanted.clamp(1., 32000.);
+    if clamped.fract() == 0. {
+        json!(clamped as i64)
+    } else {
+        json!(clamped)
+    }
+}
 pub fn build_kiro_additional_model_request_fields(
     body: Value,
     path: Option<String>,
@@ -507,16 +515,26 @@ pub fn build_kiro_additional_model_request_fields(
     } else {
         thinking_effort(&body, &model)
     };
-    Ok(match e {
-        None => crate::js::undefined(),
-        Some(e) => {
-            if p == "reasoning" {
-                json!({"reasoning":{"effort":e}})
-            } else {
-                json!({"thinking":{"type":"adaptive","display":"summarized"},"output_config":{"effort":e}})
-            }
-        }
-    })
+    let Some(e) = e else {
+        return Ok(crate::js::undefined());
+    };
+    if p == "reasoning" {
+        return Ok(json!({"reasoning":{"effort":e}}));
+    }
+    // kiroConstants.js:300-314: an explicit Kiro tier wins over an injected OpenAI effort
+    // field, for which Kiro streams reasoning only with an enabled budget.
+    let explicit_tier = obj(&body)
+        .and_then(|b| b.get("output_config"))
+        .and_then(obj)
+        .and_then(|c| c.get("effort"))
+        .is_some_and(|x| !x.is_null() && !crate::js::is_undefined(x));
+    if explicit_tier {
+        return Ok(
+            json!({"thinking":{"type":"adaptive","display":"summarized"},"output_config":{"effort":e}}),
+        );
+    }
+    let budget = clamp_kiro_budget(resolve_kiro_thinking_budget(body, None, None)?);
+    Ok(json!({"thinking":{"type":"enabled","budget_tokens":budget}}))
 }
 pub fn resolve_kiro_effort_path(v: Value) -> Result<Value, String> {
     Ok(effort_path(&v)

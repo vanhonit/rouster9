@@ -284,14 +284,44 @@ await runCase("12b-unsupported-live-resolver-without-enabled", {
   },
 });
 
-await runCase("12c-unsupported-combo-present", {
+// (12c) combos come first: seats by UI alias, registry alias and id, a thinking level, nested,
+// cyclic, unknown and slashless seats, no seats, and the web kinds that the llm list leaves out.
+const seatAliases = [
+  ...new Set(artifact.uiProviders.map((p) => p.alias).filter(Boolean)),
+  ...artifact.providers.map((p) => p.aliases[0] ?? p.id),
+];
+const comboSeeds = [
+  ["one-seat", [`deepseek/${deepseekIds[0]}`]],
+  ["thinking", ["cc/claude-opus-4-5 (high)", "cx/gpt-5.1(max) ", "cc/odd()", "cc/two(a)(b)"]],
+  ["mixed", ["openai/gpt-4o", "gemini/gemini-2.5-pro", "unknown/some-model", "gpt-4o", "/lead"]],
+  ["nested", ["one-seat", "mixed", "cc/claude-sonnet-4-5"]],
+  ["loop-a", ["loop-b", "openai/gpt-4o"]],
+  ["loop-b", ["loop-a", "deepseek/deepseek-chat"]],
+  ["self", ["self"]],
+  ["empty", []],
+  ["search", ["exa"], "webSearch"],
+  ...seatAliases.map((alias, i) => [`alias-${i}`, [`${alias}/claude-sonnet-4-5`, `${alias}/x`]]),
+];
+for (const connected of [true, false]) {
+  await runCase(`12c-combos-${connected ? "connected" : "static"}`, {
+    seed: async (r) => {
+      if (connected) {
+        await r.connectionsRepo.createProviderConnection(
+          apikey("deepseek", "seed-a", { enabledModels: deepseekIds.slice(0, 1) }),
+        );
+      }
+      for (const [name, models, kind] of comboSeeds) await r.combosRepo.createCombo({ name, models, kind });
+    },
+  });
+}
+
+await runCase("12e-compatible-with-enabled-models", {
   seed: async (r) => {
+    const enabledModels = ["claude-opus-4-5", "demo/gpt-4o", "stable-diffusion-3", "x"];
     await r.connectionsRepo.createProviderConnection(
-      apikey("deepseek", "seed-a", { enabledModels: deepseekIds.slice(0, 1) }),
+      apikey("openai-compatible-demo", "seed-compat", { prefix: "demo", enabledModels }),
     );
-    await r.combosRepo.createCombo({ name: "d1-combo", models: [`deepseek/${deepseekIds[0]}`] });
   },
-  expectUnsupported: { reason: "combos present: 1 combo(s) in db" },
 });
 
 // (12d) unknown ids that only the static resolver can resolve: the floor, a family pattern,
@@ -340,9 +370,8 @@ const summary = {
   results,
 };
 console.log(JSON.stringify(summary, null, 2));
-// 12a (compatible provider), 12b (live resolver without enabledModels), 12c (combos present).
-// 12d left this list when D1 stage 3c-1 ported the static capability resolver.
-const EXPECTED_UNSUPPORTED = 3;
+// 12a (compatible provider) and 12b (live resolver), both without enabledModels.
+const EXPECTED_UNSUPPORTED = 2;
 const ok =
   broken.length === 0 &&
   byteCases.length - exact - keyOrder === 0 &&

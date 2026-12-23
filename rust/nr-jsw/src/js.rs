@@ -297,6 +297,42 @@ pub fn stringify(v: &Value) -> String {
     }
 }
 
+/// `JSON.stringify(v, null, 2)`: serde's pretty printer writes an integral double as `1.0`
+/// where JavaScript writes `1`, so scalars go through the same encoder as [`stringify`].
+pub fn stringify_pretty(v: &Value) -> String {
+    let mut out = String::new();
+    write_pretty(&normalize(v), 0, &mut out);
+    out
+}
+
+fn write_pretty(v: &Value, depth: usize, out: &mut String) {
+    let inner = "  ".repeat(depth + 1);
+    let outer = "  ".repeat(depth);
+    match v {
+        Value::Array(items) if !items.is_empty() => {
+            out.push('[');
+            for (index, item) in items.iter().enumerate() {
+                out.push_str(if index == 0 { "\n" } else { ",\n" });
+                out.push_str(&inner);
+                write_pretty(item, depth + 1, out);
+            }
+            out.push_str(&format!("\n{outer}]"));
+        }
+        Value::Object(properties) if !properties.is_empty() => {
+            out.push('{');
+            for (index, (key, value)) in properties.iter().enumerate() {
+                out.push_str(if index == 0 { "\n" } else { ",\n" });
+                out.push_str(&inner);
+                out.push_str(&serde_json::to_string(key).unwrap_or_default());
+                out.push_str(": ");
+                write_pretty(value, depth + 1, out);
+            }
+            out.push_str(&format!("\n{outer}}}"));
+        }
+        scalar => write_json(scalar, out),
+    }
+}
+
 /// The JSON text of a normalised value, number formatting apart what serde_json writes.
 fn write_json(v: &Value, out: &mut String) {
     match v {

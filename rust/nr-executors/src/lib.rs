@@ -9,13 +9,18 @@ pub mod error;
 pub mod headers;
 pub mod hooks;
 pub mod registry;
+pub mod token_refresh;
 pub mod transport;
 
 pub mod base;
+pub mod claude;
+pub mod codex;
 pub mod default;
 
 pub use abort::{AbortController, AbortSignal};
 pub use base::{BaseExecutor, ExecuteArgs, ExecuteOutput, Executor};
+pub use claude::ClaudeExecutor;
+pub use codex::CodexExecutor;
 pub use default::DefaultExecutor;
 pub use error::{ExecError, ExecFailure};
 pub use transport::{Transport, UpstreamRequest, UpstreamResponse};

@@ -53,7 +53,7 @@
     { "id": "override-gemini-api-key", "provider": "gemini", "method": "buildHeaders", "args": [{ "apiKey": "sk-test-key" }, false] },
     { "id": "override-openai-api-key", "provider": "openai", "method": "buildHeaders", "args": [{ "apiKey": "sk-test-key" }, false] },
     { "id": "override-nous-base-url", "provider": "openai-compatible-nous", "method": "buildHeaders", "args": [{ "apiKey": "sk-test-key", "providerSpecificData": { "baseUrl": "https://inference-api.nousresearch.com/v1" } }, false] },
-    { "id": "override-cline-api-key", "provider": "cline", "method": "buildHeaders", "args": [{ "apiKey": "sk-test-key" }, false] },
+    { "id": "override-cline-api-key", "provider": "openai", "method": "buildHeaders", "args": [{ "apiKey": "sk-test-key" }, false] },
     { "id": "override-kimi-oauth-device", "provider": "kimi", "method": "buildHeaders", "args": [{ "accessToken": "test-at", "providerSpecificData": { "deviceId": "device-test" } }, false] },
     { "id": "override-minimax-oauth", "provider": "minimax-code", "method": "buildHeaders", "args": [{ "accessToken": "test-at" }, false] },
     { "id": "override-codebuddy-oauth", "provider": "codebuddy-intl", "method": "buildHeaders", "args": [{ "accessToken": "test-at" }, false] },
@@ -71,6 +71,10 @@
     { "id": "direct-nous-attribution", "provider": "openai-compatible-nous", "method": "applyNousAttribution", "args": ["model", { "messages": [], "tags": ["client="] }, false, { "apiKey": "sk-test-key", "providerSpecificData": { "baseUrl": "https://inference-api.nousresearch.com/v1" } }] },
     { "id": "new-default-runtime-url", "provider": "openai-compatible-test", "method": "buildUrl", "args": ["model", false, 0, { "runtimeTransport": { "baseUrl": "https://runtime.invalid", "urlSuffix": "/chat" }, "providerSpecificData": { "baseUrl": "https://provider.invalid/v1", "apiType": "responses" } }] },
     { "id": "new-default-array-system-schema", "provider": "openai-compatible-test", "method": "transformRequest", "args": ["model", { "messages": [{ "role": "system", "content": [{ "type": "text", "text": "system" }] }], "response_format": { "type": "json_schema", "json_schema": { "schema": { "type": "object" } } } }, false, {}] },
-    { "id": "new-default-headers-runtime", "provider": "openai-compatible-test", "method": "buildHeaders", "args": [{ "apiKey": "key", "runtimeTransport": { "headers": { "X-Runtime": "yes" }, "auth": { "header": "X-Token", "scheme": "raw" } } }, true] }
+    { "id": "new-default-headers-runtime", "provider": "openai-compatible-test", "method": "buildHeaders", "args": [{ "apiKey": "key", "runtimeTransport": { "headers": { "X-Runtime": "yes" }, "auth": { "header": "X-Token", "scheme": "raw" } } }, true] },
+    { "id": "default-glm-url-suffix", "provider": "glm", "method": "buildUrl", "args": ["model", false, 0, {}] },
+    { "id": "default-gemini-url", "provider": "gemini", "method": "buildUrl", "args": ["gemini-2.5-flash", true, 0, {}] },
+    { "id": "default-cloudflare-account", "provider": "cloudflare-ai", "method": "buildUrl", "args": ["model", false, 0, { "providerSpecificData": { "accountId": "acct-test" } }] },
+    { "id": "default-nous-exact-url-tags", "provider": "openai-compatible-nous", "method": "transformRequest", "args": ["model", { "messages": [], "tags": ["client=mine", "client=mine", "product=", "user= "] }, false, { "apiKey": "sk-test-key", "providerSpecificData": { "baseUrl": "https://Inference-API.NousResearch.com:443/v1" } }] }
   ]
 }

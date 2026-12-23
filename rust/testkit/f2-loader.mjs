@@ -23,6 +23,7 @@ export const proxyAwareFetch = scriptedFetch;
 export default scriptedFetch;
 export const resetDirectDispatchersForTests = () => {};
 export const isStaleSocketError = () => false;
+export const resolveConnectionProxyUrl = () => { throw new Error("f2: resolveConnectionProxyUrl is not scripted"); };
 export const getDirectDispatcher = () => undefined;
 export const getFreshRetryDispatcher = () => undefined;
 `,

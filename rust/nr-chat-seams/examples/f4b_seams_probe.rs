@@ -55,7 +55,7 @@ fn run_call(db: &mut DriverDb<'_>, call: &Value) -> Result<Value, String> {
         "extractClientApiKey" => Ok(extract_client_api_key(&a[0], a[1].as_str().unwrap_or(""))
             .map_or(Value::Null, Value::String)),
         "keyAccess" => {
-            let mut ctx = get_key_access_context(db, &a[0], a[1].as_str().unwrap_or(""))?;
+            let mut ctx = get_key_access_context(db, &a[0], a[1].as_str().unwrap_or(""), 0)?;
             match enforce_key_access(db, ctx.as_mut(), &a[2])? {
                 Some(d) => Ok(json!({"status":d.status,"message":d.message,"warn":d.warn})),
                 None => Ok(Value::Null),

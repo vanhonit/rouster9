@@ -38,7 +38,8 @@ pub const LLM_KIND: &str = "llm";
 
 /// `LIVE_MODEL_RESOLVERS` keys (route.js 72-207): a connection for one of these providers without
 /// explicit `enabledModels` fetches a live catalog, which is outside the artifact-resolvable subset.
-pub const LIVE_MODEL_RESOLVER_PROVIDERS: [&str; 12] = [
+pub const LIVE_MODEL_RESOLVER_PROVIDERS: [&str; 13] = [
+    "minimax",
     "opencode",
     "kiro",
     "qoder",
@@ -99,20 +100,162 @@ pub struct ModelInputs<'a> {
     pub live_resolvers: LiveResolverPolicy,
 }
 
-/// `buildModelsList(kindFilter)` (route.js 368-701) for the static-resolvable subset: the
-/// zero-connection static fallback plus the connection-driven per-provider path. Combos make the
-/// whole call [`Unsupported`] (they are emitted before every other entry, route.js 436-458).
+/// The catalogs the caller fetched, by provider id: `{"models": [{"id", "capabilities"?}]}`, or
+/// `null` when the fetch failed. A provider that is absent was not asked.
+pub type LiveCatalogs = Map<String, Value>;
+
+/// `buildModelsList(kindFilter)` (route.js 368-701) without any fetched catalog.
 pub fn build_models_list(
     catalog: &Catalog,
     inputs: &ModelInputs<'_>,
     kind_filter: &[&str],
 ) -> Result<Vec<Value>, Unsupported> {
-    if !inputs.combos.is_empty() {
-        return Err(Unsupported(format!(
-            "combos present: {} combo(s) in db",
-            inputs.combos.len()
-        )));
+    build_models_list_with_live(catalog, inputs, &LiveCatalogs::new(), kind_filter)
+}
+
+/// `buildModelsList(kindFilter)`: combos first (route.js 436-458), then the zero-connection static
+/// fallback or the connection-driven per-provider path.
+pub fn build_models_list_with_live(
+    catalog: &Catalog,
+    inputs: &ModelInputs<'_>,
+    live: &LiveCatalogs,
+    kind_filter: &[&str],
+) -> Result<Vec<Value>, Unsupported> {
+    let mut models = combo_models(catalog, inputs.combos, kind_filter);
+    models.extend(provider_models_list(catalog, inputs, live, kind_filter)?);
+    Ok(dedup_by_id(models))
+}
+
+/// route.js 429-458.
+fn combo_models(catalog: &Catalog, combos: &[Value], kind_filter: &[&str]) -> Vec<Value> {
+    let by_name: HashMap<&str, &Value> = combos
+        .iter()
+        .filter_map(|combo| Some((js_str(combo, "name")?, combo)))
+        .collect();
+    let lookup: Map<String, Value> = combos
+        .iter()
+        .filter_map(|combo| Some((js_str(combo, "name")?.to_owned(), combo["models"].clone())))
+        .collect();
+    let resolve = |seat: &str| combo_seat_capabilities(catalog, seat);
+    let mut entries = Vec::new();
+    for combo in combos {
+        let kind = js_prop_truthy(combo, "kind").unwrap_or(LLM_KIND);
+        if !kind_filter.contains(&kind) {
+            continue;
+        }
+        let mut entry = Map::new();
+        entry.insert("id".into(), combo["name"].clone());
+        entry.insert("object".into(), Value::String("model".into()));
+        entry.insert("owned_by".into(), Value::String("combo".into()));
+        if ["webSearch", "webFetch"].contains(&kind) {
+            entry.insert("kind".into(), Value::String(kind.to_owned()));
+        } else {
+            let seats: Vec<String> = combo_seats(combo).map(str::to_owned).collect();
+            if let Some(caps) =
+                catalog.aggregate_combo_capabilities(&seats, Some(&lookup), Some(&resolve), 0)
+            {
+                entry.insert("capabilities".into(), Value::Object(caps));
+            }
+            let limits = combo_seat_limits(catalog, combo, &by_name, &mut Vec::new());
+            for (key, limit) in ["context_length", "max_completion_tokens"]
+                .into_iter()
+                .zip(limits)
+            {
+                if let Some(limit) = limit {
+                    entry.insert(key.into(), limit);
+                }
+            }
+        }
+        entries.push(Value::Object(entry));
     }
+    entries
+}
+
+fn combo_seats(combo: &Value) -> impl Iterator<Item = &str> {
+    let seats = combo["models"].as_array();
+    seats.into_iter().flatten().filter_map(Value::as_str)
+}
+
+/// `comboSeatLimits` (route.js 317-363): the smallest `[contextWindow, maxOutput]` of all seats,
+/// nested combos included. `visiting` holds the names on the current path.
+fn combo_seat_limits<'a>(
+    catalog: &Catalog,
+    combo: &'a Value,
+    by_name: &HashMap<&str, &'a Value>,
+    visiting: &mut Vec<&'a str>,
+) -> [Option<Value>; 2] {
+    let name = js_str(combo, "name");
+    if let Some(name) = name {
+        if visiting.contains(&name) {
+            return [None, None];
+        }
+        visiting.push(name);
+    }
+    let mut limits = [None, None];
+    for seat in combo_seats(combo) {
+        let plain = seat.find('/').is_none_or(|slash| slash == 0);
+        let found = match by_name.get(seat).filter(|_| plain) {
+            Some(nested) => combo_seat_limits(catalog, nested, by_name, visiting),
+            None => {
+                let caps = combo_seat_capabilities(catalog, seat)
+                    .unwrap_or_else(|| catalog.get_capabilities_for_model(None, Some(seat), None));
+                ["contextWindow", "maxOutput"].map(|key| finite_number(caps.get(key)))
+            }
+        };
+        for (limit, value) in limits.iter_mut().zip(found) {
+            let Some(value) = value else { continue };
+            let smaller = limit
+                .as_ref()
+                .is_none_or(|limit: &Value| value.as_f64() < limit.as_f64());
+            if smaller {
+                *limit = Some(value);
+            }
+        }
+    }
+    if name.is_some() {
+        visiting.pop();
+    }
+    limits
+}
+
+/// `comboSeatCapabilities` (route.js 59-68).
+fn combo_seat_capabilities(catalog: &Catalog, seat: &str) -> Option<Map<String, Value>> {
+    let (alias, model) = seat
+        .split_once('/')
+        .filter(|(alias, _)| !alias.is_empty())?;
+    let model = without_thinking_level(model).trim();
+    // `ALIAS_TO_PROVIDER_ID`: the UI aliases overwrite the registry's, the last entry wins.
+    let ui = catalog.ui_providers().iter().rev();
+    let registry = catalog.providers().iter().rev();
+    let provider = ui
+        .filter(|ui| ui.alias.as_deref() == Some(alias))
+        .map(|ui| ui.id.as_str())
+        .chain(
+            registry
+                .filter(|provider| provider.primary_alias() == alias)
+                .map(|provider| provider.id.as_str()),
+        )
+        .next()
+        .unwrap_or(alias);
+    Some(catalog.get_capabilities_for_model(Some(provider), Some(model), Some(provider)))
+}
+
+/// `.replace(/\([^()]+\)\s*$/, "")`.
+fn without_thinking_level(model: &str) -> &str {
+    model
+        .trim_end()
+        .strip_suffix(')')
+        .and_then(|rest| rest.rsplit_once('('))
+        .filter(|(_, level)| !level.is_empty() && !level.contains(')'))
+        .map_or(model, |(base, _)| base)
+}
+
+fn provider_models_list(
+    catalog: &Catalog,
+    inputs: &ModelInputs<'_>,
+    live: &LiveCatalogs,
+    kind_filter: &[&str],
+) -> Result<Vec<Value>, Unsupported> {
     let has_active_connection = inputs
         .connections
         .iter()
@@ -122,7 +265,7 @@ pub fn build_models_list(
         // included, no alias merge), byte-proven by d1-static-models.mjs.
         static_fallback(catalog, inputs, kind_filter)
     } else {
-        connection_models(catalog, inputs, kind_filter)
+        connection_models(catalog, inputs, live, kind_filter)
     }
 }
 
@@ -160,7 +303,16 @@ pub fn infer_kind_from_unknown_model_id(model_id: &str) -> &'static str {
     if TTS_MARKERS.iter().any(|marker| lower.contains(marker)) {
         return "tts";
     }
-    const IMAGE_MARKERS: [&str; 7] = ["image", "imagen", "dalle", "dall-e", "flux", "sdxl", "sd-"];
+    const IMAGE_MARKERS: [&str; 8] = [
+        "image",
+        "imagen",
+        "dalle",
+        "dall-e",
+        "flux",
+        "sdxl",
+        "sd-",
+        "stable-diffusion",
+    ];
     if IMAGE_MARKERS.iter().any(|marker| lower.contains(marker)) {
         return "image";
     }
@@ -237,6 +389,7 @@ fn static_fallback(
 fn connection_models(
     catalog: &Catalog,
     inputs: &ModelInputs<'_>,
+    live: &LiveCatalogs,
     kind_filter: &[&str],
 ) -> Result<Vec<Value>, Unsupported> {
     // route.js 376: `connections.filter(c => c.isActive !== false)`.
@@ -306,13 +459,27 @@ fn connection_models(
                 "azure pooling: provider azure has an active connection".to_string(),
             ));
         }
-        // route.js 512-513: compatible providers fetch /models from the network and key the
-        // capability lookup by outputAlias — outside the artifact-resolvable subset.
-        if provider_id.starts_with("openai-compatible-")
-            || provider_id.starts_with("anthropic-compatible-")
-        {
+        let compatible = provider_id.starts_with("openai-compatible-")
+            || provider_id.starts_with("anthropic-compatible-");
+        let enabled = psd.and_then(|data| data.get("enabledModels"));
+        let has_explicit = matches!(enabled, Some(Value::Array(items)) if !items.is_empty());
+        let fetched = live.get(provider_id).filter(|_| !has_explicit);
+        // route.js 536-538: without enabledModels the list comes from the provider itself.
+        if compatible && !has_explicit && fetched.is_none() {
             return Err(Unsupported(format!("compatible provider: {provider_id}")));
         }
+        let live_models: Vec<(&str, &Value)> = fetched
+            .and_then(|catalog| catalog["models"].as_array())
+            .into_iter()
+            .flatten()
+            .filter_map(|model| Some((js_str(model, "id")?, &model["capabilities"])))
+            .collect();
+        // Only a live resolver (route.js 540-560) gives its models a kind and capabilities.
+        let live_caps_by_id: HashMap<&str, &Value> = if compatible {
+            HashMap::new()
+        } else {
+            live_models.iter().copied().collect()
+        };
 
         let provider_models: &[crate::Model] =
             provider.map_or(&[], |provider| provider.models.as_slice());
@@ -321,13 +488,12 @@ fn connection_models(
             .map(|model| (model.id.as_str(), model_kind(model)))
             .collect();
 
-        let enabled = psd.and_then(|data| data.get("enabledModels"));
-        let has_explicit = matches!(enabled, Some(Value::Array(items)) if !items.is_empty());
         // route.js 540-541: live catalogs only run without explicit enabledModels. Under the
         // strict policy the whole call is refused; under OfflineFallback the resolver throws
         // and route.js 557-560 keeps rawModelIds — the static id list built below.
         if LIVE_MODEL_RESOLVER_PROVIDERS.contains(&provider_id.as_str())
             && !has_explicit
+            && fetched.is_none()
             && inputs.live_resolvers == LiveResolverPolicy::Unsupported
         {
             return Err(Unsupported(format!(
@@ -352,6 +518,8 @@ fn connection_models(
                 }
             }
             ids
+        } else if !live_models.is_empty() {
+            live_models.iter().map(|(id, _)| (*id).to_owned()).collect()
         } else {
             provider_models
                 .iter()
@@ -455,10 +623,12 @@ fn connection_models(
         }
 
         for model_id in &merged {
-            // route.js 621-624 (liveKind is always absent in this subset).
+            // route.js 621-624. The fetched catalogs carry no type, so their kind is always llm.
             let custom_kind = custom_kind_by_id.get(model_id);
+            let live_caps = live_caps_by_id.get(model_id.as_str());
             let kind = custom_kind
                 .map(String::as_str)
+                .or_else(|| live_caps.map(|_| LLM_KIND))
                 .or_else(|| static_kind_by_id.get(model_id.as_str()).copied())
                 .unwrap_or_else(|| infer_kind_from_unknown_model_id(model_id));
             // route.js 626-627.
@@ -473,11 +643,14 @@ fn connection_models(
             {
                 continue;
             }
-            // route.js 639-641: liveCapabilities absent; service-kind caps win, then the static
-            // resolver getCapabilitiesForModel(providerId, modelId, catalogProvider) —
-            // catalogProvider is providerId for this subset (compatible providers returned
-            // Unsupported above), and the DB-backed refine sources are unset in this port.
-            let caps = match custom_kind.and_then(|k| capabilities_from_service_kind(k)) {
+            // route.js 639-641: fetched capabilities, then service-kind caps, then the static
+            // resolver getCapabilitiesForModel(providerId, modelId, catalogProvider). The
+            // DB-backed refine sources are unset in this port, so catalogProvider has no effect.
+            let service_caps = live_caps
+                .filter(|caps| js_truthy(Some(caps)))
+                .map(|caps| (*caps).clone())
+                .or_else(|| custom_kind.and_then(|k| capabilities_from_service_kind(k)));
+            let caps = match service_caps {
                 Some(caps) => Some(caps),
                 None if kind == LLM_KIND => {
                     Some(Value::Object(catalog.get_capabilities_for_model(
@@ -1173,12 +1346,31 @@ mod tests {
             disabled: &disabled,
             live_resolvers: LiveResolverPolicy::Unsupported,
         };
-        assert_eq!(
-            build_models_list(&catalog, &inputs, &[LLM_KIND])
-                .unwrap_err()
-                .reason(),
-            "combos present: 1 combo(s) in db"
-        );
+        let models = build_models_list(&catalog, &inputs, &[LLM_KIND]).expect("combo list");
+        assert_eq!(ids(&models), vec!["combo", "deep/m1"]);
+        assert_eq!(models[0]["owned_by"], "combo");
+        assert_eq!(models[0]["context_length"], 200000);
+
+        // A fetched catalog replaces the static ids; a failed fetch keeps them.
+        let kiro = vec![conn("kiro", Value::Null)];
+        let inputs = ModelInputs {
+            connections: &kiro,
+            combos: &[],
+            ..inputs
+        };
+        for (fetched, expected) in [
+            (
+                json!({"models": [{"id": "image-x", "capabilities": {"tools": true}}]}),
+                "kr/image-x",
+            ),
+            (Value::Null, "kr/m1"),
+        ] {
+            let live = Map::from_iter([("kiro".to_owned(), fetched)]);
+            let models = build_models_list_with_live(&catalog, &inputs, &live, &[LLM_KIND])
+                .expect("live list");
+            assert_eq!(ids(&models), vec![expected]);
+            assert_eq!(models[0]["context_length"], 200000);
+        }
 
         for provider in ["openai-compatible-demo", "anthropic-compatible-demo"] {
             let connections = vec![conn(provider, Value::Null)];

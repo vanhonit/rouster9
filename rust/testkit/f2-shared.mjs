@@ -142,6 +142,24 @@ export async function drive(promise) {
 }
 
 // ---------------------------------------------------------------- scripted upstream
+// A body in several reads. A chunk is `{ text }`, `{ b64 }` (raw bytes, to cut a character in two),
+// `{ error }` (the read rejects) or `{ stall: true }` (the read never answers); `advanceMs` moves
+// the clock before the chunk arrives. Each chunk is made when it is read, and both are traced.
+function chunkedBody(step) {
+  let next = 0;
+  return new ReadableStream({
+    async pull(controller) {
+      const chunk = step.chunks[next++];
+      if (!chunk) { trace({ ev: "read", done: true }); controller.close(); return; }
+      if (chunk.advanceMs) F2.clock.ms += chunk.advanceMs;
+      trace({ ev: "read", chunk: next });
+      if (chunk.stall) { await new Promise(() => {}); return; }
+      if (chunk.error) { controller.error(new Error(chunk.error)); return; }
+      controller.enqueue(chunk.b64 ? new Uint8Array(Buffer.from(chunk.b64, "base64")) : new TextEncoder().encode(chunk.text));
+    },
+  }, { highWaterMark: 0 });
+}
+
 // Stands for `proxyAwareFetch` (open-sse/utils/proxyFetch.js): records the call and answers the
 // next scripted step. A step is `{ status, headers, body }`, `{ throw: name, message }` or
 // `{ hang: true }` (never sends headers; rejects with the signal's reason when it aborts).
@@ -176,9 +194,8 @@ export async function scriptedFetch(url, options = {}, proxyOptions = null) {
   if (step.status === 204 || step.status === 205 || step.status === 304) {
     return new Response(null, { status: step.status, headers: responseHeaders });
   }
-  const bytes = new TextEncoder().encode(step.body ?? "");
-  const stream = new ReadableStream({
-    start(controller) { controller.enqueue(bytes); controller.close(); },
+  const stream = step.chunks ? chunkedBody(step) : new ReadableStream({
+    start(controller) { controller.enqueue(new TextEncoder().encode(step.body ?? "")); controller.close(); },
   });
   return new Response(stream, { status: step.status, headers: responseHeaders });
 }

@@ -254,9 +254,8 @@ pub struct DefaultExecutor {
     pub base: BaseExecutor,
 }
 
-/// default.js:211-243 `buildUrl`. Below the runtime transport, base.rs `build_url` serves the
-/// openai/anthropic-compatible, gemini, `urlSuffix` and `{accountId}` branches of
-/// default.js:217-242 in the same order.
+/// default.js:211-243 `buildUrl`. Provider-specific URL construction runs here so API-key
+/// providers with suffixes, Gemini and account identifiers match the source on the execute path.
 pub(crate) fn default_build_url(
     base: &BaseExecutor,
     model: Value,
@@ -276,7 +275,67 @@ pub(crate) fn default_build_url(
             base_text
         }));
     }
-    base.build_url(model, stream, index, credentials)
+    let provider = base.provider.as_str().unwrap_or("");
+    if provider.starts_with("openai-compatible-") || provider.starts_with("anthropic-compatible-") {
+        return base.build_url(model, stream, index, credentials);
+    }
+    let provider_base_url = nr_jsw::props::opt(&base.config, "baseUrl");
+    let has_template = provider_base_url
+        .as_str()
+        .is_some_and(|url| url.contains("{accountId}"));
+    if !nr_jsw::truthy(&provider_base_url)
+        || (nr_jsw::is_undefined(&nr_jsw::props::opt(&base.config, "format"))
+            && !nr_jsw::truthy(&nr_jsw::props::opt(&base.config, "urlSuffix"))
+            && !has_template)
+    {
+        return base.build_url(model, stream, index, credentials);
+    }
+    let format = nr_jsw::props::opt(&base.config, "format");
+    if format == json!("gemini") {
+        let base_url = nr_jsw::props::opt(&base.config, "baseUrl");
+        let route = if nr_jsw::truthy(&stream) {
+            "streamGenerateContent?alt=sse"
+        } else {
+            "generateContent"
+        };
+        return Ok(Value::String(format!(
+            "{}/{}:{}",
+            nr_jsw::to_string(&base_url),
+            nr_jsw::to_string(&model),
+            route
+        )));
+    }
+    let suffix = nr_jsw::props::opt(&base.config, "urlSuffix");
+    if nr_jsw::truthy(&suffix) {
+        return Ok(Value::String(format!(
+            "{}{}",
+            nr_jsw::to_string(&nr_jsw::props::opt(&base.config, "baseUrl")),
+            nr_jsw::to_string(&suffix)
+        )));
+    }
+    let configured = nr_jsw::props::opt(&base.config, "baseUrl");
+    if let Some(url) = configured
+        .as_str()
+        .filter(|url| url.contains("{accountId}"))
+    {
+        let account = nr_jsw::props::opt(
+            &nr_jsw::props::opt(&credentials, "providerSpecificData"),
+            "accountId",
+        );
+        if !nr_jsw::truthy(&account) {
+            return Err(format!(
+                "{provider} requires accountId in providerSpecificData"
+            ));
+        }
+        let mut out = url.to_owned();
+        if let Some(value) = account.as_str() {
+            out = out.replacen("{accountId}", value, 1);
+        } else {
+            out = out.replacen("{accountId}", &nr_jsw::to_string(&account), 1);
+        }
+        return Ok(Value::String(out));
+    }
+    Ok(configured)
 }
 
 /// default.js:256-326 `buildHeaders(credentials, stream, url, model, body)`; `body` is the
@@ -455,7 +514,7 @@ pub(crate) fn default_transform_request(
         let rf = nr_jsw::props::opt(&input, "response_format");
         let schema = nr_jsw::props::opt(&nr_jsw::props::opt(&rf, "json_schema"), "schema");
         if nr_jsw::props::opt(&rf, "type") == json!("json_schema") && nr_jsw::truthy(&schema) {
-            let schema_json = serde_json::to_string_pretty(&schema).unwrap_or_default();
+            let schema_json = nr_jsw::stringify_pretty(&schema);
             let prompt = format!(
                 "You must respond with valid JSON that strictly follows this JSON schema:\n```json\n{schema_json}\n```\nRespond ONLY with the JSON object, no other text."
             );
@@ -502,7 +561,7 @@ pub(crate) fn default_transform_request(
     if transformed.current(caller).is_object() {
         // default.js:147-150: copy before deleting stream_options.
         let current = transformed.current(caller);
-        if !nr_jsw::truthy(&stream)
+        if stream != json!(true)
             && !nr_jsw::is_undefined(&nr_jsw::props::opt(current, "stream_options"))
             && nr_jsw::props::opt(current, "stream") != json!(true)
         {
@@ -550,13 +609,11 @@ pub(crate) fn default_transform_request(
         }
     }
     let result = transformed.current(caller).clone();
-    // default.js:160-165: both return new objects (reasoningContentInjector.js:37-43; the claude
-    // finalizer acts only on claude-format configs).
+    // default.js:160-165: both return new objects (reasoningContentInjector.js:70-76 returns the
+    // body itself, not a wrapper; the claude finalizer acts only on claude-format configs).
     let injected = nr_xlate_shared::utils_reasoning_content_injector::inject_reasoning_content(
         json!({"provider": provider, "model": model, "body": result.clone()}),
     )
-    .ok()
-    .and_then(|v| v.get("body").cloned())
     .unwrap_or(result);
     let fallback = injected.clone();
     nr_xlate_shared::utils_claude_cloaking::finalize_claude_request(
@@ -582,7 +639,7 @@ impl DefaultExecutor {
         let mut base = BaseExecutor::new(provider, config);
         // The shared retry loop (base.js:128-131) calls `this.buildUrl/transformRequest/
         // buildHeaders`: for a DefaultExecutor those are the default.js overrides.
-        base.default_overrides = true;
+        base.overrides = crate::base::Overrides::Default;
         Self { base }
     }
 
@@ -627,23 +684,68 @@ impl DefaultExecutor {
         if !provider.starts_with("openai-compatible-")
             || !nr_jsw::truthy(&nr_jsw::props::opt(credentials, "apiKey"))
             || !body.is_object()
+            || (!nr_jsw::is_undefined(&nr_jsw::props::opt(&body, "tags"))
+                && !body.get("tags").is_none_or(Value::is_null)
+                && !nr_jsw::props::opt(&body, "tags").is_array())
         {
             return body;
         }
-        let Ok(Value::String(url)) =
-            self.base
-                .build_url(model.clone(), stream.clone(), json!(0), credentials.clone())
-        else {
+        // default.js:174 calls the overridden `this.buildUrl` (runtime transport first).
+        let url_value = match default_build_url(
+            &self.base,
+            model.clone(),
+            stream.clone(),
+            json!(0),
+            credentials.clone(),
+        ) {
+            Ok(url) => url,
+            Err(_) => return body,
+        };
+        let Some(url) = url_value.as_str() else {
             return body;
         };
-        if !url.starts_with("https://inference-api.nousresearch.com/v1/chat/completions") {
+        let Some((scheme, rest)) = url.split_once("://") else {
+            return body;
+        };
+        let authority = rest
+            .split('/')
+            .next()
+            .unwrap_or("")
+            .split('@')
+            .next_back()
+            .unwrap_or("");
+        let host = authority
+            .trim_end_matches(':')
+            .split(':')
+            .next()
+            .unwrap_or("");
+        let path = rest
+            .strip_prefix(authority)
+            .unwrap_or("")
+            .split(['?', '#'])
+            .next()
+            .unwrap_or("");
+        if scheme != "https"
+            || !host.eq_ignore_ascii_case("inference-api.nousresearch.com")
+            || (authority.contains(':') && !authority.ends_with(":443"))
+            || path != "/v1/chat/completions"
+        {
             return body;
         }
-        let mut tags = body
+        let tags = body
             .get("tags")
             .and_then(Value::as_array)
             .cloned()
             .unwrap_or_default();
+        let mut deduped = Vec::with_capacity(tags.len());
+        for tag in tags {
+            // default.js:188 `new Set(tags)`: primitives compare by value, objects by identity,
+            // so two equal objects from the request body both stay.
+            if tag.is_object() || tag.is_array() || !deduped.contains(&tag) {
+                deduped.push(tag);
+            }
+        }
+        let mut tags = deduped;
         for fallback in ["product=9router", "client=9router", "user=9router"] {
             let prefix = fallback.split_once('=').map_or(fallback, |(p, _)| p);
             tags.retain(|tag| {
@@ -680,7 +782,7 @@ impl DefaultExecutor {
         self.apply_nous_attribution_impl(&model, body, &stream, &credentials)
     }
 
-    /// `usesClaudeCodeWire`: only the provider, official URL and injected TLS seam matter.
+    /// `usesClaudeCodeWire` (default.js:135-139): provider, then the official URL, then the TLS seam.
     pub fn uses_claude_code_wire(
         &self,
         model: Value,
@@ -688,17 +790,12 @@ impl DefaultExecutor {
         credentials: Value,
         hooks: &mut dyn Hooks,
     ) -> bool {
-        if self.base.provider.as_str() != Some("claude") || !hooks.tls_ready() {
+        if self.base.provider.as_str() != Some("claude") {
             return false;
         }
-        self.base
-            .build_url(model, stream, json!(0), credentials)
-            .ok()
-            .and_then(|url| {
-                nr_xlate_shared::utils_claude_cloaking::is_official_anthropic_base(url).ok()
-            })
-            .and_then(|v| v.as_bool())
-            .unwrap_or(false)
+        let official = default_build_url(&self.base, model, stream, json!(0), credentials)
+            .and_then(nr_xlate_shared::utils_claude_cloaking::is_official_anthropic_base);
+        official == Ok(json!(true)) && hooks.tls_ready()
     }
 }
 

@@ -86,14 +86,14 @@ fn date_time_ms(v: &Value) -> f64 {
 }
 
 // keyLimits.js:21-23 `isKeyExpired`: `!!key?.expiresAt && new Date(key.expiresAt) <= now`.
-fn is_key_expired(key: &Value, now_ms: f64) -> bool {
+pub fn is_key_expired(key: &Value, now_ms: f64) -> bool {
     let expires_at = js::get(key, "expiresAt");
     js::truthy(expires_at) && date_time_ms(expires_at) <= now_ms
 }
 
 // keyLimits.js:9-19 `limitPeriodBounds`' start: the instant the reset period containing `now`
 // begins (calendar periods follow server local time; weeks start Monday). `None` for "never".
-fn limit_period_start_ms(reset: &Value, now_ms: i64) -> Option<i64> {
+pub(super) fn limit_period_start_ms(reset: &Value, now_ms: i64) -> Option<i64> {
     let (year, month, day, ..) = js::local_parts(now_ms);
     let days = js::days_from_civil(year, month + 1, day);
     if reset == &json!("daily") {

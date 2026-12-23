@@ -4,6 +4,7 @@
 
 pub mod bypass;
 
+use nr_db::repos::key_limits;
 use serde_json::{Map, Value, json};
 use std::collections::HashSet;
 use url::Url;
@@ -13,12 +14,15 @@ pub trait Db {
     fn call(&mut self, name: &str, args: &[Value]) -> Result<Value, String>;
 }
 
-/// `src/sse/services/keyAccess.js:74-80`: the context of a restricted key.
+/// `getKeyAccessContext` (src/sse/services/keyAccess.js:105-122): a restricted key, or any key that
+/// is expired or over its limit.
 #[derive(Debug, Clone)]
 pub struct KeyAccessContext {
     pub key_id: Value,
     pub key_name: Value,
     pub allow: Vec<Value>,
+    restricted: bool,
+    denied: Option<Denied>,
     sets: Option<AllowSets>,
 }
 
@@ -35,6 +39,39 @@ pub struct Denied {
     pub status: i64,
     pub message: String,
     pub warn: String,
+    /// Set for an expired key or a reached limit, whose answer has its own shape.
+    pub limit: Option<LimitRefusal>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LimitRefusal {
+    pub error_type: &'static str,
+    pub code: &'static str,
+    pub retry_after_sec: Option<i64>,
+}
+
+impl Denied {
+    /// `keyLimitResponse` (keyAccess.js:69-74) as the handler carries answers; `None` for a
+    /// denied model, which is a plain `errorResponse`.
+    pub fn limit_response(&self) -> Option<Value> {
+        let limit = self.limit.as_ref()?;
+        let mut headers = vec![
+            json!(["access-control-allow-origin", "*"]),
+            json!(["content-type", "application/json"]),
+            json!(["x-should-retry", "false"]),
+        ];
+        if let Some(seconds) = limit.retry_after_sec {
+            headers.push(json!(["retry-after", seconds.to_string()]));
+        }
+        let error = json!({
+            "type": limit.error_type, "code": limit.code, "message": self.message,
+        });
+        Some(json!({
+            "status": self.status,
+            "headers": headers,
+            "body": {"type": "error", "error": error},
+        }))
+    }
 }
 
 // src/sse/services/model.js:7-10
@@ -402,18 +439,78 @@ pub fn extract_client_api_key(headers: &Value, url: &str) -> Option<String> {
     key.filter(|value| !value.is_empty())
 }
 
-// src/sse/services/keyAccess.js:70-81
+/// `checkKeyLimits` (keyAccess.js:77-96): 401 for an expired key, 429 for one over its limit.
+fn check_key_limits(
+    db: &mut dyn Db,
+    record: &Value,
+    name: &str,
+    now_ms: i64,
+) -> Result<Option<Denied>, String> {
+    let expires_at = &record["expiresAt"];
+    if key_limits::is_key_expired(record, now_ms as f64) {
+        let expires_at = js_string(expires_at);
+        return Ok(Some(Denied {
+            status: 401,
+            message: format!("API key \"{name}\" expired at {expires_at}."),
+            warn: format!("key-limits: key \"{name}\" expired at {expires_at}"),
+            limit: Some(LimitRefusal {
+                error_type: "authentication_error",
+                code: "key_expired",
+                retry_after_sec: None,
+            }),
+        }));
+    }
+    let limit = &record["limit"];
+    if !nr_jsw::truthy(limit) {
+        return Ok(None);
+    }
+    let args = [record["key"].clone(), limit["reset"].clone(), json!(now_ms)];
+    let usage = db.call("getApiKeyPeriodUsage", &args)?;
+    let status = key_limits::key_limit_status(record, &usage, now_ms);
+    if status["blocked"] != true {
+        return Ok(None);
+    }
+    let kind = limit["type"].as_str().unwrap_or("usd");
+    let amount =
+        |value: &Value| key_limits::format_limit_amount(kind, value.as_f64().unwrap_or_default());
+    let period = match limit["reset"].as_str() {
+        None | Some("never") => "total",
+        Some(reset) => reset,
+    };
+    let (used, value) = (amount(&status["used"]), amount(&limit["value"]));
+    let resets_at = status["resetsAt"].as_str();
+    let tail = resets_at.map_or_else(
+        || "Raise the limit in the dashboard to continue.".to_owned(),
+        |at| format!("Resets at {at}."),
+    );
+    Ok(Some(Denied {
+        status: 429,
+        message: format!(
+            "API key \"{name}\" reached its {period} limit of {value} ({used} used). {tail}"
+        ),
+        warn: format!("key-limits: key \"{name}\" used {used} of its {period} limit {value}"),
+        limit: Some(LimitRefusal {
+            error_type: "rate_limit_error",
+            code: "quota_exceeded",
+            retry_after_sec: resets_at
+                .and_then(nr_db::js::parse_iso_ms)
+                .map(|at| ((at - now_ms) as f64 / 1000.0).ceil().max(1.0) as i64),
+        }),
+    }))
+}
+
+// src/sse/services/keyAccess.js:105-122
 pub fn get_key_access_context(
     db: &mut dyn Db,
     headers: &Value,
     url: &str,
+    now_ms: i64,
 ) -> Result<Option<KeyAccessContext>, String> {
     let Some(key) = extract_client_api_key(headers, url) else {
         return Ok(None);
     };
     let record = db.call("getApiKeyByKey", &[Value::String(key)])?;
-    let access = record.get("access").cloned().unwrap_or(Value::Null);
-    if !nr_jsw::truthy(access.get("restricted").unwrap_or(&Value::Null)) {
+    if record.is_null() {
         return Ok(None);
     }
     let id = record.get("id").cloned().unwrap_or(Value::Null);
@@ -422,6 +519,12 @@ pub fn get_key_access_context(
         .filter(|name| nr_jsw::truthy(name))
         .cloned()
         .unwrap_or_else(|| id.clone());
+    let denied = check_key_limits(db, &record, &js_string(&name), now_ms)?;
+    let access = &record["access"];
+    let restricted = nr_jsw::truthy(&access["restricted"]);
+    if !restricted && denied.is_none() {
+        return Ok(None);
+    }
     let allow = match access.get("allow") {
         Some(Value::Array(entries)) => entries.clone(),
         _ => Vec::new(),
@@ -430,6 +533,8 @@ pub fn get_key_access_context(
         key_id: id,
         key_name: name,
         allow,
+        restricted,
+        denied,
         sets: None,
     }))
 }
@@ -448,6 +553,7 @@ pub fn key_access_denied_response(ctx: &KeyAccessContext, requested: &str) -> De
             "key-access: key \"{}\" denied \"{requested}\"",
             js_string(&ctx.key_name)
         ),
+        limit: None,
     }
 }
 
@@ -460,6 +566,12 @@ pub fn enforce_key_access(
     let Some(ctx) = ctx else {
         return Ok(None);
     };
+    if let Some(denied) = &ctx.denied {
+        return Ok(Some(denied.clone()));
+    }
+    if !ctx.restricted {
+        return Ok(None);
+    }
     let Some(text) = requested.as_str().filter(|text| !text.is_empty()) else {
         // String(requested ?? "")
         let label = if requested.is_null() {
@@ -477,6 +589,42 @@ pub fn enforce_key_access(
         is_model_string_allowed(db, &sets, text)?
     };
     Ok((!allowed).then(|| key_access_denied_response(ctx, text)))
+}
+
+/// Filter the models endpoint with the same canonical allow sets used for chat.
+/// A restricted key may see a combo independently of its constituent models.
+pub fn filter_models_list_for_key(
+    db: &mut dyn Db,
+    ctx: Option<&mut KeyAccessContext>,
+    list: Vec<Value>,
+) -> Result<Vec<Value>, String> {
+    let Some(ctx) = ctx.filter(|ctx| ctx.restricted) else {
+        return Ok(list);
+    };
+    let sets = allow_sets(db, ctx)?;
+    let mut filtered = Vec::new();
+    for entry in list {
+        let Some(id) = entry["id"].as_str().filter(|id| !id.is_empty()) else {
+            continue;
+        };
+        let allowed = if entry["owned_by"] == "combo" {
+            sets.combos.contains(&id.to_lowercase())
+        } else {
+            let info = get_model_info(db, id)?;
+            let provider = &info["provider"];
+            nr_jsw::truthy(provider)
+                && if matches!(entry["kind"].as_str(), Some("webSearch" | "webFetch")) {
+                    sets.providers.contains(&js_string(provider).to_lowercase())
+                } else {
+                    sets.models
+                        .contains(&canonical_model(provider, &info["model"]))
+                }
+        };
+        if allowed {
+            filtered.push(entry);
+        }
+    }
+    Ok(filtered)
 }
 
 // src/sse/services/keyAccess.js:86-103
@@ -862,6 +1010,8 @@ mod tests {
             key_id: json!("i"),
             key_name: json!("n"),
             allow: vec![],
+            restricted: true,
+            denied: None,
             sets: None,
         };
         let denied = key_access_denied_response(&ctx, "x");
@@ -880,6 +1030,8 @@ mod tests {
             key_id: json!("i"),
             key_name: json!("n"),
             allow: vec![],
+            restricted: true,
+            denied: None,
             sets: None,
         };
         let denied = enforce_key_access(&mut db, Some(&mut ctx), &json!(null)).expect("call");
@@ -978,7 +1130,7 @@ fn js_date_parse_ms(text: &str) -> Option<f64> {
         0
     } else {
         let digits: String = fraction.chars().take(3).collect();
-        format!("{digits:<03}").parse().ok()?
+        format!("{digits:0<3}").parse().ok()?
     };
     Some(
         ((days_from_civil(year, month, day) * 86_400 + hour * 3_600 + minute * 60 + second) * 1_000

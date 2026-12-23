@@ -1,0 +1,18 @@
+{
+  "name": "openai-compatible-nous",
+  "exec": "registry",
+  "provider": "openai-compatible-chat-nous",
+  "args": {
+    "model": "test-model",
+    "body": { "model": "test-model", "messages": [{ "role": "user", "content": "hi" }], "tags": ["keep", "keep", "user= ", "client=mine"] },
+    "stream": false,
+    "credentials": { "apiKey": "sk-test-key", "providerSpecificData": { "baseUrl": "https://Inference-API.NousResearch.com:443/v1" } },
+    "proxyOptions": null
+  },
+  "log": true,
+  "clockStart": 1700000000000,
+  "seed": 20261222,
+  "upstream": [
+    { "status": 200, "headers": { "content-type": "application/json" }, "body": "{}" }
+  ]
+}

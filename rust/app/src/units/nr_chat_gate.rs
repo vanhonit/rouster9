@@ -1,5 +1,3 @@
-use std::net::IpAddr;
-
 use nr_jsw::{props::opt, truthy};
 use nr_xlate_shared::formats::detect_format_by_endpoint;
 use nr_xlate_shared::services_provider::detect_format;
@@ -8,6 +6,8 @@ use serde_json::{Value, json};
 pub(crate) struct GateInput<'a> {
     pub enabled: bool,
     pub env_proxy: bool,
+    /// This process alone owns the account logins (`owns_logins`).
+    pub logins: bool,
     pub url: &'a str,
     pub body: &'a Value,
     pub settings: &'a Value,
@@ -20,39 +20,22 @@ fn property_truthy(value: &Value, key: &str) -> bool {
     truthy(&opt(value, key))
 }
 
-/// Source `open-sse/handlers/chatCore.js:146-148`: absent/null/true stream.
-fn non_streaming(body: &Value) -> bool {
-    matches!(body.get("stream"), Some(Value::Bool(false)))
-}
-
-/// A connection whose `providerSpecificData.baseUrl` host is a loopback literal
-/// (127.0.0.0/8, `::1`) or `localhost`: the local test sandbox. Live streaming is not
-/// production-ready, so it is admitted only when every connection targets such a host.
-fn loopback_base_url(connection: &Value) -> bool {
-    opt(connection, "providerSpecificData")
-        .get("baseUrl")
-        .and_then(Value::as_str)
-        .and_then(|raw| reqwest::Url::parse(raw).ok())
-        .and_then(|url| url.host_str().map(str::to_owned))
-        .is_some_and(|host| {
-            let bare = host
-                .strip_prefix('[')
-                .and_then(|rest| rest.strip_suffix(']'))
-                .unwrap_or(&host);
-            bare == "localhost" || bare.parse::<IpAddr>().is_ok_and(|ip| ip.is_loopback())
-        })
-}
-
-/// Source `open-sse/handlers/chatCore.js:79` and `open-sse/services/provider.js:35-112`.
+/// OpenAI chat, Claude messages and the Responses API, streaming or not. `/v1/responses/compact`
+/// stays refused.
 fn valid_endpoint(url: &str, body: &Value) -> bool {
     let Ok(parsed) = reqwest::Url::parse(url) else {
         return false;
     };
-    if parsed.query().is_some() || parsed.fragment().is_some() {
+    let path = parsed.path();
+    // Claude Code asks for `/v1/messages?beta=true`; the original reads the path only.
+    let query = match parsed.query() {
+        None => true,
+        Some(query) => path == "/v1/messages" && query == "beta=true",
+    };
+    if !query || parsed.fragment().is_some() {
         return false;
     }
-    let path = parsed.path();
-    if path != "/v1/chat/completions" {
+    if !["/v1/chat/completions", "/v1/messages", "/v1/responses"].contains(&path) {
         return false;
     }
     let endpoint = detect_format_by_endpoint(json!(path), body.clone());
@@ -61,6 +44,8 @@ fn valid_endpoint(url: &str, body: &Value) -> bool {
         other => other,
     };
     format == Ok(json!("openai"))
+        || (path == "/v1/messages" && format == Ok(json!("claude")))
+        || (path == "/v1/responses" && format == Ok(json!("openai-responses")))
 }
 
 /// Source `open-sse/handlers/chatCore.js:134-345`: token savers alter the request. RTK
@@ -85,8 +70,9 @@ fn provider_setting_truthy(settings: &Value, key: &str, provider: &str) -> bool 
 }
 
 /// Source `open-sse/services/provider.js:28-40`: connection transport settings are unsupported.
-fn valid_connection(connection: &Value) -> bool {
-    if opt(connection, "authType") != json!("apikey")
+fn valid_connection(connection: &Value, auth_types: &[&str]) -> bool {
+    let auth_type = opt(connection, "authType");
+    if !auth_types.iter().any(|allowed| auth_type == *allowed)
         || property_truthy(connection, "runtimeTransport")
     {
         return false;
@@ -105,15 +91,97 @@ fn valid_connection(connection: &Value) -> bool {
             || opt(&specific, "apiType") == json!("chat"))
 }
 
+/// Registry providers served with an API key: those the original runs through its shared
+/// executor in the OpenAI or Claude format (ADR-056). Each one is proved request by request by
+/// rust/testkit/f2-provider-sweep.mjs: run it before adding an id here.
+const REGISTRY_PROVIDERS: [&str; 62] = [
+    "agnes",
+    "alicode",
+    "alicode-intl",
+    "alims-intl",
+    "alitp-intl",
+    "anthropic",
+    "api-airforce",
+    "assemblyai",
+    "atria",
+    "bai",
+    "baidu",
+    "bazaarlink",
+    "blackbox",
+    "bluesminds",
+    "byteplus",
+    "cerebras",
+    "chutes",
+    "cline",
+    "clinepass",
+    "cloudflare-ai",
+    "cohere",
+    "dahl",
+    "deepgram",
+    "deeprelay",
+    "deepseek",
+    "featherless",
+    "fireworks",
+    "gitlab",
+    "glm",
+    "glm-cn",
+    "groq",
+    "hyperbolic",
+    "kilo-gateway",
+    "kilocode",
+    "llm7",
+    "minimax",
+    "minimax-cn",
+    "morph",
+    "nanobanana",
+    "nebius",
+    "nous",
+    "nvidia",
+    "openai",
+    "opendesign-go",
+    "openrouter",
+    "perplexity",
+    "poolside",
+    "qwencloud",
+    "runcrate",
+    "sambanova",
+    "sensenova",
+    "sensenova-intl",
+    "siliconflow",
+    "synthetic",
+    "tencent",
+    "together",
+    "tokenharbor",
+    "tokenrouter",
+    "venice",
+    "vercel-ai-gateway",
+    "volcengine-ark",
+    "xai",
+];
+
+/// Whether an API key of this provider can be used, for the route that saves keys.
+pub(crate) fn takes_api_key(provider: &str) -> bool {
+    REGISTRY_PROVIDERS.contains(&provider)
+}
+
+/// Providers used with an account login, by the connection kinds each one has. Proof for Codex:
+/// rust/testkit/codex-e2e-diff.mjs and codex-refresh-diff.mjs.
+const LOGIN_PROVIDERS: [(&str, &[&str]); 1] = [("codex", &["oauth", "access_token"])];
+
+/// A refresh token is single use: two processes that hold the same one end the login. Standalone
+/// alone does not prove that no Node server uses a copy of this database, so the user says it.
+pub(crate) fn owns_logins(standalone: bool, switch: Option<&str>) -> bool {
+    standalone && switch == Some("1")
+}
+
+/// The refusal of a provider Rust can serve but that has no account.
+pub(crate) const NO_CONNECTIONS: &str = "no active connections";
+
 pub(crate) fn eligible(input: &GateInput<'_>) -> Result<(), String> {
     if !input.enabled {
         return Err("NR_RUST_CHAT off".into());
     }
-    // Live streaming is not production-ready: admitted only when every connection's
-    // baseUrl host is loopback (`loopback_base_url`). `stream: false` is unaffected.
-    if !non_streaming(input.body) && !input.connections.iter().all(loopback_base_url) {
-        return Err("streaming request".into());
-    }
+    let registry_provider = REGISTRY_PROVIDERS.contains(&input.provider);
     if !valid_endpoint(input.url, input.body) {
         return Err("unsupported chat endpoint or format".into());
     }
@@ -126,24 +194,35 @@ pub(crate) fn eligible(input: &GateInput<'_>) -> Result<(), String> {
     if provider_setting_truthy(input.settings, "providerOverrides", input.provider) {
         return Err("providerOverrides enabled".into());
     }
-    if !input.provider.starts_with("openai-compatible-") {
+    let login = LOGIN_PROVIDERS
+        .iter()
+        .find(|(provider, _)| *provider == input.provider);
+    if login.is_some() && !input.logins {
+        return Err("account logins need standalone mode and NR_RUST_LOGINS=1".into());
+    }
+    if login.is_none() && !registry_provider && !input.provider.starts_with("openai-compatible-") {
         return Err("provider is not openai-compatible".into());
     }
     if input.model.contains('(') {
         return Err("model has thinking suffix".into());
     }
     if input.connections.is_empty() {
-        return Err("no active connections".into());
+        return Err(NO_CONNECTIONS.into());
     }
+    let auth_types = login.map_or(&["apikey"][..], |(_, kinds)| kinds);
     if input
         .connections
         .iter()
-        .any(|connection| !valid_connection(connection))
+        .any(|connection| !valid_connection(connection, auth_types))
     {
         return Err("connection is not Rust-compatible".into());
     }
     if input.env_proxy {
         return Err("environment proxy enabled".into());
+    }
+    // In front of Node, only Node follows the proxy of the settings page.
+    if crate::outbound::is_wanted(input.settings) && !crate::outbound::is_applied() {
+        return Err("outbound proxy enabled".into());
     }
     Ok(())
 }
@@ -178,6 +257,7 @@ mod tests {
         eligible(&GateInput {
             enabled: true,
             env_proxy,
+            logins: false,
             url: "http://127.0.0.1:20128/v1/chat/completions",
             body,
             settings,
@@ -185,6 +265,73 @@ mod tests {
             model,
             connections,
         })
+    }
+
+    /// The same admission with an explicit request URL (the `/v1/messages` route).
+    fn run_at(
+        url: &str,
+        body: &Value,
+        settings: &Value,
+        provider: &str,
+        model: &str,
+        connections: &[Value],
+    ) -> Result<(), String> {
+        eligible(&GateInput {
+            enabled: true,
+            env_proxy: false,
+            logins: false,
+            url,
+            body,
+            settings,
+            provider,
+            model,
+            connections,
+        })
+    }
+
+    /// `chatCore.js:79` + `provider.js:35-112` `detectFormatByEndpoint`: `/v1/messages` is the
+    /// Claude-format endpoint, so a Claude body there is a valid chat request.
+    /// The Rust door may run it as a TRANSLATED stream (`needsTranslation`,
+    /// streamingHandler.js:38: `claude` client on an `openai` node). Red-first for F7b(d).
+    #[test]
+    fn claude_messages_route_is_admitted_on_a_loopback_node() {
+        let (_body, settings, _plain) = base();
+        let loopback = connections_with_base_url("http://127.0.0.1:20128/v1");
+        let claude = json!({
+            "model": "model",
+            "system": "system",
+            "messages": [{"role":"user","content":[{"type":"text","text":"hi"}]}],
+            "max_tokens": 10,
+            "stream": true
+        });
+        assert_eq!(
+            run_at(
+                "http://127.0.0.1:20128/v1/messages",
+                &claude,
+                &settings,
+                "openai-compatible-local",
+                "model",
+                &loopback,
+            ),
+            Ok(())
+        );
+        // An OpenAI body on the Claude endpoint is overridden to `claude` (the endpoint wins).
+        let (openai, _s, _p) = base();
+        assert_eq!(
+            detect_format_by_endpoint(json!("/v1/messages"), openai.clone()),
+            Ok(json!("claude"))
+        );
+        assert_eq!(
+            run_at(
+                "http://127.0.0.1:20128/v1/messages",
+                &claude,
+                &settings,
+                "openai-compatible-local",
+                "model",
+                &connections_with_base_url("https://api.example.invalid/v1"),
+            ),
+            Ok(())
+        );
     }
 
     /// proxyFetch.js:534: a MITM-intercepted host takes Node's DNS-bypass path.
@@ -239,6 +386,7 @@ mod tests {
             eligible(&GateInput {
                 enabled: false,
                 env_proxy: false,
+                logins: false,
                 url: "http://x/v1/chat/completions",
                 body: &body,
                 settings: &settings,
@@ -250,7 +398,7 @@ mod tests {
         );
     }
     #[test]
-    fn stream_absent_returns_reason() {
+    fn stream_absent_passes() {
         let (mut body, settings, connections) = base();
         body.as_object_mut().unwrap().remove("stream");
         assert_eq!(
@@ -262,11 +410,11 @@ mod tests {
                 &connections,
                 false
             ),
-            Err("streaming request".into())
+            Ok(())
         );
     }
     #[test]
-    fn stream_true_returns_reason() {
+    fn stream_true_passes() {
         let (mut body, settings, _) = base();
         body["stream"] = json!(true);
         let connections = connections_with_base_url("https://api.example.test/v1");
@@ -279,11 +427,11 @@ mod tests {
                 &connections,
                 false
             ),
-            Err("streaming request".into())
+            Ok(())
         );
     }
     #[test]
-    fn stream_null_returns_reason() {
+    fn stream_null_passes() {
         let (mut body, settings, _) = base();
         body["stream"] = Value::Null;
         let connections = connections_with_base_url("https://api.example.test/v1");
@@ -296,10 +444,9 @@ mod tests {
                 &connections,
                 false
             ),
-            Err("streaming request".into())
+            Ok(())
         );
     }
-    /// Live streaming is admitted only against the loopback test sandbox.
     #[test]
     fn stream_true_loopback_base_url_passes() {
         let (mut body, settings, _) = base();
@@ -341,9 +488,8 @@ mod tests {
             Ok(())
         );
     }
-    /// Every connection must be loopback: one public host refuses the stream.
     #[test]
-    fn stream_true_mixed_hosts_returns_reason() {
+    fn stream_true_mixed_hosts_passes() {
         let (mut body, settings, _) = base();
         body["stream"] = json!(true);
         let mut connections = connections_with_base_url("http://127.0.0.1:20128/v1");
@@ -360,7 +506,7 @@ mod tests {
                 &connections,
                 false
             ),
-            Err("streaming request".into())
+            Ok(())
         );
     }
     #[test]
@@ -370,6 +516,7 @@ mod tests {
             eligible(&GateInput {
                 enabled: true,
                 env_proxy: false,
+                logins: false,
                 url: "http://x/v1/chat/completions?x=1",
                 body: &body,
                 settings: &settings,
@@ -381,22 +528,16 @@ mod tests {
         );
     }
     #[test]
-    fn responses_path_returns_reason() {
+    fn responses_path_passes_and_compact_is_refused() {
         let (body, settings, connections) = base();
+        let run = |url: &str| run_at(url, &body, &settings, "openai", "model", &connections);
+        assert_eq!(run("http://x/v1/responses"), Ok(()));
         assert_eq!(
-            eligible(&GateInput {
-                enabled: true,
-                env_proxy: false,
-                url: "http://x/v1/responses",
-                body: &body,
-                settings: &settings,
-                provider: "openai-compatible-local",
-                model: "model",
-                connections: &connections
-            }),
+            run("http://x/v1/responses/compact"),
             Err("unsupported chat endpoint or format".into())
         );
     }
+    /// Non-streaming Claude requests remain outside F7b scope.
     #[test]
     fn claude_shaped_body_is_refused() {
         let (body, settings, connections) = base();
@@ -420,6 +561,35 @@ mod tests {
             Err("unsupported chat endpoint or format".into())
         );
         assert!(body.get("messages").is_some());
+    }
+
+    #[test]
+    fn nonstreaming_messages_endpoint_passes() {
+        let (_body, settings, _connections) = base();
+        let claude = json!({
+            "model": "model",
+            "system": "system",
+            "messages": [{"role":"user", "content":[{"type":"text", "text":"hi"}]}],
+            "max_tokens": 10,
+            "stream": false
+        });
+        for (query, base_url) in [
+            ("", "http://127.0.0.1:20128/v1"),
+            ("?beta=true", "http://127.0.0.1:20128/v1"),
+            ("", "https://api.example.invalid/v1"),
+        ] {
+            assert_eq!(
+                run_at(
+                    &format!("http://127.0.0.1:20128/v1/messages{query}"),
+                    &claude,
+                    &settings,
+                    "openai-compatible-local",
+                    "model",
+                    &connections_with_base_url(base_url),
+                ),
+                Ok(())
+            );
+        }
     }
 
     macro_rules! saver_test {
@@ -554,11 +724,11 @@ mod tests {
         );
     }
     #[test]
-    fn openai_provider_returns_reason() {
+    fn openai_provider_passes() {
         let (body, settings, connections) = base();
         assert_eq!(
             run(&body, &settings, "openai", "model", &connections, false),
-            Err("provider is not openai-compatible".into())
+            Ok(())
         );
     }
     #[test]
@@ -697,6 +867,69 @@ mod tests {
         );
     }
     #[test]
+    fn glm_and_glm_cn_nonstreaming_apikey_are_admitted() {
+        let (body, settings, connections) = base();
+        for provider in ["glm", "glm-cn"] {
+            assert_eq!(
+                run(&body, &settings, provider, "glm-5", &connections, false),
+                Ok(())
+            );
+        }
+    }
+
+    #[test]
+    fn glm_oauth_proxy_and_thinking_shapes_are_refused() {
+        let (body, settings, connections) = base();
+        assert_eq!(
+            run(
+                &body,
+                &settings,
+                "glm",
+                "glm-5",
+                &[json!({"authType":"oauth"})],
+                false
+            ),
+            Err("connection is not Rust-compatible".into())
+        );
+        let proxied = vec![json!({
+            "authType":"apikey",
+            "providerSpecificData":{"connectionProxyEnabled":true}
+        })];
+        assert_eq!(
+            run(&body, &settings, "glm-cn", "glm-5", &proxied, false),
+            Err("connection is not Rust-compatible".into())
+        );
+        assert_eq!(
+            run(&body, &settings, "glm", "glm-5(high)", &connections, false),
+            Err("model has thinking suffix".into())
+        );
+    }
+
+    #[test]
+    fn only_listed_providers_are_admitted() {
+        let (body, settings, connections) = base();
+        for provider in ["claude", "gemini", "unknown-provider"] {
+            assert_eq!(
+                run(&body, &settings, provider, "model", &connections, false),
+                Err("provider is not openai-compatible".into())
+            );
+        }
+    }
+
+    #[test]
+    fn streaming_glm_passes() {
+        let (mut body, settings, _) = base();
+        body["stream"] = json!(true);
+        for base_url in ["https://api.example.test/v1", "http://127.0.0.1:9/v1"] {
+            let connections = connections_with_base_url(base_url);
+            assert_eq!(
+                run(&body, &settings, "glm", "glm-5", &connections, false),
+                Ok(())
+            );
+        }
+    }
+
+    #[test]
     fn env_proxy_returns_reason() {
         let (body, settings, connections) = base();
         assert_eq!(
@@ -710,5 +943,36 @@ mod tests {
             ),
             Err("environment proxy enabled".into())
         );
+    }
+
+    #[test]
+    fn codex_needs_the_only_owner_of_the_login() {
+        let (body, settings, _) = base();
+        let run = |logins: bool, connection: Value| {
+            eligible(&GateInput {
+                enabled: true,
+                env_proxy: false,
+                logins,
+                url: "http://x/v1/chat/completions",
+                body: &body,
+                settings: &settings,
+                provider: "codex",
+                model: "gpt-6-astra",
+                connections: &[connection],
+            })
+        };
+        for kind in ["oauth", "access_token"] {
+            assert_eq!(run(true, json!({"authType": kind})), Ok(()));
+            assert!(run(false, json!({"authType": kind})).is_err());
+        }
+        let refused = Err("connection is not Rust-compatible".to_owned());
+        assert_eq!(run(true, json!({"authType": "apikey"})), refused);
+        let proxied =
+            json!({"authType": "oauth", "providerSpecificData": {"connectionProxyEnabled": true}});
+        assert_eq!(run(true, proxied), refused);
+        assert!(owns_logins(true, Some("1")));
+        for (standalone, switch) in [(false, Some("1")), (true, None), (true, Some("0"))] {
+            assert!(!owns_logins(standalone, switch));
+        }
     }
 }
