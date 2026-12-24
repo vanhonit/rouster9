@@ -318,6 +318,7 @@ pub fn translate_request_tracked(
         "preserveCacheControl": is_str(&target_format, OPENAI) && quirk(&provider, "preserveCacheControl"),
     });
 
+    let mut responses_tools = Value::Null;
     if strict_ne(&source_format, &target_format) {
         let source = to_string(&source_format);
         let target = to_string(&target_format);
@@ -329,10 +330,19 @@ pub fn translate_request_tracked(
         let direct = format!("{source}:{target}");
         if registry::has_request(&direct) {
             hop.call(&direct, &model, &stream, &creds, Some(options.clone()))?;
+            if !truthy(hop.result) {
+                return Ok((Value::Null, false));
+            }
         } else {
             let to_openai = format!("{source}:{OPENAI}");
             if !is_str(&source_format, OPENAI) && registry::has_request(&to_openai) {
                 hop.call(&to_openai, &model, &stream, &creds, Some(options.clone()))?;
+                if !truthy(hop.result) {
+                    return Ok((Value::Null, false));
+                }
+                if is_str(&source_format, OPENAI_RESPONSES) {
+                    responses_tools = hop.result.clone();
+                }
                 log_openai_request(&req_logger)?;
             }
             let from_openai = format!("{OPENAI}:{target}");
@@ -395,10 +405,38 @@ pub fn translate_request_tracked(
             }
         }
     }
+    keep_responses_tools(&mut result, &responses_tools)?;
     if aliased {
         *body = result.clone();
     }
     Ok((result, aliased))
+}
+
+/// index.js:186-191: the client's tool metadata goes past the provider's own renames.
+fn keep_responses_tools(result: &mut Value, tools: &Value) -> Result<(), String> {
+    use crate::response_openai_responses::{namespaces_key, namespaces_of};
+    if !truthy(result) || !truthy(tools) {
+        return Ok(());
+    }
+    let namespaces = namespaces_of(&get_undefined(tools, "_toolNameMap"));
+    if truthy(&namespaces) {
+        let key = namespaces_key();
+        let map = get_undefined(result, "_toolNameMap");
+        let mut entries = match map.get("$map") {
+            Some(Value::Array(entries)) => entries.clone(),
+            _ => Vec::new(),
+        };
+        match entries.iter_mut().find(|entry| entry[0] == key) {
+            Some(entry) => entry[1] = namespaces,
+            None => entries.push(json!([key, namespaces])),
+        }
+        assign(result, "_toolNameMap", json!({ "$map": entries }))?;
+    }
+    let custom = get_undefined(tools, "_customToolNames");
+    if truthy(&custom) {
+        assign(result, "_customToolNames", custom)?;
+    }
+    Ok(())
 }
 
 /// `converted ? (Array.isArray(converted) ? converted : [converted]) : []`.

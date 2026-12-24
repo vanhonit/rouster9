@@ -1023,6 +1023,7 @@ dependencies = [
  "nr-xlate-shared",
  "serde",
  "serde_json",
+ "sha2",
 ]
 
 [[package]]

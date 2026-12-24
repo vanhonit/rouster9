@@ -491,6 +491,12 @@ fn handle_chat_core_with_logger(
         )
         .map_err(ChatCoreError)?
     };
+    // chatCore.js:225-227.
+    if !passthrough && !nr_jsw::truthy(&translated) {
+        let (from, to) = (nr_jsw::to_string(&source), nr_jsw::to_string(&target));
+        let message = format!("Failed to translate request for {from} → {to}");
+        return Ok(create_error_result(400, &message, None, None));
+    }
     if let Some(updated) = credentials_for_translate {
         credentials = updated;
     }
@@ -1067,6 +1073,12 @@ fn handle_chat_core_with_logger(
         json!([status, "", {"$headers": header_pairs}, response_body.clone()]),
     );
 
+    // nonStreamingHandler.js:258.
+    let response_body = nr_xlate_shared::utils_claude_cloaking::decloak_tool_names(
+        response_body,
+        tool_name_map.clone(),
+    )
+    .map_err(ChatCoreError)?;
     let usage_tokens = usage_tokens_from_response(&response_body);
     let counted = ["prompt_tokens", "completion_tokens"]
         .iter()
@@ -1095,6 +1107,7 @@ fn handle_chat_core_with_logger(
         target.as_str().unwrap_or(""),
         source.as_str().unwrap_or(""),
         &custom_tool_names,
+        &tool_name_map,
         &mut || hooks.now_ms(),
     )
     .map_err(|error| {
@@ -1222,6 +1235,14 @@ fn handle_chat_core_with_logger(
         }
     }
     headers.sort_by(|left, right| left.0.cmp(&right.0));
+    // nonStreamingHandler.js:333-335: a translated Responses answer has its names already.
+    if !is_responses || target == source {
+        converted = nr_xlate_shared::utils_opencode_fingerprint::restore_tool_names(
+            converted,
+            tool_name_map.clone(),
+        )
+        .map_err(ChatCoreError)?;
+    }
     let outcome = crate::seams::ChatCoreOutcome {
         success: true,
         response: crate::seams::HandlerResponse {

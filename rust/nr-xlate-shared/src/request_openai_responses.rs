@@ -2,6 +2,7 @@
 #![forbid(unsafe_code)]
 
 mod helpers;
+mod namespaces;
 
 use helpers::{arr, obj, prop, str_prop, text_of, truthy};
 use nr_xlate_consts::{OPENAI_BLOCK, RESPONSES_ITEM, ROLE};
@@ -15,22 +16,27 @@ pub fn openai_responses_to_open_ai_request(
     credentials: Value,
 ) -> Result<Value, String> {
     let _ = (model, stream, credentials);
-    if body.is_null() {
-        return Err("TypeError: Cannot read properties of null (reading 'input')".into());
+    if body.is_null() || nr_jsw::is_undefined(&body) {
+        let kind = if body.is_null() { "null" } else { "undefined" };
+        return Err(format!(
+            "TypeError: Cannot read properties of {kind} (reading 'input')"
+        ));
     }
-    let Some(input) = body.get("input") else {
-        return Ok(body);
-    };
-    if !truthy(input) {
-        return Ok(body);
-    }
-    let Some(items) = helpers::normalize_input(input) else {
-        return Ok(body);
-    };
-    let mut result = body;
+    let mut result = helpers::spread(body);
     let map = result
         .as_object_mut()
         .ok_or_else(|| "TypeError: body is not an object".to_string())?;
+    // Only the translator may fill these lookups.
+    for key in ["_toolNameMap", "_customToolNames", "_namespaceToolMap"] {
+        map.shift_remove(key);
+    }
+    let input = map.get("input").cloned().unwrap_or(Value::Null);
+    if input.is_null() || nr_jsw::is_undefined(&input) {
+        return Ok(result);
+    }
+    let Some(items) = helpers::normalize_input(&input) else {
+        return Ok(result);
+    };
     map.insert("messages".into(), Value::Array(Vec::new()));
     if truthy(map.get("instructions").unwrap_or(&Value::Null)) {
         let instruction = map.get("instructions").cloned().unwrap_or(Value::Null);
@@ -43,12 +49,28 @@ pub fn openai_responses_to_open_ai_request(
         );
     }
     let mut assistant: Option<Value> = None;
-    let mut pending_results: Vec<Value> = Vec::new();
     let mut reasoning = String::new();
     let mut encrypted = String::new();
-    let mut additional = Vec::new();
     let mut custom = Vec::new();
+    let mut response_tools = match map.get("tools") {
+        Some(Value::Array(tools)) => tools.clone(),
+        _ => Vec::new(),
+    };
+    for item in &items {
+        if prop(item, "type") == RESPONSES_ITEM::ADDITIONAL_TOOLS
+            && let Value::Array(tools) = prop(item, "tools")
+        {
+            response_tools.extend(tools);
+        }
+    }
+    let choice = prop(&Value::Object(map.clone()), "tool_choice");
+    let Some(mut prepared) = namespaces::prepare_tools(&response_tools, &choice) else {
+        return Ok(Value::Null);
+    };
     for item in items {
+        if !matches!(item, Value::Object(_) | Value::Array(_)) || nr_jsw::is_undefined(&item) {
+            continue;
+        }
         let typ = prop(&item, "type");
         let typ = if truthy(&typ) {
             typ
@@ -74,7 +96,7 @@ pub fn openai_responses_to_open_ai_request(
                 }
             }
             RESPONSES_ITEM::MESSAGE => {
-                flush(map, &mut assistant, &mut pending_results);
+                flush(map, &mut assistant);
                 let raw_content = prop(&item, "content");
                 let content = if raw_content.is_array() {
                     convert_content(raw_content)
@@ -107,9 +129,7 @@ pub fn openai_responses_to_open_ai_request(
                 if n.trim().is_empty() {
                     continue;
                 }
-                if name == RESPONSES_ITEM::CUSTOM_TOOL_CALL && !custom.contains(&n) {
-                    custom.push(n.clone());
-                }
+                let n = prepared.flatten(&prop(&item, "namespace"), &n);
                 let argument = if name == RESPONSES_ITEM::CUSTOM_TOOL_CALL {
                     helpers::custom_arguments(prop(&item, "input"))
                 } else {
@@ -148,39 +168,37 @@ pub fn openai_responses_to_open_ai_request(
                 } else {
                     Value::String(helpers::json_string(&output))
                 };
-                pending_results.push(obj([
-                    ("role", Value::String(ROLE::TOOL.into())),
-                    ("tool_call_id", prop(&item, "call_id")),
-                    ("content", output),
-                ]));
-            }
-            RESPONSES_ITEM::ADDITIONAL_TOOLS => {
-                if let Some(a) = prop(&item, "tools").as_array() {
-                    additional.extend(a.iter().cloned());
-                }
+                push_message(
+                    map,
+                    obj([
+                        ("role", Value::String(ROLE::TOOL.into())),
+                        ("tool_call_id", prop(&item, "call_id")),
+                        ("content", output),
+                    ]),
+                );
             }
             _ => {}
         }
     }
-    flush(map, &mut assistant, &mut pending_results);
-    let had_tools = map.contains_key("tools") || !additional.is_empty();
-    let tools = map
-        .get("tools")
-        .and_then(Value::as_array)
-        .cloned()
-        .unwrap_or_default()
-        .into_iter()
-        .chain(additional)
-        .filter_map(|t| tool_to_chat(t, &mut custom))
-        .collect::<Vec<_>>();
-    if had_tools {
-        map.insert("tools".into(), arr(tools));
+    flush(map, &mut assistant);
+    if !response_tools.is_empty() {
+        let tools = std::mem::take(&mut prepared.tools);
+        let tools = tools.into_iter();
+        let tools = tools.filter_map(|tool| tool_to_chat(tool, &mut custom));
+        map.insert("tools".into(), arr(tools.collect()));
     }
     if !custom.is_empty() {
         map.insert(
             "_customToolNames".into(),
             arr(custom.into_iter().map(Value::String).collect()),
         );
+    }
+    let choice = prepared.choice.take();
+    if let Some(names) = prepared.tool_name_map() {
+        map.insert("_toolNameMap".into(), names);
+    }
+    if let Some(choice) = choice {
+        map.insert("tool_choice".into(), choice);
     }
     let has_max_tokens = map.contains_key("max_tokens");
     if has_max_tokens {
@@ -391,12 +409,9 @@ fn push_message(map: &mut Map<String, Value>, msg: Value) {
         a.push(msg);
     }
 }
-fn flush(map: &mut Map<String, Value>, assistant: &mut Option<Value>, pending: &mut Vec<Value>) {
+fn flush(map: &mut Map<String, Value>, assistant: &mut Option<Value>) {
     if let Some(a) = assistant.take() {
         push_message(map, a);
-    }
-    for v in pending.drain(..) {
-        push_message(map, v);
     }
 }
 fn attach(msg: &mut Value, reasoning: &mut String, encrypted: &mut String) {
@@ -499,7 +514,11 @@ fn convert_chat_content(v: Value, typ: &str) -> Vec<Value> {
         .collect()
 }
 fn tool_to_chat(t: Value, custom: &mut Vec<String>) -> Option<Value> {
-    if t.get("function").is_some() {
+    let kind = prop(&t, "type");
+    if !truthy(&t) || (truthy(&kind) && kind != "function" && kind != "custom") {
+        return None;
+    }
+    if truthy(&prop(&t, "function")) {
         return Some(t);
     }
     let n = str_prop(&t, "name")?;

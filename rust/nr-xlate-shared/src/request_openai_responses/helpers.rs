@@ -8,6 +8,19 @@ use serde_json::Value;
 pub fn obj(items: impl IntoIterator<Item = (&'static str, Value)>) -> Value {
     Value::Object(items.into_iter().map(|(k, v)| (k.to_string(), v)).collect())
 }
+/// `{ ...v }`.
+pub fn spread(v: Value) -> Value {
+    let indexed = |items: Vec<Value>| {
+        let entries = items.into_iter().enumerate();
+        Value::Object(entries.map(|(i, v)| (i.to_string(), v)).collect())
+    };
+    match v {
+        Value::Object(_) => v,
+        Value::Array(items) => indexed(items),
+        Value::String(text) => indexed(text.chars().map(|c| c.to_string().into()).collect()),
+        _ => obj([]),
+    }
+}
 pub fn arr(items: Vec<Value>) -> Value {
     Value::Array(items)
 }

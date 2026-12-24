@@ -13,10 +13,44 @@ pub fn translate_non_streaming_response(
     target_format: &str,
     source_format: &str,
     custom_tool_names: &Value,
+    tool_name_map: &Value,
     now_ms: &mut dyn FnMut() -> f64,
 ) -> Result<Option<Value>, String> {
     if target_format == source_format {
         return Ok(None);
+    }
+    let namespaces = nr_xlate_shared::response_openai_responses::namespaces_of(tool_name_map);
+    let grouped = nr_jsw::truthy(&namespaces);
+    if source_format == "openai-responses" && (target_format == "openai" || grouped) {
+        let none = Value::Null;
+        let chat = translate_non_streaming_response(
+            response_body,
+            target_format,
+            "openai",
+            &none,
+            tool_name_map,
+            now_ms,
+        )?;
+        let body = chat.as_ref().unwrap_or(response_body);
+        let choice = &body["choices"][0];
+        if !nr_jsw::truthy(choice) {
+            return Ok(chat);
+        }
+        // `tool_calls` and `stop` are a completed answer; `length` stays as it is.
+        let reason = prop(choice, "finish_reason");
+        let status = if nr_jsw::truthy(&reason) && reason != "tool_calls" && reason != "stop" {
+            reason
+        } else {
+            json!("completed")
+        };
+        return crate::forced_sse::chat_completion_to_responses(
+            body,
+            custom_tool_names,
+            tool_name_map,
+            status,
+            now_ms,
+        )
+        .map(Some);
     }
     match (target_format, source_format) {
         ("openai", "claude") => {
@@ -25,26 +59,6 @@ pub fn translate_non_streaming_response(
             }
             return nr_xlate_shared::concerns_claude_message::open_ai_completion_to_claude_message(
                 response_body.clone(),
-            )
-            .map(Some);
-        }
-        ("openai", "openai-responses") => {
-            let choice = &response_body["choices"][0];
-            if !nr_jsw::truthy(choice) {
-                return Ok(None);
-            }
-            // `tool_calls` and `stop` are a completed answer; `length` stays as it is.
-            let reason = prop(choice, "finish_reason");
-            let status = if nr_jsw::truthy(&reason) && reason != "tool_calls" && reason != "stop" {
-                reason
-            } else {
-                json!("completed")
-            };
-            return crate::forced_sse::chat_completion_to_responses(
-                response_body,
-                custom_tool_names,
-                status,
-                now_ms,
             )
             .map(Some);
         }
@@ -291,6 +305,7 @@ mod tests {
             "claude",
             "openai",
             &Value::Null,
+            &Value::Null,
             &mut || 1700000000000.0,
         )
         .unwrap()
@@ -308,6 +323,7 @@ mod tests {
             "openai",
             "claude",
             &Value::Null,
+            &Value::Null,
             &mut || 0.0,
         )
         .unwrap()
@@ -323,6 +339,7 @@ mod tests {
             &json!({}),
             "gemini",
             "openai",
+            &Value::Null,
             &Value::Null,
             &mut || 0.0,
         );

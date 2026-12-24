@@ -70,7 +70,11 @@ impl ForcedSse<'_> {
             body,
             self.tool_name_map.clone(),
         )?;
-        Ok(ChatCoreOutcome {
+        Ok(self.answered(body))
+    }
+
+    fn answered(&self, body: Value) -> Value {
+        ChatCoreOutcome {
             success: true,
             response: HandlerResponse {
                 status: 200,
@@ -84,7 +88,7 @@ impl ForcedSse<'_> {
             stream_formats: None,
             placeholder: None,
         }
-        .value())
+        .value()
     }
 
     /// `appendLog`, `saveUsageStats` and the done line, in the source's order.
@@ -332,10 +336,11 @@ impl ForcedSse<'_> {
             let answer = chat_completion_to_responses(
                 &parsed,
                 self.custom_tool_names,
+                self.tool_name_map,
                 json!("completed"),
                 &mut || hooks.now_ms(),
             )?;
-            return self.succeeded(answer);
+            return Ok(self.answered(answer));
         }
         self.succeeded(self.for_claude(parsed)?)
     }
@@ -385,18 +390,12 @@ fn pick_assistant_text(output: &Value) -> Value {
     )
 }
 
-/// `extractCustomToolInput` (:47-54).
-fn custom_tool_input(arguments: &Value) -> Value {
-    let text = arguments_text(arguments);
-    let input = nr_jsw::parse(text.as_str().unwrap_or("")).map(|parsed| opt(&parsed, "input"));
-    input.filter(Value::is_string).unwrap_or(text)
-}
-
 /// `chatCompletionToResponses` (:56-110). A JS Set crosses as `{"$set": [...]}`.
 /// `openAICompletionToResponses` (nonStreamingHandler.js:33-88) is the same but for `status`.
 pub(crate) fn chat_completion_to_responses(
     body: &Value,
     custom: &Value,
+    tool_name_map: &Value,
     status: Value,
     now_ms: &mut dyn FnMut() -> f64,
 ) -> Result<Value, String> {
@@ -417,34 +416,12 @@ pub(crate) fn chat_completion_to_responses(
             "content": [{"type": "output_text", "text": text, "annotations": []}]
         }));
     }
-    for call in opt(&message, "tool_calls").as_array().into_iter().flatten() {
-        let function = opt(call, "function");
-        let name = opt(&function, "name");
-        // A bug of the original: chatCore.js:230 hands over an array, which has no `has`.
-        if custom.is_array() {
-            return Err("TypeError: customToolNames?.has is not a function".to_owned());
-        }
-        let is_custom = custom["$set"]
-            .as_array()
-            .is_some_and(|names| names.contains(&name));
-        let id = or(opt(call, "id"), || json!(""));
-        let (kind, prefix) = if is_custom {
-            ("custom_tool_call", "ctc")
-        } else {
-            ("function_call", "fc")
-        };
-        let mut item = json!({
-            "type": kind, "id": format!("{prefix}_{}", nr_jsw::to_string(&id)), "call_id": id,
-            "name": or(name, || json!(""))
-        });
-        let arguments = opt(&function, "arguments");
-        if is_custom {
-            item["input"] = custom_tool_input(&arguments);
-        } else {
-            item["arguments"] = arguments_text(&arguments);
-        }
-        output.push(item);
-    }
+    let calls = nr_xlate_shared::response_openai_responses::responses_tool_calls(
+        opt(&message, "tool_calls"),
+        custom.clone(),
+        tool_name_map.clone(),
+    )?;
+    output.extend(calls.as_array().into_iter().flatten().cloned());
     let usage = opt(body, "usage");
     let either = |a: &str, b: &str| match count(&opt(&usage, a)) {
         0 => count(&opt(&usage, b)),

@@ -147,10 +147,37 @@ const ollama = {
   "length": [o({ content: "a" }), o({}, true, { done_reason: "length" }), null],
 };
 
+// Tools Codex groups in a namespace: the state carries the lookup the request translation made.
+const NS = { SPAWN: "ns_spawn_agent_aa", EXEC: "ns_exec_bb" };
+const identities = () => new Map([
+  [NS.SPAWN, { namespace: "collaboration", name: "spawn_agent", type: "function" }],
+  [NS.EXEC, { namespace: "functions", name: "exec", type: "custom" }],
+  ["functions.exec", { namespace: "functions", name: "exec", type: "custom" }],
+]);
+const namespaced = {
+  openai: {
+    "namespace: whole calls": [c(tool(0, "call_a", NS.SPAWN, "{\"m\":1}")), c(tool(1, "call_b", NS.EXEC, "{\"input\":\"ls\"}")), c({}, "tool_calls"), trailer, null],
+    "namespace: name in pieces": [c(tool(0, "call_a", "ns_spawn", "")), c(tool(0, undefined, "_agent_aa", "")), c(tool(0, undefined, undefined, "{\"m\":")), c(tool(0, undefined, undefined, "1}")), c({}, "tool_calls"), trailer, null],
+    "namespace: custom name in pieces": [c(tool(0, "call_a", "ns_ex", "")), c(tool(0, undefined, "ec_bb", "{\"inp")), c(tool(0, undefined, undefined, "ut\":\"ls\"}")), c({}, "tool_calls"), null],
+    "namespace: name, then no arguments": [c(tool(0, "call_a", NS.SPAWN, "")), c({}, "tool_calls"), null],
+    "namespace: arguments before the id": [c(tool(0, undefined, NS.SPAWN, "{\"m\":")), c(tool(0, "call_a", undefined, "1}")), c({}, "tool_calls"), null],
+    "namespace: name repeated after arguments": [c(tool(0, "call_a", NS.SPAWN, "{")), c(tool(0, "call_a", NS.SPAWN, "}")), c({}, "tool_calls"), null],
+    "namespace: echoed and unknown names": [c(tool(0, "call_a", "functions.exec", "raw")), c(tool(1, "call_b", "exec", "{\"input\":\"x\"}")), c(tool(2, "call_c", "other", "{}")), c({}, "tool_calls"), null],
+    "namespace: cut": [c(tool(0, "call_a", NS.EXEC, "{\"input\"")), null],
+  },
+  claude: {
+    "namespace: two tools": [start, block(0, { type: "tool_use", id: "toolu_1", name: NS.SPAWN, input: {} }), bd(0, { type: "input_json_delta", partial_json: "{\"m\":1}" }), stop(0), block(1, { type: "tool_use", id: "toolu_2", name: NS.EXEC, input: {} }), bd(1, { type: "input_json_delta", partial_json: "{\"input\":\"ls\"}" }), stop(1), ...end("tool_use")],
+  },
+  gemini: {
+    "namespace: two calls": [g([{ functionCall: { name: NS.SPAWN, args: { m: 1 } } }, { functionCall: { name: NS.EXEC, args: { input: "ls" } } }], "STOP", gUsage), null],
+  },
+};
+
 const upstreams = { openai, "openai-responses": responses, claude, gemini, ollama };
 const clients = ["openai", "claude", "openai-responses", "antigravity"];
 
 const original = await import("../../open-sse/translator/index.js");
+const { RESPONSES_NAMESPACES } = await import("../../open-sse/translator/schema/blocks.js");
 const rust = createRequire(import.meta.url)("../nr-translator-index/index.cjs");
 const verbose = process.argv.includes("-v");
 const onlyAt = process.argv.indexOf("--only");
@@ -182,15 +209,23 @@ for (const [from, table] of Object.entries(upstreams)) {
   for (const to of clients) {
     if (from === to || (only && only !== `${from}:${to}`)) continue;
     let bad = 0;
-    for (const [name, chunks] of Object.entries(table)) {
+    const grouped = to === "openai-responses" ? namespaced[from] ?? {} : {};
+    const all = Object.entries({ ...table, ...grouped });
+    for (const [name, chunks] of all) {
       streams += 1;
       // stream.js: the state the TRANSLATE mode starts with.
       const fresh = () => { pin(); return { ...original.initState(to), provider: "p", toolNameMap: null, model: "m", ...(to === "openai-responses" ? { customToolNames: new Set(["exec"]) } : {}), targetFormat: from }; };
       const nodeState = fresh(), rustState = fresh();
+      if (name in grouped) {
+        // A Symbol does not cross to Rust: its key travels in the recorder's written form.
+        nodeState.toolNameMap = new Map([[RESPONSES_NAMESPACES, identities()]]);
+        rustState.toolNameMap = new Map([[{ $symbol: RESPONSES_NAMESPACES.description }, identities()]]);
+      }
+      const comparable = (state) => (name in grouped ? { ...state, toolNameMap: null } : state);
       for (let i = 0; i < chunks.length; i += 1) {
         const node = step(original, from, to, chunks[i], nodeState);
         const port = step(rust, from, to, chunks[i], rustState);
-        const found = firstDifference(node, port) ?? firstDifference(nodeState, rustState, "state");
+        const found = firstDifference(node, port) ?? firstDifference(comparable(nodeState), comparable(rustState), "state");
         if (!found) continue;
         bad += 1;
         console.log(`  DIFF ${from} -> ${to} "${name}" chunk ${i}: ${found}`);
@@ -199,7 +234,7 @@ for (const [from, table] of Object.entries(upstreams)) {
       }
     }
     different += bad;
-    console.log(`${bad ? "RED " : "same"} ${from} -> ${to}: ${Object.keys(table).length - bad}/${Object.keys(table).length} streams`);
+    console.log(`${bad ? "RED " : "same"} ${from} -> ${to}: ${all.length - bad}/${all.length} streams`);
   }
 }
 console.log(`XLATE STREAMS ${different ? "FAIL" : "PASS"}: ${streams - different}/${streams}`);

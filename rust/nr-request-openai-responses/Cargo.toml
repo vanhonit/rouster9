@@ -14,6 +14,7 @@ napi = "3"
 napi-derive = "3"
 serde = "1"
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }
+sha2 = "0.11"
 nr-jsw = { path = "../nr-jsw" }
 nr-xlate-consts = { path = "../nr-xlate-consts" }
 nr-xlate-shared = { path = "../nr-xlate-shared" }

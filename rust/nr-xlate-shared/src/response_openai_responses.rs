@@ -502,15 +502,30 @@ fn close_message(state: &mut Value, out: &mut Events, key: &str) -> Res<()> {
     emit_item_done(state, out, index, item)
 }
 
-// openai-responses.js:326-328
-fn is_custom_tool(state: &Value, name: &Value) -> bool {
-    truthy(name) && set_has(&opt(state, "customToolNames"), name)
+/// `RESPONSES_NAMESPACES` (schema/blocks.js:36): a Symbol, so no tool name can equal this key of
+/// the tool name map. Written as the recorder writes a symbol.
+pub fn namespaces_key() -> Value {
+    json!({"$symbol": "responses.namespaces"})
 }
 
-// openai-responses.js:330-337
-fn extract_custom_tool_input(arguments: &Value) -> Value {
-    let Some(text) = arguments.as_str() else {
-        return json!("");
+/// `toolNameMap?.get(RESPONSES_NAMESPACES)`: undefined without grouped tools.
+pub fn namespaces_of(tool_name_map: &Value) -> Value {
+    map_get(tool_name_map, &namespaces_key())
+}
+
+fn is_grouped(tool_name_map: &Value) -> bool {
+    no_base(&namespaces_of(tool_name_map)).is_none()
+}
+
+// openai-responses.js:327-336
+fn extract_custom_tool_input(value: &Value) -> Value {
+    let Some(text) = value.as_str() else {
+        let input = opt(value, "input");
+        return if input.is_string() {
+            input
+        } else {
+            json!(nr_jsw::stringify(&nullish(value, &json!({}))))
+        };
     };
     match nr_jsw::parse(text).map(|parsed| opt(&parsed, "input")) {
         Some(Value::String(input)) => Value::String(input),
@@ -518,62 +533,141 @@ fn extract_custom_tool_input(arguments: &Value) -> Value {
     }
 }
 
-/// The function or custom tool item, `payload` under the key its type uses.
-fn tool_item(custom: bool, call_id: &Value, payload: Value, name: Value) -> Value {
-    let (prefix, kind, field) = if custom {
-        ("ctc", ITEM::CUSTOM_TOOL_CALL, "input")
+/// `responsesToolCall` (:338-351): the item of a call, under the name and namespace the client
+/// declared.
+fn responses_tool_call(
+    call_id: &Value,
+    name: &Value,
+    arguments: &Value,
+    custom_tool_names: &Value,
+    tool_name_map: &Value,
+) -> Value {
+    let identity = map_get(&namespaces_of(tool_name_map), name);
+    let known = truthy(&identity);
+    let custom = if known {
+        opt(&identity, "type") == "custom"
     } else {
-        ("fc", ITEM::FUNCTION_CALL, "arguments")
+        set_has(custom_tool_names, name)
     };
-    json!({
-        "id": format!("{prefix}_{}", to_string(call_id)),
+    let (prefix, kind) = if custom {
+        ("ctc", ITEM::CUSTOM_TOOL_CALL)
+    } else {
+        ("fc", ITEM::FUNCTION_CALL)
+    };
+    let mut item = json!({
         "type": kind,
-        field: payload,
+        "id": format!("{prefix}_{}", to_string(call_id)),
         "call_id": call_id,
-        "name": name
-    })
+        "name": nullish(&opt(&identity, "name"), name)
+    });
+    if known {
+        item["namespace"] = opt(&identity, "namespace");
+    }
+    if custom {
+        item["input"] = extract_custom_tool_input(arguments);
+    } else if arguments.is_string() {
+        item["arguments"] = arguments.clone();
+    } else {
+        item["arguments"] = json!(nr_jsw::stringify(&nullish(arguments, &json!({}))));
+    }
+    item
 }
 
-// openai-responses.js:339-385
+/// `responsesToolCalls` (:353-361): the calls of a whole Chat Completions answer.
+pub fn responses_tool_calls(
+    calls: Value,
+    custom_tool_names: Value,
+    tool_name_map: Value,
+) -> Res<Value> {
+    let custom = if custom_tool_names.is_array() {
+        json!({ "$set": custom_tool_names })
+    } else {
+        custom_tool_names
+    };
+    let mut items = Vec::new();
+    for call in calls.as_array().into_iter().flatten() {
+        let function = read(call, "function")?;
+        let sent = opt(&function, "name");
+        let name = or(map_get(&tool_name_map, &sent), || or(sent, || json!("")));
+        items.push(responses_tool_call(
+            &or(read(call, "id")?, || json!("")),
+            &name,
+            &opt(&function, "arguments"),
+            &custom,
+            &tool_name_map,
+        ));
+    }
+    Ok(Value::Array(items))
+}
+
+// openai-responses.js:363-379
+fn start_tool_call(state: &mut Value, out: &mut Events, key: &str) -> Res<()> {
+    let call_id = slot(state, "funcCallIds", key)?;
+    let name = slot(state, "funcNames", key)?;
+    if truthy(&slot(state, "funcItemAdded", key)?) || !truthy(&call_id) || !truthy(&name) {
+        return Ok(());
+    }
+    let item = responses_tool_call(
+        &call_id,
+        &name,
+        &json!(""),
+        &opt(state, "customToolNames"),
+        &opt(state, "toolNameMap"),
+    );
+    put_slot(state, "funcItemAdded", key, opt(&item, "type"))?;
+    let index = crate::js::number(to_number(&json!(key)));
+    let data = json!({
+        "type": "response.output_item.added",
+        "output_index": index,
+        "item": item
+    });
+    emit(state, out, "response.output_item.added", data)?;
+    let buffer = slot(state, "funcArgsBuf", key)?;
+    if truthy(&buffer) && item["type"] == ITEM::FUNCTION_CALL {
+        let data = json!({
+            "type": "response.function_call_arguments.delta",
+            "item_id": item["id"],
+            "output_index": index,
+            "delta": buffer
+        });
+        emit(state, out, "response.function_call_arguments.delta", data)?;
+    }
+    Ok(())
+}
+
+// openai-responses.js:381-414
 fn emit_tool_call(state: &mut Value, out: &mut Events, tool_call: &Value) -> Res<()> {
     let index = nullish(&read(tool_call, "index")?, &json!(0));
     let key = to_string(&index);
     let new_id = opt(tool_call, "id");
     let function = opt(tool_call, "function");
     let name = opt(&function, "name");
-    if truthy(&name) {
+    let arguments = opt(&function, "arguments");
+    let grouped = is_grouped(&opt(state, "toolNameMap"));
+    if truthy(&name) && !truthy(&slot(state, "funcItemAdded", &key)?) {
+        let previous = or(slot(state, "funcNames", &key)?, || json!(""));
+        let name = if grouped {
+            json!(format!("{}{}", to_string(&previous), to_string(&name)))
+        } else {
+            name
+        };
         put_slot(state, "funcNames", &key, name)?;
     }
     if truthy(&new_id) {
-        put_slot(state, "funcCallIds", &key, new_id.clone())?;
+        put_slot(state, "funcCallIds", &key, new_id)?;
     }
-    let call_id = slot(state, "funcCallIds", &key)?;
-    if !truthy(&slot(state, "funcItemAdded", &key)?)
-        && truthy(&call_id)
-        && truthy(&slot(state, "funcNames", &key)?)
-    {
-        put_slot(state, "funcItemAdded", &key, json!(true))?;
-        let name = slot(state, "funcNames", &key)?;
-        let custom = is_custom_tool(state, &name);
-        let data = json!({
-            "type": "response.output_item.added",
-            "output_index": index,
-            "item": tool_item(custom, &call_id, json!(""), name)
-        });
-        emit(state, out, "response.output_item.added", data)?;
+    // A grouped alias may arrive in pieces: it is complete once arguments follow.
+    if !grouped || truthy(&arguments) || truthy(&slot(state, "funcArgsBuf", &key)?) {
+        start_tool_call(state, out, &key)?;
     }
     if !truthy(&slot(state, "funcArgsBuf", &key)?) {
         put_slot(state, "funcArgsBuf", &key, json!(""))?;
     }
-    let arguments = opt(&function, "arguments");
     if !truthy(&arguments) {
         return Ok(());
     }
-    let reference = or(call_id, || new_id);
-    if truthy(&slot(state, "funcItemAdded", &key)?)
-        && truthy(&reference)
-        && !is_custom_tool(state, &slot(state, "funcNames", &key)?)
-    {
+    let reference = slot(state, "funcCallIds", &key)?;
+    if slot(state, "funcItemAdded", &key)? == ITEM::FUNCTION_CALL && truthy(&reference) {
         let data = json!({
             "type": "response.function_call_arguments.delta",
             "item_id": format!("fc_{}", to_string(&reference)),
@@ -588,35 +682,36 @@ fn emit_tool_call(state: &mut Value, out: &mut Events, tool_call: &Value) -> Res
     put_slot(state, "funcArgsBuf", &key, json!(buffer))
 }
 
-// openai-responses.js:387-435
+// openai-responses.js:416-457
 fn close_tool_call(state: &mut Value, out: &mut Events, key: &str) -> Res<()> {
     let call_id = slot(state, "funcCallIds", key)?;
     if !truthy(&call_id) || truthy(&slot(state, "funcItemDone", key)?) {
         return Ok(());
     }
+    start_tool_call(state, out, key)?;
     let arguments = or(slot(state, "funcArgsBuf", key)?, || json!("{}"));
-    let name = slot(state, "funcNames", key)?;
-    let custom = is_custom_tool(state, &name);
+    let item = responses_tool_call(
+        &call_id,
+        &or(slot(state, "funcNames", key)?, || json!("")),
+        &arguments,
+        &opt(state, "customToolNames"),
+        &opt(state, "toolNameMap"),
+    );
     let index = crate::js::number(parse_int(key));
-    let payload = if custom {
-        extract_custom_tool_input(&arguments)
-    } else {
-        arguments
-    };
-    if custom {
+    if item["type"] == ITEM::CUSTOM_TOOL_CALL {
         let id = format!("ctc_{}", to_string(&call_id));
         let delta = json!({
             "type": "response.custom_tool_call_input.delta",
             "item_id": id,
             "output_index": index,
-            "delta": payload
+            "delta": item["input"]
         });
         emit(state, out, "response.custom_tool_call_input.delta", delta)?;
         let done = json!({
             "type": "response.custom_tool_call_input.done",
             "item_id": id,
             "output_index": index,
-            "input": payload
+            "input": item["input"]
         });
         emit(state, out, "response.custom_tool_call_input.done", done)?;
     } else {
@@ -624,11 +719,10 @@ fn close_tool_call(state: &mut Value, out: &mut Events, key: &str) -> Res<()> {
             "type": "response.function_call_arguments.done",
             "item_id": format!("fc_{}", to_string(&call_id)),
             "output_index": index,
-            "arguments": payload
+            "arguments": arguments
         });
         emit(state, out, "response.function_call_arguments.done", done)?;
     }
-    let item = tool_item(custom, &call_id, payload, or(name, || json!("")));
     emit_item_done(state, out, index, item)?;
     put_slot(state, "funcItemDone", key, json!(true))?;
     put_slot(state, "funcArgsDone", key, json!(true))
