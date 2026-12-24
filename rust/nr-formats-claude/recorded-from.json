@@ -1,17 +1,17 @@
 {
   "unit": "open-sse/translator/formats/claude.js",
   "files": 189,
-  "fingerprint": "6932a93afda8b0f1",
+  "fingerprint": "2065077594346370",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
     "messages": false
   },
-  "cases": 1421,
-  "cases_hash": "e196938ce6b38a23",
+  "cases": 1585,
+  "cases_hash": "cd7ce766542f5cd3",
   "coverage": {
-    "lines": 14089,
-    "reached": 12066,
+    "lines": 14099,
+    "reached": 12076,
     "files": [
       {
         "file": "open-sse/config/appConstants.js",
@@ -303,8 +303,8 @@
       },
       {
         "file": "open-sse/providers/registry/codex.js",
-        "lines": 132,
-        "reached": 132,
+        "lines": 135,
+        "reached": 135,
         "missed": ""
       },
       {
@@ -1065,8 +1065,8 @@
       },
       {
         "file": "open-sse/translator/schema/blocks.js",
-        "lines": 51,
-        "reached": 51,
+        "lines": 58,
+        "reached": 58,
         "missed": ""
       },
       {
@@ -1143,7 +1143,7 @@
       }
     ]
   },
-  "generated": 1421,
+  "generated": 1585,
   "dropped": 0,
   "inapplicable": 0
 }

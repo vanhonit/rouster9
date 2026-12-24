@@ -1,17 +1,17 @@
 {
   "unit": "open-sse/translator/concerns/claudeMessage.js",
   "files": 9,
-  "fingerprint": "6bc4c4d8246b2931",
+  "fingerprint": "fa4ea3f03c94a269",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
     "messages": false
   },
-  "cases": 21,
-  "cases_hash": "9c28104b255dedd6",
+  "cases": 23,
+  "cases_hash": "b90a4a440b73d591",
   "coverage": {
-    "lines": 302,
-    "reached": 240,
+    "lines": 309,
+    "reached": 247,
     "files": [
       {
         "file": "open-sse/translator/concerns/claudeMessage.js",
@@ -33,8 +33,8 @@
       },
       {
         "file": "open-sse/translator/schema/blocks.js",
-        "lines": 51,
-        "reached": 51,
+        "lines": 58,
+        "reached": 58,
         "missed": ""
       },
       {
@@ -69,7 +69,7 @@
       }
     ]
   },
-  "generated": 21,
+  "generated": 23,
   "dropped": 0,
   "inapplicable": 0
 }

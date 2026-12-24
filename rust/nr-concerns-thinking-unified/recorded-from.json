@@ -1,17 +1,17 @@
 {
   "unit": "open-sse/translator/concerns/thinkingUnified.js",
   "files": 176,
-  "fingerprint": "eec67962a5c6ab51",
+  "fingerprint": "0d8bc8d3b3b60589",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
     "messages": false
   },
-  "cases": 5623,
-  "cases_hash": "e4ea16811d2f82d9",
+  "cases": 6275,
+  "cases_hash": "639a4c569c89ee4d",
   "coverage": {
-    "lines": 12018,
-    "reached": 11227,
+    "lines": 12032,
+    "reached": 11238,
     "files": [
       {
         "file": "open-sse/config/chatgpt.js",
@@ -297,8 +297,8 @@
       },
       {
         "file": "open-sse/providers/registry/codex.js",
-        "lines": 132,
-        "reached": 132,
+        "lines": 135,
+        "reached": 135,
         "missed": ""
       },
       {
@@ -1023,8 +1023,8 @@
       },
       {
         "file": "open-sse/providers/thinkingLevels.js",
-        "lines": 129,
-        "reached": 129,
+        "lines": 135,
+        "reached": 135,
         "missed": ""
       },
       {
@@ -1047,9 +1047,9 @@
       },
       {
         "file": "open-sse/translator/concerns/thinkingUnified.js",
-        "lines": 452,
-        "reached": 407,
-        "missed": "45, 89-91, 97-100, 163, 177, 195, 204, 220, 233-234, 297, 401-412, 425-436, 441-443, 454-455"
+        "lines": 457,
+        "reached": 409,
+        "missed": "46, 90-92, 98-101, 164, 178, 196, 205, 221, 234-235, 298, 402-413, 426-437, 442-444, 455-456, 480-482"
       },
       {
         "file": "open-sse/translator/formats.js",
@@ -1071,7 +1071,7 @@
       }
     ]
   },
-  "generated": 5623,
+  "generated": 6275,
   "dropped": 0,
   "inapplicable": 0
 }

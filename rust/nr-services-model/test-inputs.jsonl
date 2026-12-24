@@ -8,7 +8,7 @@
 {"fn":"parseModel","args":["gemini/probe-sttjs-1"]}
 {"fn":"parseModel","args":["openai/model-a"]}
 {"fn":"parseModel","args":["openai/model-b"]}
-{"fn":"parseModel","args":["cmc/claude-fable-5-2"]}
+{"fn":"parseModel","args":["cmc/google/gemini-4-carbon"]}
 {"fn":"parseModel","args":["openai/text-embedding-3-large"]}
 {"fn":"parseModel","args":["openai/text-embedding-3-small"]}
 {"fn":"parseModel","args":["openai/dall-e-3"]}
@@ -77,7 +77,7 @@
 {"fn":"parseModel","args":["ag/claude-sonnet-5-5-medium"]}
 {"fn":"parseModel","args":["ag/claude-sonnet-5-5-low"]}
 {"fn":"parseModel","args":["ag/claude-sonnet-5-5"]}
-{"fn":"parseModel","args":["openai/sora-alike"]}
+{"fn":"parseModel","args":["bedrock-xai/us.xai.grok-4.6"]}
 {"fn":"parseModel","args":["ag/claude-opus-5-5-high"]}
 {"fn":"parseModel","args":["gh/text-embedding-ada-002"]}
 {"fn":"parseModel","args":["ag/claude-opus-5-5-low"]}
@@ -317,14 +317,14 @@
 {"fn":"parseModel","args":["glm/glm-5.1"]}
 {"fn":"parseModel","args":["glm/glm-5-turbo"]}
 {"fn":"parseModel","args":["glm/glm-5"]}
-{"fn":"parseModel","args":["cx/gpt-6-sol-image"]}
+{"fn":"parseModel","args":["commandcode/poolside/laguna-s-2.1-free"]}
 {"fn":"parseModel","args":["glm/glm-4.6v"]}
 {"fn":"parseModel","args":["gcli/grok-build"]}
 {"fn":"parseModel","args":["gcli/grok-4.7"]}
 {"fn":"parseModel","args":["gcli/grok-4.5"]}
 {"fn":"parseModel","args":["gcli/grok-4.5-high"]}
 {"fn":"parseModel","args":["gcli/grok-4.5-medium"]}
-{"fn":"parseModel","args":["openai/backup-model"]}
+{"fn":"parseModel","args":["cx/gpt-6-sol-image"]}
 {"fn":"parseModel","args":["groq/llama-3.3-70b-versatile"]}
 {"fn":"parseModel","args":["groq/meta-llama/llama-4-maverick-17b-128e-instruct"]}
 {"fn":"parseModel","args":["groq/qwen/qwen3-32b"]}
@@ -366,7 +366,7 @@
 {"fn":"parseModel","args":["gemini/text-embedding-005"]}
 {"fn":"parseModel","args":["kimchi/nemotron-3-ultra-fp4"]}
 {"fn":"parseModel","args":["kimchi/minimax-m2.7"]}
-{"fn":"parseModel","args":["bedrock-xai/us.xai.grok-4.6"]}
+{"fn":"parseModel","args":["openai/sora-alike"]}
 {"fn":"parseModel","args":["kimchi/claude-sonnet-4-6"]}
 {"fn":"parseModel","args":["kimi/kimi-k3"]}
 {"fn":"parseModel","args":["kimi/k3"]}
@@ -483,7 +483,7 @@
 {"fn":"parseModel","args":["qdcn/gfmodel"]}
 {"fn":"parseModel","args":["qdcn/dmodel"]}
 {"fn":"parseModel","args":["qdcn/dfmodel"]}
-{"fn":"parseModel","args":["commandcode/poolside/laguna-s-2.1-free"]}
+{"fn":"parseModel","args":["codex/gpt-6-sol-image"]}
 {"fn":"parseModel","args":["openai/gpt-5.5"]}
 {"fn":"parseModel","args":["openai/gpt-5.4"]}
 {"fn":"parseModel","args":["openai/gpt-5.4-mini"]}
@@ -529,7 +529,7 @@
 {"fn":"parseModel","args":["opencode-go/minimax-m2.7"]}
 {"fn":"parseModel","args":["opencode-go/minimax-m2.5"]}
 {"fn":"parseModel","args":["opencode-go/space-bunny-free"]}
-{"fn":"parseModel","args":["codebuddy-intl/test-model"]}
+{"fn":"parseModel","args":["cbai/test-model"]}
 {"fn":"parseModel","args":["opencode-go/qwen3.8-flash"]}
 {"fn":"parseModel","args":["opencode-go/qwen3.7-max"]}
 {"fn":"parseModel","args":["cgt/gpt-6.2-astra"]}
@@ -602,7 +602,7 @@
 {"fn":"parseModel","args":["ocz/glm-5.1"]}
 {"fn":"parseModel","args":["ocz/glm-5"]}
 {"fn":"parseModel","args":["ocz/minimax-m3"]}
-{"fn":"parseModel","args":["cmc/moonshotai/Kimi-K3.1-Pro"]}
+{"fn":"parseModel","args":["cmc/claude-fable-5-2"]}
 {"fn":"parseModel","args":["ocz/minimax-m2.5"]}
 {"fn":"parseModel","args":["ocz/kimi-k3"]}
 {"fn":"parseModel","args":["ocz/kimi-k2.7-code"]}
@@ -752,7 +752,7 @@
 {"fn":"parseModel","args":["venice/text-embedding-3-large"]}
 {"fn":"parseModel","args":["cbai/deepseek-v3-2-volc"]}
 {"fn":"parseModel","args":["af/gpt-oss-120b"]}
-{"fn":"parseModel","args":["cbai/test-model"]}
+{"fn":"parseModel","args":["openai/backup-model"]}
 {"fn":"parseModel","args":["ollama-local/embeddinggemma-2:440m-q8_0-text-vision"]}
 {"fn":"parseModel","args":["qianfan/deepseek-v4-pro"]}
 {"fn":"parseModel","args":["qianfan/deepseek-v4-flash"]}
@@ -777,7 +777,7 @@
 {"fn":"parseModel","args":["bzl/kimi-k2.6"]}
 {"fn":"parseModel","args":["bzl/kimi-k2.5"]}
 {"fn":"parseModel","args":["bzl/glm-5.1"]}
-{"fn":"parseModel","args":["grok-imagine-video"]}
+{"fn":"parseModel","args":["bedrock/us.anthropic.claude-sonnet-4-20250514-v1:0"]}
 {"fn":"parseModel","args":["bzl/mimo-v2.5-pro"]}
 {"fn":"parseModel","args":["bzl/mimo-v2.5"]}
 {"fn":"parseModel","args":["bzl/minimax-m3"]}
@@ -857,7 +857,7 @@
 {"fn":"parseModel","args":["ollama-local/snowflake-arctic-embed2"]}
 {"fn":"parseModel","args":["alitp-intl/deepseek-v4-pro-0813"]}
 {"fn":"parseModel","args":["alitp-intl/deepseek-v4-flash-0731"]}
-{"fn":"parseModel","args":["cmc/google/gemini-4-carbon"]}
+{"fn":"parseModel","args":["cmc/moonshotai/Kimi-K3.1-Pro"]}
 {"fn":"parseModel","args":["alitp-intl/deepseek-v4.1-flash-1017"]}
 {"fn":"parseModel","args":["tokenharbor/claude-opus-5.5"]}
 {"fn":"parseModel","args":["tokenharbor/claude-sonnet-5"]}

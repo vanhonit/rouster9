@@ -1,17 +1,17 @@
 {
   "unit": "open-sse/services/oauthCredentialManager.js",
   "files": 227,
-  "fingerprint": "da8d0077e7b6d8f5",
+  "fingerprint": "5a879928ac779ebd",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
     "messages": false
   },
-  "cases": 982,
-  "cases_hash": "e86b7b5a7deafcde",
+  "cases": 996,
+  "cases_hash": "acd03e0be08a4863",
   "coverage": {
-    "lines": 11803,
-    "reached": 10029,
+    "lines": 11806,
+    "reached": 10032,
     "files": [
       {
         "file": "open-sse/config/appConstants.js",
@@ -291,8 +291,8 @@
       },
       {
         "file": "open-sse/providers/registry/codex.js",
-        "lines": 132,
-        "reached": 132,
+        "lines": 135,
+        "reached": 135,
         "missed": ""
       },
       {
@@ -1101,7 +1101,7 @@
       }
     ]
   },
-  "generated": 982,
+  "generated": 996,
   "dropped": 0,
   "inapplicable": 0
 }

@@ -1,17 +1,17 @@
 {
   "unit": "open-sse/translator/concerns/kiroConversation.js",
   "files": 177,
-  "fingerprint": "2a28bbb9b3c8ef4b",
+  "fingerprint": "59e1e725c3e0811f",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
     "messages": false
   },
-  "cases": 827,
-  "cases_hash": "088560e7c967ad1f",
+  "cases": 1094,
+  "cases_hash": "51f417b9d69a5635",
   "coverage": {
-    "lines": 12421,
-    "reached": 11107,
+    "lines": 12435,
+    "reached": 11117,
     "files": [
       {
         "file": "open-sse/config/chatgpt.js",
@@ -297,8 +297,8 @@
       },
       {
         "file": "open-sse/providers/registry/codex.js",
-        "lines": 132,
-        "reached": 132,
+        "lines": 135,
+        "reached": 135,
         "missed": ""
       },
       {
@@ -1023,9 +1023,9 @@
       },
       {
         "file": "open-sse/providers/thinkingLevels.js",
-        "lines": 129,
-        "reached": 112,
-        "missed": "120-136"
+        "lines": 135,
+        "reached": 118,
+        "missed": "126-142"
       },
       {
         "file": "open-sse/providers/visionPatterns.js",
@@ -1053,9 +1053,9 @@
       },
       {
         "file": "open-sse/translator/concerns/thinkingUnified.js",
-        "lines": 452,
-        "reached": 56,
-        "missed": "27-30, 35-46, 51, 53-60, 62-69, 71-80, 82-92, 94-100, 102-103, 110-114, 116-126, 134-156, 159-170, 173-178, 180-185, 187-196, 198-205, 214-221, 223-225, 230-241, 243-246, 248-256, 259-273, 276-280, 282-457, 464, 466-468, 470-475, 477-486"
+        "lines": 457,
+        "reached": 57,
+        "missed": "28-31, 36-47, 52, 54-61, 63-70, 72-81, 83-93, 95-101, 103-104, 111-115, 117-127, 135-157, 160-171, 174-179, 181-186, 188-197, 199-206, 215-222, 224-226, 231-242, 244-247, 249-257, 260-274, 277-281, 283-458, 465, 467-468, 470-476, 478-491"
       },
       {
         "file": "open-sse/translator/formats.js",
@@ -1077,7 +1077,7 @@
       }
     ]
   },
-  "generated": 827,
+  "generated": 1094,
   "dropped": 0,
   "inapplicable": 0
 }

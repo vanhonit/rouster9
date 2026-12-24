@@ -33,6 +33,8 @@
 {"fn":"buildCommandCodeHeaders","args":["x"],"ok":{"Content-Type":"application/json","User-Agent":"cli","x-command-code-version":"1.96.1","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false","x-project-slug":"9router-pin-cwd","x-session-id":"a00087fb-f747-4cb8-adfe-747d23673f27"},"post":true}
 {"fn":"buildCommandCodeHeaders","args":[{}],"ok":{"Content-Type":"application/json","User-Agent":"cli","x-command-code-version":"1.96.1","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false","x-project-slug":"9router-pin-cwd","x-session-id":"a00087fb-f747-4cb8-adfe-747d23673f27"},"post":true}
 {"fn":"buildCommandCodeHeaders","args":[{"a":"b"}],"ok":{"Content-Type":"application/json","User-Agent":"cli","x-command-code-version":"1.96.1","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false","x-project-slug":"9router-pin-cwd","x-session-id":"a00087fb-f747-4cb8-adfe-747d23673f27"},"post":true}
+{"fn":"slugifyPath","args":["/Users/honnguyen/Workspace/9router"],"ok":"users-honnguyen-workspace-9router","post":true}
+{"fn":"toCommandCodeSessionUuid","args":["5075de5d-3eae-480f-8750-9ea03ec083181797645420983"],"ok":"163ab23f-56ab-4c4d-b2a8-36cb36c681ae","post":true}
 {"fn":"buildCommandCodeHeaders","args":[{"apiKey":"k","accept":"application/json"}],"ok":{"Content-Type":"application/json","User-Agent":"cli","x-command-code-version":"1.96.1","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false","x-project-slug":"9router-pin-cwd","x-session-id":"a00087fb-f747-4cb8-adfe-747d23673f27","Authorization":"Bearer k","Accept":"application/json"},"post":true}
 {"fn":"buildCommandCodeHeaders","args":[{"apiKey":"user_test","accept":"application/json"}],"ok":{"Content-Type":"application/json","User-Agent":"cli","x-command-code-version":"1.96.1","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false","x-project-slug":"9router-pin-cwd","x-session-id":"a00087fb-f747-4cb8-adfe-747d23673f27","Authorization":"Bearer user_test","Accept":"application/json"},"post":true}
 {"fn":"buildCommandCodeHeaders","args":[{"apiKey":"bad","accept":"application/json"}],"ok":{"Content-Type":"application/json","User-Agent":"cli","x-command-code-version":"1.96.1","x-cli-environment":"production","x-cli-surface":"cli","x-taste-learning":"false","x-project-slug":"9router-pin-cwd","x-session-id":"a00087fb-f747-4cb8-adfe-747d23673f27","Authorization":"Bearer bad","Accept":"application/json"},"post":true}
@@ -50,9 +52,9 @@
 {"fn":"slugifyPath","args":["/home/u/MyProject"],"ok":"home-u-my-project","post":true}
 {"fn":"slugifyPath","args":["Déjà Vu!"],"ok":"deja-vu","post":true}
 {"fn":"slugifyPath","args":["I ♥ Dogs & Cats"],"ok":"i-love-dogs-and-cats","post":true}
-{"fn":"slugifyPath","args":["/Users/honnguyen/Workspace/9router"],"ok":"users-honnguyen-workspace-9router","post":true}
+{"fn":"slugifyPath","args":["/Users/honnguyen/.hermes/cache/scratch/rerecord-1798100696"],"ok":"users-honnguyen-hermes-cache-scratch-rerecord-1798100696","post":true}
 {"fn":"toCommandCodeSessionUuid","args":[{"$undefined":true}],"ok":"a00087fb-f747-4cb8-adfe-747d23673f27","post":true}
-{"fn":"toCommandCodeSessionUuid","args":["5075de5d-3eae-480f-8750-9ea03ec083181797645420983"],"ok":"163ab23f-56ab-4c4d-b2a8-36cb36c681ae","post":true}
+{"fn":"toCommandCodeSessionUuid","args":["962e354e-621b-4e92-9169-27372567d9e51798115856595"],"ok":"3283ae7d-b956-41a2-a5bf-d2a28052de2f","post":true}
 {"fn":"toCommandCodeSessionUuid","args":["session-abc"],"ok":"df98a854-4084-4ba1-bfbc-f00faea193bf","post":true}
 {"fn":"toCommandCodeSessionUuid","args":["session-xyz"],"ok":"090d29dd-6bd2-4e05-9190-8ee267ab0c47","post":true}
 {"fn":"toCommandCodeSessionUuid","args":[null],"ok":"a00087fb-f747-4cb8-adfe-747d23673f27","post":true}

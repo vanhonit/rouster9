@@ -1,17 +1,17 @@
 {
   "unit": "open-sse/utils/claudeCloaking.js",
   "files": 179,
-  "fingerprint": "2feb2b28f878a249",
+  "fingerprint": "b04dbe42670e3dad",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
     "messages": false
   },
-  "cases": 3164,
-  "cases_hash": "e15124d3c9d8b509",
+  "cases": 3208,
+  "cases_hash": "5173edb56029fbf6",
   "coverage": {
-    "lines": 12855,
-    "reached": 11827,
+    "lines": 12865,
+    "reached": 11837,
     "files": [
       {
         "file": "open-sse/config/appConstants.js",
@@ -297,8 +297,8 @@
       },
       {
         "file": "open-sse/providers/registry/codex.js",
-        "lines": 132,
-        "reached": 132,
+        "lines": 135,
+        "reached": 135,
         "missed": ""
       },
       {
@@ -1041,8 +1041,8 @@
       },
       {
         "file": "open-sse/translator/schema/blocks.js",
-        "lines": 51,
-        "reached": 51,
+        "lines": 58,
+        "reached": 58,
         "missed": ""
       },
       {
@@ -1083,7 +1083,7 @@
       }
     ]
   },
-  "generated": 3164,
+  "generated": 3208,
   "dropped": 0,
   "inapplicable": 0
 }

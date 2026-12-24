@@ -1,17 +1,17 @@
 {
   "unit": "open-sse/translator/formats/responsesApi.js",
   "files": 7,
-  "fingerprint": "3b700ddb8e62bb8e",
+  "fingerprint": "dd031b0113cfb446",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
     "messages": false
   },
-  "cases": 490,
-  "cases_hash": "c9562050dcbcb89e",
+  "cases": 497,
+  "cases_hash": "d476e23015afa064",
   "coverage": {
-    "lines": 330,
-    "reached": 319,
+    "lines": 337,
+    "reached": 326,
     "files": [
       {
         "file": "open-sse/translator/formats/responsesApi.js",
@@ -21,8 +21,8 @@
       },
       {
         "file": "open-sse/translator/schema/blocks.js",
-        "lines": 51,
-        "reached": 51,
+        "lines": 58,
+        "reached": 58,
         "missed": ""
       },
       {
@@ -57,7 +57,7 @@
       }
     ]
   },
-  "generated": 490,
+  "generated": 497,
   "dropped": 0,
   "inapplicable": 0
 }

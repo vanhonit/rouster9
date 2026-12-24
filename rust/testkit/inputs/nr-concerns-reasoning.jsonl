@@ -1,0 +1,1 @@
+{"fn": "extractReasoningText", "args": [{"tool_calls": [{"id": "bash-1798100873595-0", "index": 0, "type": "function", "function": {"name": "bash", "arguments": "{\"command\":\"git status\"}"}}]}]}

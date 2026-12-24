@@ -1,17 +1,17 @@
 {
   "unit": "open-sse/utils/reasoningContentInjector.js",
   "files": 170,
-  "fingerprint": "4e43de68bf5e68f7",
+  "fingerprint": "473128663b214f21",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
     "messages": false
   },
   "cases": 131,
-  "cases_hash": "caced480386e1ce3",
+  "cases_hash": "ba119ac0d619574f",
   "coverage": {
-    "lines": 9380,
-    "reached": 9091,
+    "lines": 9383,
+    "reached": 9094,
     "files": [
       {
         "file": "open-sse/config/chatgpt.js",
@@ -279,8 +279,8 @@
       },
       {
         "file": "open-sse/providers/registry/codex.js",
-        "lines": 132,
-        "reached": 132,
+        "lines": 135,
+        "reached": 135,
         "missed": ""
       },
       {

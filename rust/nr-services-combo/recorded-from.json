@@ -1,17 +1,17 @@
 {
   "unit": "open-sse/services/combo.js",
   "files": 196,
-  "fingerprint": "ac978bf2424bffaa",
+  "fingerprint": "1c9a8882decb43da",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
     "messages": false
   },
-  "cases": 702,
-  "cases_hash": "89111303b9019de1",
+  "cases": 728,
+  "cases_hash": "a74eb8e501271ee7",
   "coverage": {
-    "lines": 15508,
-    "reached": 12066,
+    "lines": 15518,
+    "reached": 12076,
     "files": [
       {
         "file": "open-sse/config/appConstants.js",
@@ -297,8 +297,8 @@
       },
       {
         "file": "open-sse/providers/registry/codex.js",
-        "lines": 132,
-        "reached": 132,
+        "lines": 135,
+        "reached": 135,
         "missed": ""
       },
       {
@@ -1095,8 +1095,8 @@
       },
       {
         "file": "open-sse/translator/schema/blocks.js",
-        "lines": 51,
-        "reached": 51,
+        "lines": 58,
+        "reached": 58,
         "missed": ""
       },
       {
@@ -1185,7 +1185,7 @@
       }
     ]
   },
-  "generated": 702,
+  "generated": 728,
   "dropped": 0,
   "inapplicable": 0
 }

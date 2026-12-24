@@ -1,7 +1,7 @@
 {
   "unit": "open-sse/utils/toolDeduper.js",
   "files": 4,
-  "fingerprint": "c60b35889b646ed2",
+  "fingerprint": "c45d1c913835cf56",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
@@ -10,8 +10,8 @@
   "cases": 213,
   "cases_hash": "fd2d291efffdafad",
   "coverage": {
-    "lines": 249,
-    "reached": 191,
+    "lines": 256,
+    "reached": 198,
     "files": [
       {
         "file": "open-sse/providers/models/helpers.js",
@@ -27,8 +27,8 @@
       },
       {
         "file": "open-sse/translator/schema/blocks.js",
-        "lines": 51,
-        "reached": 51,
+        "lines": 58,
+        "reached": 58,
         "missed": ""
       },
       {

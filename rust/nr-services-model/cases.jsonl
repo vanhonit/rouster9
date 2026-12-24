@@ -464,6 +464,7 @@
 {"fn":"parseModel","args":["gh/text-embedding-3-small"],"ok":{"provider":"github","model":"text-embedding-3-small","isAlias":false,"providerAlias":"gh"},"post":true}
 {"fn":"parseModel","args":["mistral/mistral-embed"],"ok":{"provider":"mistral","model":"mistral-embed","isAlias":false,"providerAlias":"mistral"},"post":true}
 {"fn":"parseModel","args":["ollama-local/snowflake-arctic-embed:latest"],"ok":{"provider":"ollama-local","model":"snowflake-arctic-embed:latest","isAlias":false,"providerAlias":"ollama-local"},"post":true}
+{"fn":"parseModel","args":["cx/gpt-6-sol-image"],"ok":{"provider":"codex","model":"gpt-6-sol-image","isAlias":false,"providerAlias":"cx"},"post":true}
 {"fn":"getModelInfoCore","args":["bedrock/us.anthropic.claude-sonnet-4-20250514-v1:0",{}],"ok":{"provider":"bedrock","model":"us.anthropic.claude-sonnet-4-20250514-v1:0"},"post":true}
 {"fn":"getModelInfoCore","args":["bedrock-xai/us.xai.grok-4.6",{}],"ok":{"provider":"bedrock-xai","model":"us.xai.grok-4.6"},"post":true}
 {"fn":"getModelInfoCore","args":["cx/gpt-6-sol-image"],"ok":{"provider":"codex","model":"gpt-6-sol-image"},"post":true}
@@ -474,7 +475,7 @@
 {"fn":"parseModel","args":["gemini/probe-sttjs-1"],"ok":{"provider":"gemini","model":"probe-sttjs-1","isAlias":false,"providerAlias":"gemini"},"post":true}
 {"fn":"parseModel","args":["openai/model-a"],"ok":{"provider":"openai","model":"model-a","isAlias":false,"providerAlias":"openai"},"post":true}
 {"fn":"parseModel","args":["openai/model-b"],"ok":{"provider":"openai","model":"model-b","isAlias":false,"providerAlias":"openai"},"post":true}
-{"fn":"parseModel","args":["cmc/claude-fable-5-2"],"ok":{"provider":"commandcode","model":"claude-fable-5-2","isAlias":false,"providerAlias":"cmc"},"post":true}
+{"fn":"parseModel","args":["cmc/google/gemini-4-carbon"],"ok":{"provider":"commandcode","model":"google/gemini-4-carbon","isAlias":false,"providerAlias":"cmc"},"post":true}
 {"fn":"parseModel","args":["openai/text-embedding-3-large"],"ok":{"provider":"openai","model":"text-embedding-3-large","isAlias":false,"providerAlias":"openai"},"post":true}
 {"fn":"parseModel","args":["openai/text-embedding-3-small"],"ok":{"provider":"openai","model":"text-embedding-3-small","isAlias":false,"providerAlias":"openai"},"post":true}
 {"fn":"parseModel","args":["openai/dall-e-3"],"ok":{"provider":"openai","model":"dall-e-3","isAlias":false,"providerAlias":"openai"},"post":true}
@@ -543,7 +544,7 @@
 {"fn":"parseModel","args":["ag/claude-sonnet-5-5-medium"],"ok":{"provider":"antigravity","model":"claude-sonnet-5-5-medium","isAlias":false,"providerAlias":"ag"},"post":true}
 {"fn":"parseModel","args":["ag/claude-sonnet-5-5-low"],"ok":{"provider":"antigravity","model":"claude-sonnet-5-5-low","isAlias":false,"providerAlias":"ag"},"post":true}
 {"fn":"parseModel","args":["ag/claude-sonnet-5-5"],"ok":{"provider":"antigravity","model":"claude-sonnet-5-5","isAlias":false,"providerAlias":"ag"},"post":true}
-{"fn":"parseModel","args":["openai/sora-alike"],"ok":{"provider":"openai","model":"sora-alike","isAlias":false,"providerAlias":"openai"},"post":true}
+{"fn":"parseModel","args":["bedrock-xai/us.xai.grok-4.6"],"ok":{"provider":"bedrock-xai","model":"us.xai.grok-4.6","isAlias":false,"providerAlias":"bedrock-xai"},"post":true}
 {"fn":"parseModel","args":["ag/claude-opus-5-5-high"],"ok":{"provider":"antigravity","model":"claude-opus-5-5-high","isAlias":false,"providerAlias":"ag"},"post":true}
 {"fn":"parseModel","args":["gh/text-embedding-ada-002"],"ok":{"provider":"github","model":"text-embedding-ada-002","isAlias":false,"providerAlias":"gh"},"post":true}
 {"fn":"parseModel","args":["ag/claude-opus-5-5-low"],"ok":{"provider":"antigravity","model":"claude-opus-5-5-low","isAlias":false,"providerAlias":"ag"},"post":true}
@@ -783,14 +784,14 @@
 {"fn":"parseModel","args":["glm/glm-5.1"],"ok":{"provider":"glm","model":"glm-5.1","isAlias":false,"providerAlias":"glm"},"post":true}
 {"fn":"parseModel","args":["glm/glm-5-turbo"],"ok":{"provider":"glm","model":"glm-5-turbo","isAlias":false,"providerAlias":"glm"},"post":true}
 {"fn":"parseModel","args":["glm/glm-5"],"ok":{"provider":"glm","model":"glm-5","isAlias":false,"providerAlias":"glm"},"post":true}
-{"fn":"parseModel","args":["cx/gpt-6-sol-image"],"ok":{"provider":"codex","model":"gpt-6-sol-image","isAlias":false,"providerAlias":"cx"},"post":true}
+{"fn":"parseModel","args":["commandcode/poolside/laguna-s-2.1-free"],"ok":{"provider":"commandcode","model":"poolside/laguna-s-2.1-free","isAlias":false,"providerAlias":"commandcode"},"post":true}
 {"fn":"parseModel","args":["glm/glm-4.6v"],"ok":{"provider":"glm","model":"glm-4.6v","isAlias":false,"providerAlias":"glm"},"post":true}
 {"fn":"parseModel","args":["gcli/grok-build"],"ok":{"provider":"grok-cli","model":"grok-build","isAlias":false,"providerAlias":"gcli"},"post":true}
 {"fn":"parseModel","args":["gcli/grok-4.7"],"ok":{"provider":"grok-cli","model":"grok-4.7","isAlias":false,"providerAlias":"gcli"},"post":true}
 {"fn":"parseModel","args":["gcli/grok-4.5"],"ok":{"provider":"grok-cli","model":"grok-4.5","isAlias":false,"providerAlias":"gcli"},"post":true}
 {"fn":"parseModel","args":["gcli/grok-4.5-high"],"ok":{"provider":"grok-cli","model":"grok-4.5-high","isAlias":false,"providerAlias":"gcli"},"post":true}
 {"fn":"parseModel","args":["gcli/grok-4.5-medium"],"ok":{"provider":"grok-cli","model":"grok-4.5-medium","isAlias":false,"providerAlias":"gcli"},"post":true}
-{"fn":"parseModel","args":["openai/backup-model"],"ok":{"provider":"openai","model":"backup-model","isAlias":false,"providerAlias":"openai"},"post":true}
+{"fn":"parseModel","args":["cx/gpt-6-sol-image"],"ok":{"provider":"codex","model":"gpt-6-sol-image","isAlias":false,"providerAlias":"cx"},"post":true}
 {"fn":"parseModel","args":["groq/llama-3.3-70b-versatile"],"ok":{"provider":"groq","model":"llama-3.3-70b-versatile","isAlias":false,"providerAlias":"groq"},"post":true}
 {"fn":"parseModel","args":["groq/meta-llama/llama-4-maverick-17b-128e-instruct"],"ok":{"provider":"groq","model":"meta-llama/llama-4-maverick-17b-128e-instruct","isAlias":false,"providerAlias":"groq"},"post":true}
 {"fn":"parseModel","args":["groq/qwen/qwen3-32b"],"ok":{"provider":"groq","model":"qwen/qwen3-32b","isAlias":false,"providerAlias":"groq"},"post":true}
@@ -832,7 +833,7 @@
 {"fn":"parseModel","args":["gemini/text-embedding-005"],"ok":{"provider":"gemini","model":"text-embedding-005","isAlias":false,"providerAlias":"gemini"},"post":true}
 {"fn":"parseModel","args":["kimchi/nemotron-3-ultra-fp4"],"ok":{"provider":"kimchi","model":"nemotron-3-ultra-fp4","isAlias":false,"providerAlias":"kimchi"},"post":true}
 {"fn":"parseModel","args":["kimchi/minimax-m2.7"],"ok":{"provider":"kimchi","model":"minimax-m2.7","isAlias":false,"providerAlias":"kimchi"},"post":true}
-{"fn":"parseModel","args":["bedrock-xai/us.xai.grok-4.6"],"ok":{"provider":"bedrock-xai","model":"us.xai.grok-4.6","isAlias":false,"providerAlias":"bedrock-xai"},"post":true}
+{"fn":"parseModel","args":["openai/sora-alike"],"ok":{"provider":"openai","model":"sora-alike","isAlias":false,"providerAlias":"openai"},"post":true}
 {"fn":"parseModel","args":["kimchi/claude-sonnet-4-6"],"ok":{"provider":"kimchi","model":"claude-sonnet-4-6","isAlias":false,"providerAlias":"kimchi"},"post":true}
 {"fn":"parseModel","args":["kimi/kimi-k3"],"ok":{"provider":"kimi","model":"kimi-k3","isAlias":false,"providerAlias":"kimi"},"post":true}
 {"fn":"parseModel","args":["kimi/k3"],"ok":{"provider":"kimi","model":"k3","isAlias":false,"providerAlias":"kimi"},"post":true}
@@ -949,7 +950,7 @@
 {"fn":"parseModel","args":["qdcn/gfmodel"],"ok":{"provider":"qoder-cn","model":"gfmodel","isAlias":false,"providerAlias":"qdcn"},"post":true}
 {"fn":"parseModel","args":["qdcn/dmodel"],"ok":{"provider":"qoder-cn","model":"dmodel","isAlias":false,"providerAlias":"qdcn"},"post":true}
 {"fn":"parseModel","args":["qdcn/dfmodel"],"ok":{"provider":"qoder-cn","model":"dfmodel","isAlias":false,"providerAlias":"qdcn"},"post":true}
-{"fn":"parseModel","args":["commandcode/poolside/laguna-s-2.1-free"],"ok":{"provider":"commandcode","model":"poolside/laguna-s-2.1-free","isAlias":false,"providerAlias":"commandcode"},"post":true}
+{"fn":"parseModel","args":["codex/gpt-6-sol-image"],"ok":{"provider":"codex","model":"gpt-6-sol-image","isAlias":false,"providerAlias":"codex"},"post":true}
 {"fn":"parseModel","args":["openai/gpt-5.5"],"ok":{"provider":"openai","model":"gpt-5.5","isAlias":false,"providerAlias":"openai"},"post":true}
 {"fn":"parseModel","args":["openai/gpt-5.4"],"ok":{"provider":"openai","model":"gpt-5.4","isAlias":false,"providerAlias":"openai"},"post":true}
 {"fn":"parseModel","args":["openai/gpt-5.4-mini"],"ok":{"provider":"openai","model":"gpt-5.4-mini","isAlias":false,"providerAlias":"openai"},"post":true}
@@ -995,7 +996,7 @@
 {"fn":"parseModel","args":["opencode-go/minimax-m2.7"],"ok":{"provider":"opencode-go","model":"minimax-m2.7","isAlias":false,"providerAlias":"opencode-go"},"post":true}
 {"fn":"parseModel","args":["opencode-go/minimax-m2.5"],"ok":{"provider":"opencode-go","model":"minimax-m2.5","isAlias":false,"providerAlias":"opencode-go"},"post":true}
 {"fn":"parseModel","args":["opencode-go/space-bunny-free"],"ok":{"provider":"opencode-go","model":"space-bunny-free","isAlias":false,"providerAlias":"opencode-go"},"post":true}
-{"fn":"parseModel","args":["codebuddy-intl/test-model"],"ok":{"provider":"codebuddy-intl","model":"test-model","isAlias":false,"providerAlias":"codebuddy-intl"},"post":true}
+{"fn":"parseModel","args":["cbai/test-model"],"ok":{"provider":"codebuddy-intl","model":"test-model","isAlias":false,"providerAlias":"cbai"},"post":true}
 {"fn":"parseModel","args":["opencode-go/qwen3.8-flash"],"ok":{"provider":"opencode-go","model":"qwen3.8-flash","isAlias":false,"providerAlias":"opencode-go"},"post":true}
 {"fn":"parseModel","args":["opencode-go/qwen3.7-max"],"ok":{"provider":"opencode-go","model":"qwen3.7-max","isAlias":false,"providerAlias":"opencode-go"},"post":true}
 {"fn":"parseModel","args":["cgt/gpt-6.2-astra"],"ok":{"provider":"chatgpt","model":"gpt-6.2-astra","isAlias":false,"providerAlias":"cgt"},"post":true}
@@ -1068,7 +1069,7 @@
 {"fn":"parseModel","args":["ocz/glm-5.1"],"ok":{"provider":"opencode-zen","model":"glm-5.1","isAlias":false,"providerAlias":"ocz"},"post":true}
 {"fn":"parseModel","args":["ocz/glm-5"],"ok":{"provider":"opencode-zen","model":"glm-5","isAlias":false,"providerAlias":"ocz"},"post":true}
 {"fn":"parseModel","args":["ocz/minimax-m3"],"ok":{"provider":"opencode-zen","model":"minimax-m3","isAlias":false,"providerAlias":"ocz"},"post":true}
-{"fn":"parseModel","args":["cmc/moonshotai/Kimi-K3.1-Pro"],"ok":{"provider":"commandcode","model":"moonshotai/Kimi-K3.1-Pro","isAlias":false,"providerAlias":"cmc"},"post":true}
+{"fn":"parseModel","args":["cmc/claude-fable-5-2"],"ok":{"provider":"commandcode","model":"claude-fable-5-2","isAlias":false,"providerAlias":"cmc"},"post":true}
 {"fn":"parseModel","args":["ocz/minimax-m2.5"],"ok":{"provider":"opencode-zen","model":"minimax-m2.5","isAlias":false,"providerAlias":"ocz"},"post":true}
 {"fn":"parseModel","args":["ocz/kimi-k3"],"ok":{"provider":"opencode-zen","model":"kimi-k3","isAlias":false,"providerAlias":"ocz"},"post":true}
 {"fn":"parseModel","args":["ocz/kimi-k2.7-code"],"ok":{"provider":"opencode-zen","model":"kimi-k2.7-code","isAlias":false,"providerAlias":"ocz"},"post":true}
@@ -1218,7 +1219,7 @@
 {"fn":"parseModel","args":["venice/text-embedding-3-large"],"ok":{"provider":"venice","model":"text-embedding-3-large","isAlias":false,"providerAlias":"venice"},"post":true}
 {"fn":"parseModel","args":["cbai/deepseek-v3-2-volc"],"ok":{"provider":"codebuddy-intl","model":"deepseek-v3-2-volc","isAlias":false,"providerAlias":"cbai"},"post":true}
 {"fn":"parseModel","args":["af/gpt-oss-120b"],"ok":{"provider":"api-airforce","model":"gpt-oss-120b","isAlias":false,"providerAlias":"af"},"post":true}
-{"fn":"parseModel","args":["cbai/test-model"],"ok":{"provider":"codebuddy-intl","model":"test-model","isAlias":false,"providerAlias":"cbai"},"post":true}
+{"fn":"parseModel","args":["openai/backup-model"],"ok":{"provider":"openai","model":"backup-model","isAlias":false,"providerAlias":"openai"},"post":true}
 {"fn":"parseModel","args":["ollama-local/embeddinggemma-2:440m-q8_0-text-vision"],"ok":{"provider":"ollama-local","model":"embeddinggemma-2:440m-q8_0-text-vision","isAlias":false,"providerAlias":"ollama-local"},"post":true}
 {"fn":"parseModel","args":["qianfan/deepseek-v4-pro"],"ok":{"provider":"baidu","model":"deepseek-v4-pro","isAlias":false,"providerAlias":"qianfan"},"post":true}
 {"fn":"parseModel","args":["qianfan/deepseek-v4-flash"],"ok":{"provider":"baidu","model":"deepseek-v4-flash","isAlias":false,"providerAlias":"qianfan"},"post":true}
@@ -1243,7 +1244,7 @@
 {"fn":"parseModel","args":["bzl/kimi-k2.6"],"ok":{"provider":"bazaarlink","model":"kimi-k2.6","isAlias":false,"providerAlias":"bzl"},"post":true}
 {"fn":"parseModel","args":["bzl/kimi-k2.5"],"ok":{"provider":"bazaarlink","model":"kimi-k2.5","isAlias":false,"providerAlias":"bzl"},"post":true}
 {"fn":"parseModel","args":["bzl/glm-5.1"],"ok":{"provider":"bazaarlink","model":"glm-5.1","isAlias":false,"providerAlias":"bzl"},"post":true}
-{"fn":"parseModel","args":["grok-imagine-video"],"ok":{"provider":null,"model":"grok-imagine-video","isAlias":true,"providerAlias":null},"post":true}
+{"fn":"parseModel","args":["bedrock/us.anthropic.claude-sonnet-4-20250514-v1:0"],"ok":{"provider":"bedrock","model":"us.anthropic.claude-sonnet-4-20250514-v1:0","isAlias":false,"providerAlias":"bedrock"},"post":true}
 {"fn":"parseModel","args":["bzl/mimo-v2.5-pro"],"ok":{"provider":"bazaarlink","model":"mimo-v2.5-pro","isAlias":false,"providerAlias":"bzl"},"post":true}
 {"fn":"parseModel","args":["bzl/mimo-v2.5"],"ok":{"provider":"bazaarlink","model":"mimo-v2.5","isAlias":false,"providerAlias":"bzl"},"post":true}
 {"fn":"parseModel","args":["bzl/minimax-m3"],"ok":{"provider":"bazaarlink","model":"minimax-m3","isAlias":false,"providerAlias":"bzl"},"post":true}
@@ -1323,7 +1324,7 @@
 {"fn":"parseModel","args":["ollama-local/snowflake-arctic-embed2"],"ok":{"provider":"ollama-local","model":"snowflake-arctic-embed2","isAlias":false,"providerAlias":"ollama-local"},"post":true}
 {"fn":"parseModel","args":["alitp-intl/deepseek-v4-pro-0813"],"ok":{"provider":"alitp-intl","model":"deepseek-v4-pro-0813","isAlias":false,"providerAlias":"alitp-intl"},"post":true}
 {"fn":"parseModel","args":["alitp-intl/deepseek-v4-flash-0731"],"ok":{"provider":"alitp-intl","model":"deepseek-v4-flash-0731","isAlias":false,"providerAlias":"alitp-intl"},"post":true}
-{"fn":"parseModel","args":["cmc/google/gemini-4-carbon"],"ok":{"provider":"commandcode","model":"google/gemini-4-carbon","isAlias":false,"providerAlias":"cmc"},"post":true}
+{"fn":"parseModel","args":["cmc/moonshotai/Kimi-K3.1-Pro"],"ok":{"provider":"commandcode","model":"moonshotai/Kimi-K3.1-Pro","isAlias":false,"providerAlias":"cmc"},"post":true}
 {"fn":"parseModel","args":["alitp-intl/deepseek-v4.1-flash-1017"],"ok":{"provider":"alitp-intl","model":"deepseek-v4.1-flash-1017","isAlias":false,"providerAlias":"alitp-intl"},"post":true}
 {"fn":"parseModel","args":["tokenharbor/claude-opus-5.5"],"ok":{"provider":"tokenharbor","model":"claude-opus-5.5","isAlias":false,"providerAlias":"tokenharbor"},"post":true}
 {"fn":"parseModel","args":["tokenharbor/claude-sonnet-5"],"ok":{"provider":"tokenharbor","model":"claude-sonnet-5","isAlias":false,"providerAlias":"tokenharbor"},"post":true}

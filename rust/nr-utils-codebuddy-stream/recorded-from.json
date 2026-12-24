@@ -1,7 +1,7 @@
 {
   "unit": "open-sse/utils/codebuddyStream.js",
   "files": 8,
-  "fingerprint": "7d5d09dffb6d3a89",
+  "fingerprint": "93d2ad0e2646a93d",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
@@ -10,13 +10,13 @@
   "cases": 12,
   "cases_hash": "9bda43be7a27fcb4",
   "coverage": {
-    "lines": 249,
-    "reached": 190,
+    "lines": 256,
+    "reached": 197,
     "files": [
       {
         "file": "open-sse/translator/schema/blocks.js",
-        "lines": 51,
-        "reached": 51,
+        "lines": 58,
+        "reached": 58,
         "missed": ""
       },
       {

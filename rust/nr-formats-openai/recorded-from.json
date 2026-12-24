@@ -1,17 +1,17 @@
 {
   "unit": "open-sse/translator/formats/openai.js",
   "files": 7,
-  "fingerprint": "c3e0980bdc94d5d1",
+  "fingerprint": "4d98b66ed688c449",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
     "messages": false
   },
-  "cases": 1002,
-  "cases_hash": "8b9bf199b652d3d9",
+  "cases": 1908,
+  "cases_hash": "c447bc59206180e9",
   "coverage": {
-    "lines": 264,
-    "reached": 221,
+    "lines": 271,
+    "reached": 228,
     "files": [
       {
         "file": "open-sse/translator/formats/openai.js",
@@ -21,8 +21,8 @@
       },
       {
         "file": "open-sse/translator/schema/blocks.js",
-        "lines": 51,
-        "reached": 51,
+        "lines": 58,
+        "reached": 58,
         "missed": ""
       },
       {
@@ -57,7 +57,7 @@
       }
     ]
   },
-  "generated": 1002,
+  "generated": 1908,
   "dropped": 0,
   "inapplicable": 0
 }

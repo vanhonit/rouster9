@@ -1,7 +1,7 @@
 {
   "unit": "open-sse/services/capacityAdapter.js",
   "files": 167,
-  "fingerprint": "73081c9af6f10890",
+  "fingerprint": "e3eb1fb06cc595f6",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
@@ -10,8 +10,8 @@
   "cases": 600,
   "cases_hash": "1019c4be6fac8d4c",
   "coverage": {
-    "lines": 10557,
-    "reached": 10082,
+    "lines": 10560,
+    "reached": 10085,
     "files": [
       {
         "file": "open-sse/config/chatgpt.js",
@@ -255,8 +255,8 @@
       },
       {
         "file": "open-sse/providers/registry/codex.js",
-        "lines": 132,
-        "reached": 132,
+        "lines": 135,
+        "reached": 135,
         "missed": ""
       },
       {

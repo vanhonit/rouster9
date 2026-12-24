@@ -15,9 +15,9 @@
 {"fn":"slugifyPath","args":["/home/u/MyProject"]}
 {"fn":"slugifyPath","args":["Déjà Vu!"]}
 {"fn":"slugifyPath","args":["I ♥ Dogs & Cats"]}
-{"fn":"slugifyPath","args":["/Users/honnguyen/Workspace/9router"]}
+{"fn":"slugifyPath","args":["/Users/honnguyen/.hermes/cache/scratch/rerecord-1798100696"]}
 {"fn":"toCommandCodeSessionUuid","args":[{"$undefined":true}]}
-{"fn":"toCommandCodeSessionUuid","args":["5075de5d-3eae-480f-8750-9ea03ec083181797645420983"]}
+{"fn":"toCommandCodeSessionUuid","args":["962e354e-621b-4e92-9169-27372567d9e51798115856595"]}
 {"fn":"toCommandCodeSessionUuid","args":["session-abc"]}
 {"fn":"toCommandCodeSessionUuid","args":["session-xyz"]}
 {"fn":"toCommandCodeSessionUuid","args":[null]}

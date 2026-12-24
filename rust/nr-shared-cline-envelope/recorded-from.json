@@ -1,17 +1,17 @@
 {
   "unit": "open-sse/shared/clineEnvelope.js",
   "files": 169,
-  "fingerprint": "efe9cf8fff3c5830",
+  "fingerprint": "53536110539bb20e",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
     "messages": false
   },
-  "cases": 239,
-  "cases_hash": "b0891bbd4dec9d1f",
+  "cases": 240,
+  "cases_hash": "51fb3841ae63dcb9",
   "coverage": {
-    "lines": 9318,
-    "reached": 9036,
+    "lines": 9321,
+    "reached": 9039,
     "files": [
       {
         "file": "open-sse/config/chatgpt.js",
@@ -273,8 +273,8 @@
       },
       {
         "file": "open-sse/providers/registry/codex.js",
-        "lines": 132,
-        "reached": 132,
+        "lines": 135,
+        "reached": 135,
         "missed": ""
       },
       {
@@ -1029,7 +1029,7 @@
       }
     ]
   },
-  "generated": 239,
+  "generated": 240,
   "dropped": 0,
   "inapplicable": 0
 }

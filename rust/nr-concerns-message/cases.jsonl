@@ -113,25 +113,38 @@
 {"fn":"collapseTextParts","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{}],"ok":{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},"post":true}
 {"fn":"collapseTextParts","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{}],"ok":{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},"post":true}
 {"fn":"collapseTextParts","args":[[3,1,2],{}],"ok":[3,1,2],"post":true}
-{"fn":"collapseTextParts","args":[[{"type":"text","text":"hi"},{"type":"text","text":"there"}],{}],"ok":[{"type":"text","text":"hi"},{"type":"text","text":"there"}],"post":true}
-{"fn":"collapseTextParts","args":[[{"type":"text","text":"describe"},{"type":"image_url","image_url":{"url":"data:image/png;base64,ZmFrZQ=="}}],{}],"ok":[{"type":"text","text":"describe"},{"type":"image_url","image_url":{"url":"data:image/png;base64,ZmFrZQ=="}}],"post":true}
 {"fn":"collapseTextParts","args":[[{"type":"text","text":"hello"},{"type":"text","text":"world"}],{"preserveCacheControl":false}],"ok":[{"type":"text","text":"hello"},{"type":"text","text":"world"}],"post":true}
 {"fn":"collapseTextParts","args":[[{"type":"text","text":"[Image from tool result toolu_1]"},{"type":"image_url","image_url":{"url":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="}}],{"preserveCacheControl":false}],"ok":[{"type":"text","text":"[Image from tool result toolu_1]"},{"type":"image_url","image_url":{"url":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="}}],"post":true}
 {"fn":"collapseTextParts","args":[[{"type":"text","text":"answer"}],{"preserveCacheControl":false}],"ok":"answer","post":true}
 {"fn":"collapseTextParts","args":[[{"type":"text","text":"[Image from tool result call_1]"},{"type":"image_url","image_url":{"url":"data:image/png;base64,IMG"}}],{"preserveCacheControl":false}],"ok":[{"type":"text","text":"[Image from tool result call_1]"},{"type":"image_url","image_url":{"url":"data:image/png;base64,IMG"}}],"post":true}
 {"fn":"collapseTextParts","args":[[{"type":"text","text":"look"}],{"preserveCacheControl":false}],"ok":"look","post":true}
 {"fn":"collapseTextParts","args":[[{"type":"text","text":"[Image from tool result call_1]"},{"type":"image_url","image_url":{"url":"data:image/png;base64,ZZZ"}}],{"preserveCacheControl":false}],"ok":[{"type":"text","text":"[Image from tool result call_1]"},{"type":"image_url","image_url":{"url":"data:image/png;base64,ZZZ"}}],"post":true}
-{"fn":"collapseTextParts","args":[[{"type":"text","text":"Read this file:"},{"type":"text","text":"# Hướng dẫn 🌿\nNội dung tiếng Việt"},{"type":"text","text":"End of file."}]],"ok":[{"type":"text","text":"Read this file:"},{"type":"text","text":"# Hướng dẫn 🌿\nNội dung tiếng Việt"},{"type":"text","text":"End of file."}],"post":true}
-{"fn":"collapseTextParts","args":[[{"type":"text","text":"Read:"},{"type":"text","text":"# Hướng dẫn"}]],"ok":[{"type":"text","text":"Read:"},{"type":"text","text":"# Hướng dẫn"}],"post":true}
-{"fn":"collapseTextParts","args":[[{"type":"text","text":"Read this file:"},{"type":"image_url","image_url":{"url":"data:image/png;base64,iVBORw0KGgo="}},{"type":"text","text":"End of file."}]],"ok":[{"type":"text","text":"Read this file:"},{"type":"image_url","image_url":{"url":"data:image/png;base64,iVBORw0KGgo="}},{"type":"text","text":"End of file."}],"post":true}
-{"fn":"collapseTextParts","args":[[{"type":"text","text":"Read this file:"},{"type":"image_url","image_url":{"url":"data:image/svg+xml;base64,PHN2Zz48L3N2Zz4="}},{"type":"text","text":"End of file."}]],"ok":[{"type":"text","text":"Read this file:"},{"type":"image_url","image_url":{"url":"data:image/svg+xml;base64,PHN2Zz48L3N2Zz4="}},{"type":"text","text":"End of file."}],"post":true}
-{"fn":"collapseTextParts","args":[[{"type":"text","text":"Read this file:"},{"type":"text","text":"café"},{"type":"text","text":"End of file."}]],"ok":[{"type":"text","text":"Read this file:"},{"type":"text","text":"café"},{"type":"text","text":"End of file."}],"post":true}
 {"fn":"collapseTextParts","args":[[{"type":"text","text":"go"}],{"preserveCacheControl":false}],"ok":"go","post":true}
 {"fn":"collapseTextParts","args":[[{"type":"text","text":"calling"}],{"preserveCacheControl":false}],"ok":"calling","post":true}
 {"fn":"collapseTextParts","args":[[{"type":"text","text":"Stable question","cache_control":{"type":"ephemeral"}}],{"preserveCacheControl":true}],"ok":[{"type":"text","text":"Stable question","cache_control":{"type":"ephemeral"}}],"post":true}
 {"fn":"collapseTextParts","args":[[{"type":"text","text":"Calling tool","cache_control":{"type":"ephemeral"}}],{"preserveCacheControl":true}],"ok":[{"type":"text","text":"Calling tool","cache_control":{"type":"ephemeral"}}],"post":true}
 {"fn":"collapseTextParts","args":[[{"type":"text","text":"hi"}],{"preserveCacheControl":false}],"ok":"hi","post":true}
 {"fn":"collapseTextParts","args":[[{"type":"text","text":"hi"}],{"preserveCacheControl":true}],"ok":"hi","post":true}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"hi"},{"type":"text","text":"there"}],{}],"ok":[{"type":"text","text":"hi"},{"type":"text","text":"there"}],"post":true}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"describe"},{"type":"image_url","image_url":{"url":"data:image/png;base64,ZmFrZQ=="}}],{}],"ok":[{"type":"text","text":"describe"},{"type":"image_url","image_url":{"url":"data:image/png;base64,ZmFrZQ=="}}],"post":true}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"hello"},{"type":"text","text":"world"}],{"preserveCacheControl":false,"modelMaxOutput":64000}],"ok":[{"type":"text","text":"hello"},{"type":"text","text":"world"}],"post":true}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"Read this file:"},{"type":"text","text":"# Hướng dẫn 🌿\nNội dung tiếng Việt"},{"type":"text","text":"End of file."}]],"ok":[{"type":"text","text":"Read this file:"},{"type":"text","text":"# Hướng dẫn 🌿\nNội dung tiếng Việt"},{"type":"text","text":"End of file."}],"post":true}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"Read this file:"},{"type":"image_url","image_url":{"url":"data:image/png;base64,iVBORw0KGgo="}},{"type":"text","text":"End of file."}]],"ok":[{"type":"text","text":"Read this file:"},{"type":"image_url","image_url":{"url":"data:image/png;base64,iVBORw0KGgo="}},{"type":"text","text":"End of file."}],"post":true}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"Read this file:"},{"type":"image_url","image_url":{"url":"data:image/svg+xml;base64,PHN2Zz48L3N2Zz4="}},{"type":"text","text":"End of file."}]],"ok":[{"type":"text","text":"Read this file:"},{"type":"image_url","image_url":{"url":"data:image/svg+xml;base64,PHN2Zz48L3N2Zz4="}},{"type":"text","text":"End of file."}],"post":true}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"Read this file:"},{"type":"text","text":"café"},{"type":"text","text":"End of file."}]],"ok":[{"type":"text","text":"Read this file:"},{"type":"text","text":"café"},{"type":"text","text":"End of file."}],"post":true}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"look"}],{"preserveCacheControl":false,"modelMaxOutput":64000}],"ok":"look","post":true}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"[Image from tool result call_1]"},{"type":"image_url","image_url":{"url":"data:image/png;base64,ZZZ"}}],{"preserveCacheControl":false,"modelMaxOutput":64000}],"ok":[{"type":"text","text":"[Image from tool result call_1]"},{"type":"image_url","image_url":{"url":"data:image/png;base64,ZZZ"}}],"post":true}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"answer"}],{"preserveCacheControl":false,"modelMaxOutput":64000}],"ok":"answer","post":true}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"[Image from tool result call_1]"},{"type":"image_url","image_url":{"url":"data:image/png;base64,IMG"}}],{"preserveCacheControl":false,"modelMaxOutput":64000}],"ok":[{"type":"text","text":"[Image from tool result call_1]"},{"type":"image_url","image_url":{"url":"data:image/png;base64,IMG"}}],"post":true}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"[Image from tool result toolu_1]"},{"type":"image_url","image_url":{"url":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="}}],{"preserveCacheControl":false,"modelMaxOutput":64000}],"ok":[{"type":"text","text":"[Image from tool result toolu_1]"},{"type":"image_url","image_url":{"url":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="}}],"post":true}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"[Image from tool result toolu_1]"},{"type":"image_url","image_url":{"url":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="}}],{"preserveCacheControl":false,"modelMaxOutput":200000}],"ok":[{"type":"text","text":"[Image from tool result toolu_1]"},{"type":"image_url","image_url":{"url":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="}}],"post":true}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"go"}],{"preserveCacheControl":false,"modelMaxOutput":131072}],"ok":"go","post":true}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"calling"}],{"preserveCacheControl":false,"modelMaxOutput":131072}],"ok":"calling","post":true}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"Read:"},{"type":"text","text":"# Hướng dẫn"}]],"ok":[{"type":"text","text":"Read:"},{"type":"text","text":"# Hướng dẫn"}],"post":true}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"Stable question","cache_control":{"type":"ephemeral"}}],{"preserveCacheControl":true,"modelMaxOutput":64000}],"ok":[{"type":"text","text":"Stable question","cache_control":{"type":"ephemeral"}}],"post":true}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"Calling tool","cache_control":{"type":"ephemeral"}}],{"preserveCacheControl":true,"modelMaxOutput":64000}],"ok":[{"type":"text","text":"Calling tool","cache_control":{"type":"ephemeral"}}],"post":true}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"hi"}],{"preserveCacheControl":false,"modelMaxOutput":64000}],"ok":"hi","post":true}
+{"fn":"collapseTextParts","args":[[{"type":"text","text":"hi"}],{"preserveCacheControl":true,"modelMaxOutput":64000}],"ok":"hi","post":true}
 {"fn":"collapseTextParts","args":[[{"type":"text","text":"u1"}],{}],"ok":"u1","post":true}
 {"fn":"collapseTextParts","args":[[{"type":"image_url","image_url":{"url":"data:image/png;base64,iVBORw0KGgo="}}],{}],"ok":[{"type":"image_url","image_url":{"url":"data:image/png;base64,iVBORw0KGgo="}}],"post":true}
 {"fn":"collapseTextParts","args":[[{"type":"text","text":"hi"}]],"ok":"hi","post":true}
@@ -143,12 +156,25 @@
 {"fn":"stripAnthropicBillingHeader","args":["You are a helpful math tutor.",0,["You are a helpful math tutor."]],"ok":"You are a helpful math tutor.","post":true}
 {"fn":"stripAnthropicBillingHeader","args":["You are a helper.",0,["You are a helper."]],"ok":"You are a helper.","post":true}
 {"fn":"stripAnthropicBillingHeader","args":["Describe the image.",0,["Describe the image."]],"ok":"Describe the image.","post":true}
-{"fn":"stripAnthropicBillingHeader","args":["You are Claude Code."],"ok":"You are Claude Code.","post":true}
-{"fn":"stripAnthropicBillingHeader","args":["Follow repo conventions."],"ok":"Follow repo conventions.","post":true}
 {"fn":"stripAnthropicBillingHeader","args":["rule1"],"ok":"rule1","post":true}
 {"fn":"stripAnthropicBillingHeader","args":["rule2"],"ok":"rule2","post":true}
+{"fn":"stripAnthropicBillingHeader","args":["You are Claude Code."],"ok":"You are Claude Code.","post":true}
+{"fn":"stripAnthropicBillingHeader","args":["Follow repo conventions."],"ok":"Follow repo conventions.","post":true}
 {"fn":"stripAnthropicBillingHeader","args":["USER_SYSTEM_PROMPT",0,["USER_SYSTEM_PROMPT"]],"ok":"USER_SYSTEM_PROMPT","post":true}
 {"fn":"stripAnthropicBillingHeader","args":["You are helpful.",0,["You are helpful."]],"ok":"You are helpful.","post":true}
+{"fn":"stripAnthropicBillingHeader","args":["be terse"],"ok":"be terse","post":true}
+{"fn":"stripAnthropicBillingHeader","args":["You are a security monitor."],"ok":"You are a security monitor.","post":true}
+{"fn":"stripAnthropicBillingHeader","args":["You are a security monitor.",0,["You are a security monitor."]],"ok":"You are a security monitor.","post":true}
+{"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: transient\nStable instructions"],"ok":"Stable instructions","post":true}
+{"fn":"stripAnthropicBillingHeader","args":["one"],"ok":"one","post":true}
+{"fn":"stripAnthropicBillingHeader","args":["two"],"ok":"two","post":true}
+{"fn":"stripAnthropicBillingHeader","args":["instructions"],"ok":"instructions","post":true}
+{"fn":"stripAnthropicBillingHeader","args":["prefix"],"ok":"prefix","post":true}
+{"fn":"stripAnthropicBillingHeader","args":["cached"],"ok":"cached","post":true}
+{"fn":"stripAnthropicBillingHeader","args":["uncached tail"],"ok":"uncached tail","post":true}
+{"fn":"stripAnthropicBillingHeader","args":["Stable prefix"],"ok":"Stable prefix","post":true}
+{"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: transient"],"ok":"","post":true}
+{"fn":"stripAnthropicBillingHeader","args":["Uncached tail"],"ok":"Uncached tail","post":true}
 {"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;\nFollow the project instructions.\nKeep answers concise.",0,["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;\nFollow the project instructions.\nKeep answers concise."]],"ok":"Follow the project instructions.\nKeep answers concise.","post":true}
 {"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli; cc_workload=cron;\nFollow the project instructions.\nKeep answers concise.",0,["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli; cc_workload=cron;\nFollow the project instructions.\nKeep answers concise."]],"ok":"Follow the project instructions.\nKeep answers concise.","post":true}
 {"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli; cc_is_subagent=true;\nFollow the project instructions.\nKeep answers concise.",0,["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli; cc_is_subagent=true;\nFollow the project instructions.\nKeep answers concise."]],"ok":"Follow the project instructions.\nKeep answers concise.","post":true}
@@ -178,17 +204,4 @@
 {"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;\n",0,["x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;\n"]],"ok":"","post":true}
 {"fn":"stripAnthropicBillingHeader","args":["Stable prefix",0,["Stable prefix"]],"ok":"Stable prefix","post":true}
 {"fn":"stripAnthropicBillingHeader","args":["Document x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;\nx-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;\nFollow the project instructions.\nKeep answers concise.",0,["Document x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;\nx-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;\nFollow the project instructions.\nKeep answers concise."]],"ok":"Document x-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;\nx-anthropic-billing-header: cc_version=2.1.322; cc_entrypoint=cli;\nFollow the project instructions.\nKeep answers concise.","post":true}
-{"fn":"stripAnthropicBillingHeader","args":["be terse"],"ok":"be terse","post":true}
-{"fn":"stripAnthropicBillingHeader","args":["You are a security monitor."],"ok":"You are a security monitor.","post":true}
-{"fn":"stripAnthropicBillingHeader","args":["You are a security monitor.",0,["You are a security monitor."]],"ok":"You are a security monitor.","post":true}
-{"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: transient\nStable instructions"],"ok":"Stable instructions","post":true}
-{"fn":"stripAnthropicBillingHeader","args":["one"],"ok":"one","post":true}
-{"fn":"stripAnthropicBillingHeader","args":["two"],"ok":"two","post":true}
-{"fn":"stripAnthropicBillingHeader","args":["instructions"],"ok":"instructions","post":true}
-{"fn":"stripAnthropicBillingHeader","args":["prefix"],"ok":"prefix","post":true}
-{"fn":"stripAnthropicBillingHeader","args":["cached"],"ok":"cached","post":true}
-{"fn":"stripAnthropicBillingHeader","args":["uncached tail"],"ok":"uncached tail","post":true}
-{"fn":"stripAnthropicBillingHeader","args":["Stable prefix"],"ok":"Stable prefix","post":true}
-{"fn":"stripAnthropicBillingHeader","args":["x-anthropic-billing-header: transient"],"ok":"","post":true}
-{"fn":"stripAnthropicBillingHeader","args":["Uncached tail"],"ok":"Uncached tail","post":true}
 {"fn":"stripAnthropicBillingHeader","args":["sys"],"ok":"sys","post":true}

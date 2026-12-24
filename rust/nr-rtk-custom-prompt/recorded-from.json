@@ -1,7 +1,7 @@
 {
   "unit": "open-sse/rtk/customPrompt.js",
   "files": 175,
-  "fingerprint": "620e97d898c4c77a",
+  "fingerprint": "ca536b4714393fef",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
@@ -10,8 +10,8 @@
   "cases": 219,
   "cases_hash": "0e2d69fe7ae008d9",
   "coverage": {
-    "lines": 9997,
-    "reached": 9475,
+    "lines": 10007,
+    "reached": 9485,
     "files": [
       {
         "file": "open-sse/config/appConstants.js",
@@ -285,8 +285,8 @@
       },
       {
         "file": "open-sse/providers/registry/codex.js",
-        "lines": 132,
-        "reached": 132,
+        "lines": 135,
+        "reached": 135,
         "missed": ""
       },
       {
@@ -1035,8 +1035,8 @@
       },
       {
         "file": "open-sse/translator/schema/blocks.js",
-        "lines": 51,
-        "reached": 51,
+        "lines": 58,
+        "reached": 58,
         "missed": ""
       },
       {
