@@ -95,6 +95,14 @@ for (const [name, openaiBody, claudeBody, answer] of shapes) {
 const lite = { model: "gpt-6.3-astra" };
 add("lite-chat-tools", "openai", { ...shapes[1][1], stream: true }, [sse(toolAnswer)], lite);
 add("lite-claude-tools", "claude", { ...shapes[1][2], stream: true }, [sse(toolAnswer)], lite);
+// "persistent" is a level of GPT-6.3 Astra only; anywhere else the original drops it.
+for (const model of ["gpt-6.3-astra", "gpt-6.2-sol", "gpt-6-astra"]) {
+  add(`persistent-chat-${model}`, "openai", chat({ stream: true, reasoning_effort: "persistent" }), [sse(textAnswer)], { model });
+  add(`persistent-claude-${model}`, "claude", claude({ stream: true, output_config: { effort: "persistent" } }), [sse(textAnswer)], { model });
+  add(`persistent-suffix-${model}`, "openai", chat({ stream: true }), [sse(textAnswer)], { model: `${model}(persistent)` });
+  add(`persistent-suffix-asked-${model}`, "openai", chat({ stream: true, reasoning_effort: "high" }), [sse(textAnswer)], { model: `${model}(persistent)` });
+  add(`persistent-responses-${model}`, "openai-responses", { input: [user("hi")], stream: true, reasoning: { effort: "persistent" } }, [sse(textAnswer)], { model });
+}
 add("extended-context", "openai", chat({ stream: true }), [sse(textAnswer)], { model: "gpt-6-astra[1m]" });
 add("review-model", "openai", chat({ stream: true }), [sse(textAnswer)], { model: "gpt-5.6-sol-review" });
 add("unknown-model", "openai", chat({ stream: true }), [sse(textAnswer)], { model: "gpt-next" });
@@ -136,6 +144,13 @@ for (const stream of [true, false]) {
   addR("text", {}, [sse(textAnswer)]);
   addR("string-input", { input: "hi" }, [sse(textAnswer)]);
   addR("cli-text", { prompt_cache_key: "0a1b2c3d-1111-4222-8333-444455556666", include: ["reasoning.encrypted_content"], reasoning: { effort: "high", summary: "auto" }, parallel_tool_calls: true, tool_choice: "auto", text: { verbosity: "low" } }, [sse(reasoningAnswer)], cli);
+  for (const model of ["gpt-6.3-astra", "gpt-6.2-sol", "gpt-6-astra"]) {
+    for (const level of ["high", "max", "persistent", "nonsense"]) {
+      addR(`cli-suffix-${level}-${model}`, { reasoning: { effort: "low", summary: "auto" } }, [sse(textAnswer)], { ...cli, model: `${model}(${level})` });
+      addR(`cli-suffix-bare-${level}-${model}`, { reasoning_effort: "low" }, [sse(textAnswer)], { ...cli, model: `${model}(${level})` });
+      add(`chat-suffix-${level}-${model}-${way}`, "openai", chat({ stream }), [sse(textAnswer)], { model: `${model}(${level})` });
+    }
+  }
   addR("cli-tools", { input: responsesHistory, tools: responsesTools }, [sse(toolAnswer)], cli);
   addR("cli-custom-tool", { tools: responsesTools }, [sse(customAnswer)], cli);
   addR("cli-lite-tools", { input: responsesHistory, tools: responsesTools }, [sse(toolAnswer)], { ...lite, ...cli });

@@ -9,7 +9,7 @@ use crate::seams::{
     BypassPolicy, ChatExecutor, CredentialRefresher, Hooks, Logger, RequestTrace, SaverClients,
     StreamSink, UsageStore,
 };
-use serde_json::{Value, json};
+use serde_json::{Map, Value, json};
 #[allow(
     clippy::too_many_arguments,
     reason = "the seam set mirrors the source's free variables (ADR-044)"
@@ -174,6 +174,48 @@ fn resolved_model(provider: &Value, requested: &Value) -> Value {
         .unwrap_or(model.id.as_str());
     let suffix = &requested[base.len()..];
     Value::String(format!("{upstream}{suffix}"))
+}
+
+/// `stripContinuityFields` (chatCore.js:55-64): encrypted reasoning means nothing to a chat provider.
+fn strip_continuity_fields(body: &mut Map<String, Value>) {
+    let messages = body.get_mut("messages").and_then(Value::as_array_mut);
+    for message in messages.into_iter().flatten() {
+        if let Some(message) = message.as_object_mut() {
+            message.shift_remove("encrypted_content");
+            message.shift_remove("reasoning_encrypted_content");
+        }
+    }
+}
+
+/// `chatCore.js:204-215`: Codex to Codex skips the translation, which would have applied the
+/// effort of the model name.
+fn apply_codex_suffix(
+    source: &Value,
+    model: &Value,
+    provider: &Value,
+    body: &mut Value,
+) -> Result<(), ChatCoreError> {
+    let mut asked = json!({});
+    nr_xlate_shared::concerns_thinking_unified::apply_thinking(
+        source.clone(),
+        model.clone(),
+        &mut asked,
+        provider.clone(),
+        nr_jsw::undefined(),
+    )
+    .map_err(ChatCoreError)?;
+    let effort = prop(&asked, "reasoning_effort");
+    let Some(body) = body.as_object_mut().filter(|_| nr_jsw::truthy(&effort)) else {
+        return Ok(());
+    };
+    let mut reasoning = match body.get("reasoning") {
+        Some(Value::Object(reasoning)) => reasoning.clone(),
+        _ => Map::new(),
+    };
+    reasoning.insert("effort".into(), effort);
+    body.insert("reasoning".into(), Value::Object(reasoning));
+    body.shift_remove("reasoning_effort");
+    Ok(())
 }
 
 /// Providers whose unknown models take their formats from a family table that is not ported
@@ -456,6 +498,10 @@ fn handle_chat_core_with_logger(
             );
         }
     }
+    // chatCore.js:203,232: an effort in the model name, `name(high)`, is not part of it.
+    let plain_model =
+        nr_xlate_shared::concerns_thinking_unified::strip_thinking_suffix(model.clone())
+            .map_err(ChatCoreError)?;
     let mut credentials_for_translate = Some(credentials.clone());
     // `chatCore.js:203` (`{ ...body, model }`: a new object over the same `messages` array) and
     // `translator/index.js:71` (`result` stays `body` until a pair translator returns a new
@@ -464,12 +510,12 @@ fn handle_chat_core_with_logger(
     let (mut translated, translated_is_body) = if passthrough {
         let mut out = body.clone();
         if let Some(obj) = out.as_object_mut() {
-            obj.insert("model".into(), model.clone());
+            obj.insert("model".into(), plain_model.clone());
         }
         if client_tool.as_str() == Some("claude") {
             nr_xlate_shared::formats_claude::normalize_claude_passthrough(
                 &mut out,
-                model.clone(),
+                plain_model.clone(),
                 provider.clone(),
             )
             .map_err(ChatCoreError)?;
@@ -520,8 +566,15 @@ fn handle_chat_core_with_logger(
         .cloned()
         .unwrap_or_else(|| json!(null));
     if let Some(o) = translated.as_object_mut() {
-        o.remove("_toolNameMap");
-        o.remove("_customToolNames");
+        o.shift_remove("_toolNameMap");
+        o.shift_remove("_customToolNames");
+        o.insert("model".into(), plain_model);
+        if !passthrough {
+            strip_continuity_fields(o);
+        }
+    }
+    if passthrough && provider == "codex" {
+        apply_codex_suffix(&source, &model, &provider, &mut translated)?;
     }
     if let Some(tools) = translated.get("tools").cloned() {
         let opts = json!({"clientTool":client_tool,"model":model,"messages":translated.get("messages").cloned().unwrap_or_else(|| json!([]))});
@@ -584,8 +637,12 @@ fn handle_chat_core_with_logger(
                 object.insert("model".into(), client_model.clone());
             }
             None => {
-                object.remove("model");
+                object.shift_remove("model");
             }
+        }
+        // The same object: the plain model name written above is the client body's too.
+        if translated_is_body && let Some(plain) = translated.get("model") {
+            object.insert("model".into(), plain.clone());
         }
         if shares_messages && let Some(messages) = translated.get("messages") {
             object.insert("messages".into(), messages.clone());
@@ -616,7 +673,7 @@ fn handle_chat_core_with_logger(
         let intent =
             nr_xlate_shared::concerns_thinking_unified::extract_thinking(translated.clone());
         let think = log.fmt_think(&intent.unwrap_or(Value::Null));
-        let think = Some(think).filter(|think| think != "null");
+        let think = Some(think).filter(|think| !think.is_empty());
         let think = think.map_or_else(String::new, |think| format!(" · THINK:{think}"));
         let formats = match (source.as_str().unwrap_or(""), target.as_str().unwrap_or("")) {
             (source, _) if passthrough => format!("{source} (passthrough)"),
@@ -748,7 +805,7 @@ fn handle_chat_core_with_logger(
                 json!({
                     "provider":provider.clone(), "model":model.clone(), "connectionId":connection.clone(),
                     "latency":{"ttft":0,"total":latency}, "tokens":{"prompt_tokens":0,"completion_tokens":0},
-                    "request":extract_request_config(&request_body, &model, &provider, stream), "providerRequest":translated.clone(),
+                    "request":extract_request_config(&request_body, stream), "providerRequest":translated.clone(),
                     "providerResponse":Value::Null, "response":{"error":message,"status":status_code,"thinking":Value::Null},
                     "pxpipe":nr_jsw::undefined(), "status":"error"
                 }),
@@ -860,7 +917,7 @@ fn handle_chat_core_with_logger(
         let latency = hooks.now_ms() - request_start_time;
         let detail_timestamp = hooks.now_ms();
         let detail = build_request_detail(
-            json!({"provider":provider.clone(),"model":model.clone(),"connectionId":connection.clone(),"latency":{"ttft":0,"total":latency},"tokens":{"prompt_tokens":0,"completion_tokens":0},"request":extract_request_config(&request_body, &model, &provider, stream),"providerRequest":result.get("transformedBody").cloned().unwrap_or_else(nr_jsw::undefined),"providerResponse":Value::Null,"response":{"error":message,"status":status_code,"thinking":Value::Null},"pxpipe":nr_jsw::undefined(),"status":"error"}),
+            json!({"provider":provider.clone(),"model":model.clone(),"connectionId":connection.clone(),"latency":{"ttft":0,"total":latency},"tokens":{"prompt_tokens":0,"completion_tokens":0},"request":extract_request_config(&request_body, stream),"providerRequest":result.get("transformedBody").cloned().unwrap_or_else(nr_jsw::undefined),"providerResponse":Value::Null,"response":{"error":message,"status":status_code,"thinking":Value::Null},"pxpipe":nr_jsw::undefined(),"status":"error"}),
             iso_ms(detail_timestamp),
             nr_jsw::undefined(),
             nr_jsw::undefined(),
@@ -920,7 +977,7 @@ fn handle_chat_core_with_logger(
             api_key: &api_key,
             endpoint: &endpoint,
             credentials: &credentials,
-            request: extract_request_config(&request_body, &model, &provider, stream),
+            request: extract_request_config(&request_body, stream),
             provider_request: if nr_jsw::truthy(&final_body) {
                 final_body
             } else {
@@ -1199,7 +1256,7 @@ fn handle_chat_core_with_logger(
     // `open-sse/handlers/chatCore/nonStreamingHandler.js:339`: detail timestamp follows latency end.
     let detail_timestamp = hooks.now_ms();
     let detail = build_request_detail(
-        json!({"provider":provider,"model":model,"connectionId":connection,"latency":{"ttft":latency_end-request_start_time,"total":latency_end-request_start_time},"tokens":usage_tokens,"request":extract_request_config(&request_body, &model, &provider, stream),"providerRequest":result.get("transformedBody").cloned().unwrap_or(nr_jsw::undefined()),"providerResponse":detail_provider_response,"response":{"content":detail_content,"thinking":detail_thinking,"finish_reason":detail_finish},"pxpipe":nr_jsw::undefined(),"status":"success"}),
+        json!({"provider":provider,"model":model,"connectionId":connection,"latency":{"ttft":latency_end-request_start_time,"total":latency_end-request_start_time},"tokens":usage_tokens,"request":extract_request_config(&request_body, stream),"providerRequest":result.get("transformedBody").cloned().unwrap_or(nr_jsw::undefined()),"providerResponse":detail_provider_response,"response":{"content":detail_content,"thinking":detail_thinking,"finish_reason":detail_finish},"pxpipe":nr_jsw::undefined(),"status":"success"}),
         iso_ms(detail_timestamp),
         prop(&raw, "endpoint"),
         nr_jsw::undefined(),

@@ -792,8 +792,8 @@ impl Logger for StdoutLogger {
             }
             "level" => intent
                 .get("level")
-                .map_or_else(|| "null".to_owned(), nr_jsw::to_string),
-            _ => "null".to_owned(),
+                .map_or_else(String::new, nr_jsw::to_string),
+            _ => String::new(),
         }
     }
     fn tag_for_session(&self, seed: &str) -> String {

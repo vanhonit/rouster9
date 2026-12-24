@@ -10,7 +10,7 @@ const ARTIFACT: &str = include_str!("../data/provider_registry.normalized.json")
 /// The upstream commit the artifact was generated from (`frozenCommit` in the artifact;
 /// `FROZEN_COMMIT` in rust/tools/generate-provider-registry.mjs). The guard and every test
 /// fixture read this one constant, so a regeneration updates exactly one place.
-pub const FROZEN_COMMIT_PREFIX: &str = "908cba51";
+pub const FROZEN_COMMIT_PREFIX: &str = "a905fa0e";
 
 /// A fake `frozenCommit` for test fixtures: the real prefix plus a non-hex tail, so a fixture
 /// never masquerades as a real commit while still passing the prefix guard.

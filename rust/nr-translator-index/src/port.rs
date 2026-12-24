@@ -314,8 +314,15 @@ pub fn translate_request_tracked(
         assign(&mut creds, "_clientSessionId", client_session_id.clone())?;
         *credentials = Some(creds.clone());
     }
+    let caps = nr_xlate_shared::providers_capabilities::get_capabilities_for_model(
+        provider.clone(),
+        model.clone(),
+        Some(undefined()),
+    )?;
+    let max_output = get_undefined(&caps, "maxOutput");
     let options = json!({
         "preserveCacheControl": is_str(&target_format, OPENAI) && quirk(&provider, "preserveCacheControl"),
+        "modelMaxOutput": if truthy(&max_output) { max_output } else { undefined() },
     });
 
     let mut responses_tools = Value::Null;

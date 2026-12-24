@@ -36,8 +36,8 @@ pub fn parse_suffix(model: &Value) -> (Value, Value) {
         json!({"mode":"none"})
     } else if raw == "auto" {
         json!({"mode":"auto"})
-    } else if raw == "ultra" {
-        json!({"mode":"level","level":"ultra"})
+    } else if raw == "ultra" || raw == "persistent" {
+        json!({"mode":"level","level":raw})
     } else if raw.bytes().all(|b| b.is_ascii_digit()) {
         json!({"mode":"budget","budget":crate::config::jsv::js_number(&Value::String(raw))})
     } else if effort_to_budget(&raw).is_some() {

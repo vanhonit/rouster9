@@ -1141,6 +1141,7 @@ version = "0.1.0"
 dependencies = [
  "nr-executors",
  "nr-jsw",
+ "nr-savers",
  "nr-xlate-shared",
  "serde_json",
 ]
@@ -1212,6 +1213,19 @@ dependencies = [
  "sha2 0.10.9",
  "tracing",
  "uuid",
+]
+
+[[package]]
+name = "nr-savers"
+version = "0.1.0"
+dependencies = [
+ "nr-jsw",
+ "nr-xlate-consts",
+ "nr-xlate-shared",
+ "regex",
+ "serde",
+ "serde_json",
+ "url",
 ]
 
 [[package]]

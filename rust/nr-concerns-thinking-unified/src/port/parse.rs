@@ -7,6 +7,9 @@ fn level_budget(value: &str) -> bool {
     )
 }
 
+/// `CODEX_PERSISTENT.level` (registry/codex.js).
+pub const PERSISTENT: &str = "persistent";
+
 // file.js:34-46
 pub fn parse_suffix(model: Value) -> Result<Value, String> {
     let Some(text) = model.as_str() else {
@@ -25,7 +28,7 @@ pub fn parse_suffix(model: Value) -> Result<Value, String> {
         json!({"mode": "none"})
     } else if raw == "auto" {
         json!({"mode": "auto"})
-    } else if raw == "ultra" || level_budget(&raw) {
+    } else if raw == "ultra" || raw == PERSISTENT || level_budget(&raw) {
         json!({"mode": "level", "level": raw})
     } else if raw.chars().all(|c| c.is_ascii_digit()) && !raw.is_empty() {
         let budget = raw.parse::<f64>().map_err(|e| e.to_string())?;

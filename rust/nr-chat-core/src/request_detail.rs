@@ -6,24 +6,11 @@ fn prop(v: &Value, key: &str) -> Value {
 }
 
 /// `extractRequestConfig` (`requestDetail.js:16-21`).
-pub fn extract_request_config(
-    body: &Value,
-    model: &Value,
-    provider: &Value,
-    stream: bool,
-) -> Value {
-    // Source `open-sse/handlers/chatCore.js:437,512`: extractRequestConfig(body, stream)
-    // reads the current body.model. Claude keeps the handler's provider/model body; other
-    // paths resolve the model before request-detail capture.
-    let request_model = if provider.as_str() == Some("claude") {
-        prop(body, "model")
-    } else {
-        model.clone()
-    };
+pub fn extract_request_config(body: &Value, stream: bool) -> Value {
     let messages = prop(body, "messages");
     let mut out = json!({
         "messages": if messages.is_truthy() { messages } else { json!([]) },
-        "model": request_model,
+        "model": prop(body, "model"),
         "stream": stream,
     });
     for key in [
@@ -141,14 +128,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn resolved_model_replaces_body_alias() {
-        let request = extract_request_config(
-            &json!({"model":"client-alias","messages":[]}),
-            &json!("resolved-upstream-model"),
-            &json!("openai"),
-            false,
+    fn the_model_is_the_one_of_the_body() {
+        let body = json!({"model": "client-model", "messages": []});
+        assert_eq!(
+            extract_request_config(&body, false)["model"],
+            "client-model"
         );
-        assert_eq!(request["model"], "resolved-upstream-model");
     }
 
     #[test]

@@ -157,6 +157,10 @@ fn upstream_model_id(model: &Value) -> String {
     format!("{base}{suffix}")
 }
 
+/// `CODEX_PERSISTENT.level` (registry/codex.js): Codex runs the long turn itself and sends no fixed
+/// effort.
+const PERSISTENT: &str = "persistent";
+
 /// `normalizeReasoningEffort(model, value)` (codex.js:167-174).
 fn normalize_effort(model: &str, value: Value) -> Value {
     let levels = CATALOG
@@ -164,6 +168,8 @@ fn normalize_effort(model: &str, value: Value) -> Value {
         .and_then(|catalog| catalog.thinking_levels_for(Some("codex"), Some(model)));
     let supported = |level: &str| levels.iter().flatten().any(|known| known == level);
     match value.as_str() {
+        Some(PERSISTENT) if supported(PERSISTENT) => json!("disabled"),
+        Some(PERSISTENT) => nr_jsw::undefined(),
         Some(level) if supported(level) => value,
         Some("none" | "minimal") if is_lite_model(model) => json!("low"),
         Some("ultra") if supported("max") => json!("max"),

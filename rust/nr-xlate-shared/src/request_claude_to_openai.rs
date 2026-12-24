@@ -45,7 +45,10 @@ pub fn claude_to_open_ai_request(
     result.insert("stream".into(), stream);
     let max = get(&body, "max_tokens");
     if truth(&max) {
-        let n = crate::formats_max_tokens::adjust_max_tokens(body.clone(), None)?;
+        // `opts.modelMaxOutput || undefined`: the real limit of the model.
+        let limit = opts.as_ref().map(|opts| get(opts, "modelMaxOutput"));
+        let ceiling = limit.and_then(|limit| limit.as_f64()).filter(|n| *n != 0.0);
+        let n = crate::formats_max_tokens::adjust_max_tokens(body.clone(), ceiling)?;
         result.insert("max_tokens".into(), nr_jsw::number(n));
     }
     let temperature = get(&body, "temperature");

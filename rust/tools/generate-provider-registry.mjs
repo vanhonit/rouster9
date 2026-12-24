@@ -30,7 +30,7 @@ import { getProviderModels } from "../../open-sse/config/providerModels.js";
 import { AI_PROVIDERS } from "@/shared/constants/providers.js";
 
 const GENERATOR_VERSION = "4";
-const FROZEN_COMMIT = "908cba51";
+const FROZEN_COMMIT = "a905fa0e";
 const DEFAULT_OUTPUT = new URL("../nr-catalog/data/provider_registry.normalized.json", import.meta.url);
 const SOURCE_FILES = [
   "open-sse/providers/registry/index.js",

@@ -362,7 +362,7 @@ pub fn stream_placeholder_detail(
             "connectionId": connection,
             "latency": {"ttft": 0, "total": latency},
             "tokens": {"prompt_tokens": 0, "completion_tokens": 0},
-            "request": extract_request_config(body, model, provider, stream),
+            "request": extract_request_config(body, stream),
             "providerRequest": final_body.cloned().unwrap_or_else(|| translated_body.clone()),
             "providerResponse": STREAMING_RAW_RESPONSE,
             "response": {"content": STREAMING_IN_PROGRESS, "thinking": Value::Null, "type": "streaming"},
@@ -533,8 +533,6 @@ pub fn stream_completion(
                     "tokens": detail_tokens,
                     "request": extract_request_config(
                         &ctx.translated_body,
-                        &ctx.model,
-                        &ctx.provider,
                         // chatCore.js:146-148: a pumped body is always classed streaming.
                         true,
                     ),

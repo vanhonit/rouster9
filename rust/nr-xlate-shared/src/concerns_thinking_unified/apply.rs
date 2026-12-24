@@ -6,7 +6,7 @@ use nr_jsw::props::{at, del, get, is_und, nullish, num, opt, set, truthy, und};
 use serde_json::{Map, Value, json};
 
 use super::extract::extract_thinking;
-use super::parse::parse_suffix;
+use super::parse::{PERSISTENT, parse_suffix};
 
 type Caps = Map<String, Value>;
 type Levels = Option<Vec<String>>;
@@ -808,14 +808,6 @@ pub fn apply_thinking(
     let parsed = parse_suffix(model)?;
     let clean_model = opt(&parsed, "cleanModel");
     let suffix_override = opt(&parsed, "override");
-    // const cfg = override || intent || extractThinking(body);
-    let cfg = if truthy(&suffix_override) {
-        suffix_override
-    } else if truthy(&intent) {
-        intent.clone()
-    } else {
-        extract_thinking(body.clone())?
-    };
     let caps = capabilities(&provider, &clean_model)?;
 
     // Model cannot reason: strip any stray thinking fields.
@@ -823,15 +815,24 @@ pub fn apply_thinking(
         strip_all(body)?;
         return Ok(body.clone());
     }
-    if !truthy(&cfg) {
-        return Ok(body.clone());
-    }
-
-    let fmt = resolve_format(&target_format, &provider, &caps)?;
     let levels = match clean_model.as_str() {
         Some(text) => thinking_levels(&provider, text)?,
         None => None,
     };
+    // A suffix this model does not know is ignored: `intent || extractThinking(body)` decides.
+    let is_persistent = opt(&suffix_override, "level") == PERSISTENT;
+    let knows_persistent = levels_include(&levels, &json!(PERSISTENT));
+    let cfg = if truthy(&suffix_override) && (!is_persistent || knows_persistent) {
+        suffix_override
+    } else if truthy(&intent) {
+        intent.clone()
+    } else {
+        extract_thinking(body.clone())?
+    };
+    if !truthy(&cfg) {
+        return Ok(body.clone());
+    }
+    let fmt = resolve_format(&target_format, &provider, &caps)?;
     // const display = typeof body.thinking?.display === "string" ? body.thinking.display : intent?.display;
     let body_display = opt(&opt(body, "thinking"), "display");
     let display = if body_display.is_string() {
