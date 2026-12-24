@@ -9,6 +9,14 @@
 //!
 //! Until the port lands, the probe answers the explicit `NOT_PORTED` row: the harness's RED
 //! baseline is the honest state, never a shape-matching imitation of the Node rows.
+/// Printed lines are kept for the dashboard's console page as well (`nr_jsw::console`).
+macro_rules! println {
+    ($($text:tt)*) => { nr_jsw::console::out(&format!($($text)*)) };
+}
+macro_rules! eprintln {
+    ($($text:tt)*) => { nr_jsw::console::err(&format!($($text)*)) };
+}
+
 pub mod core;
 pub mod error_result;
 pub mod forced_sse;
@@ -16,6 +24,7 @@ pub mod live_stream;
 pub mod non_streaming;
 pub mod recorders;
 pub mod request_detail;
+mod savers;
 pub mod seams;
 pub mod session_store;
 pub mod sse_stream;

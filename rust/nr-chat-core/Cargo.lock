@@ -837,9 +837,12 @@ dependencies = [
  "base64 0.22.1",
  "bcrypt",
  "getrandom 0.3.4",
+ "hmac",
  "jsonwebtoken",
+ "nr-jsw",
  "serde",
  "serde_json",
+ "sha2",
  "url",
 ]
 
@@ -858,6 +861,7 @@ dependencies = [
  "futures-util",
  "nr-executors",
  "nr-jsw",
+ "nr-savers",
  "nr-xlate-shared",
  "serde_json",
  "tokio",
@@ -880,6 +884,19 @@ name = "nr-jsw"
 version = "0.1.0"
 dependencies = [
  "serde_json",
+]
+
+[[package]]
+name = "nr-savers"
+version = "0.1.0"
+dependencies = [
+ "nr-jsw",
+ "nr-xlate-consts",
+ "nr-xlate-shared",
+ "regex",
+ "serde",
+ "serde_json",
+ "url",
 ]
 
 [[package]]

@@ -121,7 +121,7 @@ fn on_path(name: &str) -> bool {
     })
 }
 
-fn is_program(path: &Path) -> bool {
+pub(super) fn is_program(path: &Path) -> bool {
     let Ok(data) = fs::metadata(path) else {
         return false;
     };

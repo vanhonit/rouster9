@@ -8,6 +8,7 @@ publish = false
 [dependencies]
 nr-executors = { path = "../nr-executors" }
 nr-jsw = { path = "../nr-jsw" }
+nr-savers = { path = "../nr-savers" }
 nr-xlate-shared = { path = "../nr-xlate-shared" }
 serde_json = { version = "1", features = ["preserve_order"] }
 

@@ -4,6 +4,7 @@ use crate::error_result::{
     create_error_result, format_provider_error, parse_upstream_error, upstream_response_headers,
 };
 use crate::request_detail::{build_request_detail, extract_request_config};
+use crate::savers::{SaverInput, WithPxpipe};
 use crate::seams::{
     BypassPolicy, ChatExecutor, CredentialRefresher, Hooks, Logger, RequestTrace, SaverClients,
     StreamSink, UsageStore,
@@ -59,12 +60,8 @@ pub fn handle_chat_core_logged(
 }
 use crate::usage_tracking::{add_buffer_to_usage, usage_tokens_from_response};
 
-fn prop(value: &Value, key: &str) -> Value {
+pub(crate) fn prop(value: &Value, key: &str) -> Value {
     value.get(key).cloned().unwrap_or_else(nr_jsw::undefined)
-}
-
-fn text(value: &Value, key: &str) -> String {
-    prop(value, key).as_str().unwrap_or_default().to_owned()
 }
 
 /// `TOKEN_SAVER_HEADER` of `open-sse/config/runtimeConfig.js:127`.
@@ -307,7 +304,7 @@ fn handle_chat_core_with_logger(
     trace: &mut dyn RequestTrace,
     _sink: &mut dyn StreamSink,
     _refresh: &mut dyn CredentialRefresher,
-    _savers: &mut dyn SaverClients,
+    savers: &mut dyn SaverClients,
     bypass: &dyn BypassPolicy,
     executor: &mut dyn ChatExecutor,
     callbacks: &mut dyn crate::seams::Callbacks,
@@ -324,7 +321,7 @@ fn handle_chat_core_with_logger(
     // `non_streaming_clock_reads_are_pinned_to_source_indices`.
     let connection_for_session = prop(&call, "connectionId");
     // chatCore.js:62 `resolveSessionIdentity({headers, body, connectionId})` -> deriveSessionId.
-    let _core_session_id = crate::session_store::derive_session_id(&connection_for_session, hooks);
+    let core_session_id = crate::session_store::derive_session_id(&connection_for_session, hooks);
     // `open-sse/handlers/chatCore.js:365-370`: `createStreamController`'s `startTime` read
     // (the read table pins it here, right after the session reads). A live pump that builds
     // the controller itself starts from this value, handed out with the deferred placeholder.
@@ -407,7 +404,7 @@ fn handle_chat_core_with_logger(
         );
     trace.record(
         "logClientRawRequest",
-        json!([text(&raw, "endpoint"), client_log_body, headers]),
+        json!([prop(&raw, "endpoint"), client_log_body, headers]),
     );
     trace.record("logRawRequest", json!([log_body.clone()]));
     // `open-sse/handlers/chatCore.js:175`: FORMAT logger seam.
@@ -588,10 +585,6 @@ fn handle_chat_core_with_logger(
             object.insert("messages".into(), messages.clone());
         }
     }
-    if passthrough && client_tool.as_str() == Some("claude") {
-        nr_xlate_shared::formats_claude::anchor_claude_cache(&mut translated)
-            .map_err(ChatCoreError)?;
-    }
     // `open-sse/handlers/chatCore.js:252-269`: request summary through logger seam.
     if let Some(log) = logger.as_deref_mut() {
         let client_model = raw
@@ -605,11 +598,24 @@ fn handle_chat_core_with_logger(
                     model.as_str().unwrap_or("")
                 ))
             });
-        let msg_n = translated
-            .get("messages")
-            .and_then(Value::as_array)
-            .map_or(0, Vec::len);
-        let think = log.fmt_think(&translated.get("thinking").cloned().unwrap_or(Value::Null));
+        let count = |body: &Value, names: &[&str]| {
+            let lists = names.iter().filter_map(|name| body[*name].as_array());
+            lists.map(Vec::len).find(|count| *count > 0)
+        };
+        let msg_n = count(&translated, &["messages", "input", "contents"])
+            .or_else(|| count(&body, &["messages", "input"]))
+            .unwrap_or(0);
+        let tool_n = count(&translated, &["tools"]).or_else(|| count(&body, &["tools"]));
+        let tools = tool_n.map_or_else(String::new, |count| format!(" · {count} TOOL"));
+        let intent =
+            nr_xlate_shared::concerns_thinking_unified::extract_thinking(translated.clone());
+        let think = log.fmt_think(&intent.unwrap_or(Value::Null));
+        let think = Some(think).filter(|think| think != "null");
+        let think = think.map_or_else(String::new, |think| format!(" · THINK:{think}"));
+        let formats = match (source.as_str().unwrap_or(""), target.as_str().unwrap_or("")) {
+            (source, _) if passthrough => format!("{source} (passthrough)"),
+            (source, target) => format!("{source}→{target}"),
+        };
         let acc = credentials
             .get("connectionName")
             .and_then(Value::as_str)
@@ -625,25 +631,56 @@ fn handle_chat_core_with_logger(
             &log.tag_for_session(""),
             "▶",
             &format!(
-                "POST {} → {}/{} · FMT: {}→{} · {} · {} MSG · THINK:{} · ACC:{}",
+                "POST {} → {}/{} · FMT: {formats} · {} · {msg_n} MSG{tools}{think} · ACC:{acc}",
                 client_model.as_str().unwrap_or(""),
                 provider.as_str().unwrap_or(""),
                 model.as_str().unwrap_or(""),
-                source.as_str().unwrap_or(""),
-                target.as_str().unwrap_or(""),
                 if stream { "STREAM" } else { "JSON" },
-                msg_n,
-                think,
-                acc
             ),
         );
     }
-    // `chatCore.js:343`: the token-saver line. The other savers that add to it are refused
-    // before the core runs (`rust/app/src/units/nr_chat_gate.rs`).
-    if rtk_hits > 0
+    // `chatCore.js:290-349`: the other savers, then one line with all of them.
+    let savings = SaverInput {
+        call: &call,
+        body: &body,
+        received: &log_body,
+        session_seed: &core_session_id,
+        provider: provider.as_str().unwrap_or_default(),
+        model: &model,
+        format: final_format.as_str().unwrap_or_default(),
+        enabled: token_saver_enabled,
+    };
+    let mut used = Vec::new();
+    if rtk_hits > 0 {
+        used.push(format!("RTK:{rtk_hits}"));
+    }
+    // Headroom gives an OpenAI request a new list, which the client body does not see; what
+    // changes inside the old one, it does.
+    let shortened = savings.headroom(&mut translated, savers, logger.as_deref_mut());
+    let new_list = shortened && !translated_is_body && final_format != json!("claude");
+    savings.styles(&mut translated, &mut used);
+    savings.custom_prompt(&mut translated, &mut used);
+    if shares_messages
+        && !new_list
+        && let Some(object) = request_body.as_object_mut()
+        && let Some(messages) = translated.get("messages")
+    {
+        object.insert("messages".into(), messages.clone());
+    }
+    let summary = savings.pxpipe(&mut translated, savers, hooks, &mut used);
+    let usage = &mut WithPxpipe {
+        inner: usage,
+        summary,
+    };
+    if !used.is_empty()
         && let Some(log) = logger.as_deref_mut()
     {
-        log.line(&log.tag_for_session(""), "⚙", &format!("RTK:{rtk_hits}"));
+        log.line(&log.tag_for_session(""), "⚙", &used.join(" · "));
+    }
+    // `chatCore.js:352-354`: after every saver, because each can move the cache points.
+    if passthrough && client_tool.as_str() == Some("claude") {
+        nr_xlate_shared::formats_claude::anchor_claude_cache(&mut translated)
+            .map_err(ChatCoreError)?;
     }
     let connection = prop(&call, "connectionId");
     // `open-sse/handlers/chatCore.js:358`: `const pending = trackPendingRequest(model,
@@ -725,7 +762,7 @@ fn handle_chat_core_with_logger(
                     &log.tag_for_session(""),
                     "✗",
                     &format!(
-                        "ERROR 502 · {}/{} · {latency}ms\\n    {formatted}",
+                        "ERROR 502 · {}/{} · {latency}ms\n    {formatted}",
                         provider.as_str().unwrap_or(""),
                         model.as_str().unwrap_or("")
                     ),

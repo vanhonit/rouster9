@@ -92,7 +92,7 @@ fn first<const N: usize>(values: [&Value; N]) -> &Value {
 
 /// `decodeJwtPayload` (providerHelpers.js:34-46). The token came straight from the login server
 /// over TLS; like the original, this reads it and does not check its signature.
-fn jwt_payload(token: &Value) -> Value {
+pub fn jwt_payload(token: &Value) -> Value {
     let Some(parts) = token
         .as_str()
         .map(|text| text.split('.').collect::<Vec<_>>())

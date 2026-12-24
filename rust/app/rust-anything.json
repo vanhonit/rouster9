@@ -53,6 +53,8 @@
     {
       "name": "nr-oauth",
       "routes": [
+        "GET /api/oauth/claude/authorize",
+        "POST /api/oauth/claude/exchange",
         "GET /api/oauth/codex/authorize",
         "GET /api/oauth/codex/poll-status",
         "GET /api/oauth/codex/stop-proxy"
@@ -115,11 +117,22 @@
         "GET /api/usage/request-details",
         "GET /api/providers/{id}",
         "PUT /api/providers/{id}",
+        "GET /api/providers/{id}/overrides",
+        "PUT /api/providers/{id}/overrides",
         "GET /api/usage/providers",
         "GET /api/models",
         "PUT /api/models"
       ],
       "switch": "RUST_ANYTHING_UNIT_NR_DASHBOARD"
+    },
+    {
+      "name": "nr-console-log",
+      "routes": [
+        "GET /api/translator/console-logs",
+        "DELETE /api/translator/console-logs",
+        "GET /api/translator/console-logs/stream"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_NR_CONSOLE_LOG"
     },
     {
       "name": "nr-usage-stream",
@@ -136,8 +149,37 @@
       "switch": "RUST_ANYTHING_UNIT_NR_QUOTA"
     },
     {
+      "name": "nr-codex-import",
+      "routes": [
+        "POST /api/oauth/codex/import-token",
+        "POST /api/oauth/codex/bulk-import"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_NR_CODEX_IMPORT"
+    },
+    {
+      "name": "nr-models-extra",
+      "routes": [
+        "GET /api/providers/suggested-models",
+        "GET /api/providers/kilo/free-models",
+        "GET /api/models/catalog-sync",
+        "POST /api/models/catalog-sync"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_NR_MODELS_EXTRA"
+    },
+    {
+      "name": "nr-usage-extra",
+      "routes": [
+        "GET /api/usage/history",
+        "POST /api/usage/{id}/claude-reset",
+        "GET /api/usage/{id}/codex-reset-credits",
+        "POST /api/usage/{id}/codex-reset-credits"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_NR_USAGE_EXTRA"
+    },
+    {
       "name": "nr-probe",
       "routes": [
+        "POST /api/providers/{id}/test-models",
         "POST /api/providers/{id}/test",
         "GET /api/providers/{id}/models",
         "POST /api/providers/validate",
@@ -180,6 +222,29 @@
         "GET /api/tunnel/status"
       ],
       "switch": "RUST_ANYTHING_UNIT_NR_SETTINGS"
+    },
+    {
+      "name": "nr-savers",
+      "routes": [
+        "GET /api/headroom/status",
+        "POST /api/headroom/start",
+        "POST /api/headroom/stop",
+        "POST /api/headroom/restart",
+        "GET /api/headroom/extras",
+        "POST /api/headroom/extras",
+        "DELETE /api/headroom/extras",
+        "GET /api/headroom/proxy/{*path}",
+        "GET /api/pxpipe/status",
+        "GET /api/pxpipe/health",
+        "POST /api/pxpipe/health",
+        "GET /api/pxpipe/stats",
+        "GET /api/pxpipe/logs",
+        "POST /api/pxpipe/install",
+        "POST /api/pxpipe/start",
+        "POST /api/pxpipe/restart",
+        "POST /api/pxpipe/stop"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_NR_SAVERS"
     }
   ],
   "kind": "http",

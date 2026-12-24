@@ -11,6 +11,7 @@ use nr_chat_handler::ComboPlan;
 use nr_chat_handler::combo::{ComboRun, Observed, PeekState, Step, peek_deadline, supports};
 use serde_json::{Map, Value};
 
+use super::super::nr_console_log as console;
 use super::nr_chat_gate::NO_CONNECTIONS;
 use super::{
     Database, GateEnv, Member, READ_FAILED, RunOutcome, SendLogger, Shared, StdoutLogger,
@@ -55,7 +56,7 @@ pub(super) fn admit(
                 if !alone {
                     return Ok(Err(reason));
                 }
-                eprintln!("[RUST-CHAT] left out: {reason}");
+                console::warn("COMBO", &format!("Left out: {reason}"));
                 refused.get_or_insert(reason);
                 continue;
             }
@@ -97,12 +98,24 @@ async fn drive(job: ComboJob) -> Result<Response, String> {
         nr_chat_seams::js_date_get_time,
     )?;
     job.gate.committed.store(true, Ordering::SeqCst);
-    eprintln!("[RUST-CHAT] answered by Rust: combo {}", plan.name);
+    std::eprintln!("[RUST-CHAT] answered by Rust: combo {}", plan.name);
+    console::info(
+        "CHAT",
+        &format!(
+            "Combo \"{}\" with {} models (strategy: {}, sticky: {})",
+            plan.name,
+            plan.models.len(),
+            plan.strategy,
+            nr_jsw::js_to_string(&plan.sticky_limit),
+        ),
+    );
     let mut answers = Vec::new();
     loop {
         match run.next_step(now_ms()) {
             Step::Wait(ms) => tokio::time::sleep(std::time::Duration::from_millis(ms)).await,
             Step::Call(model) => {
+                let (turn, all) = (answers.len() + 1, plan.models.len());
+                console::info("COMBO", &format!("Trying model {turn}/{all}: {model}"));
                 let outcome = call_member(&job, model).await;
                 answers.push(observe(&mut run, outcome).await?);
             }
@@ -134,7 +147,8 @@ async fn call_member(job: &ComboJob, model: String) -> Result<RunOutcome, String
 async fn observe(run: &mut ComboRun, outcome: Result<RunOutcome, String>) -> Result<Kept, String> {
     match outcome {
         Ok(RunOutcome::Stream(value, job)) => {
-            let body = streaming_body(*job, SendLogger(Box::new(StdoutLogger)));
+            let logger = StdoutLogger { tag: job.ctx.tag };
+            let body = streaming_body(*job, SendLogger(Box::new(logger)));
             let (peek, has_content, body) = peek_body(body).await;
             observe_stream(run, &peek, has_content)?;
             Ok(Kept::Stream(response_from_stream(value, body)))

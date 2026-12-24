@@ -52,8 +52,16 @@ pub fn capabilities_from_service_kind(kind: Value) -> Result<Value, String> {
     Ok(result)
 }
 
-fn refine(base: Option<&Value>, model: &str) -> Result<Value, String> {
+fn refine(
+    base: Option<&Value>,
+    model: &str,
+    catalog_provider: Option<&str>,
+    provider: Option<&str>,
+) -> Result<Value, String> {
     let mut result = merged(base);
+    if let Value::Object(object) = &mut result {
+        nr_xlate_shared::catalog::overlay::apply(object, catalog_provider, model, provider);
+    }
     let should_add_vision = result.get("vision").and_then(Value::as_bool) != Some(true)
         && nr_xlate_shared::providers_vision_patterns::looks_like_vision_model(Value::String(
             model.into(),
@@ -80,10 +88,13 @@ pub fn get_capabilities_for_model(
         return Err("TypeError: model.includes is not a function".into());
     };
     let provider_string = js_string(&provider);
-    let _catalog_string = catalog_provider
-        .as_ref()
-        .map(js_string)
-        .unwrap_or_else(|| provider_string.clone());
+    let named = |value: &Value| nr_jsw::truthy(value).then(|| js_string(value));
+    let source_provider = named(&provider);
+    let source_catalog = match &catalog_provider {
+        Some(value) => named(value),
+        None => source_provider.clone(),
+    };
+    let (source_provider, source_catalog) = (source_provider.as_deref(), source_catalog.as_deref());
     let base = model_string.rsplit('/').next().unwrap_or(&model_string);
     let providers = table("PROVIDER_CAPABILITIES");
 
@@ -149,7 +160,7 @@ pub fn get_capabilities_for_model(
         .or_else(|| table_get(&models, &[&model_string]))
         .or_else(|| table_get(&models, &[&normalized]))
     {
-        return refine(Some(&value), &model_string);
+        return refine(Some(&value), &model_string, source_catalog, source_provider);
     }
     if let Some(patterns) = table("PATTERN_CAPABILITIES").as_array() {
         for item in patterns {
@@ -163,11 +174,16 @@ pub fn get_capabilities_for_model(
                     Value::String(model_string.clone()),
                 )? == Value::Bool(true);
             if matches {
-                return refine(item.get("caps"), &model_string);
+                return refine(
+                    item.get("caps"),
+                    &model_string,
+                    source_catalog,
+                    source_provider,
+                );
             }
         }
     }
-    refine(None, &model_string)
+    refine(None, &model_string, source_catalog, source_provider)
 }
 
 /// Source lines 990-992.

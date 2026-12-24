@@ -103,6 +103,8 @@ pub trait RequestTrace {
 /// Optional logger marker passed by the F4 handler. `chatCore.js:175,188-190,252-269,353-354`.
 pub trait Logger {
     fn debug(&mut self, tag: &str, message: &str);
+    fn info(&mut self, _tag: &str, _message: &str) {}
+    fn warn(&mut self, _tag: &str, _message: &str) {}
     fn line(&mut self, req_tag: &str, icon: &str, text: &str);
     fn error_line(&mut self, req_tag: &str, icon: &str, text: &str);
     fn fmt_think(&self, thinking: &Value) -> String;
@@ -131,7 +133,17 @@ pub trait Callbacks {
     fn on_disconnect(&mut self);
 }
 
-pub trait SaverClients {}
+/// The programs behind the savers that need one; without them those savers do nothing.
+pub trait SaverClients {
+    fn headroom(&mut self) -> Option<&mut dyn nr_savers::HeadroomFetch> {
+        None
+    }
+    fn pxpipe(&mut self) -> Option<&mut dyn nr_savers::PxpipeTransform> {
+        None
+    }
+    /// `onPxpipeEvent`: what PXPipe did with a request.
+    fn on_pxpipe(&mut self, _provider: &str, _model: &Value, _summary: &Value) {}
+}
 pub trait BypassPolicy {
     fn bypass(&self) -> Option<Value>;
 }

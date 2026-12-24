@@ -28,9 +28,11 @@ use nr_executors::transport::BodyStream;
 use serde_json::{Map, Value, json};
 
 use self::nr_chat_live::{
-    DbUsage, LiveCoreHooks, LiveExecHooks, LiveExecutor, LiveTrace, NoBypass, NoRefresh, NoSavers,
-    NoSink, ReqwestTransport, StdoutLogger,
+    DbUsage, LiveCoreHooks, LiveExecHooks, LiveExecutor, LiveTrace, NoBypass, NoRefresh, NoSink,
+    ReqwestTransport, StdoutLogger,
 };
+use super::nr_console_log as console;
+use super::nr_savers::LiveSavers;
 use crate::db::Database;
 use crate::original::{self, Original};
 use crate::peer::{self, PeerContext};
@@ -60,7 +62,13 @@ fn standalone(req: &Request) -> bool {
 /// Hybrid: Node answers. Standalone: 501 carrying `reason`.
 async fn fallback(req: Request, reason: &str) -> Response {
     match req.extensions().get::<Original>().cloned() {
-        Some(original) if original.is_standalone() => original::port_gap(reason),
+        Some(original) if original.is_standalone() => {
+            console::warn(
+                "CHAT",
+                &format!("Not supported by the Rust server: {reason}"),
+            );
+            original::port_gap(reason)
+        }
         Some(original) => original::proxy(axum::extract::State(original), req).await,
         None => StatusCode::INTERNAL_SERVER_ERROR.into_response(),
     }
@@ -151,6 +159,8 @@ struct PumpCtx {
     /// `streamingHandler.js:130` `streamDetailId`: row (1)'s id, captured from the `DbUsage`
     /// seam after the core ran; the pump's row (2) updates the same row.
     detail_id: Option<String>,
+    /// What PXPipe did with the request; `None` when it is off.
+    pxpipe: Option<Value>,
     /// `chatCore.js:358` `pending`: the handle the pre-pump core started; the pump's
     /// `onTerminal: trackDone` (chatCore.js:563) finishes it at the stream's terminal.
     pending_handle: Option<nr_db::repos::usage_repo::PendingHandle>,
@@ -163,6 +173,8 @@ struct PumpCtx {
     credentials: Value,
     /// chat.js `userAgent`: `buildTransformStream` reads it.
     user_agent: String,
+    /// The dot of the conversation's console lines.
+    tag: &'static str,
 }
 
 /// The pump context plus the retained upstream body: one committed streaming request.
@@ -262,7 +274,7 @@ fn now_ms() -> f64 {
 struct StderrSink;
 impl nr_chat_seams::LogSink for StderrSink {
     fn warn(&mut self, line: &str) {
-        eprintln!("{line}");
+        eprintln!("[{}] {line}", console::time());
     }
     fn error(&mut self, line: &str) {
         eprintln!("{line}");
@@ -325,18 +337,42 @@ impl nr_chat_handler::seams::AuthProvider for Auth {
     ) -> Option<Value> {
         let phase = self.0.borrow().phase;
         if phase == Phase::Pending {
-            let decision = with_db(&self.0, None, |db, live| {
+            let mut decision = with_db(&self.0, None, |db, live| {
                 gate(db, live, provider, model).map(Some)
             });
+            // auth.js:113-116. Without Node behind it, Rust answers the 404 of a provider that has
+            // no account; one that needs none is still selected there and stays refused.
+            let alone = self.0.borrow().gate.alone;
+            if alone
+                && matches!(&decision, Some(Err(reason)) if reason == nr_chat_gate::NO_CONNECTIONS)
+            {
+                let absent = with_db(&self.0, false, |db, _| {
+                    let none = Value::Array(Vec::new());
+                    nr_chat_seams::get_provider_credentials(
+                        db,
+                        provider,
+                        Some(&none),
+                        Some(model),
+                        opts,
+                        now_ms(),
+                    )
+                    .map(|selected| selected.is_null())
+                });
+                if absent {
+                    console::warn("AUTH", &format!("No credentials for {provider}"));
+                    decision = Some(Ok(()));
+                }
+            }
             let mut live = self.0.borrow_mut();
             match decision {
                 Some(Ok(())) => {
-                    eprintln!("[RUST-CHAT] answered by Rust: {provider}/{model}");
+                    // Terminal only, as the next one: the console page has the request's line.
+                    std::eprintln!("[RUST-CHAT] answered by Rust: {provider}/{model}");
                     live.phase = Phase::Committed;
                     live.gate.committed.store(true, Ordering::SeqCst);
                 }
                 Some(Err(reason)) => {
-                    eprintln!("[RUST-CHAT] deferred to Node: {reason}");
+                    std::eprintln!("[RUST-CHAT] deferred to Node: {reason}");
                     live.phase = Phase::Deferred;
                     live.deferred = Some(reason);
                 }
@@ -560,11 +596,17 @@ impl nr_chat_handler::seams::SmartRouter for Router {
 
 struct Logger;
 impl nr_chat_handler::seams::Logger for Logger {
-    fn debug(&mut self, _source: &str, _args: &[Value]) {}
-    fn warn(&mut self, _source: &str, _args: &[Value]) {}
-    fn info(&mut self, _source: &str, _args: &[Value]) {}
+    fn debug(&mut self, source: &str, args: &[Value]) {
+        console::debug(source, &console::with_data(args));
+    }
+    fn warn(&mut self, source: &str, args: &[Value]) {
+        console::warn(source, &console::with_data(args));
+    }
+    fn info(&mut self, source: &str, args: &[Value]) {
+        console::info(source, &console::with_data(args));
+    }
     fn error_line(&mut self, source: &str, args: &[Value]) {
-        eprintln!("[{source}] {}", Value::Array(args.to_vec()));
+        console::error(source, &console::with_data(args));
     }
 }
 
@@ -617,6 +659,19 @@ impl nr_chat_core::seams::Callbacks for LiveCallbacks {
     fn on_disconnect(&mut self) {}
 }
 
+/// `sessionSeed` (chatCore.js:69-76): the client's session, else the account.
+fn conversation_tag(call: &Value, provider: &str) -> &'static str {
+    let (request, account) = (&call["clientRawRequest"], &call["connectionId"]);
+    let session = nr_xlate_shared::utils_session_manager::conversation_session(
+        &request["headers"],
+        &call["body"],
+        account,
+        provider,
+    );
+    let account = account.as_str().unwrap_or_default();
+    console::tag_for_session(session.as_deref().unwrap_or(account))
+}
+
 struct Core(Shared);
 impl nr_chat_handler::seams::ChatCore for Core {
     /// chat.js:312 `handleChatCore(...)` over the live adapters of `nr_chat_live`.
@@ -655,6 +710,7 @@ impl nr_chat_handler::seams::ChatCore for Core {
                 .unwrap_or(Value::Null),
             started_at_ms: self.0.borrow().started_at_ms,
             detail_id: None,
+            pxpipe: None,
             pending_handle: None,
             stream_formats: None,
             credentials: Value::Null,
@@ -662,7 +718,9 @@ impl nr_chat_handler::seams::ChatCore for Core {
                 .as_str()
                 .unwrap_or("")
                 .to_owned(),
+            tag: conversation_tag(&args, provider),
         };
+        let mut logger = StdoutLogger { tag: ctx.tag };
         // chatCore.js:146-148 classes a body as streaming unless `stream` is exactly false —
         // the same test the gate applies (`nr_chat_gate::non_streaming`). Only such a body
         // can end with a live upstream body to hand to the axum layer.
@@ -691,6 +749,7 @@ impl nr_chat_handler::seams::ChatCore for Core {
                 .unwrap_or_else(|| json!({})),
         };
         let mut usage = DbUsage::new(Arc::clone(&database));
+        let mut savers = LiveSavers::new(handle.clone(), &database);
         let result = nr_chat_core::handle_chat_core_logged(
             args,
             &mut LiveCoreHooks::new(handle),
@@ -698,11 +757,11 @@ impl nr_chat_handler::seams::ChatCore for Core {
             &mut LiveTrace,
             &mut NoSink,
             &mut NoRefresh,
-            &mut NoSavers,
+            &mut savers,
             &NoBypass,
             &mut executor,
             &mut callbacks,
-            &mut StdoutLogger,
+            &mut logger,
         );
         if let Some(reason) = executor.unsupported.take() {
             return self.fail(reason);
@@ -718,6 +777,7 @@ impl nr_chat_handler::seams::ChatCore for Core {
                     // chatCore.js:558 `buildOnStreamComplete` carries the `streamDetailId`
                     // row (1) was saved under; the seam captured it during the save.
                     ctx.detail_id = usage.last_detail_id.take();
+                    ctx.pxpipe = savers.summary.take();
                     // chatCore.js:563 `onTerminal: trackDone`: the pump finishes the handle
                     // the core started; the seam captured it during the start.
                     ctx.pending_handle = usage.last_pending_handle.take();
@@ -883,7 +943,7 @@ fn run_handler(
             _ if shared.borrow().failed => RunOutcome::Original(READ_FAILED.to_owned()),
             Ok(plan) => RunOutcome::Combo(plan),
             Err(reason) => {
-                eprintln!("[RUST-CHAT] deferred to Node: {reason}");
+                std::eprintln!("[RUST-CHAT] deferred to Node: {reason}");
                 RunOutcome::Original(reason)
             }
         };
@@ -919,10 +979,12 @@ fn run_handler(
                                     endpoint: Value::Null,
                                     started_at_ms,
                                     detail_id: None,
+                                    pxpipe: None,
                                     pending_handle: None,
                                     stream_formats: None,
                                     credentials: Value::Null,
                                     user_agent: String::new(),
+                                    tag: "",
                                 }),
                             }),
                         );
@@ -1113,7 +1175,7 @@ fn streaming_body(job: PumpJob, logger: SendLogger) -> Body {
             hooks,
             io_hooks,
             usage: DbUsage::new(Arc::clone(&database)),
-            complete_usage: DbUsage::new(Arc::clone(&database)),
+            complete_usage: DbUsage::new(Arc::clone(&database)).with_pxpipe(ctx.pxpipe),
             done: DoneCtx {
                 provider: ctx.provider,
                 model: ctx.model,
@@ -1127,7 +1189,7 @@ fn streaming_body(job: PumpJob, logger: SendLogger) -> Body {
             },
             done_line: None,
             logger,
-            sink_logger: SendLogger(Box::new(StdoutLogger)),
+            sink_logger: SendLogger(Box::new(StdoutLogger { tag: ctx.tag })),
             debug_enabled: STREAM_DEBUG_ENABLED,
             tx,
             request_abort: abort,
@@ -1318,7 +1380,7 @@ impl PumpRun {
                     println!("[{tag}] {text}");
                 }
             };
-            let mut time = || time_string();
+            let mut time = console::time;
             // `chatCore.js:563` `onTerminal: trackDone` = `pending.finish()` at the stream's
             // terminal (`stream.js:116 finalizeStream`). The repo's pending state is
             // process-global and its handle is `Copy`, so the pump finishes the handle the
@@ -1549,17 +1611,6 @@ fn stream_error_bytes_for_format(message: &str, client_format: &Value) -> Vec<u8
     .unwrap_or_default()
 }
 
-/// streamHandler.js:6-8 `getTimeString` (HH:MM:SS); the launcher logs in UTC.
-fn time_string() -> String {
-    let seconds = (now_ms() as i64 / 1000).rem_euclid(86_400);
-    format!(
-        "{:02}:{:02}:{:02}",
-        seconds / 3600,
-        (seconds % 3600) / 60,
-        seconds % 60
-    )
-}
-
 /// `NR_RUST_CHAT=1` turns the Rust path on; off by default.
 fn rust_chat_enabled() -> bool {
     std::env::var("NR_RUST_CHAT").is_ok_and(|value| value == "1")
@@ -1672,10 +1723,10 @@ async fn handle_switched(
             .await
         }
         Ok(RunOutcome::Answer(value)) => response_from_handler(value),
-        Ok(RunOutcome::Stream(value, job)) => response_from_stream(
-            value,
-            streaming_body(*job, SendLogger(Box::new(StdoutLogger))),
-        ),
+        Ok(RunOutcome::Stream(value, job)) => {
+            let logger = StdoutLogger { tag: job.ctx.tag };
+            response_from_stream(value, streaming_body(*job, SendLogger(Box::new(logger))))
+        }
         Ok(RunOutcome::Original(reason)) => {
             fallback(Request::from_parts(parts, Body::from(bytes)), &reason).await
         }
@@ -1885,6 +1936,89 @@ mod tests {
         outcome(router.oneshot(request).await.unwrap()).await
     }
 
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn standalone_provider_overrides_routes() {
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let db = Arc::new(database(&temp));
+        let path = "/api/providers/claude/overrides";
+        let answer = standalone_send(Some(db.clone()), "GET", path, "127.0.0.1", "").await;
+        assert_eq!(answer.0, 200, "{}", answer.1);
+        let body: Value = serde_json::from_str(&answer.1).unwrap();
+        assert!(
+            body["builtinHeaders"]
+                .as_object()
+                .is_some_and(|h| !h.is_empty())
+        );
+        let alias = standalone_send(
+            Some(db.clone()),
+            "GET",
+            "/api/providers/cc/overrides",
+            "127.0.0.1",
+            "",
+        )
+        .await;
+        assert_eq!(answer, alias);
+        let saved = |db: &Arc<Database>| {
+            db.call("getSettings", &[]).unwrap().unwrap()["providerOverrides"]["claude"].clone()
+        };
+        // (payload, status, the answer's headers, the saved headers)
+        for (payload, status, shown, stored) in [
+            (r#"{"headers":{"Authorization":"fake"}}"#, 400, None, None),
+            (r#"{"headers":{"X-Token":"[REDACTED]"}}"#, 400, None, None),
+            (
+                r#"{"headers":{"X-Test":"value","X-Token":"fake-secret"}}"#,
+                200,
+                Some(json!({"X-Test":"value","X-Token":"[REDACTED]"})),
+                Some(json!({"X-Test":"value","X-Token":"fake-secret"})),
+            ),
+            // The form is filled from GET: the placeholder keeps the saved value.
+            (
+                r#"{"headers":{"X-Test":"new","X-Token":"[REDACTED]"}}"#,
+                200,
+                Some(json!({"X-Test":"new","X-Token":"[REDACTED]"})),
+                Some(json!({"X-Test":"new","X-Token":"fake-secret"})),
+            ),
+            (r#"{"headers":{}}"#, 200, Some(json!({})), None),
+        ] {
+            let answer = standalone_send(Some(db.clone()), "PUT", path, "127.0.0.1", payload).await;
+            assert_eq!(answer.0, status, "{}", answer.1);
+            assert!(!answer.1.contains("fake-secret"));
+            if let Some(shown) = shown {
+                let body: Value = serde_json::from_str(&answer.1).unwrap();
+                assert_eq!(body["headers"], shown);
+            }
+            assert_eq!(saved(&db).get("headers").cloned(), stored, "{payload}");
+        }
+        nr_db::runtime::reset();
+    }
+
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn standalone_providers_client_route() {
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let db = Arc::new(database(&temp));
+        for (name, active) in [("a", true), ("b", false)] {
+            db.call("createProviderConnection", &[json!({"provider":"glm","authType":"apikey","name":name,"isActive":active,"apiKey":"fake-only"})]).unwrap().unwrap();
+        }
+        let answer = standalone_send(Some(db.clone()), "GET", "/api/providers/client?page=1&pageSize=20&accountStatus=active&sort=priority&provider=glm", "127.0.0.1", "").await;
+        assert_eq!(answer.0, 200, "{}", answer.1);
+        let result: Value = serde_json::from_str(&answer.1).unwrap();
+        assert_eq!(result["pagination"]["total"], 1);
+        assert_eq!(result["totals"]["providerFilteredConnections"], 2);
+        assert_eq!(result["connections"].as_array().unwrap().len(), 1);
+        assert!(!answer.1.contains("fake-only"));
+        nr_db::runtime::reset();
+    }
+
     fn assert_gap(answer: &(u16, String), reason: &str) {
         assert_eq!(answer.0, 501, "{}", answer.1);
         let body: Value = serde_json::from_str(&answer.1).unwrap();
@@ -1914,14 +2048,14 @@ mod tests {
             let answer = standalone_send(
                 None,
                 "GET",
-                "/api/headroom/status?key=fake-query-value",
+                "/api/translator/load?key=fake-query-value",
                 peer,
                 "",
             )
             .await;
             // The pages show `error` as it is, so it is text.
             let body: Value = serde_json::from_str(&answer.1).unwrap();
-            let told = "Not available in the Rust server yet: GET /api/headroom/status";
+            let told = "Not available in the Rust server yet: GET /api/translator/load";
             assert_eq!((answer.0, &body["error"]), (501, &json!(told)));
             assert!(!answer.1.contains("fake-query-value"), "{}", answer.1);
         }
@@ -1940,16 +2074,19 @@ mod tests {
             .unwrap()
             .unwrap();
         // No NR_RUST_CHAT: the reason comes from past the switch.
-        let answer = standalone_send(
-            Some(Arc::clone(&db)),
-            "POST",
-            "/v1/chat/completions",
-            "127.0.0.1",
-            r#"{"model":"gpt-4o"}"#,
-        )
-        .await;
+        let send = async |body: &str| {
+            let path = "/v1/chat/completions";
+            standalone_send(Some(Arc::clone(&db)), "POST", path, "127.0.0.1", body).await
+        };
+        // A provider that needs no account is served by the original, not yet by Rust.
+        let answer = send(r#"{"model":"opencode/big-pickle"}"#).await;
         assert_gap(&answer, "not ported in standalone mode: ");
         assert!(!answer.1.contains("disabled"), "{}", answer.1);
+        // One that has no account gets the original's 404.
+        let answer = send(r#"{"model":"gpt-4o"}"#).await;
+        assert_eq!(answer.0, 404, "{}", answer.1);
+        let told = "No active credentials for provider: openai";
+        assert!(answer.1.contains(told), "{}", answer.1);
         nr_db::runtime::reset();
     }
 
@@ -2407,6 +2544,51 @@ mod tests {
         nr_db::runtime::reset();
     }
 
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+    async fn claude_quota_live_refresh() {
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let db = Arc::new(database(&temp));
+        let seen: Seen = Arc::default();
+        let log = seen.clone();
+        let app = axum::Router::new().fallback(move |req: Request| {
+            let log = log.clone();
+            async move {
+                let path = req.uri().path().to_owned();
+                let auth = req.headers().get("authorization").and_then(|v| v.to_str().ok()).unwrap_or_default().to_owned();
+                log.lock().unwrap().push(json!({"path": path, "auth": auth}));
+                match path.as_str() {
+                    "/v1/oauth/token" => (StatusCode::OK, axum::Json(json!({"access_token":"new-claude-at","refresh_token":"new-claude-rt","expires_in":86400}))),
+                    "/api/oauth/usage" if auth == "Bearer new-claude-at" => (StatusCode::OK, axum::Json(json!({"five_hour":{"utilization":25}}))),
+                    _ => (StatusCode::UNAUTHORIZED, axum::Json(json!({"error":"expired"}))),
+                }
+            }
+        });
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        let server = tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+        *nr_chat_live::tests_redirect::TARGET.lock().unwrap() = Some(format!("http://{address}"));
+        let row = db.call("createProviderConnection", &[json!({"provider":"claude","authType":"oauth","accessToken":"old-claude-at","refreshToken":"quota-test-claude-rt","expiresAt":"2099-01-01T00:00:00.000Z","isActive":true})]).unwrap().unwrap();
+        let id = row["id"].as_str().unwrap();
+        let answer = crate::units::nr_quota::tests::get(&db, id, true).await;
+        *nr_chat_live::tests_redirect::TARGET.lock().unwrap() = None;
+        server.abort();
+        let saved = connection(&db, id);
+        nr_db::runtime::reset();
+        assert_eq!(answer.0, 200, "{}", answer.1);
+        assert_eq!(answer.1["quotas"]["session (5h)"]["remaining"], 75);
+        assert_eq!(
+            paths(&seen),
+            ["/api/oauth/usage", "/v1/oauth/token", "/api/oauth/usage"]
+        );
+        assert_eq!(saved["accessToken"], "new-claude-at");
+        assert_eq!(saved["refreshToken"], "new-claude-rt");
+    }
+
     /// The Test button: a login the provider refuses is renewed once, saved and marked as working.
     #[expect(
         clippy::await_holding_lock,
@@ -2739,6 +2921,7 @@ mod tests {
         seen.lock().unwrap().push(json!({
             "path": uri.path(),
             "authorization": headers.get("authorization").and_then(|v| v.to_str().ok()),
+            "x-test": headers.get("x-test").and_then(|v| v.to_str().ok()),
             "body": String::from_utf8_lossy(&payload),
         }));
         Response::builder()
@@ -2963,6 +3146,34 @@ mod tests {
         nr_db::runtime::reset();
     }
 
+    /// base.js:133: a header saved through the dashboard reaches the provider until it is cleared.
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn live_provider_override_header_reaches_the_upstream() {
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let (base, seen) = fake_upstream(200, &completion()).await;
+        let (db, _id) = live_database(&temp, PROVIDER, &base, json!({}));
+        let path = format!("/api/providers/{PROVIDER}/overrides");
+        for (payload, expected) in [
+            (r#"{"headers":{"X-Test":"mine"}}"#, json!("mine")),
+            (r#"{"headers":{}}"#, Value::Null),
+        ] {
+            let saved = standalone_send(Some(db.clone()), "PUT", &path, "127.0.0.1", payload).await;
+            assert_eq!(saved.0, 200, "{}", saved.1);
+            let (status, body) = post_live(&db, true, chat_body(PROVIDER)).await;
+            assert_eq!(status, 200, "{body}");
+            let last = seen.lock().unwrap().last().cloned().unwrap();
+            assert_eq!(last["x-test"], expected);
+            assert_eq!(last["authorization"], format!("Bearer {FAKE_KEY}"));
+        }
+        assert_eq!(seen.lock().unwrap().len(), 2);
+        nr_db::runtime::reset();
+    }
+
     /// ADR-049: RTK is on by default (settingsRepo.js:52); a tool result now stays in Rust and
     /// reaches the upstream compressed (chatCore.js:289), a read tool's result untouched.
     #[expect(
@@ -3009,8 +3220,8 @@ mod tests {
         let (base, seen) = fake_upstream(200, &completion()).await;
         let (db, id) = live_database(&temp, PROVIDER, &base, json!({}));
         let before = selection_state(&connection(&db, &id));
-        // A token saver the Rust core does not run.
-        db.call("updateSettings", &[json!({"headroomEnabled": true})])
+        // The one switch of the Token Saver page the Rust core refuses.
+        db.call("updateSettings", &[json!({"reaAllowEnabled": true})])
             .unwrap()
             .unwrap();
         let answer = post_live(&db, true, chat_body(PROVIDER)).await;

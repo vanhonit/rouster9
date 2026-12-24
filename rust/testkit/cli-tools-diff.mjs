@@ -81,7 +81,7 @@ let server;
 try {
   server = spawn(path.join(root, "rust/app/target/debug/record-launcher"), [], {
     stdio: "ignore",
-    env: { PATH, ...shared, HOME: rustHome, DATA_DIR: path.join(rustHome, "data"), NROUTER_RUN_MODE: "standalone", NODE_ENV: "production", HOST: "127.0.0.1", PORT: String(port) },
+    env: { PATH, ...shared, HOME: rustHome, DATA_DIR: path.join(rustHome, "data"), NROUTER_RUN_MODE: "standalone", MODEL_CATALOG_SYNC: "off", NODE_ENV: "production", HOST: "127.0.0.1", PORT: String(port) },
   });
   for (let i = 0; i < 80; i += 1) {
     if (await realFetch(`${base}/api/health`).then((answer) => answer.ok, () => false)) break;

@@ -702,6 +702,76 @@ fn test_model(context: &Context<'_>, body: &[u8]) -> Answer {
     Ok((200, answer))
 }
 
+/// How many models of one account are tested at a time. The original starts them all at once.
+const TESTS_AT_ONCE: usize = 4;
+
+/// providers/[id]/test-models/route.js: every model of an account, each with a real short chat.
+/// The first runs alone, so an old login is renewed once before the others start.
+fn test_models(context: &Context<'_>, id: &str) -> Answer {
+    let row = connection(context.database, id)?;
+    let provider = text(&row, "provider");
+    let catalog = Catalog::load().map_err(|_| Refusal::Failed)?;
+    let known = catalog.provider_by_id(provider);
+    let alias = known.map_or(provider, |known| known.primary_alias());
+    let mut models: Vec<Value> = known
+        .into_iter()
+        .flat_map(|known| &known.models)
+        .map(|model| json!({"id": model.id, "name": model.name, "kind": model.kind}))
+        .collect();
+    if models.is_empty()
+        && provider.starts_with(COMPATIBLE)
+        && let Ok((200, live)) = list_models(context, id)
+    {
+        models = live["models"].as_array().cloned().unwrap_or_default();
+        // A listed entry without a name cannot be asked for.
+        models.retain(|model| js::truthy(&model["id"]) || js::truthy(&model["name"]));
+    }
+    let test = |model: &Value| {
+        let id = [&model["id"], &model["name"]];
+        let id = id.into_iter().find(|id| js::truthy(id));
+        let id = id.map_or_else(String::new, js::to_string);
+        let kind = [&model["kind"], &model["type"]];
+        let kind = kind.into_iter().find(|kind| js::truthy(kind));
+        let ask = json!({"model": format!("{alias}/{id}"), "kind": kind});
+        let mut result = match test_model(context, ask.to_string().as_bytes()) {
+            Ok((_, result)) => result,
+            Err(Refusal::Status(_, error)) => json!({"ok": false, "error": error}),
+            Err(_) => json!({"ok": false, "error": "Test failed"}),
+        };
+        let name = Some(text(model, "name")).filter(|name| !name.is_empty());
+        js::set(&mut result, "name", json!(name.unwrap_or(&id)));
+        js::set(&mut result, "modelId", json!(id));
+        result
+    };
+    let Some((first, rest)) = models.split_first() else {
+        return Err(bad("No models configured for this provider"));
+    };
+    let mut results = vec![test(first)];
+    for group in rest.chunks(TESTS_AT_ONCE) {
+        let test = &test;
+        let tested: Vec<Value> = std::thread::scope(|scope| {
+            let running: Vec<_> = group
+                .iter()
+                .map(|model| {
+                    scope.spawn(move || {
+                        // A plain thread has no runtime, and the request timer needs one.
+                        let _runtime = context.handle.enter();
+                        test(model)
+                    })
+                })
+                .collect();
+            let broken = || json!({"ok": false, "error": "Test failed"});
+            running
+                .into_iter()
+                .map(|test| test.join().unwrap_or_else(|_| broken()))
+                .collect()
+        });
+        results.extend(tested);
+    }
+    let answer = json!({"provider": provider, "connectionId": id, "results": results});
+    Ok((200, answer))
+}
+
 /// models/custom/route.js `POST`
 fn add_model(context: &Context<'_>, body: &[u8]) -> Answer {
     let body = object(body)?;
@@ -968,6 +1038,9 @@ fn run(context: &Context<'_>, method: &str, path: &str, body: &[u8]) -> (u16, Va
                 ("PUT", Some(id), _) => (update_node(context, id, body), "update provider node"),
                 ("DELETE", Some(id), _) => (delete_node(context, id), "delete provider node"),
                 ("POST", _, Some((id, "test"))) => own(test_one(context, id), "Test failed"),
+                ("POST", _, Some((id, "test-models"))) => {
+                    own(test_models(context, id), "Test failed")
+                }
                 ("GET", _, Some((id, "models"))) => (list_models(context, id), "fetch models"),
                 _ => (Err(missing("Not found")), ""),
             }

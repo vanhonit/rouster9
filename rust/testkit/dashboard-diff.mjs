@@ -35,13 +35,14 @@ for (const name of ["log", "warn", "error"]) console[name] = () => {};
 
 const names = ["settings", "provider-nodes", "models", "models/alias", "models/custom", "models/disabled", "models/availability", "pricing",
   "proxy-pools", "usage/stats", "usage/chart", "usage/logs", "usage/request-logs", "usage/request-details", "usage/providers", "providers/[id]",
-  "providers", "providers/[id]/test", "providers/[id]/models", "providers/validate", "providers/test-batch", "provider-nodes/[id]", "provider-nodes/validate", "settings/database"];
+  "providers", "providers/[id]/test", "providers/[id]/models", "providers/validate", "providers/test-batch", "provider-nodes/[id]", "provider-nodes/validate", "settings/database", "usage/history", "providers/suggested-models"];
 const routes = {};
 for (const name of names) routes[name] = await load(`src/app/api/${name}/route.js`);
 const lib = await load("src/lib/db/index.js");
 const { getAdapter } = await load("src/lib/db/driver.js");
 
 let passed = 0;
+let chats = 0;
 let failed = 0;
 function check(name, node, rust) {
   if (selftest && passed === 3 && failed === 0) rust = `${rust} `;
@@ -55,6 +56,7 @@ function check(name, node, rust) {
 
 // ---- a custom provider on this machine: the key says which status it answers
 const live = http.createServer((request, answer) => {
+  if (!request.url.endsWith("/models")) chats += 1;
   const [, status = "200", chat = status] = /^Bearer fake-secret-(\d+)?(?:-(\d+))?/.exec(request.headers.authorization) ?? [];
   request.resume().on("end", () => {
     const listing = request.url.endsWith("/models");
@@ -108,7 +110,7 @@ try {
   db.exec(`VACUUM INTO '${copy}'`);
   check("seeded rows", "6 12 5", ["providerConnections", "usageHistory", "requestDetails"].map((table) => db.get(`SELECT count(*) AS n FROM ${table}`).n).join(" "));
 
-  const env = { PATH: process.env.PATH, ...shared, HOME: scratch, NROUTER_RUN_MODE: "standalone", NODE_ENV: "production", DATA_DIR: rustDir, HOST: "127.0.0.1", PORT: String(port) };
+  const env = { PATH: process.env.PATH, ...shared, HOME: scratch, NROUTER_RUN_MODE: "standalone", MODEL_CATALOG_SYNC: "off", NODE_ENV: "production", DATA_DIR: rustDir, HOST: "127.0.0.1", PORT: String(port) };
   if (process.env.TZ) env.TZ = process.env.TZ;
   server = spawn(path.join(root, "rust/app/target/debug/record-launcher"), [], { env, stdio: "ignore" });
   for (let i = 0; i < 80; i += 1) {
@@ -139,6 +141,7 @@ try {
       "/api/models/disabled?providerAlias=none", "/api/models/availability", "/api/pricing", "/api/proxy-pools", "/api/proxy-pools?isActive=true", "/api/proxy-pools?isActive=false&includeUsage=true",
       one, `/api/providers/${plain.id}`, `/api/providers/${oauth.id}`, "/api/providers/none"),
     ...["", "?period=today", "?period=24h", "?period=7d", "?period=30d", "?period=60d", "?period=all", "?period=1y", "?period="].flatMap((query) => get(`/api/usage/stats${query}`, `/api/usage/chart${query}`)),
+    ...get("/api/usage/history", "/api/providers/suggested-models", "/api/providers/suggested-models?url=http://127.0.0.1:9/", "/api/providers/suggested-models?url=http://127.0.0.1:9/&type=openai"),
     ...get("/api/usage/logs", "/api/usage/request-logs", "/api/usage/providers"),
     ...["", "?page=2&pageSize=2", "?page=0", "?pageSize=0", "?pageSize=101", "?page=x&pageSize=3abc", "?provider=glm", "?status=error", "?model=none", `?connectionId=${glm.id}`, "?startDate=2020-01-01&endDate=2021-01-01"].flatMap((query) => get(`/api/usage/request-details${query}`)),
     ...send("PATCH", "/api/settings", { comboStrategy: "round-robin" }, { comboStickyRoundRobinLimit: 2, comboStrategies: { team: { fallbackStrategy: "round-robin" } } }, { providerStrategies: { glm: { fallbackStrategy: "round-robin" } } }, { fallbackStrategy: "round-robin", stickyRoundRobinLimit: 5 }, { quotaVisibility: { a: false } }, { requireApiKey: false }, {}),
@@ -181,6 +184,16 @@ try {
   const created = JSON.parse((await callRust("POST", "/api/provider-nodes", JSON.stringify({ name: " New ", prefix: " nw ", apiType: "chat", baseUrl: liveUrl }))).slice(4)).node;
   check("new provider", `true New nw chat ${liveUrl}`, [/^openai-compatible-chat-[0-9a-f-]{36}$/.test(created.id), created.name, created.prefix, created.apiType, created.baseUrl].join(" "));
   check("model test names the failure", "false", String(JSON.parse((await callRust("POST", "/api/models/test", JSON.stringify({ model: "nw/m" }))).slice(4)).ok));
+  // ---- every model of an account, on an account of its own: a chat changes the saved row
+  const added = JSON.parse((await callRust("POST", "/api/providers", JSON.stringify({ provider: created.id, apiKey: "fake-secret-200", name: "batch" }))).slice(4)).connection;
+  const chatsBefore = chats;
+  const batch = await callRust("POST", `/api/providers/${added.id}/test-models`);
+  const tested = JSON.parse(batch.slice(4)).results ?? [];
+  const silent = "Provider returned no completion choices for this model";
+  check("batch model test: every listed model in order", "200 gpt-6-x org/claude-opus-5", [batch.slice(0, 3), ...tested.map((row) => row.modelId)].join(" "));
+  check("batch model test: names the failure of each", `${silent}|${silent}`, tested.map((row) => row.error).join("|"));
+  check("batch model test: one chat for each model", "2", String(chats - chatsBefore));
+  await callRust("DELETE", `/api/providers/${added.id}`);
   await callRust("DELETE", `/api/provider-nodes/${created.id}`);
   for (const body of [{ name: "a", prefix: "b", type: "anthropic-compatible" }, { name: "a", prefix: "b", apiType: "responses" }]) {
     check(`refused ${JSON.stringify(body)}`, "501", (await callRust("POST", "/api/provider-nodes", JSON.stringify(body))).slice(0, 3));
@@ -188,6 +201,17 @@ try {
   const far = await realFetch(`${base}/api/provider-nodes/validate`, { method: "POST", headers: { cookie, "x-forwarded-for": "203.0.113.7" }, body: JSON.stringify({ baseUrl: liveUrl, apiKey: "fake-secret-200" }) });
   check("private address from another machine", '400 {"error":"URL not allowed"}', `${far.status} ${await far.text()}`);
   check("not an address", "400", (await callRust("POST", "/api/provider-nodes", JSON.stringify({ name: "a", prefix: "b", apiType: "chat", baseUrl: "file:///etc" }))).slice(0, 3));
+
+  // ---- routes checked on the Rust side alone: the original would call another server or a provider
+  check("batch model test of no account", '404 {"error":"Connection not found"}', await callRust("POST", "/api/providers/none/test-models"));
+  check("an unknown model list address", '400 {"error":"Unknown model list address"}', await callRust("GET", `/api/providers/suggested-models?type=opencode-go&url=${encodeURIComponent(liveUrl)}`));
+  check("reset of no account", '404 {"error":"Connection not found"}', await callRust("POST", "/api/usage/none/claude-reset", "{}"));
+  check("credits of no account", '404 {"error":"Connection not found"}', await callRust("GET", "/api/usage/none/codex-reset-credits"));
+  check("catalog status", "200", (await callRust("GET", "/api/models/catalog-sync")).slice(0, 3));
+  check("import without a token", '400 {"error":"Access token is required"}', await callRust("POST", "/api/oauth/codex/import-token", "{}"));
+  for (const [method, url] of [["GET", "/api/usage/history"], ["POST", "/api/usage/none/claude-reset"], ["POST", "/api/usage/none/codex-reset-credits"], ["POST", `/api/providers/${good.id}/test-models`], ["GET", "/api/providers/suggested-models"], ["GET", "/api/providers/kilo/free-models"], ["POST", "/api/oauth/codex/import-token"], ["POST", "/api/oauth/codex/bulk-import"], ["GET", "/api/models/catalog-sync"]]) {
+    check(`${method} ${url} needs the login`, "401", String((await realFetch(base + url, { method })).status));
+  }
 
   // ---- password change: the same answers, then the new password opens the dashboard
   const [second, third] = [secret(), secret()];
@@ -226,7 +250,7 @@ try {
   check("combo presets say why", "501", (await callRust("GET", "/api/combos/presets?source=claude")).slice(0, 3));
 
   // ---- deliberately stricter than the original
-  for (const [method, url, body] of [["PATCH", "/api/settings", { cavemanEnabled: true }], ["PATCH", "/api/settings", { currentPassword: "x" }], ["PATCH", "/api/settings", { password: "x" }],
+  for (const [method, url, body] of [["PATCH", "/api/settings", { reaAllowEnabled: true }], ["PATCH", "/api/settings", { currentPassword: "x" }], ["PATCH", "/api/settings", { password: "x" }],
     ["PATCH", "/api/settings", { comboStrategy: "fallback", codexAutoPing: {} }], ["PUT", one, { proxyPoolId: "pool-x" }], ["PUT", one, { providerSpecificData: { baseUrl: "http://127.0.0.1" } }]]) {
     check(`refused ${JSON.stringify(body)}`, "501", (await callRust(method, url, JSON.stringify(body))).slice(0, 3));
   }

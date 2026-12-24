@@ -10,17 +10,26 @@ use crate::original::{self, Original};
 
 mod nr_auth;
 mod nr_chat_handler;
+mod nr_claude_oauth;
 mod nr_cli_tools;
+mod nr_codex_import;
+mod nr_console_log;
 mod nr_count_tokens;
 mod nr_dashboard;
 mod nr_edge;
 mod nr_hermes_yaml;
 mod nr_manage;
 mod nr_models;
+pub(crate) mod nr_models_extra;
 mod nr_oauth;
 mod nr_probe;
+mod nr_programs;
+mod nr_providers_client;
+mod nr_pxpipe;
 mod nr_quota;
+mod nr_savers;
 mod nr_settings;
+mod nr_usage_extra;
 mod nr_usage_stream;
 
 /// `RUST_ANYTHING_UNIT_<NAME>=original` sends that unit back to the original.
@@ -57,6 +66,14 @@ pub fn router() -> Router<Original> {
         .route(
             "/v1/models",
             get(route_12).options(route_13).fallback(original::proxy),
+        )
+        .route(
+            "/api/oauth/claude/authorize",
+            get(claude_oauth).fallback(original::proxy),
+        )
+        .route(
+            "/api/oauth/claude/exchange",
+            post(claude_oauth).fallback(original::proxy),
         )
         .route(
             "/api/oauth/codex/authorize",
@@ -101,11 +118,19 @@ pub fn router() -> Router<Original> {
             get(manage).post(manage).fallback(original::proxy),
         )
         .route(
+            "/api/providers/client",
+            get(providers_client).fallback(original::proxy),
+        )
+        .route(
             "/api/providers/{id}",
             delete(manage)
                 .get(dashboard)
                 .put(dashboard)
                 .fallback(original::proxy),
+        )
+        .route(
+            "/api/providers/{id}/overrides",
+            get(dashboard).put(dashboard).fallback(original::proxy),
         )
         .route(
             "/api/settings",
@@ -152,6 +177,47 @@ pub fn router() -> Router<Original> {
             "/api/tunnel/status",
             get(settings).fallback(original::proxy),
         )
+        .route(
+            "/api/headroom/status",
+            get(savers).fallback(original::proxy),
+        )
+        .route(
+            "/api/headroom/start",
+            post(savers).fallback(original::proxy),
+        )
+        .route("/api/headroom/stop", post(savers).fallback(original::proxy))
+        .route(
+            "/api/headroom/restart",
+            post(savers).fallback(original::proxy),
+        )
+        .route(
+            "/api/headroom/extras",
+            get(savers)
+                .post(savers)
+                .delete(savers)
+                .fallback(original::proxy),
+        )
+        .route(
+            "/api/headroom/proxy/{*path}",
+            get(headroom_page).fallback(original::proxy),
+        )
+        .route("/api/pxpipe/status", get(savers).fallback(original::proxy))
+        .route(
+            "/api/pxpipe/health",
+            get(savers).post(savers).fallback(original::proxy),
+        )
+        .route("/api/pxpipe/stats", get(savers).fallback(original::proxy))
+        .route("/api/pxpipe/logs", get(savers).fallback(original::proxy))
+        .route(
+            "/api/pxpipe/install",
+            post(savers).fallback(original::proxy),
+        )
+        .route("/api/pxpipe/start", post(savers).fallback(original::proxy))
+        .route(
+            "/api/pxpipe/restart",
+            post(savers).fallback(original::proxy),
+        )
+        .route("/api/pxpipe/stop", post(savers).fallback(original::proxy))
         .route(
             "/api/cli-tools/all-statuses",
             get(cli_tools).fallback(original::proxy),
@@ -241,10 +307,58 @@ pub fn router() -> Router<Original> {
             get(dashboard).fallback(original::proxy),
         )
         .route(
+            "/api/translator/console-logs",
+            get(console_log)
+                .delete(console_log)
+                .fallback(original::proxy),
+        )
+        .route(
+            "/api/translator/console-logs/stream",
+            get(console_log).fallback(original::proxy),
+        )
+        .route(
             "/api/usage/stream",
             get(usage_stream).fallback(original::proxy),
         )
+        .route(
+            "/api/oauth/codex/import-token",
+            post(codex_import).fallback(original::proxy),
+        )
+        .route(
+            "/api/oauth/codex/bulk-import",
+            post(codex_import).fallback(original::proxy),
+        )
+        .route(
+            "/api/providers/suggested-models",
+            get(models_extra).fallback(original::proxy),
+        )
+        .route(
+            "/api/providers/kilo/free-models",
+            get(models_extra).fallback(original::proxy),
+        )
+        .route(
+            "/api/models/catalog-sync",
+            get(models_extra)
+                .post(models_extra)
+                .fallback(original::proxy),
+        )
+        .route(
+            "/api/providers/{id}/test-models",
+            post(probe).fallback(original::proxy),
+        )
+        .route(
+            "/api/usage/history",
+            get(usage_extra).fallback(original::proxy),
+        )
         .route("/api/usage/{id}", get(quota).fallback(original::proxy))
+        .route(
+            "/api/usage/{id}/claude-reset",
+            post(usage_extra).fallback(original::proxy),
+        )
+        .route(
+            "/api/usage/{id}/codex-reset-credits",
+            get(usage_extra).post(usage_extra).fallback(original::proxy),
+        )
         .route("/api/version", get(route_3).fallback(original::proxy))
         .fallback(original::proxy)
 }
@@ -261,6 +375,13 @@ async fn route_13(State(original): State<Original>, req: Request) -> Response {
         return original::proxy(State(original), req).await;
     }
     nr_models::handle("OPTIONS /v1/models", HashMap::new(), req).await
+}
+
+async fn claude_oauth(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("NR_OAUTH") || !original.is_standalone() {
+        return original::proxy(State(original), req).await;
+    }
+    nr_claude_oauth::handle(req).await
 }
 
 async fn route_14(State(original): State<Original>, req: Request) -> Response {
@@ -291,6 +412,13 @@ async fn count_tokens(State(original): State<Original>, req: Request) -> Respons
     nr_count_tokens::handle(req).await
 }
 
+async fn console_log(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("NR_CONSOLE_LOG") {
+        return original::proxy(State(original), req).await;
+    }
+    nr_console_log::handle(req).await
+}
+
 async fn usage_stream(State(original): State<Original>, req: Request) -> Response {
     if sent_to_original("NR_USAGE_STREAM") {
         return original::proxy(State(original), req).await;
@@ -312,6 +440,20 @@ async fn cli_tools(State(original): State<Original>, req: Request) -> Response {
     nr_cli_tools::handle(req).await
 }
 
+async fn savers(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("NR_SAVERS") {
+        return original::proxy(State(original), req).await;
+    }
+    nr_savers::handle(req).await
+}
+
+async fn headroom_page(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("NR_SAVERS") || !original.is_standalone() {
+        return original::proxy(State(original), req).await;
+    }
+    nr_savers::page(req).await
+}
+
 async fn settings(State(original): State<Original>, req: Request) -> Response {
     if sent_to_original("NR_SETTINGS") {
         return original::proxy(State(original), req).await;
@@ -319,11 +461,39 @@ async fn settings(State(original): State<Original>, req: Request) -> Response {
     nr_settings::handle(req).await
 }
 
+async fn codex_import(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("NR_CODEX_IMPORT") {
+        return original::proxy(State(original), req).await;
+    }
+    nr_codex_import::handle(req).await
+}
+
+async fn models_extra(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("NR_MODELS_EXTRA") {
+        return original::proxy(State(original), req).await;
+    }
+    nr_models_extra::handle(req).await
+}
+
+async fn usage_extra(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("NR_USAGE_EXTRA") {
+        return original::proxy(State(original), req).await;
+    }
+    nr_usage_extra::handle(req).await
+}
+
 async fn quota(State(original): State<Original>, req: Request) -> Response {
     if sent_to_original("NR_QUOTA") {
         return original::proxy(State(original), req).await;
     }
     nr_quota::handle(req).await
+}
+
+async fn providers_client(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("NR_DASHBOARD") || !original.is_standalone() {
+        return original::proxy(State(original), req).await;
+    }
+    nr_providers_client::handle(req).await
 }
 
 async fn dashboard(State(original): State<Original>, req: Request) -> Response {

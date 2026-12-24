@@ -368,6 +368,22 @@ pub fn handle_single_model(
                 Value::String(format!("{provider}/{target_model}")),
             );
         }
+        // `chat.js`: the active preset; the plain prompt is what older versions saved.
+        let preset = chat_settings
+            .get("customPromptConfig")
+            .filter(|_| bool_setting("customPromptEnabled"))
+            .and_then(|config| {
+                let presets = config.get("presets")?.as_array()?;
+                presets
+                    .iter()
+                    .find(|preset| preset.get("name") == config.get("active"))
+            });
+        let given = |value: Option<&Value>| value.filter(|value| !value.is_null()).cloned();
+        let custom_prompt = given(preset.and_then(|preset| preset.get("system")))
+            .or_else(|| given(chat_settings.get("customPrompt")))
+            .unwrap_or_else(|| json!(""));
+        let custom_pairs = preset.and_then(|preset| preset.get("pairs"));
+        let custom_pairs = custom_pairs.cloned().unwrap_or_else(nr_jsw::undefined);
         let chat_call = json!({
             "body": call_body, "modelInfo": {"provider": provider, "model": target_model}, "credentials": refreshed,
             "log": true, "clientRawRequest": raw, "connectionId": connection_id,
@@ -377,7 +393,7 @@ pub fn handle_single_model(
             "headroomCompressUserMessages": bool_setting("headroomCompressUserMessages"), "headroomTimeoutMs": chat_settings.get("headroomTimeoutMs").cloned().unwrap_or(nr_jsw::undefined()),
             "cavemanEnabled": bool_setting("cavemanEnabled"), "cavemanLevel": js_or(chat_settings.get("cavemanLevel"), Value::String("full".into())),
             "ponytailEnabled": bool_setting("ponytailEnabled"), "ponytailLevel": js_or(chat_settings.get("ponytailLevel"), Value::String("full".into())),
-            "customPromptEnabled": bool_setting("customPromptEnabled"), "customPrompt": js_or(chat_settings.get("customPrompt"), Value::String(String::new())),
+            "customPromptEnabled": bool_setting("customPromptEnabled"), "customPrompt": custom_prompt, "customPromptPairs": custom_pairs,
             "reaAllowEnabled": bool_setting("reaAllowEnabled"), "pxpipeEnabled": bool_setting("pxpipeEnabled"), "pxpipeMinChars": chat_settings.get("pxpipeMinChars").cloned().unwrap_or(nr_jsw::undefined()), "pxpipeTimeoutMs": chat_settings.get("pxpipeTimeoutMs").cloned().unwrap_or(nr_jsw::undefined()),
             "pxpipeTransform": nr_jsw::undefined(), "onPxpipeEvent": nr_jsw::undefined(), "sourceFormatOverride": request.get("url").and_then(Value::as_str).and_then(|raw_url| url::Url::parse(raw_url).ok()).map(|url| url.path().to_owned()).map(|path| nr_xlate_shared::formats::detect_format_by_endpoint(json!(path), body.clone())).transpose().ok().flatten().unwrap_or(Value::Null),
             "providerThinking": provider_thinking, "providerOverrides": js_or(chat_settings.get("providerOverrides").filter(|v| nr_jsw::truthy(v)).and_then(|v| v.get(provider)), Value::Null), "onRequestSuccess": true, "onCredentialsRefreshed": nr_jsw::undefined(), "onDisconnect": nr_jsw::undefined()

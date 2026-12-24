@@ -4,10 +4,9 @@
 //! (DEFAULT_CAPABILITIES, MODEL_CAPABILITIES, PROVIDER_CAPABILITIES, PATTERN_CAPABILITIES,
 //! MODALITY_KEYS, COMMANDCODE_TEXT_ONLY — emitted by generate-provider-registry.mjs v3).
 //!
-//! The DB-backed refine sources (setCatalogSource / setCustomCapsSource) are intentionally
-//! UNSET here: the app installs them at startup; they are stage 3c-2. With both sources null
-//! JS `refine(base, ...)` is `{...DEFAULT_CAPABILITIES, ...base}` plus the
-//! `looksLikeVisionModel` vision flip — exactly what this module computes.
+//! The run-time refine sources (setCatalogSource / setCustomCapsSource) live in `overlay.rs`; the
+//! server installs them at startup. With none installed JS `refine(base, ...)` is
+//! `{...DEFAULT_CAPABILITIES, ...base}` plus the `looksLikeVisionModel` vision flip.
 //!
 //! Inferred JS semantics (all verified by the d1-capabilities-diff.mjs corpus):
 //! - `!model` (null/undefined/"" /falsy) -> a copy of DEFAULT_CAPABILITIES with no refine and
@@ -249,18 +248,39 @@ fn merge_hit(default: &Map<String, Value>, hit: TableHit<'_>) -> Map<String, Val
 /// merged over the locally resolved capabilities of that combo member.
 pub type ResolveCaps<'a> = &'a (dyn Fn(&str) -> Option<Map<String, Value>> + 'a);
 
+/// What `refine` lays over the tables before the name heuristic.
+type Lay<'a> = &'a dyn Fn(&mut Map<String, Value>, &str);
+
 impl Catalog {
-    /// `getCapabilitiesForModel(provider, model, catalogProvider = provider)` with both DB
-    /// sources unset. `catalog_provider` is accepted for signature parity with the original
-    /// but is unobservable until stage 3c-2 installs the catalog/custom readers.
+    /// `getCapabilitiesForModel(provider, model, catalogProvider = provider)`: the tables, then the
+    /// sources of [`crate::overlay`] when the server installed them.
     pub fn get_capabilities_for_model(
         &self,
         provider: Option<&str>,
         model: Option<&str>,
         catalog_provider: Option<&str>,
     ) -> Map<String, Value> {
-        // Unused until the DB-backed sources land; kept in the signature on purpose.
-        let _ = catalog_provider;
+        let catalog_provider = catalog_provider.or(provider);
+        self.resolve(provider, model, &|result, model| {
+            crate::overlay::apply(result, catalog_provider, model, provider);
+        })
+    }
+
+    /// The answer of the tables alone, which a catalog sync compares with (sync.js:211-222).
+    pub fn static_capabilities_for_model(
+        &self,
+        provider: Option<&str>,
+        model: Option<&str>,
+    ) -> Map<String, Value> {
+        self.resolve(provider, model, &|_, _| {})
+    }
+
+    fn resolve(
+        &self,
+        provider: Option<&str>,
+        model: Option<&str>,
+        overlay: Lay<'_>,
+    ) -> Map<String, Value> {
         let caps = &self.capabilities;
         // JS `if (!model)` — null, undefined and "" all take the plain floor (no refine, no
         // vision heuristic).
@@ -322,9 +342,9 @@ impl Catalog {
             let TableHit::Entry(entry) = exact else {
                 // An `Object.prototype` member is truthy, so it IS the exact hit; it just
                 // contributes nothing to the spread.
-                return self.refine(None, model);
+                return self.refine(None, model, overlay);
             };
-            return self.refine(Some(entry), model);
+            return self.refine(Some(entry), model, overlay);
         }
 
         // 3. Pattern match, first match wins.
@@ -332,17 +352,23 @@ impl Catalog {
             if match_pattern(&entry.pattern, &normalized_model)
                 || match_pattern(&entry.pattern, model)
             {
-                return self.refine(Some(&entry.caps), model);
+                return self.refine(Some(&entry.caps), model, overlay);
             }
         }
 
         // 4. Floor.
-        self.refine(None, model)
+        self.refine(None, model, overlay)
     }
 
-    /// JS `refine(base, catalogProvider, model, provider)` with both sources null.
-    fn refine(&self, base: Option<&Map<String, Value>>, model: &str) -> Map<String, Value> {
+    /// JS `refine(base, catalogProvider, model, provider)`.
+    fn refine(
+        &self,
+        base: Option<&Map<String, Value>>,
+        model: &str,
+        overlay: Lay<'_>,
+    ) -> Map<String, Value> {
         let mut result = merge_over_default(&self.capabilities.default, base);
+        overlay(&mut result, model);
         if !caps_truthy(result.get("vision")) && looks_like_vision_model(Some(model)) {
             result.insert("vision".into(), Value::Bool(true));
         }

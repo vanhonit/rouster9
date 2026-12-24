@@ -3,7 +3,11 @@
 //! Network-backed execution and credential refresh remain delegated to the base executor. The
 //! synchronous header and request transformations below preserve the source ordering and quirks.
 
+use nr_xlate_shared::utils_claude_cloaking::{IdentityHooks, ProfileFetch, ProfileFuture};
 use serde_json::{Value, json};
+
+use crate::ExecError;
+use crate::transport::{UpstreamRequest, read_body};
 
 fn local_timezone_offset_seconds() -> i64 {
     std::process::Command::new("date")
@@ -799,6 +803,67 @@ impl DefaultExecutor {
     }
 }
 
+/// The lookup's log and clock: the executor's hooks, with the original's `CLAUDE` tag and
+/// `warn` level for a failed read (claudeCloaking.js:795). A newtype: `IdentityHooks` is foreign,
+/// so it cannot be implemented for every `Hooks` at once.
+struct Identity<'a>(&'a mut dyn crate::hooks::Hooks);
+
+impl IdentityHooks for Identity<'_> {
+    fn warn(&mut self, message: &str) {
+        self.0.log("warn", "CLAUDE", message);
+    }
+    fn now_ms(&mut self) -> f64 {
+        self.0.now_ms()
+    }
+}
+
+/// The account profile read of `fetchClaudeAccountUuid` (claudeCloaking.js:751-769), through the
+/// executor's own transport: the same URL, headers and proxy options the original sends.
+struct TransportProfile<'a> {
+    transport: &'a mut dyn Transport,
+    proxy_options: Value,
+}
+
+impl ProfileFetch for TransportProfile<'_> {
+    fn fetch_profile(&mut self, access_token: &str) -> ProfileFuture<'_> {
+        let entry = nr_xlate_shared::providers_registry::provider("claude");
+        let url = match entry["usage"]["profileUrl"].as_str() {
+            Some(url) => url.to_owned(),
+            None => return Box::pin(async { Err("no Claude profile address".to_owned()) }),
+        };
+        let agent = entry["headers"]["User-Agent"]
+            .as_str()
+            .unwrap_or("claude-cli/ (external, cli)")
+            .to_owned();
+        let request = UpstreamRequest {
+            method: "GET".into(),
+            url,
+            headers: vec![
+                ("Authorization".into(), format!("Bearer {access_token}")),
+                ("Accept".into(), "application/json".into()),
+                ("anthropic-beta".into(), "oauth-2025-04-20".into()),
+                ("anthropic-version".into(), "2023-06-01".into()),
+                ("User-Agent".into(), agent),
+            ],
+            body: None,
+            // `AbortSignal.timeout(ACCOUNT_IDENTITY_TIMEOUT_MS)`: the transport's own timeout
+            // covers the wait; nothing aborts this controller early.
+            signal: crate::abort::AbortController::new().signal(),
+            proxy_options: self.proxy_options.clone(),
+            direct_fetch: false,
+        };
+        Box::pin(async move {
+            self.transport.supports(&request)?;
+            let mut response = self.transport.fetch(request).await.map_err(|e| e.message)?;
+            let bytes = read_body(&mut response).await.map_err(|e| e.message)?;
+            Ok((
+                response.status,
+                String::from_utf8_lossy(&bytes).into_owned(),
+            ))
+        })
+    }
+}
+
 impl Executor for DefaultExecutor {
     fn execute<'a>(
         &'a mut self,
@@ -806,8 +871,7 @@ impl Executor for DefaultExecutor {
         hooks: &'a mut dyn Hooks,
         transport: &'a mut dyn Transport,
     ) -> futures_util::future::BoxFuture<'a, Result<ExecuteOutput, ExecFailure>> {
-        // default.js:120-125: the Claude identity prelude and the Claude Code TLS wire need
-        // services this port does not have; answer typed Unsupported instead of skipping them.
+        // default.js:120-125: the Claude identity prelude, then the Claude Code TLS wire.
         let provider = self.base.provider.as_str().unwrap_or("").to_owned();
         let format = nr_jsw::props::opt(&self.base.config, "format");
         let credentials = nr_jsw::props::opt(&args.value, "credentials");
@@ -817,10 +881,40 @@ impl Executor for DefaultExecutor {
             credentials.clone(),
         );
         if !matches!(identity, Ok(Value::Bool(false))) {
-            return Box::pin(async {
-                Err(ExecFailure::Unsupported(
-                    "default.js:120 ensureClaudeAccountIdentity not ported".to_owned(),
-                ))
+            // `await ensureClaudeAccountIdentity(credentials, proxyOptions, log)`: one GET of the
+            // account profile through this executor's own transport, cached per connection.
+            let proxy_options = nr_jsw::props::opt(&args.value, "proxyOptions");
+            let credentials2 = credentials.clone();
+            return Box::pin(async move {
+                let mut profile = TransportProfile {
+                    transport,
+                    proxy_options,
+                };
+                nr_xlate_shared::utils_claude_cloaking::ensure_claude_account_identity(
+                    credentials,
+                    &mut Identity(hooks),
+                    &mut profile,
+                )
+                .await
+                .map_err(|message| ExecFailure::Thrown(ExecError::error(message)))?;
+                // default.js:123-125: the Claude Code TLS wire, when the original's TLS client
+                // is loaded. Not ported: answer typed Unsupported, never skip it silently.
+                let model = nr_jsw::props::opt(&args.value, "model");
+                let stream = nr_jsw::props::opt(&args.value, "stream");
+                if !nr_jsw::truthy(&nr_jsw::props::opt(&args.value, "directFetch"))
+                    && self.uses_claude_code_wire(model, stream, credentials2, hooks)
+                {
+                    return Err(ExecFailure::Unsupported(
+                        "default.js:123 Claude Code TLS wire not ported".to_owned(),
+                    ));
+                }
+                let format = nr_jsw::props::opt(&self.base.config, "format");
+                if format == json!("gemini") {
+                    return Err(ExecFailure::Unsupported(
+                        "default.js:127 Gemini long decode not ported".to_owned(),
+                    ));
+                }
+                self.base.execute(args, hooks, transport).await
             });
         }
         let model = nr_jsw::props::opt(&args.value, "model");

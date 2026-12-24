@@ -19,8 +19,27 @@ use super::nr_manage::{
 };
 use crate::db::Database;
 
+const MAX_PROMPT_CONFIG: usize = 1024 * 1024;
 /// The settings the Rust server acts on, or that only the pages themselves read.
-const SETTINGS: [&str; 13] = [
+const SETTINGS: [&str; 31] = [
+    "rtkEnabled",
+    "headroomEnabled",
+    "headroomUrl",
+    "headroomCompressUserMessages",
+    "headroomTimeoutMs",
+    "headroomCodeAware",
+    "headroomKompress",
+    "cavemanEnabled",
+    "cavemanLevel",
+    "ponytailEnabled",
+    "ponytailLevel",
+    "customPromptEnabled",
+    "customPrompt",
+    "customPromptConfig",
+    "pxpipeEnabled",
+    "pxpipeAutoInstall",
+    "pxpipeMinChars",
+    "pxpipeTimeoutMs",
     "outboundProxyEnabled",
     "outboundProxyUrl",
     "outboundNoProxy",
@@ -38,6 +57,174 @@ const SETTINGS: [&str; 13] = [
 const PERIODS: [&str; 6] = ["today", "24h", "7d", "30d", "60d", "all"];
 const PRICING_FIELDS: [&str; 5] = ["input", "output", "cached", "reasoning", "cache_creation"];
 const LOCK: &str = "modelLock_";
+const MAX_OVERRIDE_HEADERS: usize = 20;
+const MAX_OVERRIDE_VALUE_UTF16: usize = 8192;
+const BLOCKED_OVERRIDE_HEADERS: [&str; 17] = [
+    "host",
+    "content-length",
+    "content-type",
+    "connection",
+    "transfer-encoding",
+    "authorization",
+    "cookie",
+    "proxy-authorization",
+    "www-authenticate",
+    "proxy-authenticate",
+    "x-api-key",
+    "api-key",
+    "x-auth-token",
+    "x-access-token",
+    "x-forwarded-for",
+    "x-real-ip",
+    "x-9r-peer-token",
+];
+
+fn sensitive_header(name: &str) -> bool {
+    let name = name.to_ascii_lowercase();
+    [
+        "authorization",
+        "token",
+        "secret",
+        "api-key",
+        "apikey",
+        "credential",
+        "cookie",
+    ]
+    .iter()
+    .any(|part| name.contains(part))
+}
+
+fn canonical_provider(id: &str) -> String {
+    let key = id.to_ascii_lowercase();
+    nr_xlate_shared::services_model::resolve_provider_alias(Value::String(key.clone()))
+        .ok()
+        .and_then(|value| value.as_str().map(str::to_owned))
+        .unwrap_or(key)
+}
+
+fn provider_overrides(database: &Database) -> Result<Value, Refusal> {
+    Ok(call(database, "getSettings", &[])?["providerOverrides"].clone())
+}
+
+fn get_provider_overrides(database: &Database, id: &str) -> Result<Value, Refusal> {
+    let canonical = canonical_provider(id);
+    let saved = provider_overrides(database)?;
+    let headers = saved[&canonical]["headers"]
+        .as_object()
+        .cloned()
+        .unwrap_or_default();
+    let headers: Map<String, Value> = headers
+        .into_iter()
+        .map(|(name, value)| {
+            (
+                name.clone(),
+                if sensitive_header(&name) {
+                    json!("[REDACTED]")
+                } else {
+                    value
+                },
+            )
+        })
+        .collect();
+    let builtin = nr_xlate_shared::providers_registry::provider(&canonical)["headers"]
+        .as_object()
+        .cloned()
+        .unwrap_or_default();
+    let builtin: Map<String, Value> = builtin
+        .into_iter()
+        .map(|(name, value)| {
+            (
+                name.clone(),
+                if sensitive_header(&name) {
+                    json!("[REDACTED]")
+                } else {
+                    value
+                },
+            )
+        })
+        .collect();
+    Ok(json!({"headers": headers, "builtinHeaders": builtin}))
+}
+
+fn put_provider_overrides(database: &Database, id: &str, body: &[u8]) -> Result<Value, Refusal> {
+    let parsed: Value = serde_json::from_slice(body).map_err(|_| bad("Invalid JSON"))?;
+    let canonical = canonical_provider(id);
+    let settings = call(database, "getSettings", &[])?;
+    let previous = settings["providerOverrides"][&canonical]["headers"]
+        .as_object()
+        .cloned()
+        .unwrap_or_default();
+    let headers = parsed.get("headers").filter(|value| !value.is_null());
+    let mut clean = Map::new();
+    if let Some(headers) = headers {
+        let Some(headers) = headers.as_object() else {
+            return Err(bad("headers must be an object"));
+        };
+        let entries: Vec<_> = headers
+            .iter()
+            .filter(|(_, value)| !value.is_null() && value.as_str() != Some(""))
+            .collect();
+        if entries.len() > MAX_OVERRIDE_HEADERS {
+            return Err(bad("Too many headers (max 20)"));
+        }
+        for (name, value) in entries {
+            if name.is_empty() || !name.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-') {
+                return Err(bad(format!("Invalid header name: {name}")));
+            }
+            let Some(value) = value.as_str() else {
+                return Err(bad(format!("Invalid value for header {name}")));
+            };
+            if value.contains('\r') || value.contains('\n') {
+                return Err(bad(format!("Invalid value for header {name}")));
+            }
+            if value.encode_utf16().count() > MAX_OVERRIDE_VALUE_UTF16 {
+                return Err(bad(format!("Header {name} value too long (max 8192)")));
+            }
+            if BLOCKED_OVERRIDE_HEADERS.contains(&name.to_ascii_lowercase().as_str()) {
+                return Err(bad(format!("Header {name} cannot be overridden")));
+            }
+            if value == "[REDACTED]" {
+                let Some(old) = previous.get(name).and_then(Value::as_str) else {
+                    return Err(bad(format!(
+                        "Cannot save redacted header {name} without an existing value"
+                    )));
+                };
+                clean.insert(name.clone(), json!(old));
+            } else {
+                clean.insert(name.clone(), json!(value));
+            }
+        }
+    }
+    let mut all = settings["providerOverrides"]
+        .as_object()
+        .cloned()
+        .unwrap_or_default();
+    // The answer shows what was saved, with the same redaction as GET.
+    let shown = redacted(&clean);
+    if clean.is_empty() {
+        all.remove(&canonical);
+    } else {
+        all.insert(canonical, json!({"headers": clean}));
+    }
+    call(
+        database,
+        "updateSettings",
+        &[json!({"providerOverrides": all})],
+    )?;
+    Ok(json!({"headers": shown}))
+}
+
+fn redacted(headers: &Map<String, Value>) -> Map<String, Value> {
+    let shown = headers.iter().map(|(name, value)| {
+        let value = if sensitive_header(name) {
+            json!("[REDACTED]")
+        } else {
+            value.clone()
+        };
+        (name.clone(), value)
+    });
+    shown.collect()
+}
 
 fn unsupported(what: &str) -> Refusal {
     Refusal::Status(
@@ -123,8 +310,72 @@ fn new_password(database: &Database, body: &Value) -> Result<Value, Refusal> {
         .ok_or(Refusal::Failed)
 }
 
+/// `validatePromptConfig`, then the config without any other field.
+fn prompt_config(config: &Value) -> Result<Value, Refusal> {
+    let has_text = |value: &Value| {
+        value
+            .as_str()
+            .is_some_and(|text| !js::trim(text).is_empty())
+    };
+    let (Some(presets), Some(active)) = (config["presets"].as_array(), config["active"].as_str())
+    else {
+        return Err(bad("Invalid prompt presets"));
+    };
+    if js::stringify(config).len() > MAX_PROMPT_CONFIG {
+        return Err(bad("Prompt presets exceed 1 MB"));
+    }
+    let mut names = HashSet::new();
+    let mut clean = Vec::new();
+    for preset in presets {
+        let name = preset["name"].as_str().unwrap_or_default();
+        if name.is_empty() || name != js::trim(name) {
+            return Err(bad("Enter a preset name"));
+        }
+        if !names.insert(name.to_lowercase()) {
+            return Err(bad("Preset names must be unique"));
+        }
+        let (Some(system), Some(pairs)) = (preset["system"].as_str(), preset["pairs"].as_array())
+        else {
+            return Err(bad("Invalid prompt preset"));
+        };
+        let whole = |pair: &Value| has_text(&pair["user"]) && has_text(&pair["assistant"]);
+        if !pairs.iter().all(whole) {
+            return Err(bad("Complete both messages in each pair"));
+        }
+        let pairs = pairs
+            .iter()
+            .map(|pair| json!({"user": pair["user"], "assistant": pair["assistant"]}));
+        let pairs: Vec<_> = pairs.collect();
+        clean.push(json!({"name": name, "system": system, "pairs": pairs}));
+    }
+    let is_there = clean.iter().any(|preset| preset["name"] == active);
+    if is_there == clean.is_empty() || (clean.is_empty() && !active.is_empty()) {
+        return Err(bad("Invalid active preset"));
+    }
+    Ok(json!({"active": active, "presets": clean}))
+}
+
+/// The checks of the token savers' settings.
+fn check_savers(body: &mut Value) -> Result<(), Refusal> {
+    if let Some(config) = body.get("customPromptConfig") {
+        let config = prompt_config(config)?;
+        js::set(body, "customPromptConfig", config);
+    }
+    let is = |name: &str, right: fn(&Value) -> bool| body.get(name).is_none_or(right);
+    if !is("customPromptEnabled", Value::is_boolean) || !is("customPrompt", Value::is_string) {
+        return Err(bad("Invalid custom prompt settings"));
+    }
+    let url = js::trim(body["headroomUrl"].as_str().unwrap_or_default());
+    let parsed = reqwest::Url::parse(url).ok();
+    if !url.is_empty() && !parsed.is_some_and(|url| ["http", "https"].contains(&url.scheme())) {
+        return Err(bad("The Headroom URL must start with http:// or https://"));
+    }
+    Ok(())
+}
+
 fn patch_settings(database: &Database, body: &[u8]) -> Answer {
     let mut body = object(body)?;
+    check_savers(&mut body)?;
     let mut hash = None;
     if js::truthy(&body["newPassword"]) {
         hash = Some(new_password(database, &body)?);
@@ -640,6 +891,26 @@ fn run(database: &Database, method: &str, uri: &Uri, body: &[u8]) -> (u16, Value
     let path = uri.path().trim_start_matches("/api/");
     let (answer, failure) = match (method, path) {
         ("GET", "settings") => (get_settings(database), "fetch settings"),
+        ("GET", path) if path.starts_with("providers/") && path.ends_with("/overrides") => {
+            let id = path
+                .strip_prefix("providers/")
+                .and_then(|value| value.strip_suffix("/overrides"))
+                .unwrap_or_default();
+            (
+                get_provider_overrides(database, id).map(|value| (200, value)),
+                "fetch provider overrides",
+            )
+        }
+        ("PUT", path) if path.starts_with("providers/") && path.ends_with("/overrides") => {
+            let id = path
+                .strip_prefix("providers/")
+                .and_then(|value| value.strip_suffix("/overrides"))
+                .unwrap_or_default();
+            (
+                put_provider_overrides(database, id, body).map(|value| (200, value)),
+                "update provider overrides",
+            )
+        }
         ("PATCH", "settings") => (patch_settings(database, body), "update settings"),
         ("GET", "provider-nodes") => (
             wrapped(database, "getProviderNodes", "nodes"),

@@ -453,6 +453,16 @@ fn connection_models(
                 .unwrap_or_else(|| static_alias.to_owned()),
         };
         let output_alias = chosen.trim();
+        // route.js 514-516: a custom gateway is looked up in the synced catalog by its prefix.
+        let compatible = ["openai-compatible-", "anthropic-compatible-"];
+        let compatible = compatible
+            .iter()
+            .any(|start| provider_id.starts_with(start));
+        let catalog_provider = if compatible {
+            output_alias
+        } else {
+            provider_id.as_str()
+        };
         // route.js 505-509: azure pools deployment names across the provider's connections.
         if provider_id == "azure" {
             return Err(Unsupported(
@@ -644,8 +654,7 @@ fn connection_models(
                 continue;
             }
             // route.js 639-641: fetched capabilities, then service-kind caps, then the static
-            // resolver getCapabilitiesForModel(providerId, modelId, catalogProvider). The
-            // DB-backed refine sources are unset in this port, so catalogProvider has no effect.
+            // resolver getCapabilitiesForModel(providerId, modelId, catalogProvider).
             let service_caps = live_caps
                 .filter(|caps| js_truthy(Some(caps)))
                 .map(|caps| (*caps).clone())
@@ -656,7 +665,7 @@ fn connection_models(
                     Some(Value::Object(catalog.get_capabilities_for_model(
                         Some(provider_id),
                         Some(model_id),
-                        Some(provider_id),
+                        Some(catalog_provider),
                     )))
                 }
                 None => None,
@@ -687,7 +696,7 @@ fn connection_models(
                     let fallback = catalog.get_capabilities_for_model(
                         Some(provider_id),
                         Some(model_id),
-                        Some(provider_id),
+                        Some(catalog_provider),
                     );
                     if context.is_none() {
                         context = finite_number(fallback.get("contextWindow"));

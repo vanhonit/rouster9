@@ -23,6 +23,7 @@ use serde_json::{Value, json};
 use tokio::runtime::Handle;
 use tokio::task::JoinHandle;
 
+use super::super::nr_console_log as console;
 use crate::db::Database;
 
 fn random_bytes<const N: usize>() -> [u8; N] {
@@ -189,7 +190,7 @@ pub fn live_stall_timeout_ms(provider: &str) -> f64 {
 
 /// Codex has fixed addresses: a test sends every https request to its fake server instead.
 #[cfg(test)]
-pub(super) mod tests_redirect {
+pub(in crate::units) mod tests_redirect {
     use super::{Mutex, UpstreamRequest};
 
     pub static TARGET: Mutex<Option<String>> = Mutex::new(None);
@@ -204,6 +205,25 @@ pub(super) mod tests_redirect {
         }
         request
     }
+}
+
+/// `fetch` joins names that differ only in letter case into one header (undici headers.js:236-253);
+/// reqwest would send two lines. A provider override can create such a pair.
+fn joined_headers(headers: Vec<(String, String)>) -> Vec<(String, String)> {
+    let mut joined: Vec<(String, String)> = Vec::with_capacity(headers.len());
+    for (name, value) in headers {
+        let same = joined
+            .iter_mut()
+            .find(|(known, _)| known.eq_ignore_ascii_case(&name));
+        if let Some((known, first)) = same {
+            let cookie = known.eq_ignore_ascii_case("cookie");
+            first.push_str(if cookie { "; " } else { ", " });
+            first.push_str(&value);
+        } else {
+            joined.push((name, value));
+        }
+    }
+    joined
 }
 
 /// Direct reqwest transport. `proxyFetch.js:483-590` rejects these cases before fetch.
@@ -252,7 +272,7 @@ impl Transport for ReqwestTransport {
             let method = reqwest::Method::from_bytes(request.method.as_bytes())
                 .map_err(|error| ExecError::error(error.to_string()))?;
             let mut builder = self.client.request(method, &request.url);
-            for (name, value) in request.headers {
+            for (name, value) in joined_headers(request.headers) {
                 builder = builder.header(name, value);
             }
             if let Some(body) = request.body {
@@ -327,10 +347,11 @@ impl ExecHooks for LiveExecHooks {
     }
     fn dbg(&mut self, _tag: &str, _msg: &str) {}
     fn log(&mut self, level: &str, tag: &str, msg: &str) {
-        if level == "error" {
-            eprintln!("[{tag}] {msg}");
-        } else {
-            println!("[{tag}] {msg}");
+        match level {
+            "error" => console::error(tag, msg),
+            "warn" => console::warn(tag, msg),
+            "debug" => console::debug(tag, msg),
+            _ => console::info(tag, msg),
         }
     }
     fn random_uuid(&mut self) -> String {
@@ -367,9 +388,10 @@ impl ExecHooks for LiveExecHooks {
 
 /// Synchronous ChatExecutor facade. Callers must invoke it from `spawn_blocking`.
 pub struct LiveExecutor {
+    provider: String,
     executor: Box<dyn Executor + Send>,
-    /// Codex refreshes over the network: `nr_executors::token_refresh`.
-    is_codex: bool,
+    /// A login that refreshes over the network through `nr_executors::token_refresh`.
+    refreshes_over_network: bool,
     no_auth: bool,
     transport: ReqwestTransport,
     hooks: LiveExecHooks,
@@ -389,20 +411,33 @@ impl LiveExecutor {
         let entry = nr_xlate_shared::providers_registry::provider(provider);
         let forces_stream = nr_jsw::truthy(&nr_jsw::props::opt(&entry, "forceStream"))
             || nr_jsw::props::opt(&entry, "format") == "openai-responses";
-        let is_codex = provider == "codex";
-        let (executor, no_auth): (Box<dyn Executor + Send>, bool) = if is_codex {
-            let codex = nr_executors::CodexExecutor::default();
-            let no_auth = codex.base.no_auth;
-            (Box::new(codex), no_auth)
-        } else {
-            let default = nr_executors::DefaultExecutor::new(provider);
-            let no_auth = default.base.no_auth;
-            (Box::new(default), no_auth)
+        // `open-sse/executors/index.js`: only these providers have an executor of their own;
+        // every other one runs the default executor over its registry transport.
+        let (executor, no_auth): (Box<dyn Executor + Send>, bool) = match provider {
+            "codex" => {
+                let codex = nr_executors::CodexExecutor::default();
+                let no_auth = codex.base.no_auth;
+                (Box::new(codex), no_auth)
+            }
+            "claude" => {
+                let claude = nr_executors::ClaudeExecutor::default();
+                let no_auth = claude.default.base.no_auth;
+                (Box::new(claude), no_auth)
+            }
+            _ => {
+                let default = nr_executors::DefaultExecutor::new(provider);
+                let no_auth = default.base.no_auth;
+                (Box::new(default), no_auth)
+            }
         };
+        // A rotating refresh token has one owner: Codex and Claude refresh through the shared
+        // coordinator (`nr_executors::token_refresh`), never through a second path.
+        let refreshes_over_network = matches!(provider, "codex" | "claude");
         Ok(Self {
+            provider: provider.to_owned(),
             forces_stream,
             executor,
-            is_codex,
+            refreshes_over_network,
             no_auth,
             transport: ReqwestTransport::new()?,
             hooks: LiveExecHooks::new(handle.clone()),
@@ -522,9 +557,9 @@ impl ChatExecutor for LiveExecutor {
         }
     }
     fn refresh_credentials(&mut self) -> Option<Value> {
-        let refreshed = if self.is_codex {
+        let refreshed = if self.refreshes_over_network {
             self.handle.block_on(refresh_provider_credentials(
-                "codex",
+                &self.provider,
                 &self.credentials,
                 &mut self.hooks,
                 &mut self.transport,
@@ -610,8 +645,15 @@ pub struct DbUsage {
     /// terminal (`stream.js:116 finalizeStream`) through [`finish_handle`]. Set on every
     /// started `track_pending`.
     pub last_pending_handle: Option<nr_db::repos::usage_repo::PendingHandle>,
+    /// What PXPipe did, for the request details the stream saves at its end.
+    pxpipe: Option<Value>,
 }
 impl DbUsage {
+    /// Adds `summary` to every request detail that is saved.
+    pub fn with_pxpipe(mut self, summary: Option<Value>) -> Self {
+        self.pxpipe = summary;
+        self
+    }
     pub fn new(database: Arc<Database>) -> Self {
         Self {
             database,
@@ -619,6 +661,7 @@ impl DbUsage {
             pending: HashMap::new(),
             next_pending_id: 0,
             last_pending_handle: None,
+            pxpipe: None,
         }
     }
     /// `pending.touch()` on the repo handle while raw stream activity arrives.
@@ -679,7 +722,11 @@ impl UsageStore for DbUsage {
         }
     }
     fn append_request_log(&mut self, _args: Value) {}
-    fn save_request_detail(&mut self, args: Value) {
+    fn save_request_detail(&mut self, mut args: Value) {
+        let detail = args.get_mut(0).and_then(Value::as_object_mut);
+        if let (Some(detail), Some(summary)) = (detail, &self.pxpipe) {
+            detail.insert("pxpipe".into(), summary.clone());
+        }
         // `buildRequestDetail`'s id override lands at `detail.id` of the `json!([detail])`
         // array (streaming.rs:132, streamingHandler.js:117/152).
         if let Some(id) = args
@@ -708,16 +755,26 @@ impl RequestTrace for LiveTrace {
     fn record(&mut self, _level: &str, _args: Value) {}
 }
 
-pub struct StdoutLogger;
+/// `tag` marks every line of one conversation (`reqTag`, chatCore.js:69-77).
+#[derive(Default)]
+pub struct StdoutLogger {
+    pub tag: &'static str,
+}
 impl Logger for StdoutLogger {
     fn debug(&mut self, tag: &str, message: &str) {
-        println!("[{tag}] {message}");
+        console::debug(tag, message);
+    }
+    fn info(&mut self, tag: &str, message: &str) {
+        console::info(tag, message);
+    }
+    fn warn(&mut self, tag: &str, message: &str) {
+        console::warn(tag, message);
     }
     fn line(&mut self, _req_tag: &str, icon: &str, text: &str) {
-        println!("{icon} {text}");
+        console::line(self.tag, icon, text);
     }
     fn error_line(&mut self, _req_tag: &str, icon: &str, text: &str) {
-        eprintln!("{icon} {text}");
+        console::error_line(self.tag, icon, text);
     }
     /// `fmtThink` (src/sse/utils/logger.js:47-58); `null` prints as "null" in the template.
     fn fmt_think(&self, intent: &Value) -> String {
@@ -754,7 +811,9 @@ impl Callbacks for NoCallbacks {
 }
 pub struct NoRefresh;
 impl CredentialRefresher for NoRefresh {}
+#[cfg(test)]
 pub struct NoSavers;
+#[cfg(test)]
 impl SaverClients for NoSavers {}
 pub struct NoBypass;
 impl BypassPolicy for NoBypass {
@@ -1393,7 +1452,7 @@ mod tests {
                 &NoBypass,
                 &mut live,
                 &mut NoCallbacks,
-                &mut StdoutLogger,
+                &mut StdoutLogger::default(),
             )
         })
         .await

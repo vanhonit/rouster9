@@ -21,6 +21,8 @@ pub(crate) fn fixture_frozen_commit() -> String {
 
 pub mod capabilities;
 pub mod connection;
+pub mod overlay;
+pub mod sync;
 pub mod thinking_levels;
 
 #[derive(Debug)]

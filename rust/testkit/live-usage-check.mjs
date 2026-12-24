@@ -29,7 +29,7 @@ const upstream = http.createServer((request, answer) => {
 await new Promise((done) => upstream.once("listening", done));
 const server = spawn(path.join(root, "rust/app/target/debug/record-launcher"), [], {
   stdio: "ignore",
-  env: { PATH: process.env.PATH, HOME: scratch, DATA_DIR: scratch, NROUTER_RUN_MODE: "standalone", NODE_ENV: "production", HOST: "127.0.0.1", PORT: String(port), INITIAL_PASSWORD: password, JWT_SECRET: secret(), API_KEY_SECRET: secret(), MACHINE_ID_SALT: secret() },
+  env: { PATH: process.env.PATH, HOME: scratch, DATA_DIR: scratch, NROUTER_RUN_MODE: "standalone", MODEL_CATALOG_SYNC: "off", NODE_ENV: "production", HOST: "127.0.0.1", PORT: String(port), INITIAL_PASSWORD: password, JWT_SECRET: secret(), API_KEY_SECRET: secret(), MACHINE_ID_SALT: secret() },
 });
 const stopped = new Promise((done) => server.once("exit", done));
 try {

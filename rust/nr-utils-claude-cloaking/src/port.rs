@@ -428,6 +428,18 @@ pub fn extract_claude_session_id_from_user_id(user_id: Value) -> Result<Value, S
 mod pinned;
 
 const BETA_CODE: &str = "claude-code-20250219";
+const BETA_REDACT_THINKING: &str = "redact-thinking-2026-02-12";
+
+/// `shouldDropRedactThinking` (claudeCloaking.js:267-270)
+fn should_drop_redact_thinking(body: &Value) -> bool {
+    matches!(
+        prop(body, "thinking")
+            .and_then(|v| prop(v, "display"))
+            .and_then(Value::as_str),
+        Some("summarized") | Some("updates")
+    )
+}
+
 const BETA_OAUTH: &str = "oauth-2025-04-20";
 const BETA_1M: &str = "context-1m-2025-08-07";
 const BETA_INTERLEAVED: &str = "interleaved-thinking-2025-05-14";
@@ -904,6 +916,19 @@ pub fn finalize_claude_request(
     config_format: Value,
     credentials: Value,
 ) -> Result<Value, String> {
+    finalize_claude_request_at(body, provider, config_format, credentials, &mut || {
+        pinned::now_ms()
+    })
+}
+
+/// The same with the clock injected: the account identity cache is read against `now`.
+pub fn finalize_claude_request_at(
+    body: Value,
+    provider: Value,
+    config_format: Value,
+    credentials: Value,
+    now: &mut dyn FnMut() -> f64,
+) -> Result<Value, String> {
     if !is_obj(&body) || config_format != "claude" {
         return Ok(body);
     }
@@ -925,8 +950,15 @@ pub fn finalize_claude_request(
         return Ok(body);
     }
     let body = sanitize_claude_request_params(body, provider)?;
-    let body = ensure_identity_prompt(body);
-    let mut body = apply_cloaking(body, token.cloned().unwrap_or(Value::Null), Value::Null)?;
+    // `finalizeClaudeRequest` (claudeCloaking.js:432-447) does not cloak: `applyCloaking` is the
+    // translator's step (`formats/claude.js:816`, ported in `formats_claude.rs`). The port called
+    // it here a second time; the e2e comparison showed the same verdicts without it, so this is a
+    // parity correction, not a fix for a measured difference.
+    // `rebuildClaudeUserId(ensureClaudeIdentityPrompt(stripBillingHeader(body)), credentials)`
+    // (claudeCloaking.js:445): the translator's `applyCloaking` already inserted a billing block;
+    // it is STRIPPED here so the one re-inserted below is built from the final body and signed.
+    // Skipping the strip left the stale block in place and the identity prompt after it.
+    let mut body = ensure_identity_prompt(strip_billing_header(body)?);
     let seed = prop(&credentials, "connectionId")
         .or_else(|| prop(&credentials, "refreshToken"))
         .or_else(|| prop(&credentials, "accessToken"))
@@ -968,9 +1000,14 @@ pub fn finalize_claude_request(
         }
     };
     let device = hex::encode(Sha256::digest(format!("claude-device:{seed}").as_bytes()));
-    // The account identity cache is filled only by the async account lookup, which stays in the
-    // original: every synchronous call derives the account UUID from the connection seed.
-    let account = derive_uuid(&format!("claude-account:{seed}"));
+    // `connectionIdentity` (claudeCloaking.js:802-807): the uuid the account lookup stored for
+    // this connection, else one derived from the connection seed. The lookup runs before the
+    // request is built (`ensureClaudeAccountIdentity`).
+    let account_id = prop(&credentials, "connectionId")
+        .map(js_string)
+        .unwrap_or_default();
+    let account = known_account_uuid(&account_id, now())
+        .unwrap_or_else(|| derive_uuid(&format!("claude-account:{seed}")));
     let mut uid =
         format!(r#"{{"device_id":"{device}","account_uuid":"{account}","session_id":"{session}""#);
     if let Some(parent) = user_id
@@ -1048,7 +1085,6 @@ pub fn apply_claude_request_headers(
 }
 /// file.js:473
 pub fn select_claude_beta(model: Value, body: Value, options: Value) -> Result<Value, String> {
-    let _ = &body;
     if options.is_null() {
         return Err(err(
             "TypeError",
@@ -1062,11 +1098,41 @@ pub fn select_claude_beta(model: Value, body: Value, options: Value) -> Result<V
         .map_or_else(String::new, js_string);
     let requested = flags(&requested_value);
     let first_party = bool_prop(&options, "firstParty");
+    // `detectClaudeCodeRequest(rawHeaders || {}, body).confirmed` (claudeCloaking.js:475-476):
+    // a request from the confirmed native client starts from ITS OWN requested flags, minus
+    // redact-thinking when the thinking display would contradict it; any other client starts empty.
+    let raw_headers = prop(&options, "rawHeaders")
+        .filter(|v| !is_undef(v))
+        .cloned()
+        .unwrap_or_else(|| json!({}));
+    let confirmed_native = prop(
+        &detect_claude_code_request(raw_headers, body.clone())?,
+        "confirmed",
+    ) == Some(&json!(true));
+    let drop_redact = should_drop_redact_thinking(&body);
+    let mut out: Vec<String> = if confirmed_native && !requested.is_empty() {
+        requested
+            .iter()
+            .filter(|flag| *flag != BETA_REDACT_THINKING || !drop_redact)
+            .cloned()
+            .collect()
+    } else {
+        Vec::new()
+    };
+    // `oauth` goes right after claude-code when the client asked for it, else first
+    // (claudeCloaking.js:480-483): the client's own flags keep their place after it.
+    if confirmed_native && oauth && !out.iter().any(|f| f == BETA_OAUTH) {
+        let at = out
+            .iter()
+            .position(|f| f == BETA_CODE)
+            .map(|i| i + 1)
+            .unwrap_or(0);
+        out.insert(at, BETA_OAUTH.to_owned());
+    }
     let heavy = heavy_model(&model);
     let mid = body_has_mid_system(&body) || requested_has(&requested, BETA_MID_SYSTEM);
     let disabled =
         prop(&body, "thinking").and_then(|v| prop(v, "type")) == Some(&json!("disabled"));
-    let mut out = Vec::new();
     add_flag(&mut out, BETA_CODE);
     if oauth {
         add_flag(&mut out, BETA_OAUTH);
@@ -1400,17 +1466,127 @@ fn set_billing_text(body: &mut Value, text: &str) {
         set_prop(body, "x-anthropic-billing-header", json!(text));
     }
 }
+/// `ACCOUNT_IDENTITY_TTL_MS`, `ACCOUNT_IDENTITY_RETRY_MS` and `ACCOUNT_IDENTITY_TIMEOUT_MS`.
+const ACCOUNT_IDENTITY_TTL_MS: f64 = 12.0 * 60.0 * 60.0 * 1000.0;
+const ACCOUNT_IDENTITY_RETRY_MS: f64 = 5.0 * 60.0 * 1000.0;
+pub const ACCOUNT_IDENTITY_TIMEOUT_MS: f64 = 8_000.0;
+
+/// One entry of the original's `accountIdentityCache` (a module-level `Map`, so one store per
+/// process; a live server has several worker threads).
+#[derive(Clone, Debug, Default)]
+pub struct AccountIdentity {
+    pub uuid: Option<String>,
+    pub fetched_at: f64,
+}
+
+/// The read side of `ensureClaudeAccountIdentity`: what a synchronous caller gets for the
+/// connection (a known UUID, or none).
+pub fn known_account_uuid(connection_id: &str, now: f64) -> Option<String> {
+    let store = account_identity_store();
+    let map = store.lock().unwrap_or_else(|e| e.into_inner());
+    map.get(connection_id)
+        .filter(|entry| entry.uuid.is_some() && now - entry.fetched_at < ACCOUNT_IDENTITY_TTL_MS)
+        .and_then(|entry| entry.uuid.clone())
+}
+
+/// Whether the connection needs a lookup now (no pending one is tracked here: the caller
+/// serialises its own lookups, as the executor does).
+pub fn account_identity_is_stale(connection_id: &str, now: f64) -> bool {
+    let store = account_identity_store();
+    let map = store.lock().unwrap_or_else(|e| e.into_inner());
+    match map.get(connection_id) {
+        Some(entry) if entry.uuid.is_some() => now - entry.fetched_at >= ACCOUNT_IDENTITY_TTL_MS,
+        Some(entry) => now - entry.fetched_at >= ACCOUNT_IDENTITY_RETRY_MS,
+        None => true,
+    }
+}
+
+pub fn remember_account_uuid(connection_id: &str, uuid: Option<String>, now: f64) {
+    let store = account_identity_store();
+    let mut map = store.lock().unwrap_or_else(|e| e.into_inner());
+    // A failed lookup keeps a previously known uuid (claudeCloaking.js:794).
+    let uuid = uuid.or_else(|| map.get(connection_id).and_then(|e| e.uuid.clone()));
+    map.insert(
+        connection_id.to_owned(),
+        AccountIdentity {
+            uuid,
+            fetched_at: now,
+        },
+    );
+}
+
+fn account_identity_store()
+-> &'static std::sync::Mutex<std::collections::HashMap<String, AccountIdentity>> {
+    static STORE: std::sync::OnceLock<
+        std::sync::Mutex<std::collections::HashMap<String, AccountIdentity>>,
+    > = std::sync::OnceLock::new();
+    STORE.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+
+/// What the lookup needs from the network: one GET, the status and the body text. The executor
+/// passes its transport; a test passes a scripted one.
+/// What one GET of the account profile answers: the HTTP status and the body text.
+pub type ProfileAnswer = Result<(u16, String), String>;
+/// The lookup's future over the caller's transport.
+pub type ProfileFuture<'a> =
+    std::pin::Pin<Box<dyn std::future::Future<Output = ProfileAnswer> + Send + 'a>>;
+
+pub trait ProfileFetch: Send {
+    /// One GET of the account profile.
+    fn fetch_profile(&mut self, access_token: &str) -> ProfileFuture<'_>;
+}
+
+/// `fetchClaudeAccountUuid` (claudeCloaking.js:751-769): the account uuid of the profile, or
+/// `None` when the answer is not a success or holds no uuid of 36 hex characters and dashes.
+pub fn parse_account_uuid(status: u16, body: &str) -> Option<String> {
+    if !(200..300).contains(&status) {
+        return None;
+    }
+    let profile = nr_jsw::parse(body)?;
+    let uuid = prop(&profile, "account").and_then(|v| prop(v, "uuid"))?;
+    let uuid = uuid.as_str()?;
+    (uuid.len() == 36 && uuid.chars().all(|c| c.is_ascii_hexdigit() || c == '-'))
+        .then(|| uuid.to_owned())
+}
+
+/// `ensureClaudeAccountIdentity` (claudeCloaking.js:776-798). Never fails: a failed lookup is
+/// logged through `log` and leaves the connection without a uuid (or with the previous one).
+/// The original also shares one pending lookup between concurrent callers; the executor is
+/// the only caller and runs one request at a time per connection.
+/// What the lookup needs from its caller: the log of a failed read and the clock. One object, so
+/// the caller's hooks are borrowed once (the executor's `Hooks` implements this).
+pub trait IdentityHooks: Send {
+    fn warn(&mut self, message: &str);
+    fn now_ms(&mut self) -> f64;
+}
+
 pub async fn ensure_claude_account_identity(
     credentials: Value,
-    _proxy_options: Value,
-    _log: Value,
+    hooks: &mut dyn IdentityHooks,
+    fetch: &mut dyn ProfileFetch,
 ) -> Result<Value, String> {
-    let id = prop(&credentials, "connectionId");
-    let token = str_prop(&credentials, "accessToken");
-    if id.is_none() || !token.contains("sk-ant-oat") {
+    let connection_id = prop(&credentials, "connectionId")
+        .map(js_string)
+        .unwrap_or_default();
+    let access_token = str_prop(&credentials, "accessToken");
+    // `!connectionId`: an absent or empty id is falsy, and an undefined id reads as "".
+    if connection_id.is_empty() || !access_token.contains("sk-ant-oat") {
         return Ok(undef());
     }
-    Err("TypeError: network: ensureClaudeAccountIdentity awaits fetch and stays in the original (ADR-035)".into())
+    // `const now = Date.now()` (claudeCloaking.js:781): one read, before the lookup.
+    if !account_identity_is_stale(&connection_id, hooks.now_ms()) {
+        return Ok(undef());
+    }
+    let found = match fetch.fetch_profile(&access_token).await {
+        Ok((status, body)) => parse_account_uuid(status, &body),
+        Err(error) => {
+            hooks.warn(&format!("account identity lookup failed: {error}"));
+            None
+        }
+    };
+    // `fetchedAt: Date.now()` (claudeCloaking.js:794): read again, after the lookup.
+    remember_account_uuid(&connection_id, found, hooks.now_ms());
+    Ok(undef())
 }
 fn map_pairs(v: &Value) -> Option<&Vec<Value>> {
     v.as_object()?.get("$map")?.as_array()
@@ -1638,8 +1814,10 @@ fn parse_user_id_object(user_id: &str) -> Option<Value> {
 fn derive_uuid(seed: &str) -> String {
     let digest = Sha256::digest(seed.as_bytes());
     let h = hex::encode(digest);
+    // `((parseInt(h[16], 16) & 0x3) | 0x8).toString(16)`: ONE hex digit (8-b). A decimal
+    // `{}` printed `10`/`11` for a-b and made a 35-char, non-UUID string half the time.
     format!(
-        "{}-{}-4{}-{}{}-{}",
+        "{}-{}-4{}-{:x}{}-{}",
         &h[0..8],
         &h[8..12],
         &h[13..16],

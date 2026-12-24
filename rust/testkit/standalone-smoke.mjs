@@ -58,7 +58,7 @@ async function main() {
   if (env.PATH.split(":").some(dir => existsSync(join(dir, "node")))) { fail("no-node-path", "a system directory holds a node binary"); return; }
   pass("no-node-path", "the front door's PATH holds no node binary");
   const secrets = [secret(), secret(), secret(24), randomBytes(16).toString("base64url")];
-  Object.assign(env, { HOME: home, NROUTER_RUN_MODE: "standalone", NODE_ENV: "production", DATA_DIR: data, JWT_SECRET: secrets[0], API_KEY_SECRET: secrets[1], MACHINE_ID_SALT: secrets[2], INITIAL_PASSWORD: secrets[3], HOST: "127.0.0.1", PORT: String(port), NO_PROXY: "127.0.0.1,localhost" });
+  Object.assign(env, { HOME: home, NROUTER_RUN_MODE: "standalone", MODEL_CATALOG_SYNC: "off", NODE_ENV: "production", DATA_DIR: data, JWT_SECRET: secrets[0], API_KEY_SECRET: secrets[1], MACHINE_ID_SALT: secrets[2], INITIAL_PASSWORD: secrets[3], HOST: "127.0.0.1", PORT: String(port), NO_PROXY: "127.0.0.1,localhost" });
   if (Object.keys(env).some(key => key.startsWith("RUST_ANYTHING_") || key === "FRONT_DOOR_SHARED_SANDBOX")) { fail("env-allowlist", "forbidden variable present"); return; }
   pass("env-allowlist", `${Object.keys(env).length} variables, generated secrets`);
   const stdoutPath = join(run, "stdout.log");

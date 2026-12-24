@@ -295,6 +295,22 @@ pub fn derive_session_id(connection_id: Value) -> Result<Value, String> {
     Ok(id.into())
 }
 
+/// Resolve an explicit or assistant-derived session before the connection fallback.
+pub fn conversation_session(
+    headers: &Value,
+    body: &Value,
+    connection: &Value,
+    scope: &str,
+) -> Option<String> {
+    client(headers, body, scope).or_else(|| {
+        if scope == "kiro" {
+            None
+        } else {
+            assistant_session(scope, connection, body)
+        }
+    })
+}
+
 /// `resolveSessionIdentity` (sessionManager.js:212-220)
 pub fn resolve_session_identity(arg: Value) -> Result<Value, String> {
     let o = options(&arg)?;

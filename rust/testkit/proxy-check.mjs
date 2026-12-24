@@ -34,7 +34,7 @@ const proxyPort = await listen(proxy, "127.0.0.1");
 const proxyUrl = `http://user:pa%20ss@127.0.0.1:${proxyPort}`;
 const login = `Basic ${Buffer.from("user:pa ss").toString("base64")}`;
 
-const env = { PATH: process.env.PATH, HOME: scratch, DATA_DIR: path.join(scratch, "data"), NROUTER_RUN_MODE: "standalone", NODE_ENV: "production", HOST: "127.0.0.1", PORT: String(port), INITIAL_PASSWORD: password, JWT_SECRET: secret(), API_KEY_SECRET: secret(), MACHINE_ID_SALT: secret(), NPM_REGISTRY_URL: "http://registry.invalid/x" };
+const env = { PATH: process.env.PATH, HOME: scratch, DATA_DIR: path.join(scratch, "data"), NROUTER_RUN_MODE: "standalone", MODEL_CATALOG_SYNC: "off", NODE_ENV: "production", HOST: "127.0.0.1", PORT: String(port), INITIAL_PASSWORD: password, JWT_SECRET: secret(), API_KEY_SECRET: secret(), MACHINE_ID_SALT: secret(), NPM_REGISTRY_URL: "http://registry.invalid/x" };
 let server;
 let cookie;
 const start = async () => {

@@ -27,7 +27,7 @@ use crate::original::{self, Original};
 const TIMEOUT: Duration = Duration::from_secs(30);
 const DEEPSEEK_URL: &str = "https://api.deepseek.com/user/balance";
 /// `AUTH_EXPIRED_PATTERNS`
-const EXPIRED: [&str; 5] = [
+pub(super) const EXPIRED: [&str; 5] = [
     "expired",
     "authentication",
     "unauthorized",
@@ -36,19 +36,19 @@ const EXPIRED: [&str; 5] = [
 ];
 
 /// `a || b || ...`, null when none is truthy.
-fn first(values: &[&Value]) -> Value {
+pub(super) fn first(values: &[&Value]) -> Value {
     let found = values.iter().find(|value| js::truthy(value));
     found.map_or(Value::Null, |value| (*value).clone())
 }
 
 /// `a ?? b ?? ...`
-fn known(values: &[&Value]) -> Value {
+pub(super) fn known(values: &[&Value]) -> Value {
     let found = values.iter().find(|value| !value.is_null());
     found.map_or(Value::Null, |value| (*value).clone())
 }
 
 /// `toFiniteNumber(value, 0)`
-fn finite(value: &Value) -> f64 {
+pub(super) fn finite(value: &Value) -> f64 {
     let number = match value {
         Value::Number(number) => number.as_f64().unwrap_or(0.0),
         Value::String(text) if !js::trim(text).is_empty() => js::to_number(value),
@@ -58,7 +58,7 @@ fn finite(value: &Value) -> f64 {
 }
 
 /// `parseResetTime`: seconds, milliseconds or a date text.
-fn reset_time(value: &Value) -> Value {
+pub(super) fn reset_time(value: &Value) -> Value {
     let from_number = |number: f64| {
         let ms = if number < 1e12 {
             number * 1000.0
@@ -306,8 +306,136 @@ fn deepseek(status: u16, text: &str) -> Value {
     json!({"plan": plan, "quotas": quotas})
 }
 
+/// The headers of Claude's account addresses. Reset grants are offered only to the
+/// `(external, cli)` user agent (usage/claude.js:17-18).
+pub(super) fn claude_headers(token: &str) -> Vec<(String, String)> {
+    let entry = nr_xlate_shared::providers_registry::provider("claude");
+    let agent = entry["headers"]["User-Agent"].as_str().unwrap_or_default();
+    vec![
+        ("Authorization".into(), format!("Bearer {token}")),
+        ("anthropic-beta".into(), "oauth-2025-04-20".into()),
+        ("anthropic-version".into(), "2023-06-01".into()),
+        ("User-Agent".into(), agent.to_owned()),
+    ]
+}
+
+/// `parseClaudeResetGrants`
+fn reset_grants(block: &Value) -> Value {
+    let eligible = js::truthy(&block["eligible"]);
+    let Some(all) = block["grants"].as_array().filter(|_| eligible) else {
+        return Value::Null;
+    };
+    let left = |grant: &Value| finite(&grant["resets_left"]);
+    let usable: Vec<&Value> = all
+        .iter()
+        .filter(|grant| js::truthy(&grant["id"]) && !js::truthy(&grant["paused"]))
+        .filter(|grant| left(grant) > 0.0)
+        .collect();
+    let next = usable
+        .iter()
+        .find(|grant| grant["id"] == block["next_grant_id"])
+        .or(usable.first())
+        .map_or(&Value::Null, |grant| *grant);
+    let rows: Vec<Value> = all
+        .iter()
+        .filter(|grant| js::truthy(&grant["id"]))
+        .map(|grant| {
+            let clears = grant["clears"].as_array().cloned().unwrap_or_default();
+            json!({
+                "id": grant["id"],
+                "label": first(&[&grant["label"], &json!("")]),
+                "resetsLeft": js::number(left(grant)),
+                "resetsTotal": js::number(finite(&grant["resets_total"])),
+                "startsAt": first(&[&grant["starts_at"]]),
+                "endsAt": first(&[&grant["ends_at"]]),
+                "clears": clears,
+                "paused": grant["paused"] == true,
+                "usableNow": grant["usable_now"] == true,
+                "useRequiresLimit": grant["use_requires_limit"] != false,
+            })
+        })
+        .collect();
+    json!({
+        "availableCount": js::number(usable.iter().map(|grant| left(grant)).sum()),
+        "nextGrantId": first(&[&next["id"]]),
+        "expiresAt": first(&[&next["ends_at"]]),
+        "clears": first(&[&next["clears"], &json!([])]),
+        "cooldownUntil": first(&[&block["cooldown_until"]]),
+        "weeklyResetsAt": first(&[&block["weekly_resets_at"]]),
+        "grants": rows,
+    })
+}
+
+fn claude(status: u16, text: &str) -> Result<Value, String> {
+    if status == 401 || status == 403 {
+        return Ok(
+            json!({"message": "Claude authentication failed. Please re-authorize the connection."}),
+        );
+    }
+    if status == 429 {
+        return Ok(json!({"message": "Claude usage API rate limited. Try again later."}));
+    }
+    if !(200..300).contains(&status) {
+        return Ok(json!({"message": format!("Claude usage API error ({status}).")}));
+    }
+    let data = js::parse(text)
+        .filter(|data| !data.is_null())
+        .ok_or("Claude usage response was not JSON")?;
+    let mut quotas = Map::new();
+    let add = |quotas: &mut Map<String, Value>, label: String, window: &Value, clamp: bool| {
+        if let Some(used) = window["utilization"].as_f64() {
+            let used = if clamp { used.clamp(0.0, 100.0) } else { used };
+            let remaining = (100.0 - used).max(0.0);
+            quotas.insert(label, json!({"used": js::number(used), "total": 100, "remaining": js::number(remaining), "remainingPercentage": js::number(remaining), "resetAt": reset_time(&window["resets_at"]), "unlimited": false}));
+        }
+    };
+    add(
+        &mut quotas,
+        "session (5h)".into(),
+        &data["five_hour"],
+        false,
+    );
+    add(&mut quotas, "weekly (7d)".into(), &data["seven_day"], false);
+    if let Some(object) = data.as_object() {
+        for (key, value) in object
+            .iter()
+            .filter(|(key, _)| key.starts_with("seven_day_") && key.as_str() != "seven_day")
+        {
+            add(
+                &mut quotas,
+                format!("weekly {} (7d)", &key[10..]),
+                value,
+                false,
+            );
+        }
+    }
+    for limit in data["limits"].as_array().into_iter().flatten() {
+        if limit["kind"] != "weekly_scoped" {
+            continue;
+        }
+        let name = limit["scope"]["model"]["display_name"]
+            .as_str()
+            .unwrap_or_default()
+            .trim()
+            .to_lowercase();
+        if name.is_empty() {
+            continue;
+        }
+        let Some(percent) = limit["percent"].as_f64() else {
+            continue;
+        };
+        let window =
+            json!({"utilization": percent.clamp(0.0, 100.0), "resets_at": limit["resets_at"]});
+        add(&mut quotas, format!("weekly {name} (7d)"), &window, true);
+    }
+    Ok(
+        json!({"plan": "Claude Code", "extraUsage": data.get("extra_usage").cloned().unwrap_or(Value::Null), "resetCredits": reset_grants(&data["cedar_ember"]), "quotas": quotas}),
+    )
+}
+
 fn answer_of(provider: &str, status: u16, text: &str) -> Result<Value, String> {
     match provider {
+        "claude" => claude(status, text),
         "codex" => codex(status, text),
         "deepseek" => Ok(deepseek(status, text)),
         _ => Ok(glm(status, text)),
@@ -319,7 +447,7 @@ fn answer_of(provider: &str, status: u16, text: &str) -> Result<Value, String> {
 fn read(handle: &Handle, connection: &Value) -> Result<Value, String> {
     let provider = connection["provider"].as_str().unwrap_or_default();
     let token = match provider {
-        "codex" => connection["accessToken"].clone(),
+        "codex" | "claude" => connection["accessToken"].clone(),
         "deepseek" => connection["apiKey"].clone(),
         _ => first(&[&connection["apiKey"], &connection["accessToken"]]),
     };
@@ -330,16 +458,32 @@ fn read(handle: &Handle, connection: &Value) -> Result<Value, String> {
         DEEPSEEK_URL.to_owned()
     } else {
         let entry = nr_xlate_shared::providers_registry::provider(provider);
-        let url = entry["usage"]["url"].as_str().ok_or("no quota address")?;
-        url.to_owned()
+        let url = if provider == "claude" {
+            entry["usage"]["oauthUrl"]
+                .as_str()
+                .ok_or("no Claude OAuth quota address")?
+        } else {
+            entry["usage"]["url"].as_str().ok_or("no quota address")?
+        };
+        // The flag Claude Code sends to get the reset grants (usage/claude.js:71-72).
+        let flag = if provider == "claude" {
+            "?cedar_ember=1"
+        } else {
+            ""
+        };
+        format!("{url}{flag}")
     };
     let request = UpstreamRequest {
         method: "GET".into(),
         url,
-        headers: vec![
-            ("Authorization".into(), format!("Bearer {token}")),
-            ("Accept".into(), "application/json".into()),
-        ],
+        headers: if provider == "claude" {
+            claude_headers(token)
+        } else {
+            vec![
+                ("Authorization".into(), format!("Bearer {token}")),
+                ("Accept".into(), "application/json".into()),
+            ]
+        },
         body: None,
         signal: AbortController::new().signal(),
         proxy_options: connection["providerSpecificData"].clone(),
@@ -360,6 +504,7 @@ fn read(handle: &Handle, connection: &Value) -> Result<Value, String> {
         Err(_) => "no answer in time".to_owned(),
     };
     match provider {
+        "claude" => Ok(json!({"message": "Claude connected. Unable to fetch usage."})),
         "codex" => Err(format!("Failed to fetch Codex usage: {failed}")),
         "deepseek" => Ok(json!({"message": format!("DeepSeek error: {failed}")})),
         _ => Ok(json!({"message": format!("GLM error: {failed}")})),
@@ -439,7 +584,7 @@ fn run(database: &Database, handle: &Handle, id: &str, logins: bool) -> (u16, Va
         );
     }
     let ported = match provider.as_str() {
-        "codex" => login,
+        "codex" | "claude" => login,
         "glm" | "glm-cn" | "deepseek" => key,
         _ => false,
     };
@@ -523,6 +668,63 @@ pub(super) mod tests {
             .await
             .unwrap();
         (status, serde_json::from_slice(&body).unwrap())
+    }
+
+    #[test]
+    fn claude_quota_parses_windows_and_scoped_limits() {
+        let answer = claude(200, r#"{"five_hour":{"utilization":87,"resets_at":"2027-01-01T00:00:00Z"},"seven_day":{"utilization":12},"seven_day_sonnet":{"utilization":28},"limits":[{"kind":"weekly_scoped","percent":140,"scope":{"model":{"display_name":" Fable "}},"resets_at":"2027-02-01T00:00:00Z"}],"extra_usage":{"is_enabled":true},"cedar_ember":{"eligible":true,"grants":[{"id":"must-not-be-exposed"}]}}"#).unwrap();
+        assert_eq!(answer["plan"], "Claude Code");
+        assert_eq!(answer["quotas"]["session (5h)"]["used"], 87);
+        assert_eq!(answer["quotas"]["weekly sonnet (7d)"]["used"], 28);
+        assert_eq!(answer["quotas"]["weekly fable (7d)"]["used"], 100);
+        assert_eq!(answer["extraUsage"]["is_enabled"], true);
+        let empty = &answer["resetCredits"];
+        assert_eq!(empty["availableCount"], 0);
+        assert!(empty["nextGrantId"].is_null());
+        assert!(claude(200, "{}").unwrap()["resetCredits"].is_null());
+        let agent = claude_headers("t").pop().unwrap().1;
+        assert!(agent.starts_with("claude-cli/") && agent.ends_with("(external, cli)"));
+    }
+
+    #[test]
+    fn claude_reset_grants_read_like_the_original() {
+        let grants = reset_grants(&json!({
+            "eligible": true,
+            "next_grant_id": "b",
+            "grants": [
+                {"id": "a", "resets_left": 1},
+                {"id": "b", "resets_left": 2, "ends_at": "2027-03-01", "clears": ["five_hour"]},
+                {"id": "c", "resets_left": 5, "paused": true},
+            ],
+        }));
+        assert_eq!(grants["availableCount"], 3);
+        assert_eq!(grants["nextGrantId"], "b");
+        assert_eq!(grants["expiresAt"], "2027-03-01");
+        assert_eq!(grants["clears"], json!(["five_hour"]));
+        assert_eq!(grants["grants"].as_array().unwrap().len(), 3);
+        assert!(reset_grants(&json!({"eligible": false, "grants": []})).is_null());
+    }
+
+    #[test]
+    fn claude_auth_and_rate_limit_are_explicit() {
+        assert!(
+            claude(401, "{}").unwrap()["message"]
+                .as_str()
+                .unwrap()
+                .contains("authentication")
+        );
+        assert!(
+            claude(403, "{}").unwrap()["message"]
+                .as_str()
+                .unwrap()
+                .contains("re-authorize")
+        );
+        assert!(
+            claude(429, "{}").unwrap()["message"]
+                .as_str()
+                .unwrap()
+                .contains("rate limited")
+        );
     }
 
     #[test]

@@ -86,14 +86,8 @@ impl ApiKeyGen for AppKeyGen {
     }
 }
 
-struct CatalogCache {
-    mtime: Option<std::time::SystemTime>,
-    prices: Value,
-}
-
 struct AppPricing {
-    data_dir: std::path::PathBuf,
-    catalog: Mutex<CatalogCache>,
+    catalog: nr_catalog::overlay::CatalogFile,
 }
 
 /// `!x` and `String(x)` at the source call sites (catalogOverride.js:73-75,
@@ -108,35 +102,9 @@ fn js_string(value: &Value) -> String {
 
 impl AppPricing {
     fn new(data_dir: String) -> Self {
-        Self {
-            data_dir: data_dir.into(),
-            catalog: Mutex::new(CatalogCache {
-                mtime: None,
-                prices: Value::Object(serde_json::Map::new()),
-            }),
-        }
-    }
-
-    fn catalog_prices(&self) -> Value {
-        let path = self.data_dir.join("model-catalog.json");
-        let mtime = std::fs::metadata(&path)
-            .and_then(|metadata| metadata.modified())
-            .ok();
-        let mut cache = self
-            .catalog
-            .lock()
-            .unwrap_or_else(|error| error.into_inner());
-        if cache.mtime == mtime {
-            return cache.prices.clone();
-        }
-        cache.mtime = mtime;
-        cache.prices = mtime
-            .and_then(|_| std::fs::read_to_string(&path).ok())
-            .and_then(|text| serde_json::from_str::<Value>(&text).ok())
-            .and_then(|value| value.get("prices").cloned())
-            .filter(js_truthy)
-            .unwrap_or_else(|| Value::Object(serde_json::Map::new()));
-        cache.prices.clone()
+        let file = std::path::Path::new(&data_dir).join("model-catalog.json");
+        let catalog = nr_catalog::overlay::CatalogFile::new(file);
+        Self { catalog }
     }
 }
 
@@ -166,20 +134,10 @@ impl PricingSource for AppPricing {
         if !js_truthy(provider) || !js_truthy(model) {
             return None;
         }
-        // catalogOverride.js:25-29 baseId: last `/` segment, lowercased, cut at the first `:`.
-        let base = js_string(model)
-            .rsplit('/')
-            .next()
-            .unwrap_or("")
-            .to_lowercase()
-            .split(':')
-            .next()
-            .unwrap_or("")
-            .to_owned();
-        self.catalog_prices()
-            .get(format!("{}:{}", js_string(provider), base))
-            .filter(|value| js_truthy(value))
-            .cloned()
+        let base = nr_catalog::overlay::base_id(&js_string(model));
+        let key = format!("{}:{base}", js_string(provider));
+        let price = self.catalog.load()["prices"][key].clone();
+        Some(price).filter(js_truthy)
     }
 
     fn calculate_cost_from_tokens(&self, tokens: &Value, pricing: &Value) -> f64 {

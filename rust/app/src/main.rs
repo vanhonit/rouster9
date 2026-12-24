@@ -3,6 +3,14 @@
     reason = "the generated units/mod.rs imports `options` without calling it"
 )]
 
+/// Printed lines are kept for the dashboard's console page as well (`nr_jsw::console`).
+macro_rules! println {
+    ($($text:tt)*) => { nr_jsw::console::out(&format!($($text)*)) };
+}
+macro_rules! eprintln {
+    ($($text:tt)*) => { nr_jsw::console::err(&format!($($text)*)) };
+}
+
 mod dashboard;
 pub mod db;
 mod guard_inputs;
@@ -159,6 +167,7 @@ async fn standalone(config: StandaloneConfig) {
         Some(Ok(settings)) => outbound::apply(&settings),
         _ => outbound::block(),
     }
+    units::nr_models_extra::nr_catalog_sync::start(&database);
     let original = original::Original::standalone();
     // The grace has no child to wait for; it holds the signal handlers for the serve lifetime.
     let grace = Some(original::CHILD_GRACE);

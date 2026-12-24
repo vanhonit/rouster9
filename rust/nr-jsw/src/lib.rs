@@ -14,3 +14,5 @@ pub mod props;
 /// The process environment as the original reads it: `process.cwd()`, `os.tmpdir()`,
 /// `process.platform`, with the recorder's environment pin (ADR-034).
 pub mod env;
+
+pub mod console;

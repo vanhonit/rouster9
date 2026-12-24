@@ -660,7 +660,9 @@ fn main() {
         call["connectionId"] = json!("f3-connection");
     } // f3-node-probe.mjs.
     let body = call.get("body").cloned().unwrap_or(nr_jsw::undefined());
-    call["clientRawRequest"] = json!({"endpoint":"/v1/chat/completions","body":body,"headers":{"content-type":"application/json","accept":scenario.get("accept").cloned().unwrap_or_else(|| json!("application/json"))}}); // f3-node-probe.mjs.
+    if call.get("clientRawRequest").is_none() {
+        call["clientRawRequest"] = json!({"endpoint":"/v1/chat/completions","body":body,"headers":{"content-type":"application/json","accept":scenario.get("accept").cloned().unwrap_or_else(|| json!("application/json"))}}); // f3-node-probe.mjs.
+    }
     let stub_output = args[2].ends_with("/r.jsonl");
     let unstubbed_stream = scenario.get("unstubbedStream").and_then(Value::as_bool) == Some(true);
     let result;
@@ -773,22 +775,52 @@ fn main() {
                         body => vec![body],
                     };
                     for chunk in &body_chunks {
-                        trace.push(json!({"ev":"sink","op":"write","data":chunk.as_str().unwrap_or("")}));
+                        trace.push(
+                            json!({"ev":"sink","op":"write","data":chunk.as_str().unwrap_or("")}),
+                        );
                     }
                     trace.push(json!({"ev":"sink","op":"close"}));
                     let mut usage_value: Option<Value> = None;
                     let mut content = String::new();
                     for chunk in &body_chunks {
                         for line in chunk.as_str().unwrap_or("").split('\n') {
-                                let trimmed = line.trim();
-                                if !trimmed.starts_with("data:") || trimmed[5..].trim() == "[DONE]" { continue; }
-                                if let Ok(parsed) = serde_json::from_str::<Value>(trimmed[5..].trim()) {
-                                    if let Some(u) = parsed.get("usage").filter(|u| u.is_object()).filter(|u| u.get("prompt_tokens").and_then(Value::as_i64).unwrap_or(0) > 0 || u.get("completion_tokens").and_then(Value::as_i64).unwrap_or(0) > 0) { usage_value = Some(u.clone()); }
-                                    if let Some(t) = parsed.get("choices").and_then(Value::as_array).and_then(|a| a.first()).and_then(|c| c.get("delta")).and_then(|d| d.get("content")).and_then(Value::as_str) { content.push_str(t); }
+                            let trimmed = line.trim();
+                            if !trimmed.starts_with("data:") || trimmed[5..].trim() == "[DONE]" {
+                                continue;
+                            }
+                            if let Ok(parsed) = serde_json::from_str::<Value>(trimmed[5..].trim()) {
+                                if let Some(u) =
+                                    parsed.get("usage").filter(|u| u.is_object()).filter(|u| {
+                                        u.get("prompt_tokens").and_then(Value::as_i64).unwrap_or(0)
+                                            > 0
+                                            || u.get("completion_tokens")
+                                                .and_then(Value::as_i64)
+                                                .unwrap_or(0)
+                                                > 0
+                                    })
+                                {
+                                    usage_value = Some(u.clone());
+                                }
+                                if let Some(t) = parsed
+                                    .get("choices")
+                                    .and_then(Value::as_array)
+                                    .and_then(|a| a.first())
+                                    .and_then(|c| c.get("delta"))
+                                    .and_then(|d| d.get("content"))
+                                    .and_then(Value::as_str)
+                                {
+                                    content.push_str(t);
                                 }
                             }
                         }
-                    if let Some(tokens) = usage_value { trace.push(json!({"ev":"usage","fn":"saveUsageStats","args":[{"tokens":tokens}]})); } else { trace.push(json!({"ev":"usage","fn":"appendRequestLog","args":[{"status":"200 OK","tokens":null}]})); }
+                    }
+                    if let Some(tokens) = usage_value {
+                        trace.push(
+                            json!({"ev":"usage","fn":"saveUsageStats","args":[{"tokens":tokens}]}),
+                        );
+                    } else {
+                        trace.push(json!({"ev":"usage","fn":"appendRequestLog","args":[{"status":"200 OK","tokens":null}]}));
+                    }
                     if value["success"] == json!(false) {
                         trace.push(json!({"ev":"result","ok":true,"status":response["status"],"headers":response["headers"],"error":value["error"],"resetsAtMs":value["resetsAtMs"]}));
                     } else if !content.is_empty() {
@@ -804,7 +836,9 @@ fn main() {
                         Some(("TypeError", message)) => ("TypeError", message),
                         _ => ("Unsupported", text.as_str()),
                     };
-                    trace.push(json!({"ev":"result","ok":false,"error":{"name":name,"message":message}}));
+                    trace.push(
+                        json!({"ev":"result","ok":false,"error":{"name":name,"message":message}}),
+                    );
                 }
             }
         }

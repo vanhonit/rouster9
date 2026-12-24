@@ -48,20 +48,10 @@ fn valid_endpoint(url: &str, body: &Value) -> bool {
         || (path == "/v1/responses" && format == Ok(json!("openai-responses")))
 }
 
-/// Source `open-sse/handlers/chatCore.js:134-345`: token savers alter the request. RTK
-/// (`rtkEnabled`, on by default in settingsRepo.js:52) runs in the Rust core (ADR-049) and is
-/// not a reason to refuse.
+/// Source `open-sse/handlers/chatCore.js:134-349`: the token savers run in the Rust core. "REA
+/// allow" does not and never will: it takes the security rules out of the client's prompt.
 fn saver_disabled(settings: &Value) -> Option<&'static str> {
-    [
-        ("headroomEnabled", "headroomEnabled enabled"),
-        ("cavemanEnabled", "cavemanEnabled enabled"),
-        ("ponytailEnabled", "ponytailEnabled enabled"),
-        ("customPromptEnabled", "customPromptEnabled enabled"),
-        ("reaAllowEnabled", "reaAllowEnabled enabled"),
-        ("pxpipeEnabled", "pxpipeEnabled enabled"),
-    ]
-    .into_iter()
-    .find_map(|(key, reason)| property_truthy(settings, key).then_some(reason))
+    property_truthy(settings, "reaAllowEnabled").then_some("reaAllowEnabled enabled")
 }
 
 /// Source `open-sse/handlers/chatCore.js:119`: provider thinking changes the body.
@@ -165,8 +155,14 @@ pub(crate) fn takes_api_key(provider: &str) -> bool {
 }
 
 /// Providers used with an account login, by the connection kinds each one has. Proof for Codex:
-/// rust/testkit/codex-e2e-diff.mjs and codex-refresh-diff.mjs.
-const LOGIN_PROVIDERS: [(&str, &[&str]); 1] = [("codex", &["oauth", "access_token"])];
+/// rust/testkit/codex-e2e-diff.mjs and codex-refresh-diff.mjs. Proof for Claude (ADR-057):
+/// rust/testkit/claude-e2e-diff.mjs (23 identical, 4 accepted with a reason, cch verified) and
+/// the `claude_quota_live_refresh` test. An API-key Claude connection is NOT admitted: that
+/// path has no comparison yet.
+const LOGIN_PROVIDERS: [(&str, &[&str]); 2] = [
+    ("claude", &["oauth", "access_token"]),
+    ("codex", &["oauth", "access_token"]),
+];
 
 /// A refresh token is single use: two processes that hold the same one end the login. Standalone
 /// alone does not prove that no Node server uses a copy of this database, so the user says it.
@@ -190,9 +186,6 @@ pub(crate) fn eligible(input: &GateInput<'_>) -> Result<(), String> {
     }
     if provider_setting_truthy(input.settings, "providerThinking", input.provider) {
         return Err("providerThinking enabled".into());
-    }
-    if provider_setting_truthy(input.settings, "providerOverrides", input.provider) {
-        return Err("providerOverrides enabled".into());
     }
     let login = LOGIN_PROVIDERS
         .iter()
@@ -592,26 +585,6 @@ mod tests {
         }
     }
 
-    macro_rules! saver_test {
-        ($name:ident, $key:literal, $reason:literal) => {
-            #[test]
-            fn $name() {
-                let (body, mut settings, connections) = base();
-                settings[$key] = json!(true);
-                assert_eq!(
-                    run(
-                        &body,
-                        &settings,
-                        "openai-compatible-local",
-                        "model",
-                        &connections,
-                        false
-                    ),
-                    Err($reason.into())
-                );
-            }
-        };
-    }
     /// settingsRepo.js:52 default: RTK on with a plain body is a no-op, so it passes.
     #[test]
     fn rtk_enabled_without_tool_results_passes() {
@@ -644,36 +617,29 @@ mod tests {
             );
         }
     }
-    saver_test!(
-        headroom_enabled_returns_reason,
-        "headroomEnabled",
-        "headroomEnabled enabled"
-    );
-    saver_test!(
-        caveman_enabled_returns_reason,
-        "cavemanEnabled",
-        "cavemanEnabled enabled"
-    );
-    saver_test!(
-        ponytail_enabled_returns_reason,
-        "ponytailEnabled",
-        "ponytailEnabled enabled"
-    );
-    saver_test!(
-        custom_prompt_enabled_returns_reason,
-        "customPromptEnabled",
-        "customPromptEnabled enabled"
-    );
-    saver_test!(
-        rea_allow_enabled_returns_reason,
-        "reaAllowEnabled",
-        "reaAllowEnabled enabled"
-    );
-    saver_test!(
-        pxpipe_enabled_returns_reason,
-        "pxpipeEnabled",
-        "pxpipeEnabled enabled"
-    );
+    #[test]
+    fn the_token_savers_pass() {
+        let (body, mut settings, connections) = base();
+        for name in ["headroom", "caveman", "ponytail", "customPrompt", "pxpipe"] {
+            settings[format!("{name}Enabled")] = json!(true);
+        }
+        let provider = "openai-compatible-local";
+        assert_eq!(
+            run(&body, &settings, provider, "model", &connections, false),
+            Ok(())
+        );
+    }
+
+    #[test]
+    fn rea_allow_enabled_returns_reason() {
+        let (body, mut settings, connections) = base();
+        settings["reaAllowEnabled"] = json!(true);
+        let provider = "openai-compatible-local";
+        assert_eq!(
+            run(&body, &settings, provider, "model", &connections, false),
+            Err("reaAllowEnabled enabled".into())
+        );
+    }
 
     #[test]
     fn provider_thinking_for_provider_returns_reason() {
@@ -708,9 +674,10 @@ mod tests {
         );
     }
     #[test]
-    fn provider_override_returns_reason() {
+    fn provider_override_passes() {
         let (body, mut settings, connections) = base();
-        settings["providerOverrides"] = json!({"openai-compatible-local": true});
+        settings["providerOverrides"] =
+            json!({"openai-compatible-local": {"headers": {"X-Test": "value"}}});
         assert_eq!(
             run(
                 &body,
@@ -720,7 +687,7 @@ mod tests {
                 &connections,
                 false
             ),
-            Err("providerOverrides enabled".into())
+            Ok(())
         );
     }
     #[test]
@@ -908,12 +875,18 @@ mod tests {
     #[test]
     fn only_listed_providers_are_admitted() {
         let (body, settings, connections) = base();
-        for provider in ["claude", "gemini", "unknown-provider"] {
+        for provider in ["gemini", "unknown-provider"] {
             assert_eq!(
                 run(&body, &settings, provider, "model", &connections, false),
                 Err("provider is not openai-compatible".into())
             );
         }
+        // Claude is a login provider since ADR-057: refused without the login ownership, and
+        // for that reason, not as an unlisted provider.
+        assert_eq!(
+            run(&body, &settings, "claude", "model", &connections, false),
+            Err("account logins need standalone mode and NR_RUST_LOGINS=1".into())
+        );
     }
 
     #[test]
@@ -943,6 +916,48 @@ mod tests {
             ),
             Err("environment proxy enabled".into())
         );
+    }
+
+    /// ADR-057: a Claude OAuth login is admitted like Codex's, and only as that: an API key
+    /// (no comparison yet), a proxied login, or a second process holding the refresh token
+    /// are all refused.
+    #[test]
+    fn claude_oauth_is_admitted_and_nothing_broader() {
+        let (body, settings, _) = base();
+        let run = |logins: bool, connection: Value| {
+            eligible(&GateInput {
+                enabled: true,
+                env_proxy: false,
+                logins,
+                url: "http://x/v1/messages",
+                body: &body,
+                settings: &settings,
+                provider: "claude",
+                model: "claude-sonnet-4-5",
+                connections: &[connection],
+            })
+        };
+        for kind in ["oauth", "access_token"] {
+            assert_eq!(run(true, json!({ "authType": kind })), Ok(()));
+            assert!(run(false, json!({ "authType": kind })).is_err());
+        }
+        let refused = Err("connection is not Rust-compatible".to_owned());
+        assert_eq!(run(true, json!({ "authType": "apikey" })), refused);
+        let proxied = json!({ "authType": "oauth", "providerSpecificData": { "connectionProxyEnabled": true } });
+        assert_eq!(run(true, proxied), refused);
+        // A thinking suffix on the model stays refused for Claude as for every provider.
+        let suffixed = eligible(&GateInput {
+            enabled: true,
+            env_proxy: false,
+            logins: true,
+            url: "http://x/v1/messages",
+            body: &body,
+            settings: &settings,
+            provider: "claude",
+            model: "claude-sonnet-4-5(high)",
+            connections: &[json!({ "authType": "oauth" })],
+        });
+        assert_eq!(suffixed, Err("model has thinking suffix".into()));
     }
 
     #[test]

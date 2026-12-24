@@ -131,7 +131,7 @@ try {
   const nodePort = await freePort(20450);
   const rustPort = await freePort(nodePort + 1);
   await start("node", process.execPath, ["custom-server.js"], nodeDir, nodePort, { HOSTNAME: "127.0.0.1" });
-  await start("rust", rustBinary, [], root, rustPort, { HOST: "127.0.0.1", NROUTER_RUN_MODE: "standalone" });
+  await start("rust", rustBinary, [], root, rustPort, { HOST: "127.0.0.1", NROUTER_RUN_MODE: "standalone", MODEL_CATALOG_SYNC: "off" });
   const sessions = { [nodePort]: await login(nodePort), [rustPort]: await login(rustPort) };
   const ask = async (port, spec) => {
     const headers = { ...spec.headers };

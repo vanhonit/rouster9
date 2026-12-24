@@ -122,6 +122,11 @@ try {
 manifest.notFound = save(readFileSync(path.join(appDir, "_not-found.html")));
 cpSync(path.join(buildDir, "static"), path.join(work, "assets/_next/static"), { recursive: true });
 cpSync(path.join(root, "public"), path.join(work, "assets"), { recursive: true });
+// Next's metadata route is emitted as a body, not an HTML page or public asset.
+const webmanifest = path.join(appDir, "manifest.webmanifest.body");
+if (existsSync(webmanifest)) {
+  cpSync(webmanifest, path.join(work, "assets/manifest.webmanifest"));
+}
 writeFileSync(path.join(work, "manifest.json"), JSON.stringify(manifest));
 renameSync(work, output);
 console.log(`Dashboard saved in ${output}: ${Object.keys(manifest.pages).length} pages, ${manifest.templates.length} templates`);
