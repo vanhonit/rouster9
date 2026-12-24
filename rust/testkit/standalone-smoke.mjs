@@ -80,7 +80,7 @@ async function main() {
   const version = await fetchText(`${base}/api/version`);
   const versionBody = JSON.parse(version.text);
   const sourceVersion = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version;
-  version.response.status === 200 && versionBody.currentVersion === sourceVersion ? pass("version", `200 currentVersion=${versionBody.currentVersion}`) : fail("version", `${version.response.status} ${version.text}`);
+  version.response.status === 200 && versionBody.currentVersion === sourceVersion && versionBody.hasUpdate === false && versionBody.latestVersion === null ? pass("version", `200 currentVersion=${versionBody.currentVersion}`) : fail("version", `${version.response.status} ${version.text}`);
   // The guard answers before the port gap, so the 501 is visible only with a session.
   const refused = '{"error":"Unauthorized"}';
   for (const [name, headers] of [["guard-no-cookie", {}], ["guard-bad-cookie", { cookie: "auth_token=forged" }]]) {

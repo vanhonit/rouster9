@@ -75,7 +75,7 @@ try {
   await ask("GET", "/api/version");
   await fetch(`${base}/v1/models`, { headers: { authorization: `Bearer ${key}` } });
   const others = traffic();
-  check("tests, lists and the version check take the proxy", [0, true, true], [others[0].length, others[1].filter(([, url]) => url.endsWith("/v1/models")).length >= 2, others[1].some(([, url]) => url.includes("registry.invalid"))]);
+  check("tests and lists take the proxy, and npm is not asked for a version", [0, true, false], [others[0].length, others[1].filter(([, url]) => url.endsWith("/v1/models")).length >= 2, others[1].some(([, url]) => /registry\.(invalid|npmjs)/.test(url))]);
   check("a model test reaches this server itself", true, (await ask("POST", "/api/models/test", { model: "near/m" }))[1].ok);
   traffic();
   await settings({ outboundNoProxy: lan });

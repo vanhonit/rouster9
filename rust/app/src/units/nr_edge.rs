@@ -152,8 +152,14 @@ pub async fn handle(route: &str, _params: HashMap<String, String>, req: Request)
                 .get::<crate::original::Original>()
                 .is_some_and(crate::original::Original::is_standalone);
             if standalone {
-                // ADR-055: the binary is relocatable, so no repository path is read.
-                version_response(crate::startup::build_version()).await
+                // ADR-055: the binary is relocatable, so no repository path is read. npm is not
+                // asked: its `9router` is the Node server, and the dashboard would offer it as an
+                // update of this one.
+                response(
+                    StatusCode::OK,
+                    &[("content-type", "application/json"), ("vary", VARY_BODY)],
+                    &nr_edge::version::response_json(crate::startup::build_version(), None),
+                )
             } else if version_is_deferred() {
                 defer_version_to_node(req).await
             } else {
