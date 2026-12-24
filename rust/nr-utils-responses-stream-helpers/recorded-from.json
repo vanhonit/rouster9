@@ -1,14 +1,14 @@
 {
   "unit": "open-sse/utils/responsesStreamHelpers.js",
-  "files": 8,
-  "fingerprint": "11d7826201749fc3",
+  "files": 7,
+  "fingerprint": "d72c0ef39db2c673",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
     "messages": false
   },
-  "cases": 278,
-  "cases_hash": "38c209b5d626a7c2",
+  "cases": 642,
+  "cases_hash": "f6a70e496132bb38",
   "coverage": {
     "lines": 647,
     "reached": 332,
@@ -57,7 +57,7 @@
       }
     ]
   },
-  "generated": 278,
+  "generated": 642,
   "dropped": 0,
   "inapplicable": 0
 }

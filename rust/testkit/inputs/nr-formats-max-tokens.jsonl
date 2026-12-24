@@ -1,0 +1,1 @@
+{"fn": "adjustMaxTokens", "args": [{"messages": [{"role": "user", "content": "list files"}, {"role": "assistant", "content": null, "tool_calls": [{"id": "call_1797051531870_12", "type": "function", "function": {"name": "ls", "arguments": "{}"}}]}, {"role": "tool", "tool_call_id": "call_1797051531870_12", "content": "a.txt"}]}, 64000]}

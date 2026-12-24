@@ -1523,14 +1523,14 @@ fn account_identity_store()
     STORE.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 
-/// What the lookup needs from the network: one GET, the status and the body text. The executor
-/// passes its transport; a test passes a scripted one.
 /// What one GET of the account profile answers: the HTTP status and the body text.
 pub type ProfileAnswer = Result<(u16, String), String>;
 /// The lookup's future over the caller's transport.
 pub type ProfileFuture<'a> =
     std::pin::Pin<Box<dyn std::future::Future<Output = ProfileAnswer> + Send + 'a>>;
 
+/// What the lookup needs from the network. The executor passes its transport; a test passes a
+/// scripted one.
 pub trait ProfileFetch: Send {
     /// One GET of the account profile.
     fn fetch_profile(&mut self, access_token: &str) -> ProfileFuture<'_>;
@@ -1549,10 +1549,6 @@ pub fn parse_account_uuid(status: u16, body: &str) -> Option<String> {
         .then(|| uuid.to_owned())
 }
 
-/// `ensureClaudeAccountIdentity` (claudeCloaking.js:776-798). Never fails: a failed lookup is
-/// logged through `log` and leaves the connection without a uuid (or with the previous one).
-/// The original also shares one pending lookup between concurrent callers; the executor is
-/// the only caller and runs one request at a time per connection.
 /// What the lookup needs from its caller: the log of a failed read and the clock. One object, so
 /// the caller's hooks are borrowed once (the executor's `Hooks` implements this).
 pub trait IdentityHooks: Send {
@@ -1560,7 +1556,28 @@ pub trait IdentityHooks: Send {
     fn now_ms(&mut self) -> f64;
 }
 
+/// `ensureClaudeAccountIdentity` as the generated bindings call it. They carry JSON only, so a
+/// credential that needs the lookup is refused here; the server calls
+/// `ensure_claude_account_identity_with`.
 pub async fn ensure_claude_account_identity(
+    credentials: Value,
+    _proxy_options: Value,
+    _log: Value,
+) -> Result<Value, String> {
+    let id = prop(&credentials, "connectionId")
+        .map(js_string)
+        .unwrap_or_default();
+    if id.is_empty() || !str_prop(&credentials, "accessToken").contains("sk-ant-oat") {
+        return Ok(undef());
+    }
+    Err("TypeError: network: ensureClaudeAccountIdentity needs a transport (ADR-057)".into())
+}
+
+/// `ensureClaudeAccountIdentity` (claudeCloaking.js:776-798). Never fails: a failed lookup is
+/// logged through `hooks` and leaves the connection without a uuid (or with the previous one).
+/// The original also shares one pending lookup between concurrent callers; the executor is
+/// the only caller and runs one request at a time per connection.
+pub async fn ensure_claude_account_identity_with(
     credentials: Value,
     hooks: &mut dyn IdentityHooks,
     fetch: &mut dyn ProfileFetch,

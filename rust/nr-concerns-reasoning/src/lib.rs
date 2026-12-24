@@ -76,7 +76,7 @@ thread_local! {
 }
 
 /// Registers the argument, result and argument-length buffers `index.cjs` uses.
-#[napi(js_name = "rustAnythingWireInit")]
+#[napi(js_name = "rustAnythingWireInit_nr_concerns_reasoning")]
 pub fn rust_anything_wire_init(
     input: napi::bindgen_prelude::Uint8Array,
     output: napi::bindgen_prelude::Uint8Array,
@@ -100,7 +100,7 @@ pub fn rust_anything_wire_init(
 }
 
 /// Copies a result that did not fit into the (now larger) result buffer.
-#[napi(js_name = "rustAnythingWireFlush")]
+#[napi(js_name = "rustAnythingWireFlush_nr_concerns_reasoning")]
 pub fn rust_anything_wire_flush() -> f64 {
     let bytes = PENDING.with(|p| std::mem::take(&mut *p.borrow_mut()));
     WIRE.with(|w| {

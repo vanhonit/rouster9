@@ -150,8 +150,8 @@ let wIn = new Uint8Array(1 << 16), wOut = new Uint8Array(1 << 16)
 // nobody read, and Rust then reads a length of 0 and reports `wire data ended early`.
 const wLen = new Uint32Array(new ArrayBuffer(8))
 let iv = new DataView(wIn.buffer), ov = new DataView(wOut.buffer), at = 0, p = 0
-native.rustAnythingWireInit(wIn, wOut, wLen)
-const regrow = () => native.rustAnythingWireInit(wIn, wOut, wLen)
+native.rustAnythingWireInit_nr_request_openai_to_cursor(wIn, wOut, wLen)
+const regrow = () => native.rustAnythingWireInit_nr_request_openai_to_cursor(wIn, wOut, wLen)
 // Runs a wire function; a result larger than `wOut` is fetched once `wOut` has grown.
 const wireCall = fn => {
   if (wLen[1] !== 1) regrow()
@@ -165,8 +165,8 @@ const wireCall = fn => {
   if (n < 0) {
     wOut = new Uint8Array(Math.max(wOut.length * 2, -n))
     ov = new DataView(wOut.buffer)
-    native.rustAnythingWireInit(wIn, wOut, wLen)
-    native.rustAnythingWireFlush()
+    native.rustAnythingWireInit_nr_request_openai_to_cursor(wIn, wOut, wLen)
+    native.rustAnythingWireFlush_nr_request_openai_to_cursor()
   }
   p = 0
   return true
@@ -264,7 +264,7 @@ return true
 const decode = () => {
 let t
 t = rDyn()
-return t
+return revive(t)
 }
 module.exports.openaiToCursorRequest = function openaiToCursorRequest (a0, a1, a2, a3) {
   try {

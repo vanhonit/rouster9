@@ -1,18 +1,24 @@
 {
   "unit": "open-sse/services/provider.js",
-  "files": 168,
-  "fingerprint": "fec9b85221542ee2",
+  "files": 171,
+  "fingerprint": "70c3436f6682bae0",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
     "messages": false
   },
-  "cases": 2414,
-  "cases_hash": "18219ffdfab6960a",
+  "cases": 2881,
+  "cases_hash": "83298f51a83e8706",
   "coverage": {
-    "lines": 9262,
-    "reached": 8935,
+    "lines": 9485,
+    "reached": 9156,
     "files": [
+      {
+        "file": "open-sse/config/chatgpt.js",
+        "lines": 18,
+        "reached": 16,
+        "missed": "19-20"
+      },
       {
         "file": "open-sse/config/errorConfig.js",
         "lines": 99,
@@ -39,15 +45,15 @@
       },
       {
         "file": "open-sse/config/runtimeConfig.js",
-        "lines": 132,
-        "reached": 118,
-        "missed": "38, 83-85, 90-92, 146-152"
+        "lines": 134,
+        "reached": 120,
+        "missed": "38, 86-88, 93-95, 149-155"
       },
       {
         "file": "open-sse/config/ttsModels.js",
-        "lines": 236,
-        "reached": 232,
-        "missed": "229-232"
+        "lines": 246,
+        "reached": 242,
+        "missed": "240-243"
       },
       {
         "file": "open-sse/providers/index.js",
@@ -224,6 +230,12 @@
         "missed": ""
       },
       {
+        "file": "open-sse/providers/registry/chatgpt.js",
+        "lines": 63,
+        "reached": 63,
+        "missed": ""
+      },
+      {
         "file": "open-sse/providers/registry/chutes.js",
         "lines": 24,
         "reached": 24,
@@ -267,8 +279,8 @@
       },
       {
         "file": "open-sse/providers/registry/codex.js",
-        "lines": 129,
-        "reached": 129,
+        "lines": 132,
+        "reached": 132,
         "missed": ""
       },
       {
@@ -297,8 +309,8 @@
       },
       {
         "file": "open-sse/providers/registry/cursor.js",
-        "lines": 66,
-        "reached": 66,
+        "lines": 74,
+        "reached": 74,
         "missed": ""
       },
       {
@@ -428,6 +440,12 @@
         "missed": ""
       },
       {
+        "file": "open-sse/providers/registry/google-ai-plan.js",
+        "lines": 58,
+        "reached": 58,
+        "missed": ""
+      },
+      {
         "file": "open-sse/providers/registry/google-pse.js",
         "lines": 35,
         "reached": 35,
@@ -477,8 +495,8 @@
       },
       {
         "file": "open-sse/providers/registry/index.js",
-        "lines": 309,
-        "reached": 309,
+        "lines": 313,
+        "reached": 313,
         "missed": ""
       },
       {
@@ -555,8 +573,8 @@
       },
       {
         "file": "open-sse/providers/registry/minimax-cn.js",
-        "lines": 76,
-        "reached": 76,
+        "lines": 78,
+        "reached": 78,
         "missed": ""
       },
       {
@@ -573,8 +591,8 @@
       },
       {
         "file": "open-sse/providers/registry/minimax.js",
-        "lines": 83,
-        "reached": 83,
+        "lines": 88,
+        "reached": 88,
         "missed": ""
       },
       {
@@ -663,14 +681,14 @@
       },
       {
         "file": "open-sse/providers/registry/opencode-go.js",
-        "lines": 107,
-        "reached": 107,
+        "lines": 111,
+        "reached": 111,
         "missed": ""
       },
       {
         "file": "open-sse/providers/registry/opencode-zen.js",
-        "lines": 134,
-        "reached": 134,
+        "lines": 138,
+        "reached": 138,
         "missed": ""
       },
       {
@@ -681,14 +699,14 @@
       },
       {
         "file": "open-sse/providers/registry/opendesign-go.js",
-        "lines": 119,
-        "reached": 119,
+        "lines": 147,
+        "reached": 147,
         "missed": ""
       },
       {
         "file": "open-sse/providers/registry/openrouter.js",
-        "lines": 77,
-        "reached": 77,
+        "lines": 79,
+        "reached": 79,
         "missed": ""
       },
       {
@@ -981,8 +999,8 @@
       },
       {
         "file": "open-sse/providers/shared.js",
-        "lines": 104,
-        "reached": 88,
+        "lines": 116,
+        "reached": 100,
         "missed": "12-15, 21, 23-24, 81-82, 85-88, 91-93"
       },
       {
@@ -1023,7 +1041,7 @@
       }
     ]
   },
-  "generated": 2414,
+  "generated": 2881,
   "dropped": 0,
   "inapplicable": 0
 }

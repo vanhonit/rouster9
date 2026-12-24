@@ -1,29 +1,29 @@
 {
   "unit": "open-sse/utils/geminiLongDecode.js",
   "files": 4,
-  "fingerprint": "c75e89235677dd7e",
+  "fingerprint": "76aeb5087c85499f",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
     "messages": false
   },
   "cases": 937,
-  "cases_hash": "45c5816e2d0d6586",
+  "cases_hash": "6f0d3cfb0dca57d6",
   "coverage": {
-    "lines": 1666,
-    "reached": 1408,
+    "lines": 1684,
+    "reached": 1426,
     "files": [
       {
         "file": "open-sse/providers/capabilities.js",
-        "lines": 933,
-        "reached": 848,
-        "missed": "84-85, 775-807, 835-837, 854-856, 872-877, 879-884, 891-894, 929-937, 947-963, 991-992"
+        "lines": 941,
+        "reached": 856,
+        "missed": "84-85, 783-815, 843-845, 862-864, 880-885, 887-892, 899-902, 937-945, 955-971, 999-1000"
       },
       {
         "file": "open-sse/providers/pricing.js",
-        "lines": 484,
-        "reached": 422,
-        "missed": "23-26, 438, 440-443, 445-446, 448-451, 453-458, 460-461, 468-469, 477-479, 488, 490, 492-497, 499-504, 506, 508-510, 512-513, 515-518, 520-527, 529-530"
+        "lines": 494,
+        "reached": 432,
+        "missed": "23-26, 449, 451-454, 456-457, 459-462, 464-469, 471-472, 479-480, 488-490, 499, 501, 503-508, 510-515, 517, 519-521, 523-524, 526-529, 531-538, 540-541"
       },
       {
         "file": "open-sse/providers/visionPatterns.js",

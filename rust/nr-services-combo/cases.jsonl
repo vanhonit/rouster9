@@ -595,42 +595,6 @@
 {"fn":"isZeroContentResponse","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":false,"post":true}
 {"fn":"isZeroContentResponse","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":false,"post":true}
 {"fn":"isZeroContentResponse","args":[[3,1,2]],"ok":false,"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Hello"}]}],"ok":{"$set":[]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"hi"}]}],"ok":{"$set":[]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":[{"type":"image_url","image_url":{"url":"x"}}]}]}],"ok":{"$set":["vision"]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":[{"type":"file","file":{"file_data":"data:application/pdf;base64,x"}}]}]}],"ok":{"$set":["pdf"]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"contents":[{"role":"user","parts":[{"inlineData":{"mimeType":"image/png","data":"x"}}]}]}],"ok":{"$set":["vision"]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"request":{"contents":[{"role":"user","parts":[{"inlineData":{"mimeType":"image/jpeg","data":"x"}}]}]}}],"ok":{"$set":["vision"]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"q"}],"tools":[{"type":"web_search"}]}],"ok":{"$set":[]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"input":[{"role":"user","content":[{"type":"input_image","image_url":"x"}]}]}],"ok":{"$set":["vision"]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"model":"Main","stream":true,"messages":[{"role":"user","content":"hi"}]}],"ok":{"$set":[]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"model":"openai/model-b","stream":true,"messages":[{"role":"user","content":"hi"}]}],"ok":{"$set":[]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"model":"openai/model-a","stream":true,"messages":[{"role":"user","content":"hi"}]}],"ok":{"$set":[]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Write a Rust binary search"}]}],"ok":{"$set":[]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Add unit tests for it"}]}],"ok":{"$set":[]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"High performance code"}]}],"ok":{"$set":[]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Task 1"}]}],"ok":{"$set":[]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Task 2"}]}],"ok":{"$set":[]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Vague task"}]}],"ok":{"$set":[]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Initial task"}]}],"ok":{"$set":[]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Follow-up question"}]}],"ok":{"$set":[]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Explain async/await"}]}],"ok":{"$set":[]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Can you give a quick example?"}]}],"ok":{"$set":[]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Now write an AVX-512 SIMD matrix multiply in assembly"}]}],"ok":{"$set":[]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Clear coding task"}]}],"ok":{"$set":[]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Different task"}]}],"ok":{"$set":[]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[]}],"ok":{"$set":[]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Please analyze this image from Hermes","images":["iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="]}]}],"ok":{"$set":["vision"]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Describe this attachment","experimental_attachments":[{"contentType":"image/png","url":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="}]}]}],"ok":{"$set":["vision"]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Look at this photo","attachments":[{"mediaType":"image/jpeg","url":"https://example.com/photo.jpg"}]}]}],"ok":{"$set":["vision"]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Here is an inline image: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="}]}],"ok":{"$set":["vision"]},"post":true}
-{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Analyze image","images":["base64data..."]}]}],"ok":{"$set":["vision"]},"post":true}
-{"fn":"getComboModelsFromData","args":["exa",[{"id":"c1","name":"Main","models":["openai/model-a","openai/model-b"]}]],"ok":null,"post":true}
-{"fn":"getComboModelsFromData","args":["tavily",[{"id":"c1","name":"Main","models":["openai/model-a","openai/model-b"]}]],"ok":null,"post":true}
-{"fn":"getComboModelsFromData","args":["firecrawl",[{"id":"c1","name":"Main","models":["openai/model-a","openai/model-b"]}]],"ok":null,"post":true}
-{"fn":"getComboModelsFromData","args":["jina-reader",[]],"ok":null,"post":true}
-{"fn":"getRotatedModels","args":[["cmc/deepseek/deepseek-v4-pro","mistral/mistral-medium-latest"],"credit-fallback","fallback",1],"ok":["cmc/deepseek/deepseek-v4-pro","mistral/mistral-medium-latest"],"post":true}
-{"fn":"getRotatedModels","args":[["openai/model-a","openai/model-b"],"Main","fallback",1],"ok":["openai/model-a","openai/model-b"],"post":true}
 {"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.6330125009156873","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
 {"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.10735322989953922","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
 {"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.27666489586237586","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
@@ -657,11 +621,75 @@
 {"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.03441906327430544","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
 {"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.47199671204270544","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
 {"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.27367431559836497","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Hello"}]}],"ok":{"$set":[]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"hi"}]}],"ok":{"$set":[]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":[{"type":"image_url","image_url":{"url":"x"}}]}]}],"ok":{"$set":["vision"]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":[{"type":"file","file":{"file_data":"data:application/pdf;base64,x"}}]}]}],"ok":{"$set":["pdf"]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"contents":[{"role":"user","parts":[{"inlineData":{"mimeType":"image/png","data":"x"}}]}]}],"ok":{"$set":["vision"]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"request":{"contents":[{"role":"user","parts":[{"inlineData":{"mimeType":"image/jpeg","data":"x"}}]}]}}],"ok":{"$set":["vision"]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"q"}],"tools":[{"type":"web_search"}]}],"ok":{"$set":[]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"input":[{"role":"user","content":[{"type":"input_image","image_url":"x"}]}]}],"ok":{"$set":["vision"]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"model":"Main","stream":true,"messages":[{"role":"user","content":"hi"}]}],"ok":{"$set":[]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"model":"openai/model-b","stream":true,"messages":[{"role":"user","content":"hi"}]}],"ok":{"$set":[]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"model":"openai/model-a","stream":true,"messages":[{"role":"user","content":"hi"}]}],"ok":{"$set":[]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"stream":false,"messages":[{"role":"user","content":"hello"}]}],"ok":{"$set":[]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Write a Rust binary search"}]}],"ok":{"$set":[]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Add unit tests for it"}]}],"ok":{"$set":[]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"High performance code"}]}],"ok":{"$set":[]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Task 1"}]}],"ok":{"$set":[]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Task 2"}]}],"ok":{"$set":[]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Vague task"}]}],"ok":{"$set":[]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Initial task"}]}],"ok":{"$set":[]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Follow-up question"}]}],"ok":{"$set":[]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Explain async/await"}]}],"ok":{"$set":[]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Can you give a quick example?"}]}],"ok":{"$set":[]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Now write an AVX-512 SIMD matrix multiply in assembly"}]}],"ok":{"$set":[]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Clear coding task"}]}],"ok":{"$set":[]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Different task"}]}],"ok":{"$set":[]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[]}],"ok":{"$set":[]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Please analyze this image from Hermes","images":["iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="]}]}],"ok":{"$set":["vision"]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Describe this attachment","experimental_attachments":[{"contentType":"image/png","url":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="}]}]}],"ok":{"$set":["vision"]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Look at this photo","attachments":[{"mediaType":"image/jpeg","url":"https://example.com/photo.jpg"}]}]}],"ok":{"$set":["vision"]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Here is an inline image: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="}]}],"ok":{"$set":["vision"]},"post":true}
+{"fn":"detectRequiredCapabilities","args":[{"messages":[{"role":"user","content":"Analyze image","images":["base64data..."]}]}],"ok":{"$set":["vision"]},"post":true}
+{"fn":"getComboModelsFromData","args":["exa",[{"id":"c1","name":"Main","models":["openai/model-a","openai/model-b"]}]],"ok":null,"post":true}
+{"fn":"getComboModelsFromData","args":["tavily",[{"id":"c1","name":"Main","models":["openai/model-a","openai/model-b"]}]],"ok":null,"post":true}
+{"fn":"getComboModelsFromData","args":["firecrawl",[{"id":"c1","name":"Main","models":["openai/model-a","openai/model-b"]}]],"ok":null,"post":true}
+{"fn":"getComboModelsFromData","args":["jina-reader",[]],"ok":null,"post":true}
+{"fn":"getRotatedModels","args":[["cmc/deepseek/deepseek-v4-pro","mistral/mistral-medium-latest"],"credit-fallback","fallback",1],"ok":["cmc/deepseek/deepseek-v4-pro","mistral/mistral-medium-latest"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/model-a","openai/model-b"],"Main","fallback",1],"ok":["openai/model-a","openai/model-b"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.15946169063470117","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.7969381251612113","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.9342751233451612","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.21218678108163735","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.3695695168800772","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.12857999453717028","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.338264919640632","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.6525613498735664","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.6767646609215828","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.8607595736140515","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.6398333605232678","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.10630599649464278","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.20535774262639994","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.2869480461557534","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.9240189420351342","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.3157025318254558","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.722489271122343","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.31650015190188807","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.112006091378136","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.02619207078729502","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.6898472836975286","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.7769812624202095","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.578886118209153","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.7513703546319803","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.6686078521291351","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["openai/m0","openai/m1"],"c-0.05596366726684532","fallback",1],"ok":["openai/m0","openai/m1"],"post":true}
+{"fn":"getRotatedModels","args":[["cx/test","openai/backup"],{"$undefined":true},"fallback",1],"ok":["cx/test","openai/backup"],"post":true}
 {"fn":"getRotatedModels","args":[["provider-a/model-a","provider-b/model-b"],{"$undefined":true},"fallback",1],"ok":["provider-a/model-a","provider-b/model-b"],"post":true}
+{"fn":"getRotatedModels","args":[["commandcode/poolside/laguna-s-2.1-free","openai/gpt-4o-mini"],"test-combo","fallback",1],"ok":["commandcode/poolside/laguna-s-2.1-free","openai/gpt-4o-mini"],"post":true}
 {"fn":"getRotatedModels","args":[["codebuddy-intl/test-model","openai/backup-model"],"blocked-combo","fallback",1],"ok":["codebuddy-intl/test-model","openai/backup-model"],"post":true}
 {"fn":"getRotatedModels","args":[["cbai/test-model","openai/backup-model"],"blocked-combo","fallback",1],"ok":["cbai/test-model","openai/backup-model"],"post":true}
 {"fn":"getRotatedModels","args":[["cbai/test-model","openai/backup-model"],"malformed-combo","fallback",1],"ok":["cbai/test-model","openai/backup-model"],"post":true}
-{"fn":"getRotatedModels","args":[["commandcode/poolside/laguna-s-2.1-free","openai/gpt-4o-mini"],"test-combo","fallback",1],"ok":["commandcode/poolside/laguna-s-2.1-free","openai/gpt-4o-mini"],"post":true}
 {"fn":"getRotatedModels","args":[["provider/model-a","provider/model-b"],"code-xhigh","round-robin"],"ok":["provider/model-a","provider/model-b"],"post":true}
 {"fn":"getRotatedModels","args":[["provider/model-a","provider/model-b"],"code-xhigh","round-robin",2],"ok":["provider/model-b","provider/model-a"],"post":true}
 {"fn":"getRotatedModels","args":[["provider/model-a","provider/model-b"],"code-high","round-robin",2],"ok":["provider/model-a","provider/model-b"],"post":true}

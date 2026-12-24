@@ -1,14 +1,14 @@
 {
   "unit": "open-sse/utils/streamHelpers.js",
-  "files": 7,
-  "fingerprint": "ed84da8bff04bd05",
+  "files": 6,
+  "fingerprint": "a2f1a5c99de33535",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
     "messages": false
   },
-  "cases": 1519,
-  "cases_hash": "cb6c249ff9752ea8",
+  "cases": 1761,
+  "cases_hash": "dd368143eda573b0",
   "coverage": {
     "lines": 603,
     "reached": 385,
@@ -51,7 +51,7 @@
       }
     ]
   },
-  "generated": 1519,
+  "generated": 1761,
   "dropped": 0,
   "inapplicable": 0
 }

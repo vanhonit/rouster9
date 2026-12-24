@@ -890,7 +890,7 @@ impl Executor for DefaultExecutor {
                     transport,
                     proxy_options,
                 };
-                nr_xlate_shared::utils_claude_cloaking::ensure_claude_account_identity(
+                nr_xlate_shared::utils_claude_cloaking::ensure_claude_account_identity_with(
                     credentials,
                     &mut Identity(hooks),
                     &mut profile,

@@ -1,17 +1,17 @@
 {
   "unit": "open-sse/services/emptyFailover.js",
   "files": 12,
-  "fingerprint": "40c97b6cbc344b9f",
+  "fingerprint": "afb06fa51f109cf0",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
     "messages": false
   },
-  "cases": 681,
-  "cases_hash": "81d45f81327b3654",
+  "cases": 751,
+  "cases_hash": "9ace0587949eb113",
   "coverage": {
-    "lines": 1134,
-    "reached": 718,
+    "lines": 1136,
+    "reached": 720,
     "files": [
       {
         "file": "open-sse/config/errorConfig.js",
@@ -21,9 +21,9 @@
       },
       {
         "file": "open-sse/config/runtimeConfig.js",
-        "lines": 132,
-        "reached": 118,
-        "missed": "38, 83-85, 90-92, 146-152"
+        "lines": 134,
+        "reached": 120,
+        "missed": "38, 86-88, 93-95, 149-155"
       },
       {
         "file": "open-sse/services/emptyFailover.js",
@@ -87,7 +87,7 @@
       }
     ]
   },
-  "generated": 681,
+  "generated": 751,
   "dropped": 0,
   "inapplicable": 0
 }

@@ -1,17 +1,17 @@
 {
   "unit": "open-sse/services/thoughtSignatureStore.js",
   "files": 17,
-  "fingerprint": "00912e47ae453cd7",
+  "fingerprint": "8eb2a10edcf13827",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
     "messages": false
   },
   "cases": 457,
-  "cases_hash": "01f16bb197ba5755",
+  "cases_hash": "b603cb54a9f2952a",
   "coverage": {
-    "lines": 989,
-    "reached": 594,
+    "lines": 996,
+    "reached": 601,
     "files": [
       {
         "file": "open-sse/services/thoughtSignatureStore.js",
@@ -87,8 +87,8 @@
       },
       {
         "file": "src/lib/db/schema.js",
-        "lines": 162,
-        "reached": 162,
+        "lines": 169,
+        "reached": 169,
         "missed": ""
       },
       {

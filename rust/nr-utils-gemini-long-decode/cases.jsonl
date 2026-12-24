@@ -883,10 +883,10 @@
 {"fn":"withGeminiLongDecode","args":[{},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
 {"fn":"withGeminiLongDecode","args":[{},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
 {"fn":"withGeminiLongDecode","args":[{},[3,1,2]],"error":"Cannot read properties of undefined (reading 'status')","error_type":"TypeError","post":true}
+{"fn":"addGeminiUsage","args":[{},{"$undefined":true}],"ok":{},"post":true}
 {"fn":"addGeminiUsage","args":[{"promptTokenCount":10,"totalTokenCount":15},{"promptTokenCount":20,"totalTokenCount":30,"thoughtsTokenCount":4}],"ok":{"promptTokenCount":30,"totalTokenCount":45,"thoughtsTokenCount":4},"post":true}
 {"fn":"addGeminiUsage","args":[{},{"promptTokenCount":10,"candidatesTokenCount":5,"thoughtsTokenCount":3,"totalTokenCount":18}],"ok":{"promptTokenCount":10,"candidatesTokenCount":5,"thoughtsTokenCount":3,"totalTokenCount":18},"post":true}
 {"fn":"addGeminiUsage","args":[{"promptTokenCount":10,"candidatesTokenCount":5,"thoughtsTokenCount":3,"totalTokenCount":18},{"promptTokenCount":20,"candidatesTokenCount":7,"totalTokenCount":27}],"ok":{"promptTokenCount":30,"candidatesTokenCount":12,"thoughtsTokenCount":3,"totalTokenCount":45},"post":true}
-{"fn":"addGeminiUsage","args":[{},{"$undefined":true}],"ok":{},"post":true}
 {"fn":"addGeminiUsage","args":[{},{"promptTokenCount":10,"candidatesTokenCount":1,"totalTokenCount":11}],"ok":{"promptTokenCount":10,"candidatesTokenCount":1,"totalTokenCount":11},"post":true}
 {"fn":"addGeminiUsage","args":[{},{"promptTokenCount":10,"candidatesTokenCount":2,"totalTokenCount":12}],"ok":{"promptTokenCount":10,"candidatesTokenCount":2,"totalTokenCount":12},"post":true}
 {"fn":"addGeminiUsage","args":[{"promptTokenCount":10,"candidatesTokenCount":2,"totalTokenCount":12},{"promptTokenCount":12,"candidatesTokenCount":1,"totalTokenCount":13}],"ok":{"promptTokenCount":22,"candidatesTokenCount":3,"totalTokenCount":25},"post":true}
@@ -895,27 +895,13 @@
 {"fn":"addGeminiUsage","args":[{},{"totalTokenCount":100}],"ok":{"totalTokenCount":100},"post":true}
 {"fn":"addGeminiUsage","args":[{"totalTokenCount":100},{"totalTokenCount":50}],"ok":{"totalTokenCount":150},"post":true}
 {"fn":"addGeminiUsage","args":[{},null],"ok":{},"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen-high"],"ok":true,"post":true}
 {"fn":"supportsGeminiLongDecode","args":["gemini","gemini-4-hydrogen"],"ok":true,"post":true}
 {"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen-xhigh"],"ok":true,"post":true}
 {"fn":"supportsGeminiLongDecode","args":["gemini","gemini-4-argon"],"ok":false,"post":true}
 {"fn":"supportsGeminiLongDecode","args":["gemini","gemini-3.8-flash"],"ok":false,"post":true}
-{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen-high"],"ok":true,"post":true}
 {"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-4-argon-high"],"ok":false,"post":true}
-{"fn":"supportsGeminiLongDecode","args":["antigravity","gpt-oss-120b-medium"],"ok":false,"post":true}
 {"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen"],"ok":true,"post":true}
-{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-3.6-flash-tiered"],"ok":false,"post":true}
-{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-3.7-flash-tiered"],"ok":false,"post":true}
-{"fn":"supportsGeminiLongDecode","args":["antigravity","claude-sonnet-5-5-medium"],"ok":false,"post":true}
-{"fn":"supportsGeminiLongDecode","args":["antigravity","claude-sonnet-5-5-low"],"ok":false,"post":true}
-{"fn":"supportsGeminiLongDecode","args":["antigravity","claude-sonnet-5-5-high"],"ok":false,"post":true}
-{"fn":"supportsGeminiLongDecode","args":["antigravity","claude-sonnet-5-5-max"],"ok":false,"post":true}
-{"fn":"supportsGeminiLongDecode","args":["antigravity","claude-opus-5-5-medium"],"ok":false,"post":true}
-{"fn":"supportsGeminiLongDecode","args":["antigravity","claude-opus-5-5-max"],"ok":false,"post":true}
-{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen-medium"],"ok":true,"post":true}
-{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen-low"],"ok":true,"post":true}
-{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-3.8-flash-high"],"ok":false,"post":true}
-{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-3.8-flash-medium"],"ok":false,"post":true}
-{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-3.8-flash-low"],"ok":false,"post":true}
 {"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-2.5-pro"],"ok":false,"post":true}
 {"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-3.5-flash-low"],"ok":false,"post":true}
 {"fn":"supportsGeminiLongDecode","args":["antigravity","claude-opus-4-6-thinking"],"ok":false,"post":true}
@@ -923,7 +909,23 @@
 {"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-4-argon-low"],"ok":false,"post":true}
 {"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-4-neon-xhigh"],"ok":false,"post":true}
 {"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-4-carbon-high"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-3.6-flash-tiered"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen-medium"],"ok":true,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen-low"],"ok":true,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","claude-sonnet-5-5-medium"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","claude-sonnet-5-5-low"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","claude-sonnet-5-5-high"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","claude-sonnet-5-5-max"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","claude-opus-5-5-medium"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","claude-opus-5-5-max"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-3.8-flash-high"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-3.8-flash-medium"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-3.8-flash-low"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-3.7-flash-tiered"],"ok":false,"post":true}
 {"fn":"supportsGeminiLongDecode","args":["antigravity","gemini-3.8-flash-tiered"],"ok":false,"post":true}
+{"fn":"supportsGeminiLongDecode","args":["antigravity","gpt-oss-120b-medium"],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen-high",{}],"ok":false,"post":true}
+{"fn":"wantsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen-high",{"maxOutputTokens":262144}],"ok":true,"post":true}
 {"fn":"wantsGeminiLongDecode","args":["gemini","gemini-4-hydrogen",{"maxOutputTokens":262144}],"ok":true,"post":true}
 {"fn":"wantsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen-xhigh",{"maxOutputTokens":262144}],"ok":true,"post":true}
 {"fn":"wantsGeminiLongDecode","args":["gemini","gemini-4-hydrogen",{"maxOutputTokens":65536}],"ok":false,"post":true}
@@ -932,6 +934,4 @@
 {"fn":"wantsGeminiLongDecode","args":["gemini","gemini-4-hydrogen",{"maxOutputTokens":8192}],"ok":false,"post":true}
 {"fn":"wantsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen-high",{"maxOutputTokens":300000}],"ok":true,"post":true}
 {"fn":"wantsGeminiLongDecode","args":["antigravity","gemini-4-argon-high",{"maxOutputTokens":64000}],"ok":false,"post":true}
-{"fn":"wantsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen-high",{}],"ok":false,"post":true}
-{"fn":"wantsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen-high",{"maxOutputTokens":262144}],"ok":true,"post":true}
 {"fn":"wantsGeminiLongDecode","args":["antigravity","gemini-4-hydrogen",{}],"ok":false,"post":true}

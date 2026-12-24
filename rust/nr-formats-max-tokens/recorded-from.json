@@ -1,17 +1,17 @@
 {
   "unit": "open-sse/translator/formats/maxTokens.js",
   "files": 3,
-  "fingerprint": "35da1e058d6171a6",
+  "fingerprint": "5371277bd2ea940d",
   "loosened": {
     "float_tolerance": null,
     "ignore_key_order": false,
     "messages": false
   },
-  "cases": 358,
-  "cases_hash": "38ef82c4f2bcdc0f",
+  "cases": 361,
+  "cases_hash": "fdd5d09148c6f317",
   "coverage": {
-    "lines": 259,
-    "reached": 243,
+    "lines": 261,
+    "reached": 245,
     "files": [
       {
         "file": "open-sse/config/errorConfig.js",
@@ -21,9 +21,9 @@
       },
       {
         "file": "open-sse/config/runtimeConfig.js",
-        "lines": 132,
-        "reached": 118,
-        "missed": "38, 83-85, 90-92, 146-152"
+        "lines": 134,
+        "reached": 120,
+        "missed": "38, 86-88, 93-95, 149-155"
       },
       {
         "file": "open-sse/translator/formats/maxTokens.js",
@@ -33,7 +33,7 @@
       }
     ]
   },
-  "generated": 358,
+  "generated": 361,
   "dropped": 0,
   "inapplicable": 0
 }
