@@ -18,7 +18,6 @@ const alias = [
   { find: /^next\/link$/, replacement: next("link.jsx") },
   { find: /^next\/navigation$/, replacement: next("navigation.jsx") },
   { find: /^next\/dynamic$/, replacement: next("dynamic.jsx") },
-  { find: /^@next\/third-parties\/google$/, replacement: next("analytics.jsx") },
   // Next.js gives browser code this stand-in; provider headers read it while the module loads.
   { find: /^(node:)?os$/, replacement: next("os.js") },
   { find: /^@\//, replacement: `${path.join(root, "src")}/` },

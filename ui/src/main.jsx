@@ -5,7 +5,6 @@ import "@fontsource-variable/inter";
 import "@/app/globals.css";
 import "./main.css";
 import { RuntimeI18nProvider } from "@/i18n/RuntimeI18nProvider";
-import DeferredGoogleAnalytics from "@/shared/components/DeferredGoogleAnalytics";
 import DashboardLayout from "@/shared/components/layouts/DashboardLayout";
 import { ThemeProvider } from "@/shared/components/ThemeProvider";
 import { CLI_TOOLS } from "@/shared/constants/cliTools";
@@ -111,6 +110,5 @@ createRoot(document.getElementById("root")).render(
     <ThemeProvider>
       <RuntimeI18nProvider><CurrentPage /></RuntimeI18nProvider>
     </ThemeProvider>
-    <DeferredGoogleAnalytics gaId="G-LC959F603F" />
   </LocationProvider>,
 );

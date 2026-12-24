@@ -87,15 +87,19 @@ try {
   const open = async ({ base }) => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce", serviceWorkers: "block" });
     await context.route((url) => url.hostname !== "127.0.0.1", (route) => route.abort());
+    // Asked 2.5 s after a page load, so it falls into the comparison of a page or not; and the real
+    // answer comes from npm.
+    await context.route("**/api/version", (route) => route.fulfill({ json: { hasUpdate: false } }));
     const page = await context.newPage();
-    const seen = { errors: [], calls: new Set() };
+    const seen = { errors: [], calls: new Set(), outside: new Set() };
     page.on("pageerror", (error) => seen.errors.push(String(error.message)));
     page.on("console", (message) => {
       if (message.type() === "error" && !/Failed to load resource|ERR_FAILED/.test(message.text())) seen.errors.push(message.text());
     });
     page.on("request", (request) => {
       const url = new URL(request.url());
-      if (url.origin === base && url.pathname.startsWith("/api/")) seen.calls.add(`${request.method()} ${url.pathname}`);
+      if (/^(http|ws)/.test(url.protocol) && url.hostname !== "127.0.0.1") seen.outside.add(url.hostname);
+      if (url.origin === base && url.pathname.startsWith("/api/") && url.pathname !== "/api/version") seen.calls.add(`${request.method()} ${url.pathname}`);
     });
     return { base, page, seen, context };
   };
@@ -234,6 +238,13 @@ try {
     await page.waitForURL(`${base}/login**`, { timeout: 8000 }).catch(() => {});
     check("an ended session leads to the login", new URL(page.url()).pathname === "/login", page.url());
   }
+  // Analytics used to load once the browser was idle: give such a thing the time to show itself.
+  await after.page.goto(`${after.base}/login`);
+  await pause(6000);
+  // The code editor of the translator page (src/shared/constants/monaco.js).
+  const outside = [...after.seen.outside].filter((host) => host !== "cdn.jsdelivr.net");
+  check("the dashboard contacts no other site by itself", outside.length === 0, outside.join(" "));
+  console.log(`Other sites the old pages contact: ${[...before.seen.outside].join(" ") || "none"}`);
   console.log(`Pictures: ${pictures}`);
 } catch (error) {
   failed += 1;
