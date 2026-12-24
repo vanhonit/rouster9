@@ -826,6 +826,30 @@ fn by_period(database: &Database, name: &str, params: &Params) -> Answer {
     Ok((200, call(database, name, &[json!(period)])?))
 }
 
+/// `parseUsageQuery` (usage/usageQuery.js) with usage/stats and usage/keys.
+fn usage_report(database: &Database, name: &str, params: &Params) -> Answer {
+    let period = params.get("period").unwrap_or("7d");
+    if !PERIODS.contains(&period) {
+        return Err(bad("Invalid period"));
+    }
+    let ids = params.0.iter().filter(|(name, _)| name == "keyId");
+    let ids: Vec<&str> = ids.map(|(_, id)| id.as_str()).collect();
+    let key_id = match ids[..] {
+        [] => Value::Null,
+        [id] if !js::trim(id).is_empty() => json!(id),
+        _ => return Err(bad("Invalid keyId")),
+    };
+    let report = call(database, name, &[json!(period), key_id.clone()])?;
+    let unknown = report.is_null() || report.as_array().is_some_and(Vec::is_empty);
+    if !key_id.is_null() && unknown {
+        return Err(missing("Unknown keyId"));
+    }
+    if name == "getKeyUsage" {
+        return Ok((200, json!({"period": period, "keys": report})));
+    }
+    Ok((200, report))
+}
+
 /// usage/request-details/route.js: what was said in a chat never leaves the database.
 fn request_details(database: &Database, params: &Params) -> Answer {
     let number = |name: &str, missing: f64| {
@@ -942,7 +966,11 @@ fn run(database: &Database, method: &str, uri: &Uri, body: &[u8]) -> (u16, Value
         ("DELETE", "pricing") => (delete_pricing(database, &params), "reset pricing"),
         ("GET", "proxy-pools") => (proxy_pools(database, &params), "fetch proxy pools"),
         ("GET", "usage/stats") => (
-            by_period(database, "getUsageStats", &params),
+            usage_report(database, "getUsageStats", &params),
+            "fetch usage stats",
+        ),
+        ("GET", "usage/keys") => (
+            usage_report(database, "getKeyUsage", &params),
             "fetch usage stats",
         ),
         ("GET", "usage/chart") => (

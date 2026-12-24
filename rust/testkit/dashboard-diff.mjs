@@ -34,7 +34,7 @@ const print = (text) => process.stdout.write(`${text}\n`);
 for (const name of ["log", "warn", "error"]) console[name] = () => {};
 
 const names = ["settings", "provider-nodes", "models", "models/alias", "models/custom", "models/disabled", "models/availability", "pricing",
-  "proxy-pools", "usage/stats", "usage/chart", "usage/logs", "usage/request-logs", "usage/request-details", "usage/providers", "providers/[id]",
+  "proxy-pools", "usage/stats", "usage/keys", "usage/chart", "usage/logs", "usage/request-logs", "usage/request-details", "usage/providers", "providers/[id]",
   "providers", "providers/[id]/test", "providers/[id]/models", "providers/validate", "providers/test-batch", "provider-nodes/[id]", "provider-nodes/validate", "settings/database", "usage/history", "providers/suggested-models"];
 const routes = {};
 for (const name of names) routes[name] = await load(`src/app/api/${name}/route.js`);
@@ -95,9 +95,11 @@ try {
   await lib.setModelAlias("cx/gpt-6-luna", "luna");
   await lib.disableModels("cx", ["gpt-6-sol"]);
   await lib.disableModels("glm", ["a", "b", "glm-5.4"]);
+  const team = await lib.createApiKey("Team", "machine-1");
+  const idle = await lib.createApiKey("Idle", "machine-2");
   for (let i = 0; i < 12; i += 1) {
     const timestamp = new Date(Date.now() - i * 7 * 3_600_000).toISOString();
-    await lib.saveRequestUsage({ provider: i % 2 ? "glm" : "codex", model: i % 3 ? "glm-5.4" : "gpt-6-luna", connectionId: i % 2 ? glm.id : oauth.id, timestamp, status: "ok", endpoint: "/v1/messages", tokens: { prompt_tokens: 100 + i, completion_tokens: 10 + i } });
+    await lib.saveRequestUsage({ provider: i % 2 ? "glm" : "codex", model: i % 3 ? "glm-5.4" : "gpt-6-luna", connectionId: i % 2 ? glm.id : oauth.id, timestamp, status: "ok", endpoint: "/v1/messages", apiKey: i % 4 ? null : team.key, tokens: { prompt_tokens: 100 + i, completion_tokens: 10 + i } });
   }
   await lib.updateSettings({ enableObservability: true });
   const used = ["codex", "glm", "openai-compatible-chat-fake", "cx", "own-thing"];
@@ -142,6 +144,9 @@ try {
       one, `/api/providers/${plain.id}`, `/api/providers/${oauth.id}`, "/api/providers/none"),
     ...["", "?period=today", "?period=24h", "?period=7d", "?period=30d", "?period=60d", "?period=all", "?period=1y", "?period="].flatMap((query) => get(`/api/usage/stats${query}`, `/api/usage/chart${query}`)),
     ...get("/api/usage/history", "/api/providers/suggested-models", "/api/providers/suggested-models?url=http://127.0.0.1:9/", "/api/providers/suggested-models?url=http://127.0.0.1:9/&type=openai"),
+    ...["", "&period=today", "&period=24h", "&period=30d", "&period=60d", "&period=all", "&period=1y", "&period=", "&keyId=x"]
+      .flatMap((more) => [team.id, idle.id, "none", "", "%20"].flatMap((id) => get(`/api/usage/keys?keyId=${id}${more}`, `/api/usage/stats?keyId=${id}${more}`))),
+    ...get("/api/usage/keys", "/api/usage/keys?period=all", "/api/usage/keys?period=1y"),
     ...get("/api/usage/logs", "/api/usage/request-logs", "/api/usage/providers"),
     ...["", "?page=2&pageSize=2", "?page=0", "?pageSize=0", "?pageSize=101", "?page=x&pageSize=3abc", "?provider=glm", "?status=error", "?model=none", `?connectionId=${glm.id}`, "?startDate=2020-01-01&endDate=2021-01-01"].flatMap((query) => get(`/api/usage/request-details${query}`)),
     ...send("PATCH", "/api/settings", { comboStrategy: "round-robin" }, { comboStickyRoundRobinLimit: 2, comboStrategies: { team: { fallbackStrategy: "round-robin" } } }, { providerStrategies: { glm: { fallbackStrategy: "round-robin" } } }, { fallbackStrategy: "round-robin", stickyRoundRobinLimit: 5 }, { quotaVisibility: { a: false } }, { requireApiKey: false }, {}),
@@ -254,7 +259,7 @@ try {
     ["PATCH", "/api/settings", { comboStrategy: "fallback", codexAutoPing: {} }], ["PUT", one, { proxyPoolId: "pool-x" }], ["PUT", one, { providerSpecificData: { baseUrl: "http://127.0.0.1" } }]]) {
     check(`refused ${JSON.stringify(body)}`, "501", (await callRust(method, url, JSON.stringify(body))).slice(0, 3));
   }
-  for (const url of ["/api/settings", "/api/usage/stats", "/api/usage/request-details", "/api/pricing", "/api/settings/database", "/api/tunnel/status", one, `${one}/models`]) {
+  for (const url of ["/api/settings", "/api/usage/stats", "/api/usage/keys", "/api/usage/request-details", "/api/pricing", "/api/settings/database", "/api/tunnel/status", one, `${one}/models`]) {
     check(`no session ${url}`, "401", String((await realFetch(base + url)).status));
   }
 

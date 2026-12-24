@@ -111,6 +111,7 @@
         "DELETE /api/pricing",
         "GET /api/proxy-pools",
         "GET /api/usage/stats",
+        "GET /api/usage/keys",
         "GET /api/usage/chart",
         "GET /api/usage/logs",
         "GET /api/usage/request-logs",

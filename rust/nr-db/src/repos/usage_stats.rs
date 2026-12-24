@@ -349,8 +349,54 @@ fn later_than(a: &Value, b: &Value) -> bool {
     x.is_finite() && y.is_finite() && x > y
 }
 
-/// usageRepo.js:348-673
-pub fn get_usage_stats(ctx: &Ctx<'_>, period: Option<&Value>) -> Result<Value> {
+/// `usageStart(period)`: calendar days in local time, except for the rolling 24 hours.
+fn usage_start(ctx: &Ctx<'_>, period: &Value) -> Result<String> {
+    let period_name = js::to_string(period);
+    if period_name == "all" {
+        return Ok(String::new());
+    }
+    if period_name == "24h" {
+        let length = js::to_number(&period_ms(period)) as i64;
+        return Ok(js::iso_string(ctx.clock.date_now() - length));
+    }
+    let (year, month_index, day, ..) = js::local_parts(ctx.clock.new_date());
+    let days = match period_name.as_str() {
+        "today" => 1,
+        "7d" => 7,
+        "30d" => 30,
+        "60d" => 60,
+        _ => return Err(Error::named("RangeError", "Invalid time value", json!({}))),
+    };
+    let first = js::days_from_civil(year, month_index + 1, day) - (days - 1);
+    Ok(js::iso_string(js::local_ms_of_days(first)))
+}
+
+/// `getKeyUsage(period, keyId)`: one row per saved API key, also for a key without requests.
+fn get_key_usage(ctx: &Ctx<'_>, period: Option<&Value>, key_id: &Value) -> Result<Value> {
+    let default = json!("7d");
+    let mut params = vec![json!(usage_start(ctx, period.unwrap_or(&default))?)];
+    let mut only = "";
+    if !key_id.is_null() {
+        only = "WHERE k.id = ?";
+        params.push(key_id.clone());
+    }
+    // The time predicate stays in the join: a key without requests still has a row.
+    let query = format!(
+        "SELECT k.id AS keyId, k.name AS keyName, COUNT(h.id) AS requests,
+            COALESCE(SUM(h.promptTokens), 0) AS promptTokens,
+            COALESCE(SUM(h.completionTokens), 0) AS completionTokens,
+            COALESCE(SUM(h.cost), 0) AS cost, MAX(h.timestamp) AS lastUsed
+     FROM apiKeys k
+     LEFT JOIN usageHistory h ON h.apiKey = k.key AND h.timestamp >= ?
+     {only}
+     GROUP BY k.id, k.name ORDER BY k.createdAt, k.id"
+    );
+    Ok(Value::Array(ctx.adapter.all(&query, &params)?))
+}
+
+/// `getUsageStats(period, keyId)`: with a key id only the requests of that key; `null` for an
+/// unknown one.
+pub fn get_usage_stats(ctx: &Ctx<'_>, period: Option<&Value>, key_id: &Value) -> Result<Value> {
     let period = period.cloned().unwrap_or(json!("all"));
     // usageRepo.js:357-360
     let mut connection_map = Map::new();
@@ -379,8 +425,16 @@ pub fn get_usage_stats(ctx: &Ctx<'_>, period: Option<&Value>) -> Result<Value> {
     }
     // usageRepo.js:368-373
     let mut api_key_map = Map::new();
-    if let Ok(keys) = super::api_keys_repo::get_api_keys(ctx) {
+    let mut selected = Value::Null;
+    let keys = match super::api_keys_repo::get_api_keys(ctx) {
+        Err(error) if !key_id.is_null() => return Err(error),
+        keys => keys,
+    };
+    if let Ok(keys) = keys {
         for k in js::for_of_value(&keys)? {
+            if !key_id.is_null() && selected.is_null() && js::get(&k, "id") == key_id {
+                selected = k.clone();
+            }
             let key = property(&k, "key")?;
             if js::truthy(key) {
                 let Some(text) = key.as_str() else {
@@ -397,6 +451,11 @@ pub fn get_usage_stats(ctx: &Ctx<'_>, period: Option<&Value>) -> Result<Value> {
             }
         }
     }
+    if !key_id.is_null() && !js::truthy(js::get(&selected, "key")) {
+        return Ok(Value::Null);
+    }
+    let is_selected = !selected.is_null();
+    let key_params: Vec<Value> = selected.get("key").cloned().into_iter().collect();
     let null = Value::Null;
     let node_name = |provider: &Value| -> Value {
         or_else(
@@ -414,10 +473,11 @@ pub fn get_usage_stats(ctx: &Ctx<'_>, period: Option<&Value>) -> Result<Value> {
         }
     };
     // usageRepo.js:375-397
-    let recent_rows = ctx.adapter.all(
-        "SELECT timestamp, provider, model, tokens, status FROM usageHistory ORDER BY id DESC LIMIT 100",
-        &[],
-    )?;
+    let only = if is_selected { "WHERE apiKey = ?" } else { "" };
+    let query = format!(
+        "SELECT timestamp, provider, model, tokens, status FROM usageHistory {only} ORDER BY id DESC LIMIT 100"
+    );
+    let recent_rows = ctx.adapter.all(&query, &key_params)?;
     let mut recent_requests: Vec<Value> = Vec::new();
     let mut seen: std::collections::HashSet<String> = std::collections::HashSet::new();
     for r in &recent_rows {
@@ -466,24 +526,32 @@ pub fn get_usage_stats(ctx: &Ctx<'_>, period: Option<&Value>) -> Result<Value> {
     recent_requests.truncate(20);
     // usageRepo.js:399-408: `errorProvider` reads the clock once, after the recent requests.
     let (error_provider, error_ts) = last_error_provider();
-    let error_provider = if ctx.clock.date_now() - error_ts < 10_000 {
+    let error_provider = if !is_selected && ctx.clock.date_now() - error_ts < 10_000 {
         error_provider
     } else {
         String::new()
+    };
+    // Live requests and errors are global: they cannot be given to one key.
+    let pending = if is_selected {
+        json!({"byAccount": {}, "byModel": {}})
+    } else {
+        super::usage_repo::pending_requests()
     };
     let mut stats = json!({
         "totalRequests": 0,
         "totalPromptTokens": 0, "totalCompletionTokens": 0, "totalCachedTokens": 0, "totalCost": 0,
         "byProvider": {}, "byModel": {}, "byAccount": {}, "byApiKey": {}, "byEndpoint": {},
         "last10Minutes": [],
-        "pending": super::usage_repo::pending_requests(),
+        "pending": pending,
         "activeRequests": [],
         "recentRequests": recent_requests,
         "errorProvider": error_provider,
     });
     // usageRepo.js:410-423
-    stats["activeRequests"] =
-        Value::Array(active_requests_of(&Value::Object(connection_map.clone())));
+    if !is_selected {
+        stats["activeRequests"] =
+            Value::Array(active_requests_of(&Value::Object(connection_map.clone())));
+    }
     // usageRepo.js:425-448: ten one-minute buckets ending at the current minute.
     let now = ctx.clock.new_date();
     let current_minute_start = (math_floor(now as f64 / 60_000.0) * 60_000.0) as i64;
@@ -497,10 +565,16 @@ pub fn get_usage_stats(ctx: &Ctx<'_>, period: Option<&Value>) -> Result<Value> {
             list.push(bucket);
         }
     }
-    let recent10 = ctx.adapter.all(
-        "SELECT timestamp, promptTokens, completionTokens, cost FROM usageHistory WHERE timestamp >= ? AND timestamp <= ?",
-        &[Value::String(js::iso_string(ten_minutes_ago)), Value::String(js::iso_string(now))],
-    )?;
+    let and_only = if is_selected { "AND apiKey = ?" } else { "" };
+    let query = format!(
+        "SELECT timestamp, promptTokens, completionTokens, cost FROM usageHistory WHERE timestamp >= ? AND timestamp <= ? {and_only}"
+    );
+    let mut params = vec![
+        json!(js::iso_string(ten_minutes_ago)),
+        json!(js::iso_string(now)),
+    ];
+    params.extend(key_params.iter().cloned());
+    let recent10 = ctx.adapter.all(&query, &params)?;
     for r in &recent10 {
         let tt = date_instant(js::get(r, "timestamp"));
         let minute_start = (math_floor(tt / 60_000.0) * 60_000.0) as i64;
@@ -521,7 +595,7 @@ pub fn get_usage_stats(ctx: &Ctx<'_>, period: Option<&Value>) -> Result<Value> {
         }
     }
     // usageRepo.js:450-676
-    let use_daily_summary = period != json!("24h") && period != json!("today");
+    let use_daily_summary = !is_selected && period != json!("24h") && period != json!("today");
     if use_daily_summary {
         // `{ "7d": 7, "30d": 30, "60d": 60 }[period] || null`
         let max_days = match js::to_string(&period).as_str() {
@@ -773,16 +847,14 @@ pub fn get_usage_stats(ctx: &Ctx<'_>, period: Option<&Value>) -> Result<Value> {
             }
         }
     } else {
-        // usageRepo.js:577-668: 24h / today, from the live history.
-        let cutoff = if period == json!("today") {
-            js::iso_string(start_of_local_day(ctx.clock.new_date()))
-        } else {
-            js::iso_string(ctx.clock.date_now() - js::to_number(&period_ms(&period)) as i64)
-        };
-        let filtered = ctx.adapter.all(
-            "SELECT timestamp, provider, model, connectionId, apiKey, endpoint, promptTokens, completionTokens, cost, tokens FROM usageHistory WHERE timestamp >= ?",
-            &[Value::String(cutoff)],
-        )?;
+        // 24h, today and every report for one key, from the live history: the daily totals do not
+        // keep the connection and endpoint of a key.
+        let query = format!(
+            "SELECT timestamp, provider, model, connectionId, apiKey, endpoint, promptTokens, completionTokens, cost, tokens FROM usageHistory WHERE timestamp >= ? {and_only}"
+        );
+        let mut params = vec![json!(usage_start(ctx, &period)?)];
+        params.extend(key_params);
+        let filtered = ctx.adapter.all(&query, &params)?;
         for r in &filtered {
             let tokens = or_else(
                 &helpers::parse_json(js::get(r, "tokens"), &json!({})),
@@ -901,9 +973,10 @@ pub fn get_usage_stats(ctx: &Ctx<'_>, period: Option<&Value>) -> Result<Value> {
                     ),
                 );
                 let provider_or_unknown = or_else(&provider, json!("unknown"));
+                // A report for one key names it by its public id, never by the key.
                 let ak_key = format!(
                     "{}|{}|{}",
-                    js::to_string(&api_key),
+                    js::to_string(if is_selected { key_id } else { &api_key }),
                     js::to_string(&model),
                     js::to_string(&provider_or_unknown)
                 );
@@ -1134,10 +1207,14 @@ pub fn get_chart_data(ctx: &Ctx<'_>, period: Option<&Value>) -> Result<Value> {
 
 /// Call a function of this module by its original name; `None` when it is not one of ours.
 pub fn call(ctx: &Ctx<'_>, name: &str, args: &[Value]) -> Option<Result<Value>> {
+    // A default parameter: an explicit `undefined` is the same as no argument.
+    let given = args.get(1).filter(|id| !js::is_undefined(id));
+    let key_id = given.unwrap_or(&Value::Null);
     match name {
         "getUsageHistory" => Some(get_usage_history(ctx, args.first())),
         "getRecentLogs" => Some(get_recent_logs(ctx, args.first())),
-        "getUsageStats" => Some(get_usage_stats(ctx, args.first())),
+        "getUsageStats" => Some(get_usage_stats(ctx, args.first(), key_id)),
+        "getKeyUsage" => Some(get_key_usage(ctx, args.first(), key_id)),
         "getChartData" => Some(get_chart_data(ctx, args.first())),
         _ => None,
     }

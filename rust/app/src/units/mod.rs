@@ -292,6 +292,7 @@ pub fn router() -> Router<Original> {
         )
         .route("/api/proxy-pools", get(dashboard).fallback(original::proxy))
         .route("/api/usage/stats", get(dashboard).fallback(original::proxy))
+        .route("/api/usage/keys", get(dashboard).fallback(original::proxy))
         .route("/api/usage/chart", get(dashboard).fallback(original::proxy))
         .route("/api/usage/logs", get(dashboard).fallback(original::proxy))
         .route(
