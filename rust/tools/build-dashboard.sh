@@ -1,22 +1,18 @@
 #!/usr/bin/env bash
-# Builds the dashboard pages from the current source for the standalone Rust server. The normal
-# .next folder is not touched. Close other programs first: the build needs free memory, and
-# testkit/heavy.sh does not start it on a loaded machine.
+# Builds the dashboard pages for the standalone Rust server with Vite (ui/, ADR-059): a few seconds
+# and under 1 GB of memory. The pages in use are not touched; the next start of start-test.sh takes
+# the new ones.
 # Usage: bash rust/tools/build-dashboard.sh      then restart start-test.sh
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/../.." && pwd)"
-target="$root/rust/app/target"
-pages="$target/dashboard"
+new="$root/rust/app/target/dashboard.new"
 cd "$root"
-# Relative, because Next puts it below the project folder. The build gets throwaway data.
-export NEXT_DIST_DIR=rust/app/target/next-build NEXT_TELEMETRY_DISABLED=1
-DATA_DIR="$(mktemp -d)"
-export DATA_DIR
-bash rust/testkit/heavy.sh --label "dashboard build" npx next build --webpack
+[ -d node_modules/react ] || { echo "Run npm install in $root first." >&2; exit 1; }
+[ -d ui/node_modules/vite ] || npm --prefix ui ci
 
-rm -rf "$pages.new"
-node --no-warnings --import ./rust/testkit/d1-loader-register.mjs rust/tools/export-dashboard.mjs "$NEXT_DIST_DIR" "$pages.new"
-rm -rf "$pages"
-mv "$pages.new" "$pages"
+rm -rf "$new.partial"
+UI_OUT="$new.partial" bash rust/testkit/heavy.sh --ram-gb 4 --minutes 5 --label "ui build" npm --prefix ui run build
+rm -rf "$new"
+mv "$new.partial" "$new"
 echo "Done. Restart the server to use the new pages."

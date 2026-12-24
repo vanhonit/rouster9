@@ -9,12 +9,18 @@ port="${1:-20441}"
 data="${2:-$HOME/9router-rust-test}"
 rust="$(cd "$(dirname "$0")/.." && pwd)"
 server="$rust/app/target/debug/record-launcher"
-# The dashboard pages, made by rust/tools/export-dashboard.mjs; without them only the API works.
+# The dashboard pages, made by rust/tools/build-dashboard.sh; without them only the API works.
 pages="$rust/app/target/dashboard"
 [ -x "$server" ] || { echo "Build it first: cargo build --manifest-path rust/app/Cargo.toml" >&2; exit 1; }
 if curl -s -o /dev/null "http://127.0.0.1:$port/"; then
   echo "Port $port is in use. Stop the old server first (Ctrl+C in its terminal)." >&2
   exit 1
+fi
+# Taken over here, while no server uses the old pages. Those stay in dashboard.old.
+if [ -f "$pages.new/manifest.json" ]; then
+  rm -rf "$pages.old"
+  [ ! -d "$pages" ] || mv "$pages" "$pages.old"
+  mv "$pages.new" "$pages"
 fi
 mkdir -p "$data"
 # The folder holds account logins and keys.
