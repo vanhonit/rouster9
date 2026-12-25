@@ -10,6 +10,9 @@ const stream = [
   event("response.completed", { response: { usage } }),
 ].join("");
 
+// A model that talks instead of drawing: the client's stream ends in an error, after a 200.
+const talk = event("response.output_text.delta", { delta: "I cannot draw that." }) + event("response.completed", { response: {} });
+
 const refusals = {
   "gpt-image-1.5": () => [429, { error: { message: "slow down" } }],
   "gpt-image-2": (login) => login === "Bearer fake-first" && [429, { error: { message: "slow down" } }],
@@ -27,7 +30,7 @@ export function chatgpt(request, text) {
   const seen = [request.method, request.url, authorization, names.map((name) => request.headers[name]), text.replace(ids, "ID")];
   const refusal = refusals[body.tools?.[0]?.model ?? body.model]?.(authorization);
   if (refusal) return { seen, answer: [refusal[0], "application/json", JSON.stringify(refusal[1])] };
-  if (request.url.endsWith("/responses")) return { seen, answer: [200, "text/event-stream", stream] };
+  if (request.url.endsWith("/responses")) return { seen, answer: [200, "text/event-stream", body.model === "talker" ? talk : stream] };
   return { seen, answer: [200, "application/json", JSON.stringify({ created: 1699999999, data: [{ b64_json: PNG }], usage })] };
 }
 
@@ -41,6 +44,7 @@ export async function setUpImages(store, machine) {
   }
   await store.createCombo({ name: "pictures", models: ["cx/gpt-image-1.5", "cx/gpt-image-2.6-flare"] });
   await store.createCombo({ name: "turns", models: ["cx/gpt-image-2.5", "cx/gpt-image-2.6-flare"] });
+  await store.createCombo({ name: "talkative", models: ["cx/talker-image", "cx/gpt-image-2.6-flare"] });
   await store.createCombo({ name: "hopeless", models: ["cx/gpt-image-1.5", "nobody/x"] });
   await store.updateSettings({ comboStrategies: { turns: { fallbackStrategy: "round-robin" } } });
   const key = await store.createApiKey("pictures-only", machine);
@@ -63,7 +67,7 @@ export function imageRequests(restricted) {
     ["all limited", ask("cx/gpt-image-1.5")], ["still limited", ask("cx/gpt-image-1.5")], ["prompt refused", ask("cx/gpt-image-2.5-sunburst")], ["broken", ask("cx/gpt-image-2.6-sunburst")],
     ["not an image provider", ask("claude/claude-sonnet-4-5")], ["no provider", ask("nobody/x")],
     ["combo", ask("pictures")], ["combo binary", ask("pictures"), {}, "?response_format=binary"],
-    ["combo turn 1", ask("turns")], ["combo turn 2", ask("turns")], ["combo turn 3", ask("turns")], ["combo live", ask("turns"), live], ["combo hopeless", ask("hopeless")],
+    ["combo turn 1", ask("turns")], ["combo turn 2", ask("turns")], ["combo turn 3", ask("turns")], ["combo live", ask("turns"), live], ["combo live after talk", ask("talkative"), live], ["combo hopeless", ask("hopeless")],
     ["key allowed", ask(good), limited], ["key denied", ask("cx/gpt-image-2"), limited], ["key denied combo", ask("pictures"), limited],
     ["signed out", ask("cx/refused-image")],
   ].map(([name, body, headers = {}, query = ""]) => [`image: ${name}`, body, headers, target + query]);

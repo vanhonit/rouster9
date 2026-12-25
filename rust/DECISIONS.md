@@ -374,3 +374,9 @@ Status: decided by the user 2026-12-25 ("yes" to the proposed fix), reversible: 
 Context: `claude-to-openai.js` keeps embedded images only. A linked one vanishes without an error, so the model answers as if there were no picture. OpenAI clients do get their links through.
 Decision: the port sends the link. The translator crate stays an exact port with its recordings; `nr-chat-core/src/linked_images.rs` writes the link in the embedded form before the translation and undoes it afterwards. Only `http(s)` links, only on the routes through claude-to-openai.
 Consequences: a deliberate difference from Node. `codex-e2e-diff.mjs` accepts it for three named cases, and only when the added image is the whole difference; a case that equals Node again fails.
+
+## ADR-061: A combo makes a live image once
+Status: decided by the user 2026-12-25 ("ok" to the proposed fix), reversible: use the chat peek of `nr_chat_combo.rs` in `nr_media_images.rs` again
+Context: `handleComboChat` reads a stream until it sees chat text. The events of an image carry none, so with `accept: text/event-stream` a finished image counts as empty and the next member makes it again. The client pays for every member and gets the last image.
+Decision: for images the port looks for the events `partial_image` and `done`. A stream that ends without one still goes to the next member.
+Consequences: a deliberate difference from Node. `media-http-diff.mjs` accepts it for one named case, and only when the second request and its usage row are the whole difference. Progress events before the first image are held back until it arrives or the peek deadline passes, as in Node.

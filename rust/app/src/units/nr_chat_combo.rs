@@ -168,11 +168,7 @@ fn failed(run: &mut ComboRun, reason: &str) -> Result<Kept, String> {
     Ok(Kept::Failed)
 }
 
-pub(in crate::units) fn observe_stream(
-    run: &mut ComboRun,
-    peek: &PeekState,
-    has_content: bool,
-) -> Result<(), String> {
+fn observe_stream(run: &mut ComboRun, peek: &PeekState, has_content: bool) -> Result<(), String> {
     let finish_reason = &peek.finish_reason();
     run.observe(
         &Observed::Stream {
@@ -217,7 +213,7 @@ fn observe_whole(run: &mut ComboRun, value: &Value) -> Result<(), String> {
 /// `peekStreamForContent` and `reconstructStream` (emptyFailover.js:152-228): reads until the
 /// first content, the end or the deadline, and gives back a body that starts from the beginning.
 /// After the deadline the stream counts as content: a slow answer is never thrown away.
-pub(in crate::units) async fn peek_body(body: Body) -> (PeekState, bool, Body) {
+async fn peek_body(body: Body) -> (PeekState, bool, Body) {
     let mut stream = body.into_data_stream().fuse();
     let mut head: Vec<Result<Bytes, axum::Error>> = Vec::new();
     let mut peek = PeekState::default();

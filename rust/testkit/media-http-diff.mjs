@@ -177,7 +177,28 @@ async function compare([name, body, extra = {}, target = "/v1/embeddings"]) {
   const init = { method: "POST", headers: { "content-type": "application/json", ...extra }, body };
   const node = await outcome(() => routes[target.split("?")[0]].POST(new Request(`${base}${target}`, init)));
   const rust = await outcome(() => realFetch(`${base}${target}`, init));
+  if (name === "image: combo live") return onlyOneImage(name, JSON.parse(node), JSON.parse(rust));
   check(name, node, rust);
+}
+
+// ADR-061: the original takes a finished live image for an empty answer and has the next member make
+// it again. The port stops at the first one. Accepted only when the second image is the whole
+// difference, in the requests here and in the saved usage below.
+let madeTwice = null;
+function onlyOneImage(name, node, rust) {
+  check(`${name}: requests`, "2 and 1", `${node.sent.length} and ${rust.sent.length}`);
+  madeTwice = JSON.parse(node.sent[1][4]).model;
+  check(name, JSON.stringify({ ...node, sent: node.sent.slice(0, 1) }), JSON.stringify(rust));
+}
+function withoutSecondImage(node, rust) {
+  const left = [...rust];
+  const extra = node.filter((row) => {
+    const at = left.indexOf(row);
+    if (at >= 0) left.splice(at, 1);
+    return at < 0;
+  });
+  check("usage of the second image", `1 ${madeTwice}`, `${extra.length} ${extra[0] && JSON.parse(extra[0]).model}`);
+  if (extra.length) node.splice(node.lastIndexOf(extra[0]), 1);
 }
 
 const stamp = /\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z/g;
@@ -211,6 +232,7 @@ try {
   await stop();
   for (const [table, skip] of [["usageHistory", ["id", "timestamp"]], ["providerConnections", ["updatedAt"]]]) {
     const [node, rust] = [rows(nodeDir, table, skip), rows(rustDir, table, skip)];
+    if (table === "usageHistory") withoutSecondImage(node, rust);
     check(`${table} count (${node.length})`, String(node.length), String(rust.length));
     for (let i = 0; i < Math.max(node.length, rust.length); i += 1) check(`${table} ${i}`, node[i], rust[i]);
   }

@@ -2,13 +2,14 @@
 //! model or the members of a combo. The accounts are the loop of `nr_media`.
 use std::sync::Arc;
 
-use axum::body::{Body, to_bytes};
+use axum::body::{Body, Bytes, to_bytes};
 use axum::http::header::CONTENT_TYPE;
 use axum::response::Response;
-use nr_chat_handler::combo::{ComboRun, Observed, Step};
+use futures_util::StreamExt as _;
+use nr_chat_handler::combo::{ComboRun, Observed, Step, peek_deadline};
 use serde_json::{Map, Value, json};
 
-use super::super::nr_chat_handler::{observe_stream, peek_body, response_from_handler};
+use super::super::nr_chat_handler::response_from_handler;
 use super::super::nr_console_log as console;
 use super::{Caller, MAX_BODY, Stop, Work, error, now_ms, on_db, refused, with_accounts};
 use crate::original;
@@ -184,8 +185,14 @@ async fn observe(
     let kind = parts.headers.get(CONTENT_TYPE);
     let kind = kind.and_then(|kind| kind.to_str().ok()).unwrap_or("");
     if parts.status.is_success() && kind.to_ascii_lowercase().contains("text/event-stream") {
-        let (peek, has_content, body) = peek_body(body).await;
-        observe_stream(run, &peek, has_content)?;
+        let (has_content, body) = peek_image(body).await;
+        run.observe(
+            &Observed::Stream {
+                has_content,
+                finish_reason: &Value::Null,
+            },
+            now_ms(),
+        )?;
         return Ok(Some(Response::from_parts(parts, body)));
     }
     let bytes = to_bytes(body, MAX_BODY)
@@ -205,6 +212,44 @@ async fn observe(
         now_ms(),
     )?;
     Ok(Some(Response::from_parts(parts, Body::from(bytes))))
+}
+
+/// Reads until the first image, the end or the deadline, and gives back a body that starts from the
+/// beginning. A deliberate difference from the original (ADR-061): it looks for chat text here,
+/// finds none in a finished image, and has the next member make the image again.
+async fn peek_image(body: Body) -> (bool, Body) {
+    let mut stream = body.into_data_stream().fuse();
+    let mut head: Vec<Result<Bytes, axum::Error>> = Vec::new();
+    let mut text = Vec::new();
+    let deadline = tokio::time::Instant::now() + peek_deadline();
+    let has_image = loop {
+        match tokio::time::timeout_at(deadline, stream.next()).await {
+            // A slow image is never thrown away.
+            Err(_) => break true,
+            Ok(None) => break false,
+            Ok(Some(chunk)) => {
+                let broken = chunk.is_err();
+                if let Ok(bytes) = &chunk {
+                    text.extend_from_slice(bytes);
+                }
+                head.push(chunk);
+                if shows_image(&text) {
+                    break true;
+                }
+                if broken {
+                    break false;
+                }
+            }
+        }
+    };
+    let body = Body::from_stream(futures_util::stream::iter(head).chain(stream));
+    (has_image, body)
+}
+
+/// The events of `nr_media::images` that carry an image.
+fn shows_image(text: &[u8]) -> bool {
+    text.split(|byte| *byte == b'\n')
+        .any(|line| line == b"event: partial_image" || line == b"event: done")
 }
 
 /// The `Arc`s a client stream keeps while it runs.
@@ -244,6 +289,43 @@ mod tests {
         let status = response.status().as_u16();
         let bytes = to_bytes(response.into_body(), MAX_BODY).await.unwrap();
         (status, serde_json::from_slice(&bytes).unwrap())
+    }
+
+    fn events(parts: &[&'static str]) -> Body {
+        let parts: Vec<_> = parts
+            .iter()
+            .map(|part| Ok::<_, axum::Error>(*part))
+            .collect();
+        Body::from_stream(futures_util::stream::iter(parts))
+    }
+
+    #[tokio::test]
+    async fn only_an_image_ends_the_search_of_a_combo() {
+        let progress = "event: progress\ndata: {}\n\n";
+        for (last, expected) in [
+            (["event: done\n", "data: {}\n\n"], true),
+            (["event: do", "ne\ndata: {}\n\n"], true),
+            (["event: partial_image\n", "data: {}\n\n"], true),
+            (
+                ["event: error\n", "data: {\"message\":\"event: done\"}\n\n"],
+                false,
+            ),
+            (["", ""], false),
+        ] {
+            let (has_image, body) = peek_image(events(&[progress, last[0], last[1]])).await;
+            assert_eq!(has_image, expected, "{last:?}");
+            let whole = to_bytes(body, MAX_BODY).await.unwrap();
+            assert_eq!(whole, [progress, last[0], last[1]].concat());
+        }
+    }
+
+    #[tokio::test]
+    async fn a_first_picture_is_passed_on_before_the_stream_ends() {
+        let first = Ok::<_, axum::Error>("event: partial_image\ndata: {}\n\n");
+        let silent = futures_util::stream::iter([first]).chain(futures_util::stream::pending());
+        let wait = std::time::Duration::from_secs(5);
+        let peeked = tokio::time::timeout(wait, peek_image(Body::from_stream(silent))).await;
+        assert!(peeked.expect("no waiting for the end").0);
     }
 
     /// No request leaves: the only accounts are a free plan and a provider without a port.

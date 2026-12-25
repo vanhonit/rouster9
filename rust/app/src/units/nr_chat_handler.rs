@@ -41,7 +41,6 @@ use crate::standalone::{chat_local, remote_refusal};
 // Declared here, not in the generated units/mod.rs (rewritten by `rust-anything app wire`).
 #[path = "nr_chat_combo.rs"]
 mod nr_chat_combo;
-pub(super) use nr_chat_combo::{observe_stream, peek_body};
 #[path = "nr_chat_gate.rs"]
 mod nr_chat_gate;
 pub(crate) use nr_chat_gate::{owns_logins, takes_api_key};
