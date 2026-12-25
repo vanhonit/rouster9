@@ -3,7 +3,8 @@
 #![forbid(unsafe_code)]
 
 use std::collections::VecDeque;
-use std::sync::Mutex;
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{Arc, Mutex};
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
@@ -14,7 +15,12 @@ use serde_json::{Value, json};
 struct Scripted {
     sent: Mutex<Vec<Value>>,
     answers: Mutex<VecDeque<Value>>,
+    /// `Date.now()`: every read moves it by [`TICK_MS`], as in media-diff.mjs.
+    clock: AtomicU64,
 }
+
+const CLOCK_START: u64 = 1_700_000_000_000;
+const TICK_MS: u64 = 150;
 
 fn text_of(value: &Value) -> Option<String> {
     value.as_str().map(str::to_owned)
@@ -94,7 +100,7 @@ impl Net for Scripted {
     }
     async fn sleep(&self, _ms: u64) {}
     fn now_ms(&self) -> f64 {
-        1_700_000_000_000.0
+        (self.clock.fetch_add(TICK_MS, Ordering::Relaxed) + TICK_MS) as f64
     }
     fn uuid(&self) -> String {
         "00000000-0000-4000-8000-000000000000".to_owned()
@@ -120,6 +126,9 @@ impl Account for Recorded {
     }
     async fn succeeded(&self) {
         self.push(json!({"ev": "success"}));
+    }
+    async fn used(&self, tokens: &Value) {
+        self.push(json!({"ev": "usage", "tokens": tokens}));
     }
 }
 
@@ -151,7 +160,8 @@ async fn row(
 }
 
 async fn run(test: &Value) -> Value {
-    let net = Scripted {
+    let net = Arc::new(Scripted {
+        clock: AtomicU64::new(CLOCK_START),
         sent: Mutex::default(),
         answers: Mutex::new(
             test["upstream"]
@@ -160,8 +170,8 @@ async fn run(test: &Value) -> Value {
                 .unwrap_or_default()
                 .into(),
         ),
-    };
-    let account = Recorded(Mutex::default());
+    });
+    let account = Arc::new(Recorded(Mutex::default()));
     let mut credentials = test["credentials"].clone();
     let (provider, model) = (
         test["provider"].as_str().unwrap_or(""),
@@ -174,10 +184,20 @@ async fn run(test: &Value) -> Value {
                 provider,
                 model,
                 &mut credentials,
-                &net,
-                &account,
+                &*net,
+                &*account,
             )
             .await
+        }
+        Some("images") => {
+            let call = nr_media::images::ImageCall {
+                body: &test["body"],
+                provider,
+                model,
+                stream_to_client: test["streamToClient"] == true,
+                binary_output: test["binaryOutput"] == true,
+            };
+            nr_media::images::handle(call, &mut credentials, &net, &account).await
         }
         other => Err(Thrown {
             name: "Error".to_owned(),
@@ -197,10 +217,10 @@ async fn run(test: &Value) -> Value {
     let answer = answer.unwrap_or_else(|error| thrown(&error.name, &error.message));
     json!({
         "id": test["id"],
-        "sent": net.sent.into_inner().unwrap_or_default(),
-        "rows": account.0.into_inner().unwrap_or_default(),
+        "sent": net.sent.lock().map(|rows| rows.clone()).unwrap_or_default(),
+        "rows": account.0.lock().map(|rows| rows.clone()).unwrap_or_default(),
         "answer": answer,
-        "unused": net.answers.into_inner().unwrap_or_default().len(),
+        "unused": net.answers.lock().map_or(0, |all| all.len()),
     })
 }
 

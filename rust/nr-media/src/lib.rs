@@ -6,5 +6,6 @@
 pub mod data;
 pub mod embeddings;
 pub mod errors;
+pub mod images;
 pub mod net;
 pub mod outcome;

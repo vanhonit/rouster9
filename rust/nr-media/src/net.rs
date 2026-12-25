@@ -42,9 +42,25 @@ pub struct Request {
     pub timeout_ms: Option<u64>,
     /// `redirect: "error"`: a redirect is a failed fetch.
     pub refuse_redirects: bool,
+    /// The address came out of an answer, not out of the settings: the transport must refuse
+    /// private networks. The original asks without that guard.
+    pub public_only: bool,
 }
 
 impl Request {
+    /// A plain `fetch(url)` of an address found in a provider's answer.
+    pub fn get_public(url: String) -> Self {
+        Self {
+            method: "GET",
+            url,
+            headers: Vec::new(),
+            body: Body::None,
+            timeout_ms: None,
+            refuse_redirects: false,
+            public_only: true,
+        }
+    }
+
     /// A JSON `POST`, the shape of nearly every call here.
     pub fn post(url: String, headers: Vec<(String, String)>, body: String) -> Self {
         Self {
@@ -54,6 +70,7 @@ impl Request {
             body: Body::Text(body),
             timeout_ms: None,
             refuse_redirects: false,
+            public_only: false,
         }
     }
 }
@@ -126,4 +143,8 @@ pub trait Account: Sync {
     fn refreshed(&self, credentials: &Value) -> impl Future<Output = ()> + Send;
     /// `onRequestSuccess`.
     fn succeeded(&self) -> impl Future<Output = ()> + Send;
+    /// `onUsage`: the token counts of an image request.
+    fn used(&self, _tokens: &Value) -> impl Future<Output = ()> + Send {
+        std::future::ready(())
+    }
 }

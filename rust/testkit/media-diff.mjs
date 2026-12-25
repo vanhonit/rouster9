@@ -10,13 +10,14 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { embeddingCases } from "./media-cases/embeddings.mjs";
+import { imageCases } from "./media-cases/images.mjs";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const flags = new Set(process.argv.slice(2).filter((arg) => arg.startsWith("--")));
 const only = process.argv.slice(2).find((arg) => !arg.startsWith("--"));
 const print = console.log.bind(console);
 
-const cases = [...embeddingCases()];
+const cases = [...embeddingCases(), ...imageCases()];
 const ids = new Set(cases.map((test) => test.id));
 if (ids.size !== cases.length) throw new Error("two media cases share an id");
 const wanted = cases.filter((test) => !only || test.id.startsWith(only));
@@ -39,12 +40,21 @@ globalThis.setTimeout = (fn, ms, ...args) => {
 for (const level of ["log", "info", "warn", "error", "debug"]) console[level] = () => {};
 
 const { handleEmbeddingsCore } = await import("../../open-sse/handlers/embeddingsCore.js");
-const CORES = { embeddings: handleEmbeddingsCore };
+const { handleImageGenerationCore } = await import("../../open-sse/handlers/imageGenerationCore.js");
+const CORES = { embeddings: handleEmbeddingsCore, images: handleImageGenerationCore };
+
+// Every read moves the clock by 150 ms, on both sides: the port must read it where the original does.
+const CLOCK_START = 1_700_000_000_000;
+let clock = CLOCK_START;
+Date.now = () => (clock += 150);
+// Request ids are random; the port's probe answers a fixed one.
+const withoutIds = (line) => line.replace(/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/g, "ID");
 
 const plain = (value) => (value === undefined ? null : JSON.parse(JSON.stringify(value)));
 
 async function runOriginal(test) {
   const rows = [];
+  clock = CLOCK_START;
   F2.trace.length = 0;
   F2.upstream.splice(0, Infinity, ...structuredClone(test.upstream));
   const credentials = structuredClone(test.credentials);
@@ -56,6 +66,11 @@ async function runOriginal(test) {
       credentials,
       onCredentialsRefreshed: async (value) => { rows.push({ ev: "refreshed", credentials: plain(value) }); },
       onRequestSuccess: async () => { rows.push({ ev: "success" }); },
+      ...(test.kind === "images" && {
+        streamToClient: test.streamToClient,
+        binaryOutput: test.binaryOutput,
+        onUsage: async (tokens) => { rows.push({ ev: "usage", tokens: plain(tokens) }); },
+      }),
     });
     const bytes = Buffer.from(await result.response.arrayBuffer());
     answer = {
@@ -77,7 +92,7 @@ async function runOriginal(test) {
 
 async function runAll() {
   const lines = [];
-  for (const test of wanted) lines.push(JSON.stringify(await runOriginal(test)));
+  for (const test of wanted) lines.push(withoutIds(JSON.stringify(await runOriginal(test))));
   return lines;
 }
 
@@ -117,7 +132,7 @@ if (run.status !== 0) {
   print(`MEDIA FAIL: the Rust probe exited ${run.status}`);
   process.exit(1);
 }
-const rust = readFileSync(output, "utf8").trimEnd().split("\n");
+const rust = withoutIds(readFileSync(output, "utf8")).trimEnd().split("\n");
 if (rust.length !== node.length) {
   print(`MEDIA FAIL: ${rust.length} answers for ${node.length} cases`);
   process.exit(1);
