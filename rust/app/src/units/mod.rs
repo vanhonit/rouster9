@@ -19,6 +19,7 @@ mod nr_dashboard;
 mod nr_edge;
 mod nr_hermes_yaml;
 mod nr_manage;
+mod nr_media;
 mod nr_models;
 pub(crate) mod nr_models_extra;
 mod nr_oauth;
@@ -61,6 +62,10 @@ pub fn router() -> Router<Original> {
             post(count_tokens)
                 .options(count_tokens)
                 .fallback(original::proxy),
+        )
+        .route(
+            "/v1/embeddings",
+            post(media).options(media).fallback(original::proxy),
         )
         .route("/v1/responses", post(route_10).fallback(original::proxy))
         .route(
@@ -411,6 +416,13 @@ async fn count_tokens(State(original): State<Original>, req: Request) -> Respons
         return original::proxy(State(original), req).await;
     }
     nr_count_tokens::handle(req).await
+}
+
+async fn media(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("NR_MEDIA") {
+        return original::proxy(State(original), req).await;
+    }
+    nr_media::handle(req).await
 }
 
 async fn console_log(State(original): State<Original>, req: Request) -> Response {

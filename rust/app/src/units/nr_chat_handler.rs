@@ -48,7 +48,7 @@ pub(super) use nr_chat_live::{ReqwestTransport as DirectTransport, uuid_v4};
 #[path = "nr_chat_live.rs"]
 pub(super) mod nr_chat_live;
 
-const VARY_BODY: &str = "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding";
+pub(super) const VARY_BODY: &str = "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding";
 const MAX_BODY: usize = 64 * 1024 * 1024;
 
 const READ_FAILED: &str = "a database read failed before the commit point";
@@ -76,7 +76,7 @@ async fn fallback(req: Request, reason: &str) -> Response {
 
 /// `Object.fromEntries(request.headers)` / `Headers.get`: lowercase names, repeated values
 /// joined with ", ".
-fn headers_value(req: &Request) -> Value {
+pub(super) fn headers_value(req: &Request) -> Value {
     let mut headers = Map::new();
     for (name, value) in req.headers() {
         let Ok(value) = value.to_str() else {
@@ -91,7 +91,7 @@ fn headers_value(req: &Request) -> Value {
     Value::Object(headers)
 }
 
-fn response_from_handler(value: Value) -> Response {
+pub(super) fn response_from_handler(value: Value) -> Response {
     let status = value["status"].as_u64().unwrap_or(500) as u16;
     let mut builder = Response::builder()
         .status(StatusCode::from_u16(status).unwrap_or(StatusCode::INTERNAL_SERVER_ERROR));

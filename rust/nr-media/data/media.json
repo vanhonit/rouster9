@@ -1,0 +1,6729 @@
+{
+ "geminiTtsModels": [
+  {
+   "id": "gemini-3.1-flash-tts-preview",
+   "name": "Gemini 3.1 Flash TTS",
+   "type": "tts"
+  },
+  {
+   "id": "gemini-2.5-flash-preview-tts",
+   "name": "Gemini 2.5 Flash TTS",
+   "type": "tts"
+  },
+  {
+   "id": "gemini-2.5-pro-preview-tts",
+   "name": "Gemini 2.5 Pro TTS",
+   "type": "tts"
+  }
+ ],
+ "providers": {
+  "antigravity": {
+   "alias": "ag",
+   "appAlias": "ag",
+   "serviceKinds": [
+    "llm",
+    "image",
+    "webSearch"
+   ],
+   "noAuth": false,
+   "config": {},
+   "modelsByAlias": [
+    {
+     "id": "gemini-3.1-flash-image",
+     "name": "Gemini 3.1 Flash (Image)",
+     "kind": "image",
+     "imageGen": true,
+     "capabilities": [
+      "textToImage"
+     ]
+    }
+   ],
+   "modelsById": []
+  },
+  "assemblyai": {
+   "alias": "assemblyai",
+   "appAlias": "aai",
+   "serviceKinds": [
+    "stt"
+   ],
+   "noAuth": false,
+   "config": {
+    "sttConfig": {
+     "baseUrl": "https://api.assemblyai.com/v2/transcript",
+     "authType": "apikey",
+     "authHeader": "authorization",
+     "format": "assemblyai"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "universal-3-pro",
+     "name": "Universal 3 Pro",
+     "params": [
+      "language"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "universal-2",
+     "name": "Universal 2",
+     "params": [
+      "language"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "best",
+     "name": "Best (Nano + Universal)",
+     "kind": "stt"
+    },
+    {
+     "id": "nano",
+     "name": "Nano (Fast)",
+     "kind": "stt"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "universal-3-pro",
+     "name": "Universal 3 Pro",
+     "params": [
+      "language"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "universal-2",
+     "name": "Universal 2",
+     "params": [
+      "language"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "best",
+     "name": "Best (Nano + Universal)",
+     "kind": "stt"
+    },
+    {
+     "id": "nano",
+     "name": "Nano (Fast)",
+     "kind": "stt"
+    }
+   ]
+  },
+  "aws-polly": {
+   "alias": "polly",
+   "appAlias": "polly",
+   "serviceKinds": [
+    "tts"
+   ],
+   "noAuth": false,
+   "config": {
+    "ttsConfig": {
+     "baseUrl": "https://polly.{region}.amazonaws.com/v1/speech",
+     "authType": "apikey",
+     "authHeader": "aws-sigv4",
+     "format": "aws-polly",
+     "models": [
+      {
+       "id": "standard",
+       "name": "Standard"
+      },
+      {
+       "id": "neural",
+       "name": "Neural"
+      },
+      {
+       "id": "long-form",
+       "name": "Long-form"
+      },
+      {
+       "id": "generative",
+       "name": "Generative"
+      }
+     ]
+    }
+   },
+   "modelsByAlias": [],
+   "modelsById": []
+  },
+  "black-forest-labs": {
+   "alias": "black-forest-labs",
+   "appAlias": "bfl",
+   "serviceKinds": [
+    "image"
+   ],
+   "noAuth": false,
+   "config": {
+    "imageConfig": {
+     "baseUrl": "https://api.bfl.ai/v1"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "flux-pro-1.1",
+     "name": "FLUX Pro 1.1",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "flux-pro-1.1-ultra",
+     "name": "FLUX Pro 1.1 Ultra",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "flux-pro",
+     "name": "FLUX Pro",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "flux-dev",
+     "name": "FLUX Dev",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "flux-kontext-pro",
+     "name": "FLUX Kontext Pro (Edit)",
+     "params": [
+      "size"
+     ],
+     "capabilities": [
+      "edit"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "flux-kontext-max",
+     "name": "FLUX Kontext Max (Edit)",
+     "params": [
+      "size"
+     ],
+     "capabilities": [
+      "edit"
+     ],
+     "kind": "image"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "flux-pro-1.1",
+     "name": "FLUX Pro 1.1",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "flux-pro-1.1-ultra",
+     "name": "FLUX Pro 1.1 Ultra",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "flux-pro",
+     "name": "FLUX Pro",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "flux-dev",
+     "name": "FLUX Dev",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "flux-kontext-pro",
+     "name": "FLUX Kontext Pro (Edit)",
+     "params": [
+      "size"
+     ],
+     "capabilities": [
+      "edit"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "flux-kontext-max",
+     "name": "FLUX Kontext Max (Edit)",
+     "params": [
+      "size"
+     ],
+     "capabilities": [
+      "edit"
+     ],
+     "kind": "image"
+    }
+   ]
+  },
+  "cartesia": {
+   "alias": "cartesia",
+   "appAlias": "cartesia",
+   "serviceKinds": [
+    "tts"
+   ],
+   "noAuth": false,
+   "config": {
+    "ttsConfig": {
+     "baseUrl": "https://api.cartesia.ai/tts/bytes",
+     "authType": "apikey",
+     "authHeader": "x-api-key",
+     "format": "cartesia",
+     "models": [
+      {
+       "id": "sonic-2",
+       "name": "Sonic 2"
+      },
+      {
+       "id": "sonic-3",
+       "name": "Sonic 3"
+      }
+     ]
+    }
+   },
+   "modelsByAlias": [],
+   "modelsById": []
+  },
+  "chatgpt-web": {
+   "alias": "chatgpt-web",
+   "appAlias": "chatgpt-web",
+   "serviceKinds": [
+    "image"
+   ],
+   "noAuth": false,
+   "config": {},
+   "modelsByAlias": [
+    {
+     "id": "gpt-image-2",
+     "name": "GPT Image 2 (web)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "gpt-image-2",
+     "name": "GPT Image 2 (web)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    }
+   ]
+  },
+  "cloudflare-ai": {
+   "alias": "cloudflare-ai",
+   "appAlias": "cf",
+   "serviceKinds": [
+    "llm",
+    "image",
+    "systemone"
+   ],
+   "noAuth": false,
+   "config": {
+    "imageConfig": {
+     "baseUrl": "https://api.cloudflare.com/client/v4/accounts"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "@cf/black-forest-labs/flux-2-klein-9b",
+     "name": "FLUX.2 Klein 9B",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "@cf/black-forest-labs/flux-2-klein-4b",
+     "name": "FLUX.2 Klein 4B",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "@cf/black-forest-labs/flux-2-dev",
+     "name": "FLUX.2 Dev",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "@cf/leonardo/lucid-origin",
+     "name": "Lucid Origin",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "@cf/leonardo/phoenix-1.0",
+     "name": "Phoenix 1.0",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "@cf/black-forest-labs/flux-1-schnell",
+     "name": "FLUX.1 Schnell",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "@cf/black-forest-labs/flux-2-klein-9b",
+     "name": "FLUX.2 Klein 9B",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "@cf/black-forest-labs/flux-2-klein-4b",
+     "name": "FLUX.2 Klein 4B",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "@cf/black-forest-labs/flux-2-dev",
+     "name": "FLUX.2 Dev",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "@cf/leonardo/lucid-origin",
+     "name": "Lucid Origin",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "@cf/leonardo/phoenix-1.0",
+     "name": "Phoenix 1.0",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "@cf/black-forest-labs/flux-1-schnell",
+     "name": "FLUX.1 Schnell",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    }
+   ]
+  },
+  "codex": {
+   "alias": "cx",
+   "appAlias": "cx",
+   "serviceKinds": [
+    "llm",
+    "image",
+    "stt"
+   ],
+   "noAuth": false,
+   "config": {
+    "sttConfig": {
+     "baseUrl": "https://chatgpt.com/backend-api/transcribe",
+     "authType": "oauth",
+     "format": "codex-transcribe"
+    },
+    "imageConfig": {
+     "baseUrl": "https://chatgpt.com/backend-api/codex/images/generations"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "gpt-image-2.5",
+     "name": "GPT Image 2.5",
+     "capabilities": [
+      "text2img",
+      "edit",
+      "multiImage"
+     ],
+     "params": [
+      "size",
+      "quality",
+      "background",
+      "image_detail",
+      "output_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "gpt-image-2.5-flare",
+     "name": "GPT Image 2.5 Flare",
+     "capabilities": [
+      "text2img",
+      "edit",
+      "multiImage"
+     ],
+     "params": [
+      "size",
+      "quality",
+      "background",
+      "image_detail",
+      "output_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "gpt-image-2.5-sunburst",
+     "name": "GPT Image 2.5 Sunburst",
+     "capabilities": [
+      "text2img",
+      "edit",
+      "multiImage"
+     ],
+     "params": [
+      "size",
+      "quality",
+      "background",
+      "image_detail",
+      "output_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "gpt-image-2.6-flare",
+     "name": "GPT Image 2.6 Flare",
+     "capabilities": [
+      "text2img",
+      "edit",
+      "multiImage"
+     ],
+     "params": [
+      "size",
+      "quality",
+      "background",
+      "image_detail",
+      "output_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "gpt-image-2.6-sunburst",
+     "name": "GPT Image 2.6 Sunburst",
+     "capabilities": [
+      "text2img",
+      "edit",
+      "multiImage"
+     ],
+     "params": [
+      "size",
+      "quality",
+      "background",
+      "image_detail",
+      "output_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "gpt-image-2",
+     "name": "GPT Image 2",
+     "capabilities": [
+      "text2img",
+      "edit",
+      "multiImage"
+     ],
+     "params": [
+      "size",
+      "quality",
+      "background",
+      "image_detail",
+      "output_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "gpt-image-1.5",
+     "name": "GPT Image 1.5",
+     "capabilities": [
+      "text2img",
+      "edit",
+      "multiImage"
+     ],
+     "params": [
+      "size",
+      "quality",
+      "background",
+      "image_detail",
+      "output_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "gpt-6-sol-image",
+     "name": "GPT 6.0 Sol Image",
+     "capabilities": [
+      "text2img",
+      "edit"
+     ],
+     "params": [
+      "size",
+      "quality",
+      "background",
+      "image_detail",
+      "output_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "transcribe",
+     "name": "Codex Transcription",
+     "kind": "stt",
+     "params": [
+      "response_format"
+     ],
+     "responseFormats": [
+      "json",
+      "text"
+     ]
+    }
+   ],
+   "modelsById": []
+  },
+  "comfyui": {
+   "alias": "comfyui",
+   "appAlias": "comfyui",
+   "serviceKinds": [
+    "image"
+   ],
+   "noAuth": false,
+   "config": {
+    "imageConfig": {
+     "baseUrl": "http://localhost:8188"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "flux-dev",
+     "name": "FLUX Dev",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "sdxl",
+     "name": "SDXL",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "flux-dev",
+     "name": "FLUX Dev",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "sdxl",
+     "name": "SDXL",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    }
+   ]
+  },
+  "coqui": {
+   "alias": "coqui",
+   "appAlias": "coqui",
+   "serviceKinds": [
+    "tts"
+   ],
+   "noAuth": true,
+   "config": {
+    "ttsConfig": {
+     "baseUrl": "http://localhost:5002/api/tts",
+     "authType": "none",
+     "authHeader": "none",
+     "format": "coqui",
+     "models": [
+      {
+       "id": "tts_models/en/ljspeech/tacotron2-DDC",
+       "name": "Tacotron2 DDC (LJSpeech)"
+      }
+     ]
+    }
+   },
+   "modelsByAlias": [],
+   "modelsById": []
+  },
+  "deepgram": {
+   "alias": "deepgram",
+   "appAlias": "dg",
+   "serviceKinds": [
+    "stt"
+   ],
+   "noAuth": false,
+   "config": {
+    "sttConfig": {
+     "baseUrl": "https://api.deepgram.com/v1/listen",
+     "authType": "apikey",
+     "authHeader": "token",
+     "format": "deepgram"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "nova-3",
+     "name": "Nova 3",
+     "params": [
+      "language"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "nova-2",
+     "name": "Nova 2",
+     "params": [
+      "language"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "whisper-large",
+     "name": "Whisper Large",
+     "params": [
+      "language"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "nova",
+     "name": "Nova",
+     "kind": "stt"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "nova-3",
+     "name": "Nova 3",
+     "params": [
+      "language"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "nova-2",
+     "name": "Nova 2",
+     "params": [
+      "language"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "whisper-large",
+     "name": "Whisper Large",
+     "params": [
+      "language"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "nova",
+     "name": "Nova",
+     "kind": "stt"
+    }
+   ]
+  },
+  "edge-tts": {
+   "alias": "edge-tts",
+   "appAlias": "edge-tts",
+   "serviceKinds": [
+    "tts"
+   ],
+   "noAuth": true,
+   "config": {
+    "ttsConfig": {
+     "baseUrl": "edge-tts",
+     "authType": "none",
+     "authHeader": "none",
+     "format": "edge-tts",
+     "models": []
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "en-US-AriaNeural",
+     "name": "Aria (en-US)",
+     "type": "tts"
+    },
+    {
+     "id": "en-US-GuyNeural",
+     "name": "Guy (en-US)",
+     "type": "tts"
+    },
+    {
+     "id": "en-GB-SoniaNeural",
+     "name": "Sonia (en-GB)",
+     "type": "tts"
+    },
+    {
+     "id": "vi-VN-HoaiMyNeural",
+     "name": "Hoai My (vi-VN)",
+     "type": "tts"
+    },
+    {
+     "id": "vi-VN-NamMinhNeural",
+     "name": "Nam Minh (vi-VN)",
+     "type": "tts"
+    },
+    {
+     "id": "zh-CN-XiaoxiaoNeural",
+     "name": "Xiaoxiao (zh-CN)",
+     "type": "tts"
+    },
+    {
+     "id": "zh-CN-YunxiNeural",
+     "name": "Yunxi (zh-CN)",
+     "type": "tts"
+    },
+    {
+     "id": "fr-FR-DeniseNeural",
+     "name": "Denise (fr-FR)",
+     "type": "tts"
+    },
+    {
+     "id": "de-DE-KatjaNeural",
+     "name": "Katja (de-DE)",
+     "type": "tts"
+    },
+    {
+     "id": "ja-JP-NanamiNeural",
+     "name": "Nanami (ja-JP)",
+     "type": "tts"
+    },
+    {
+     "id": "ko-KR-SunHiNeural",
+     "name": "SunHi (ko-KR)",
+     "type": "tts"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "en-US-AriaNeural",
+     "name": "Aria (en-US)",
+     "type": "tts"
+    },
+    {
+     "id": "en-US-GuyNeural",
+     "name": "Guy (en-US)",
+     "type": "tts"
+    },
+    {
+     "id": "en-GB-SoniaNeural",
+     "name": "Sonia (en-GB)",
+     "type": "tts"
+    },
+    {
+     "id": "vi-VN-HoaiMyNeural",
+     "name": "Hoai My (vi-VN)",
+     "type": "tts"
+    },
+    {
+     "id": "vi-VN-NamMinhNeural",
+     "name": "Nam Minh (vi-VN)",
+     "type": "tts"
+    },
+    {
+     "id": "zh-CN-XiaoxiaoNeural",
+     "name": "Xiaoxiao (zh-CN)",
+     "type": "tts"
+    },
+    {
+     "id": "zh-CN-YunxiNeural",
+     "name": "Yunxi (zh-CN)",
+     "type": "tts"
+    },
+    {
+     "id": "fr-FR-DeniseNeural",
+     "name": "Denise (fr-FR)",
+     "type": "tts"
+    },
+    {
+     "id": "de-DE-KatjaNeural",
+     "name": "Katja (de-DE)",
+     "type": "tts"
+    },
+    {
+     "id": "ja-JP-NanamiNeural",
+     "name": "Nanami (ja-JP)",
+     "type": "tts"
+    },
+    {
+     "id": "ko-KR-SunHiNeural",
+     "name": "SunHi (ko-KR)",
+     "type": "tts"
+    }
+   ]
+  },
+  "elevenlabs": {
+   "alias": "el",
+   "appAlias": "el",
+   "serviceKinds": [
+    "tts",
+    "stt"
+   ],
+   "noAuth": false,
+   "config": {
+    "ttsConfig": {
+     "baseUrl": "https://api.elevenlabs.io/v1/text-to-speech",
+     "authType": "apikey",
+     "authHeader": "xi-api-key",
+     "format": "elevenlabs",
+     "models": [
+      {
+       "id": "eleven_v4",
+       "name": "Eleven v4"
+      }
+     ]
+    },
+    "sttConfig": {
+     "baseUrl": "https://api.elevenlabs.io/v1/speech-to-text",
+     "authType": "apikey",
+     "authHeader": "xi-api-key",
+     "format": "elevenlabs-stt",
+     "responseFormats": {
+      "segments": "seg_json",
+      "subtitles": "srt",
+      "captions": "vtt"
+     }
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "scribe_v1",
+     "name": "Scribe v1",
+     "params": [
+      "language",
+      "response_format",
+      "timestamps_granularity",
+      "tag_audio_events",
+      "diarize",
+      "num_speakers"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "scribe_v3",
+     "name": "Scribe v3",
+     "params": [
+      "language",
+      "response_format",
+      "timestamps_granularity",
+      "tag_audio_events",
+      "diarize",
+      "num_speakers"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "scribe_v2",
+     "name": "Scribe v2",
+     "params": [
+      "language",
+      "response_format",
+      "timestamps_granularity",
+      "tag_audio_events",
+      "diarize",
+      "num_speakers"
+     ],
+     "kind": "stt"
+    }
+   ],
+   "modelsById": []
+  },
+  "fal-ai": {
+   "alias": "fal-ai",
+   "appAlias": "fal",
+   "serviceKinds": [
+    "image"
+   ],
+   "noAuth": false,
+   "config": {
+    "imageConfig": {
+     "baseUrl": "https://queue.fal.run"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "fal-ai/flux/schnell",
+     "name": "FLUX Schnell",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "fal-ai/flux/dev",
+     "name": "FLUX Dev",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "fal-ai/flux-pro/v1.1",
+     "name": "FLUX Pro v1.1",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "fal-ai/flux-pro/v1.1-ultra",
+     "name": "FLUX Pro v1.1 Ultra",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "fal-ai/recraft-v3",
+     "name": "Recraft V3",
+     "params": [
+      "n",
+      "size",
+      "style"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "fal-ai/ideogram/v2",
+     "name": "Ideogram V2",
+     "params": [
+      "n",
+      "size",
+      "style"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "fal-ai/stable-diffusion-v35-large",
+     "name": "SD 3.5 Large",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "fal-ai/flux/schnell",
+     "name": "FLUX Schnell",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "fal-ai/flux/dev",
+     "name": "FLUX Dev",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "fal-ai/flux-pro/v1.1",
+     "name": "FLUX Pro v1.1",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "fal-ai/flux-pro/v1.1-ultra",
+     "name": "FLUX Pro v1.1 Ultra",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "fal-ai/recraft-v3",
+     "name": "Recraft V3",
+     "params": [
+      "n",
+      "size",
+      "style"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "fal-ai/ideogram/v2",
+     "name": "Ideogram V2",
+     "params": [
+      "n",
+      "size",
+      "style"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "fal-ai/stable-diffusion-v35-large",
+     "name": "SD 3.5 Large",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    }
+   ]
+  },
+  "fireworks": {
+   "alias": "fireworks",
+   "appAlias": "fireworks",
+   "serviceKinds": [
+    "llm",
+    "embedding"
+   ],
+   "noAuth": false,
+   "config": {
+    "embeddingConfig": {
+     "baseUrl": "https://api.fireworks.ai/inference/v1/embeddings"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "nomic-ai/nomic-embed-text-v1.5",
+     "name": "Nomic Embed Text v1.5",
+     "kind": "embedding"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "nomic-ai/nomic-embed-text-v1.5",
+     "name": "Nomic Embed Text v1.5",
+     "kind": "embedding"
+    }
+   ]
+  },
+  "fish-audio": {
+   "alias": "fish",
+   "appAlias": "fish",
+   "serviceKinds": [
+    "tts"
+   ],
+   "noAuth": false,
+   "config": {
+    "ttsConfig": {
+     "baseUrl": "https://api.fish.audio/v1/tts",
+     "authType": "apikey",
+     "authHeader": "bearer",
+     "format": "fish-audio",
+     "models": [
+      {
+       "id": "s2.1-pro-free",
+       "name": "S2.1 Pro Free"
+      },
+      {
+       "id": "s2.1-pro",
+       "name": "S2.1 Pro"
+      },
+      {
+       "id": "s2-pro",
+       "name": "S2 Pro"
+      },
+      {
+       "id": "s1",
+       "name": "S1"
+      }
+     ]
+    }
+   },
+   "modelsByAlias": [],
+   "modelsById": []
+  },
+  "gemini": {
+   "alias": "gemini",
+   "appAlias": "gemini",
+   "serviceKinds": [
+    "llm",
+    "embedding",
+    "image",
+    "imageToText",
+    "webSearch",
+    "tts",
+    "stt"
+   ],
+   "noAuth": false,
+   "config": {
+    "embeddingConfig": {
+     "baseUrl": "https://generativelanguage.googleapis.com/v1beta/models",
+     "authType": "apikey",
+     "authHeader": "key"
+    },
+    "ttsConfig": {
+     "baseUrl": "https://generativelanguage.googleapis.com/v1beta/models",
+     "authType": "apikey",
+     "authHeader": "key",
+     "format": "gemini-tts"
+    },
+    "sttConfig": {
+     "baseUrl": "https://generativelanguage.googleapis.com/v1beta/models",
+     "authType": "apikey",
+     "authHeader": "key",
+     "format": "gemini-stt"
+    },
+    "imageConfig": {
+     "baseUrl": "https://generativelanguage.googleapis.com/v1beta/models"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "gemini-embedding-2-preview",
+     "name": "Gemini Embedding 2 Preview",
+     "kind": "embedding"
+    },
+    {
+     "id": "gemini-embedding-001",
+     "name": "Gemini Embedding 001",
+     "kind": "embedding"
+    },
+    {
+     "id": "text-embedding-005",
+     "name": "Text Embedding 005",
+     "kind": "embedding"
+    },
+    {
+     "id": "text-embedding-004",
+     "name": "Text Embedding 004 (Legacy)",
+     "kind": "embedding"
+    },
+    {
+     "id": "gemini-3.1-flash-image-preview",
+     "name": "Gemini 3.1 Flash Image (Nano Banana 2)",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "gemini-3-pro-image-preview",
+     "name": "Gemini 3 Pro Image (Nano Banana Pro)",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "gemini-2.5-flash-image",
+     "name": "Gemini 2.5 Flash Image (Nano Banana)",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "gemini-2.5-pro",
+     "name": "Gemini 2.5 Pro (Best)",
+     "params": [
+      "language",
+      "prompt"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "gemini-2.5-flash",
+     "name": "Gemini 2.5 Flash",
+     "params": [
+      "language",
+      "prompt"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "gemini-2.5-flash-lite",
+     "name": "Gemini 2.5 Flash Lite (Cheapest)",
+     "params": [
+      "language",
+      "prompt"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "gemini-2.0-flash",
+     "name": "Gemini 2.0 Flash",
+     "params": [
+      "language",
+      "prompt"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "gemini-2.5-flash-native-audio-preview-09-17",
+     "name": "Gemini Live Transcription (Realtime)",
+     "params": [
+      "language",
+      "prompt",
+      "system_instruction",
+      "setup_timeout_ms",
+      "turn_timeout_ms"
+     ],
+     "kind": "stt",
+     "transport": "gemini-live"
+    },
+    {
+     "id": "gemini-3.5-transcribe-live",
+     "name": "Gemini 3.5 Transcribe Live",
+     "params": [
+      "setup_timeout_ms",
+      "turn_timeout_ms"
+     ],
+     "kind": "stt",
+     "transport": "gemini-live"
+    },
+    {
+     "id": "gemini-3.1-flash-tts-preview",
+     "name": "Gemini 3.1 Flash TTS",
+     "kind": "tts"
+    },
+    {
+     "id": "gemini-2.5-flash-preview-tts",
+     "name": "Gemini 2.5 Flash TTS",
+     "kind": "tts"
+    },
+    {
+     "id": "gemini-2.5-pro-preview-tts",
+     "name": "Gemini 2.5 Pro TTS",
+     "kind": "tts"
+    },
+    {
+     "id": "embedding-001",
+     "name": "Embedding 001",
+     "dimensions": 768,
+     "kind": "embedding"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "gemini-embedding-2-preview",
+     "name": "Gemini Embedding 2 Preview",
+     "kind": "embedding"
+    },
+    {
+     "id": "gemini-embedding-001",
+     "name": "Gemini Embedding 001",
+     "kind": "embedding"
+    },
+    {
+     "id": "text-embedding-005",
+     "name": "Text Embedding 005",
+     "kind": "embedding"
+    },
+    {
+     "id": "text-embedding-004",
+     "name": "Text Embedding 004 (Legacy)",
+     "kind": "embedding"
+    },
+    {
+     "id": "gemini-3.1-flash-image-preview",
+     "name": "Gemini 3.1 Flash Image (Nano Banana 2)",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "gemini-3-pro-image-preview",
+     "name": "Gemini 3 Pro Image (Nano Banana Pro)",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "gemini-2.5-flash-image",
+     "name": "Gemini 2.5 Flash Image (Nano Banana)",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "gemini-2.5-pro",
+     "name": "Gemini 2.5 Pro (Best)",
+     "params": [
+      "language",
+      "prompt"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "gemini-2.5-flash",
+     "name": "Gemini 2.5 Flash",
+     "params": [
+      "language",
+      "prompt"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "gemini-2.5-flash-lite",
+     "name": "Gemini 2.5 Flash Lite (Cheapest)",
+     "params": [
+      "language",
+      "prompt"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "gemini-2.0-flash",
+     "name": "Gemini 2.0 Flash",
+     "params": [
+      "language",
+      "prompt"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "gemini-2.5-flash-native-audio-preview-09-17",
+     "name": "Gemini Live Transcription (Realtime)",
+     "params": [
+      "language",
+      "prompt",
+      "system_instruction",
+      "setup_timeout_ms",
+      "turn_timeout_ms"
+     ],
+     "kind": "stt",
+     "transport": "gemini-live"
+    },
+    {
+     "id": "gemini-3.5-transcribe-live",
+     "name": "Gemini 3.5 Transcribe Live",
+     "params": [
+      "setup_timeout_ms",
+      "turn_timeout_ms"
+     ],
+     "kind": "stt",
+     "transport": "gemini-live"
+    },
+    {
+     "id": "gemini-3.1-flash-tts-preview",
+     "name": "Gemini 3.1 Flash TTS",
+     "kind": "tts"
+    },
+    {
+     "id": "gemini-2.5-flash-preview-tts",
+     "name": "Gemini 2.5 Flash TTS",
+     "kind": "tts"
+    },
+    {
+     "id": "gemini-2.5-pro-preview-tts",
+     "name": "Gemini 2.5 Pro TTS",
+     "kind": "tts"
+    },
+    {
+     "id": "embedding-001",
+     "name": "Embedding 001",
+     "dimensions": 768,
+     "kind": "embedding"
+    }
+   ]
+  },
+  "gemini-web": {
+   "alias": "gemini-web",
+   "appAlias": "gemini-web",
+   "serviceKinds": [
+    "image"
+   ],
+   "noAuth": false,
+   "config": {},
+   "modelsByAlias": [
+    {
+     "id": "gemini-image",
+     "name": "Gemini Image (web)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "gemini-image",
+     "name": "Gemini Image (web)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    }
+   ]
+  },
+  "github": {
+   "alias": "gh",
+   "appAlias": "gh",
+   "serviceKinds": [
+    "llm",
+    "embedding"
+   ],
+   "noAuth": false,
+   "config": {
+    "embeddingConfig": {
+     "baseUrl": "https://api.githubcopilot.com/embeddings",
+     "authType": "apikey",
+     "authHeader": "bearer"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "text-embedding-3-small",
+     "name": "Text Embedding 3 Small (GitHub)",
+     "kind": "embedding"
+    },
+    {
+     "id": "text-embedding-ada-002",
+     "name": "Text Embedding Ada 002 (GitHub)",
+     "kind": "embedding"
+    }
+   ],
+   "modelsById": []
+  },
+  "google-tts": {
+   "alias": "google-tts",
+   "appAlias": "google-tts",
+   "serviceKinds": [
+    "tts"
+   ],
+   "noAuth": true,
+   "config": {
+    "ttsConfig": {
+     "baseUrl": "google-tts",
+     "authType": "none",
+     "authHeader": "none",
+     "format": "google-tts",
+     "models": []
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "af",
+     "name": "Afrikaans",
+     "type": "tts"
+    },
+    {
+     "id": "ar",
+     "name": "Arabic",
+     "type": "tts"
+    },
+    {
+     "id": "bg",
+     "name": "Bulgarian",
+     "type": "tts"
+    },
+    {
+     "id": "bn",
+     "name": "Bengali",
+     "type": "tts"
+    },
+    {
+     "id": "bs",
+     "name": "Bosnian",
+     "type": "tts"
+    },
+    {
+     "id": "ca",
+     "name": "Catalan",
+     "type": "tts"
+    },
+    {
+     "id": "cs",
+     "name": "Czech",
+     "type": "tts"
+    },
+    {
+     "id": "cy",
+     "name": "Welsh",
+     "type": "tts"
+    },
+    {
+     "id": "da",
+     "name": "Danish",
+     "type": "tts"
+    },
+    {
+     "id": "de",
+     "name": "German",
+     "type": "tts"
+    },
+    {
+     "id": "el",
+     "name": "Greek",
+     "type": "tts"
+    },
+    {
+     "id": "en",
+     "name": "English",
+     "type": "tts"
+    },
+    {
+     "id": "eo",
+     "name": "Esperanto",
+     "type": "tts"
+    },
+    {
+     "id": "es",
+     "name": "Spanish",
+     "type": "tts"
+    },
+    {
+     "id": "et",
+     "name": "Estonian",
+     "type": "tts"
+    },
+    {
+     "id": "fi",
+     "name": "Finnish",
+     "type": "tts"
+    },
+    {
+     "id": "fr",
+     "name": "French",
+     "type": "tts"
+    },
+    {
+     "id": "gu",
+     "name": "Gujarati",
+     "type": "tts"
+    },
+    {
+     "id": "hi",
+     "name": "Hindi",
+     "type": "tts"
+    },
+    {
+     "id": "hr",
+     "name": "Croatian",
+     "type": "tts"
+    },
+    {
+     "id": "hu",
+     "name": "Hungarian",
+     "type": "tts"
+    },
+    {
+     "id": "hy",
+     "name": "Armenian",
+     "type": "tts"
+    },
+    {
+     "id": "id",
+     "name": "Indonesian",
+     "type": "tts"
+    },
+    {
+     "id": "is",
+     "name": "Icelandic",
+     "type": "tts"
+    },
+    {
+     "id": "it",
+     "name": "Italian",
+     "type": "tts"
+    },
+    {
+     "id": "ja",
+     "name": "Japanese",
+     "type": "tts"
+    },
+    {
+     "id": "jw",
+     "name": "Javanese",
+     "type": "tts"
+    },
+    {
+     "id": "km",
+     "name": "Khmer",
+     "type": "tts"
+    },
+    {
+     "id": "kn",
+     "name": "Kannada",
+     "type": "tts"
+    },
+    {
+     "id": "ko",
+     "name": "Korean",
+     "type": "tts"
+    },
+    {
+     "id": "la",
+     "name": "Latin",
+     "type": "tts"
+    },
+    {
+     "id": "lv",
+     "name": "Latvian",
+     "type": "tts"
+    },
+    {
+     "id": "mk",
+     "name": "Macedonian",
+     "type": "tts"
+    },
+    {
+     "id": "ml",
+     "name": "Malayalam",
+     "type": "tts"
+    },
+    {
+     "id": "mr",
+     "name": "Marathi",
+     "type": "tts"
+    },
+    {
+     "id": "my",
+     "name": "Myanmar (Burmese)",
+     "type": "tts"
+    },
+    {
+     "id": "ne",
+     "name": "Nepali",
+     "type": "tts"
+    },
+    {
+     "id": "nl",
+     "name": "Dutch",
+     "type": "tts"
+    },
+    {
+     "id": "no",
+     "name": "Norwegian",
+     "type": "tts"
+    },
+    {
+     "id": "pl",
+     "name": "Polish",
+     "type": "tts"
+    },
+    {
+     "id": "pt",
+     "name": "Portuguese",
+     "type": "tts"
+    },
+    {
+     "id": "ro",
+     "name": "Romanian",
+     "type": "tts"
+    },
+    {
+     "id": "ru",
+     "name": "Russian",
+     "type": "tts"
+    },
+    {
+     "id": "si",
+     "name": "Sinhala",
+     "type": "tts"
+    },
+    {
+     "id": "sk",
+     "name": "Slovak",
+     "type": "tts"
+    },
+    {
+     "id": "sq",
+     "name": "Albanian",
+     "type": "tts"
+    },
+    {
+     "id": "sr",
+     "name": "Serbian",
+     "type": "tts"
+    },
+    {
+     "id": "su",
+     "name": "Sundanese",
+     "type": "tts"
+    },
+    {
+     "id": "sv",
+     "name": "Swedish",
+     "type": "tts"
+    },
+    {
+     "id": "sw",
+     "name": "Swahili",
+     "type": "tts"
+    },
+    {
+     "id": "ta",
+     "name": "Tamil",
+     "type": "tts"
+    },
+    {
+     "id": "te",
+     "name": "Telugu",
+     "type": "tts"
+    },
+    {
+     "id": "th",
+     "name": "Thai",
+     "type": "tts"
+    },
+    {
+     "id": "tl",
+     "name": "Filipino",
+     "type": "tts"
+    },
+    {
+     "id": "tr",
+     "name": "Turkish",
+     "type": "tts"
+    },
+    {
+     "id": "uk",
+     "name": "Ukrainian",
+     "type": "tts"
+    },
+    {
+     "id": "ur",
+     "name": "Urdu",
+     "type": "tts"
+    },
+    {
+     "id": "vi",
+     "name": "Vietnamese",
+     "type": "tts"
+    },
+    {
+     "id": "zh-CN",
+     "name": "Chinese (Simplified)",
+     "type": "tts"
+    },
+    {
+     "id": "zh-TW",
+     "name": "Chinese (Traditional)",
+     "type": "tts"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "af",
+     "name": "Afrikaans",
+     "type": "tts"
+    },
+    {
+     "id": "ar",
+     "name": "Arabic",
+     "type": "tts"
+    },
+    {
+     "id": "bg",
+     "name": "Bulgarian",
+     "type": "tts"
+    },
+    {
+     "id": "bn",
+     "name": "Bengali",
+     "type": "tts"
+    },
+    {
+     "id": "bs",
+     "name": "Bosnian",
+     "type": "tts"
+    },
+    {
+     "id": "ca",
+     "name": "Catalan",
+     "type": "tts"
+    },
+    {
+     "id": "cs",
+     "name": "Czech",
+     "type": "tts"
+    },
+    {
+     "id": "cy",
+     "name": "Welsh",
+     "type": "tts"
+    },
+    {
+     "id": "da",
+     "name": "Danish",
+     "type": "tts"
+    },
+    {
+     "id": "de",
+     "name": "German",
+     "type": "tts"
+    },
+    {
+     "id": "el",
+     "name": "Greek",
+     "type": "tts"
+    },
+    {
+     "id": "en",
+     "name": "English",
+     "type": "tts"
+    },
+    {
+     "id": "eo",
+     "name": "Esperanto",
+     "type": "tts"
+    },
+    {
+     "id": "es",
+     "name": "Spanish",
+     "type": "tts"
+    },
+    {
+     "id": "et",
+     "name": "Estonian",
+     "type": "tts"
+    },
+    {
+     "id": "fi",
+     "name": "Finnish",
+     "type": "tts"
+    },
+    {
+     "id": "fr",
+     "name": "French",
+     "type": "tts"
+    },
+    {
+     "id": "gu",
+     "name": "Gujarati",
+     "type": "tts"
+    },
+    {
+     "id": "hi",
+     "name": "Hindi",
+     "type": "tts"
+    },
+    {
+     "id": "hr",
+     "name": "Croatian",
+     "type": "tts"
+    },
+    {
+     "id": "hu",
+     "name": "Hungarian",
+     "type": "tts"
+    },
+    {
+     "id": "hy",
+     "name": "Armenian",
+     "type": "tts"
+    },
+    {
+     "id": "id",
+     "name": "Indonesian",
+     "type": "tts"
+    },
+    {
+     "id": "is",
+     "name": "Icelandic",
+     "type": "tts"
+    },
+    {
+     "id": "it",
+     "name": "Italian",
+     "type": "tts"
+    },
+    {
+     "id": "ja",
+     "name": "Japanese",
+     "type": "tts"
+    },
+    {
+     "id": "jw",
+     "name": "Javanese",
+     "type": "tts"
+    },
+    {
+     "id": "km",
+     "name": "Khmer",
+     "type": "tts"
+    },
+    {
+     "id": "kn",
+     "name": "Kannada",
+     "type": "tts"
+    },
+    {
+     "id": "ko",
+     "name": "Korean",
+     "type": "tts"
+    },
+    {
+     "id": "la",
+     "name": "Latin",
+     "type": "tts"
+    },
+    {
+     "id": "lv",
+     "name": "Latvian",
+     "type": "tts"
+    },
+    {
+     "id": "mk",
+     "name": "Macedonian",
+     "type": "tts"
+    },
+    {
+     "id": "ml",
+     "name": "Malayalam",
+     "type": "tts"
+    },
+    {
+     "id": "mr",
+     "name": "Marathi",
+     "type": "tts"
+    },
+    {
+     "id": "my",
+     "name": "Myanmar (Burmese)",
+     "type": "tts"
+    },
+    {
+     "id": "ne",
+     "name": "Nepali",
+     "type": "tts"
+    },
+    {
+     "id": "nl",
+     "name": "Dutch",
+     "type": "tts"
+    },
+    {
+     "id": "no",
+     "name": "Norwegian",
+     "type": "tts"
+    },
+    {
+     "id": "pl",
+     "name": "Polish",
+     "type": "tts"
+    },
+    {
+     "id": "pt",
+     "name": "Portuguese",
+     "type": "tts"
+    },
+    {
+     "id": "ro",
+     "name": "Romanian",
+     "type": "tts"
+    },
+    {
+     "id": "ru",
+     "name": "Russian",
+     "type": "tts"
+    },
+    {
+     "id": "si",
+     "name": "Sinhala",
+     "type": "tts"
+    },
+    {
+     "id": "sk",
+     "name": "Slovak",
+     "type": "tts"
+    },
+    {
+     "id": "sq",
+     "name": "Albanian",
+     "type": "tts"
+    },
+    {
+     "id": "sr",
+     "name": "Serbian",
+     "type": "tts"
+    },
+    {
+     "id": "su",
+     "name": "Sundanese",
+     "type": "tts"
+    },
+    {
+     "id": "sv",
+     "name": "Swedish",
+     "type": "tts"
+    },
+    {
+     "id": "sw",
+     "name": "Swahili",
+     "type": "tts"
+    },
+    {
+     "id": "ta",
+     "name": "Tamil",
+     "type": "tts"
+    },
+    {
+     "id": "te",
+     "name": "Telugu",
+     "type": "tts"
+    },
+    {
+     "id": "th",
+     "name": "Thai",
+     "type": "tts"
+    },
+    {
+     "id": "tl",
+     "name": "Filipino",
+     "type": "tts"
+    },
+    {
+     "id": "tr",
+     "name": "Turkish",
+     "type": "tts"
+    },
+    {
+     "id": "uk",
+     "name": "Ukrainian",
+     "type": "tts"
+    },
+    {
+     "id": "ur",
+     "name": "Urdu",
+     "type": "tts"
+    },
+    {
+     "id": "vi",
+     "name": "Vietnamese",
+     "type": "tts"
+    },
+    {
+     "id": "zh-CN",
+     "name": "Chinese (Simplified)",
+     "type": "tts"
+    },
+    {
+     "id": "zh-TW",
+     "name": "Chinese (Traditional)",
+     "type": "tts"
+    }
+   ]
+  },
+  "grok-web": {
+   "alias": "grok-web",
+   "appAlias": "gw",
+   "serviceKinds": [
+    "image",
+    "video"
+   ],
+   "noAuth": false,
+   "config": {},
+   "modelsByAlias": [
+    {
+     "id": "grok-image",
+     "name": "Grok Imagine Image",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "grok-image",
+     "name": "Grok Imagine Image",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    }
+   ]
+  },
+  "groq": {
+   "alias": "groq",
+   "appAlias": "groq",
+   "serviceKinds": [
+    "llm",
+    "imageToText",
+    "stt"
+   ],
+   "noAuth": false,
+   "config": {
+    "sttConfig": {
+     "baseUrl": "https://api.groq.com/openai/v1/audio/transcriptions",
+     "authType": "apikey",
+     "authHeader": "bearer",
+     "format": "openai"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "whisper-large-v3",
+     "name": "Whisper Large v3",
+     "params": [
+      "language",
+      "response_format",
+      "temperature",
+      "prompt"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "whisper-large-v3-turbo",
+     "name": "Whisper Large v3 Turbo",
+     "params": [
+      "language",
+      "response_format",
+      "temperature",
+      "prompt"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "distil-whisper-large-v3-en",
+     "name": "Distil Whisper Large v3 EN",
+     "params": [
+      "language",
+      "response_format",
+      "temperature",
+      "prompt"
+     ],
+     "kind": "stt"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "whisper-large-v3",
+     "name": "Whisper Large v3",
+     "params": [
+      "language",
+      "response_format",
+      "temperature",
+      "prompt"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "whisper-large-v3-turbo",
+     "name": "Whisper Large v3 Turbo",
+     "params": [
+      "language",
+      "response_format",
+      "temperature",
+      "prompt"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "distil-whisper-large-v3-en",
+     "name": "Distil Whisper Large v3 EN",
+     "params": [
+      "language",
+      "response_format",
+      "temperature",
+      "prompt"
+     ],
+     "kind": "stt"
+    }
+   ]
+  },
+  "huggingface": {
+   "alias": "huggingface",
+   "appAlias": "hf",
+   "serviceKinds": [
+    "image",
+    "stt"
+   ],
+   "noAuth": false,
+   "config": {
+    "sttConfig": {
+     "baseUrl": "https://router.huggingface.co/hf-inference/models",
+     "authType": "apikey",
+     "authHeader": "bearer",
+     "format": "huggingface-asr"
+    },
+    "imageConfig": {
+     "baseUrl": "https://router.huggingface.co",
+     "modelMap": {
+      "black-forest-labs/FLUX.1-schnell": "fal-ai/fal-ai/flux/schnell",
+      "black-forest-labs/FLUX.1-dev": "fal-ai/fal-ai/flux/dev",
+      "black-forest-labs/FLUX.1-Krea-dev": "fal-ai/fal-ai/flux/krea",
+      "black-forest-labs/FLUX.1-Kontext-dev": {
+       "path": "fal-ai/fal-ai/flux-kontext/dev",
+       "task": "image-to-image",
+       "imageField": "image_url"
+      },
+      "black-forest-labs/FLUX.2-dev": {
+       "path": "fal-ai/fal-ai/flux-2/edit",
+       "task": "image-to-image"
+      },
+      "black-forest-labs/FLUX.2-klein-9B": {
+       "path": "fal-ai/fal-ai/flux-2/klein/9b/edit",
+       "task": "image-to-image"
+      },
+      "black-forest-labs/FLUX.2-klein-4B": {
+       "path": "fal-ai/fal-ai/flux-2/klein/4b/distilled/edit",
+       "task": "image-to-image"
+      },
+      "black-forest-labs/FLUX.2-klein-base-9B": {
+       "path": "fal-ai/fal-ai/flux-2/klein/9b/base/edit",
+       "task": "image-to-image"
+      },
+      "black-forest-labs/FLUX.2-klein-base-4B": {
+       "path": "fal-ai/fal-ai/flux-2/klein/4b/base/edit",
+       "task": "image-to-image"
+      },
+      "stabilityai/stable-diffusion-xl-base-1.0": "fal-ai/fal-ai/fast-sdxl",
+      "stabilityai/stable-diffusion-3.5-large": "fal-ai/fal-ai/stable-diffusion-v35-large",
+      "stabilityai/stable-diffusion-3.5-large-turbo": "fal-ai/fal-ai/stable-diffusion-v35-large/turbo",
+      "Qwen/Qwen-Image": "fal-ai/fal-ai/qwen-image",
+      "Qwen/Qwen-Image-2512": "fal-ai/fal-ai/qwen-image-2512",
+      "Qwen/Qwen-Image-Edit": {
+       "path": "fal-ai/fal-ai/qwen-image-edit",
+       "task": "image-to-image"
+      },
+      "Qwen/Qwen-Image-Edit-2509": {
+       "path": "fal-ai/fal-ai/qwen-image-edit-2509",
+       "task": "image-to-image"
+      },
+      "Qwen/Qwen-Image-Edit-2511": {
+       "path": "fal-ai/fal-ai/qwen-image-edit-plus",
+       "task": "image-to-image"
+      },
+      "ideogram-ai/ideogram-4-fp8": "fal-ai/ideogram/v4",
+      "tencent/HunyuanImage-3.0": "fal-ai/fal-ai/hunyuan-image/v3/text-to-image",
+      "Tongyi-MAI/Z-Image-Turbo": "fal-ai/fal-ai/z-image/turbo",
+      "krea/Krea-2-Turbo": "fal-ai/fal-ai/krea-2/turbo",
+      "HiDream-ai/HiDream-I1-Fast": "fal-ai/fal-ai/hidream-i1-fast",
+      "playgroundai/playground-v2.5-1024px-aesthetic": "fal-ai/fal-ai/playground-v25"
+     }
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "black-forest-labs/FLUX.1-schnell",
+     "name": "FLUX.1 Schnell",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "black-forest-labs/FLUX.1-dev",
+     "name": "FLUX.1 Dev",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "black-forest-labs/FLUX.1-Krea-dev",
+     "name": "FLUX.1 Krea",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "black-forest-labs/FLUX.1-Kontext-dev",
+     "name": "FLUX.1 Kontext",
+     "params": [],
+     "kind": "image",
+     "capabilities": [
+      "edit"
+     ]
+    },
+    {
+     "id": "black-forest-labs/FLUX.2-dev",
+     "name": "FLUX.2 Dev",
+     "params": [],
+     "kind": "image",
+     "capabilities": [
+      "edit"
+     ]
+    },
+    {
+     "id": "black-forest-labs/FLUX.2-klein-9B",
+     "name": "FLUX.2 Klein 9B",
+     "params": [],
+     "kind": "image",
+     "capabilities": [
+      "edit"
+     ]
+    },
+    {
+     "id": "black-forest-labs/FLUX.2-klein-4B",
+     "name": "FLUX.2 Klein 4B",
+     "params": [],
+     "kind": "image",
+     "capabilities": [
+      "edit"
+     ]
+    },
+    {
+     "id": "black-forest-labs/FLUX.2-klein-base-9B",
+     "name": "FLUX.2 Klein Base 9B",
+     "params": [],
+     "kind": "image",
+     "capabilities": [
+      "edit"
+     ]
+    },
+    {
+     "id": "black-forest-labs/FLUX.2-klein-base-4B",
+     "name": "FLUX.2 Klein Base 4B",
+     "params": [],
+     "kind": "image",
+     "capabilities": [
+      "edit"
+     ]
+    },
+    {
+     "id": "stabilityai/stable-diffusion-xl-base-1.0",
+     "name": "SDXL Base 1.0",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "stabilityai/stable-diffusion-3.5-large",
+     "name": "Stable Diffusion 3.5 Large",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "stabilityai/stable-diffusion-3.5-large-turbo",
+     "name": "Stable Diffusion 3.5 Large Turbo",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "Qwen/Qwen-Image",
+     "name": "Qwen Image",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "Qwen/Qwen-Image-2512",
+     "name": "Qwen Image 2512",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "Qwen/Qwen-Image-Edit",
+     "name": "Qwen Image Edit",
+     "params": [],
+     "kind": "image",
+     "capabilities": [
+      "edit"
+     ]
+    },
+    {
+     "id": "Qwen/Qwen-Image-Edit-2509",
+     "name": "Qwen Image Edit 2509",
+     "params": [],
+     "kind": "image",
+     "capabilities": [
+      "edit"
+     ]
+    },
+    {
+     "id": "Qwen/Qwen-Image-Edit-2511",
+     "name": "Qwen Image Edit 2511",
+     "params": [],
+     "kind": "image",
+     "capabilities": [
+      "edit"
+     ]
+    },
+    {
+     "id": "ideogram-ai/ideogram-4-fp8",
+     "name": "Ideogram 4",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "tencent/HunyuanImage-3.0",
+     "name": "HunyuanImage 3.0",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "Tongyi-MAI/Z-Image-Turbo",
+     "name": "Z-Image Turbo",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "krea/Krea-2-Turbo",
+     "name": "Krea 2 Turbo",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "HiDream-ai/HiDream-I1-Fast",
+     "name": "HiDream I1 Fast",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "playgroundai/playground-v2.5-1024px-aesthetic",
+     "name": "Playground v2.5",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "openai/whisper-large-v3",
+     "name": "Whisper Large v3 (HF)",
+     "params": [],
+     "kind": "stt"
+    },
+    {
+     "id": "openai/whisper-large-v3-turbo",
+     "name": "Whisper Large v3 Turbo (HF)",
+     "params": [],
+     "kind": "stt"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "black-forest-labs/FLUX.1-schnell",
+     "name": "FLUX.1 Schnell",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "black-forest-labs/FLUX.1-dev",
+     "name": "FLUX.1 Dev",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "black-forest-labs/FLUX.1-Krea-dev",
+     "name": "FLUX.1 Krea",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "black-forest-labs/FLUX.1-Kontext-dev",
+     "name": "FLUX.1 Kontext",
+     "params": [],
+     "kind": "image",
+     "capabilities": [
+      "edit"
+     ]
+    },
+    {
+     "id": "black-forest-labs/FLUX.2-dev",
+     "name": "FLUX.2 Dev",
+     "params": [],
+     "kind": "image",
+     "capabilities": [
+      "edit"
+     ]
+    },
+    {
+     "id": "black-forest-labs/FLUX.2-klein-9B",
+     "name": "FLUX.2 Klein 9B",
+     "params": [],
+     "kind": "image",
+     "capabilities": [
+      "edit"
+     ]
+    },
+    {
+     "id": "black-forest-labs/FLUX.2-klein-4B",
+     "name": "FLUX.2 Klein 4B",
+     "params": [],
+     "kind": "image",
+     "capabilities": [
+      "edit"
+     ]
+    },
+    {
+     "id": "black-forest-labs/FLUX.2-klein-base-9B",
+     "name": "FLUX.2 Klein Base 9B",
+     "params": [],
+     "kind": "image",
+     "capabilities": [
+      "edit"
+     ]
+    },
+    {
+     "id": "black-forest-labs/FLUX.2-klein-base-4B",
+     "name": "FLUX.2 Klein Base 4B",
+     "params": [],
+     "kind": "image",
+     "capabilities": [
+      "edit"
+     ]
+    },
+    {
+     "id": "stabilityai/stable-diffusion-xl-base-1.0",
+     "name": "SDXL Base 1.0",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "stabilityai/stable-diffusion-3.5-large",
+     "name": "Stable Diffusion 3.5 Large",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "stabilityai/stable-diffusion-3.5-large-turbo",
+     "name": "Stable Diffusion 3.5 Large Turbo",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "Qwen/Qwen-Image",
+     "name": "Qwen Image",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "Qwen/Qwen-Image-2512",
+     "name": "Qwen Image 2512",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "Qwen/Qwen-Image-Edit",
+     "name": "Qwen Image Edit",
+     "params": [],
+     "kind": "image",
+     "capabilities": [
+      "edit"
+     ]
+    },
+    {
+     "id": "Qwen/Qwen-Image-Edit-2509",
+     "name": "Qwen Image Edit 2509",
+     "params": [],
+     "kind": "image",
+     "capabilities": [
+      "edit"
+     ]
+    },
+    {
+     "id": "Qwen/Qwen-Image-Edit-2511",
+     "name": "Qwen Image Edit 2511",
+     "params": [],
+     "kind": "image",
+     "capabilities": [
+      "edit"
+     ]
+    },
+    {
+     "id": "ideogram-ai/ideogram-4-fp8",
+     "name": "Ideogram 4",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "tencent/HunyuanImage-3.0",
+     "name": "HunyuanImage 3.0",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "Tongyi-MAI/Z-Image-Turbo",
+     "name": "Z-Image Turbo",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "krea/Krea-2-Turbo",
+     "name": "Krea 2 Turbo",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "HiDream-ai/HiDream-I1-Fast",
+     "name": "HiDream I1 Fast",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "playgroundai/playground-v2.5-1024px-aesthetic",
+     "name": "Playground v2.5",
+     "params": [],
+     "kind": "image"
+    },
+    {
+     "id": "openai/whisper-large-v3",
+     "name": "Whisper Large v3 (HF)",
+     "params": [],
+     "kind": "stt"
+    },
+    {
+     "id": "openai/whisper-large-v3-turbo",
+     "name": "Whisper Large v3 Turbo (HF)",
+     "params": [],
+     "kind": "stt"
+    }
+   ]
+  },
+  "inworld": {
+   "alias": "inworld",
+   "appAlias": "inworld",
+   "serviceKinds": [
+    "tts"
+   ],
+   "noAuth": false,
+   "config": {
+    "ttsConfig": {
+     "baseUrl": "https://api.inworld.ai/tts/v1/voice",
+     "authType": "apikey",
+     "authHeader": "basic",
+     "format": "inworld",
+     "models": [
+      {
+       "id": "inworld-tts-1.5-mini",
+       "name": "Inworld TTS 1.5 Mini ($0.01/min)"
+      },
+      {
+       "id": "inworld-tts-1.5-max",
+       "name": "Inworld TTS 1.5 Max ($0.025/min)"
+      }
+     ]
+    }
+   },
+   "modelsByAlias": [],
+   "modelsById": []
+  },
+  "jina-ai": {
+   "alias": "jina",
+   "appAlias": "jina",
+   "serviceKinds": [
+    "embedding"
+   ],
+   "noAuth": false,
+   "config": {
+    "embeddingConfig": {
+     "baseUrl": "https://api.jina.ai/v1/embeddings",
+     "authType": "apikey",
+     "authHeader": "bearer",
+     "models": [
+      {
+       "id": "jina-embeddings-v3",
+       "name": "Jina Embeddings v3",
+       "dimensions": 1024
+      },
+      {
+       "id": "jina-embeddings-v2-base-en",
+       "name": "Jina Embeddings v2 Base EN",
+       "dimensions": 768
+      },
+      {
+       "id": "jina-embeddings-v2-base-code",
+       "name": "Jina Embeddings v2 Base Code",
+       "dimensions": 768
+      }
+     ]
+    }
+   },
+   "modelsByAlias": [],
+   "modelsById": []
+  },
+  "local-device": {
+   "alias": "local-device",
+   "appAlias": "local-device",
+   "serviceKinds": [
+    "tts"
+   ],
+   "noAuth": true,
+   "config": {
+    "ttsConfig": {
+     "baseUrl": "local-device",
+     "authType": "none",
+     "authHeader": "none",
+     "format": "local-device",
+     "models": []
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "default",
+     "name": "System Default Voice",
+     "type": "tts"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "default",
+     "name": "System Default Voice",
+     "type": "tts"
+    }
+   ]
+  },
+  "minimax": {
+   "alias": "minimax",
+   "appAlias": "minimax",
+   "serviceKinds": [
+    "llm",
+    "image",
+    "imageToText",
+    "webSearch",
+    "tts"
+   ],
+   "noAuth": false,
+   "config": {
+    "ttsConfig": {
+     "baseUrl": "https://api.minimax.io/v1/t2a_v2",
+     "authType": "apikey",
+     "authHeader": "bearer",
+     "format": "minimax-tts"
+    },
+    "imageConfig": {
+     "baseUrl": "https://api.minimaxi.com/v1/images/generations"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "minimax-image-01",
+     "name": "MiniMax Image 01",
+     "params": [
+      "n",
+      "size",
+      "response_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "speech-2.8-hd",
+     "name": "Speech 2.8 HD",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-2.8-turbo",
+     "name": "Speech 2.8 Turbo",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-2.6-hd",
+     "name": "Speech 2.6 HD",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-2.6-turbo",
+     "name": "Speech 2.6 Turbo",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-02-hd",
+     "name": "Speech 02 HD",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-02-turbo",
+     "name": "Speech 02 Turbo",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-01-hd",
+     "name": "Speech 01 HD",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-01-turbo",
+     "name": "Speech 01 Turbo",
+     "kind": "tts"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "minimax-image-01",
+     "name": "MiniMax Image 01",
+     "params": [
+      "n",
+      "size",
+      "response_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "speech-2.8-hd",
+     "name": "Speech 2.8 HD",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-2.8-turbo",
+     "name": "Speech 2.8 Turbo",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-2.6-hd",
+     "name": "Speech 2.6 HD",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-2.6-turbo",
+     "name": "Speech 2.6 Turbo",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-02-hd",
+     "name": "Speech 02 HD",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-02-turbo",
+     "name": "Speech 02 Turbo",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-01-hd",
+     "name": "Speech 01 HD",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-01-turbo",
+     "name": "Speech 01 Turbo",
+     "kind": "tts"
+    }
+   ]
+  },
+  "minimax-cn": {
+   "alias": "minimax-cn",
+   "appAlias": "minimax-cn",
+   "serviceKinds": [
+    "llm",
+    "tts"
+   ],
+   "noAuth": false,
+   "config": {
+    "ttsConfig": {
+     "baseUrl": "https://api.minimaxi.com/v1/t2a_v2",
+     "authType": "apikey",
+     "authHeader": "bearer",
+     "format": "minimax-tts"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "speech-2.8-hd",
+     "name": "Speech 2.8 HD",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-2.8-turbo",
+     "name": "Speech 2.8 Turbo",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-2.6-hd",
+     "name": "Speech 2.6 HD",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-2.6-turbo",
+     "name": "Speech 2.6 Turbo",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-02-hd",
+     "name": "Speech 02 HD",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-02-turbo",
+     "name": "Speech 02 Turbo",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-01-hd",
+     "name": "Speech 01 HD",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-01-turbo",
+     "name": "Speech 01 Turbo",
+     "kind": "tts"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "speech-2.8-hd",
+     "name": "Speech 2.8 HD",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-2.8-turbo",
+     "name": "Speech 2.8 Turbo",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-2.6-hd",
+     "name": "Speech 2.6 HD",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-2.6-turbo",
+     "name": "Speech 2.6 Turbo",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-02-hd",
+     "name": "Speech 02 HD",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-02-turbo",
+     "name": "Speech 02 Turbo",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-01-hd",
+     "name": "Speech 01 HD",
+     "kind": "tts"
+    },
+    {
+     "id": "speech-01-turbo",
+     "name": "Speech 01 Turbo",
+     "kind": "tts"
+    }
+   ]
+  },
+  "mistral": {
+   "alias": "mistral",
+   "appAlias": "mistral",
+   "serviceKinds": [
+    "llm",
+    "imageToText",
+    "embedding"
+   ],
+   "noAuth": false,
+   "config": {
+    "embeddingConfig": {
+     "baseUrl": "https://api.mistral.ai/v1/embeddings",
+     "authType": "apikey",
+     "authHeader": "bearer"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "mistral-embed",
+     "name": "Mistral Embed",
+     "kind": "embedding"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "mistral-embed",
+     "name": "Mistral Embed",
+     "kind": "embedding"
+    }
+   ]
+  },
+  "muse-web": {
+   "alias": "muse-web",
+   "appAlias": "muse-web",
+   "serviceKinds": [
+    "image",
+    "video"
+   ],
+   "noAuth": false,
+   "config": {},
+   "modelsByAlias": [
+    {
+     "id": "muse-image",
+     "name": "Muse Image",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "muse-image",
+     "name": "Muse Image",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    }
+   ]
+  },
+  "nanobanana": {
+   "alias": "nanobanana",
+   "appAlias": "nb",
+   "serviceKinds": [
+    "image"
+   ],
+   "noAuth": false,
+   "config": {
+    "imageConfig": {
+     "baseUrl": "https://api.nanobananaapi.ai/api/v1/nanobanana/generate",
+     "pollUrl": "https://api.nanobananaapi.ai/api/v1/nanobanana/record-info"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "nanobanana-flash",
+     "name": "NanoBanana Flash",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "nanobanana-pro",
+     "name": "NanoBanana Pro",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "nanobanana-flash",
+     "name": "NanoBanana Flash",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "nanobanana-pro",
+     "name": "NanoBanana Pro",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    }
+   ]
+  },
+  "nebius": {
+   "alias": "nebius",
+   "appAlias": "nebius",
+   "serviceKinds": [
+    "llm",
+    "embedding"
+   ],
+   "noAuth": false,
+   "config": {
+    "embeddingConfig": {
+     "baseUrl": "https://api.tokenfactory.nebius.com/v1/embeddings"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "Qwen/Qwen3-Embedding-8B",
+     "name": "Qwen3 Embedding 8B",
+     "kind": "embedding"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "Qwen/Qwen3-Embedding-8B",
+     "name": "Qwen3 Embedding 8B",
+     "kind": "embedding"
+    }
+   ]
+  },
+  "nvidia": {
+   "alias": "nvidia",
+   "appAlias": "nvidia",
+   "serviceKinds": [
+    "llm",
+    "tts",
+    "embedding"
+   ],
+   "noAuth": false,
+   "config": {
+    "embeddingConfig": {
+     "baseUrl": "https://integrate.api.nvidia.com/v1/embeddings",
+     "authType": "apikey",
+     "authHeader": "bearer"
+    },
+    "ttsConfig": {
+     "baseUrl": "https://integrate.api.nvidia.com/v1/audio/speech",
+     "authType": "apikey",
+     "authHeader": "bearer",
+     "format": "nvidia-tts"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "nvidia/nemotron-3.5-embed-8b",
+     "name": "Nemotron 3.5 Embed 8B",
+     "dimensions": 4096,
+     "params": [
+      "input_type"
+     ],
+     "kind": "embedding"
+    },
+    {
+     "id": "nvidia/nemotron-3.5-embed-1b",
+     "name": "Nemotron 3.5 Embed 1B",
+     "dimensions": 2048,
+     "params": [
+      "input_type"
+     ],
+     "kind": "embedding"
+    },
+    {
+     "id": "nvidia/nemotron-3-embed-1b",
+     "name": "Nemotron 3 Embed 1B",
+     "dimensions": 2048,
+     "params": [
+      "input_type"
+     ],
+     "kind": "embedding"
+    },
+    {
+     "id": "nvidia/nv-embedqa-mistral-7b-v2",
+     "name": "NV EmbedQA Mistral 7B v2",
+     "dimensions": 4096,
+     "params": [
+      "input_type"
+     ],
+     "kind": "embedding"
+    },
+    {
+     "id": "nvidia/embed-qa-4",
+     "name": "Embed QA 4",
+     "dimensions": 1024,
+     "params": [
+      "input_type"
+     ],
+     "kind": "embedding"
+    },
+    {
+     "id": "nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1",
+     "name": "Llama 3.2 Nemoretriever 1B VLM Embed v1",
+     "dimensions": 2048,
+     "params": [
+      "input_type"
+     ],
+     "kind": "embedding"
+    },
+    {
+     "id": "nvidia/llama-3.2-nv-embedqa-1b-v1",
+     "name": "Llama 3.2 NV EmbedQA 1B v1",
+     "dimensions": 2048,
+     "params": [
+      "input_type"
+     ],
+     "kind": "embedding"
+    },
+    {
+     "id": "nvidia/nvclip",
+     "name": "NVCLIP",
+     "dimensions": 1024,
+     "kind": "embedding"
+    },
+    {
+     "id": "nvidia/parakeet-ctc-1.1b-asr",
+     "name": "Parakeet CTC 1.1B",
+     "params": [
+      "language"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "fastpitch",
+     "name": "FastPitch",
+     "kind": "tts"
+    },
+    {
+     "id": "tacotron2",
+     "name": "Tacotron2",
+     "kind": "tts"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "nvidia/nemotron-3.5-embed-8b",
+     "name": "Nemotron 3.5 Embed 8B",
+     "dimensions": 4096,
+     "params": [
+      "input_type"
+     ],
+     "kind": "embedding"
+    },
+    {
+     "id": "nvidia/nemotron-3.5-embed-1b",
+     "name": "Nemotron 3.5 Embed 1B",
+     "dimensions": 2048,
+     "params": [
+      "input_type"
+     ],
+     "kind": "embedding"
+    },
+    {
+     "id": "nvidia/nemotron-3-embed-1b",
+     "name": "Nemotron 3 Embed 1B",
+     "dimensions": 2048,
+     "params": [
+      "input_type"
+     ],
+     "kind": "embedding"
+    },
+    {
+     "id": "nvidia/nv-embedqa-mistral-7b-v2",
+     "name": "NV EmbedQA Mistral 7B v2",
+     "dimensions": 4096,
+     "params": [
+      "input_type"
+     ],
+     "kind": "embedding"
+    },
+    {
+     "id": "nvidia/embed-qa-4",
+     "name": "Embed QA 4",
+     "dimensions": 1024,
+     "params": [
+      "input_type"
+     ],
+     "kind": "embedding"
+    },
+    {
+     "id": "nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1",
+     "name": "Llama 3.2 Nemoretriever 1B VLM Embed v1",
+     "dimensions": 2048,
+     "params": [
+      "input_type"
+     ],
+     "kind": "embedding"
+    },
+    {
+     "id": "nvidia/llama-3.2-nv-embedqa-1b-v1",
+     "name": "Llama 3.2 NV EmbedQA 1B v1",
+     "dimensions": 2048,
+     "params": [
+      "input_type"
+     ],
+     "kind": "embedding"
+    },
+    {
+     "id": "nvidia/nvclip",
+     "name": "NVCLIP",
+     "dimensions": 1024,
+     "kind": "embedding"
+    },
+    {
+     "id": "nvidia/parakeet-ctc-1.1b-asr",
+     "name": "Parakeet CTC 1.1B",
+     "params": [
+      "language"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "fastpitch",
+     "name": "FastPitch",
+     "kind": "tts"
+    },
+    {
+     "id": "tacotron2",
+     "name": "Tacotron2",
+     "kind": "tts"
+    }
+   ]
+  },
+  "ollama-local": {
+   "alias": "ollama-local",
+   "appAlias": "ollama-local",
+   "serviceKinds": [
+    "llm",
+    "systemone",
+    "tts",
+    "embedding"
+   ],
+   "noAuth": false,
+   "config": {
+    "embeddingConfig": {
+     "baseUrl": "http://localhost:11434/v1/embeddings",
+     "path": "/v1/embeddings",
+     "authType": "none"
+    },
+    "ttsConfig": {
+     "baseUrl": "http://localhost:11434/v1/audio/speech",
+     "path": "/v1/audio/speech",
+     "defaultModel": "phonon",
+     "authType": "apikey",
+     "format": "openai"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "phonon:latest",
+     "name": "Phonon (Latest)",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon",
+     "name": "Phonon",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:multilingual",
+     "name": "Phonon Multilingual",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:40m-multilingual",
+     "name": "Phonon 40M Multilingual",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:en",
+     "name": "Phonon English",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:31m-en",
+     "name": "Phonon 31M English",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:40m-en",
+     "name": "Phonon 40M English",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:de",
+     "name": "Phonon German",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:40m-de",
+     "name": "Phonon 40M German",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:es",
+     "name": "Phonon Spanish",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:40m-es",
+     "name": "Phonon 40M Spanish",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:fr",
+     "name": "Phonon French",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:40m-fr",
+     "name": "Phonon 40M French",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:pt",
+     "name": "Phonon Portuguese",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:40m-pt",
+     "name": "Phonon 40M Portuguese",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "nomic-embed-text",
+     "name": "Nomic Embed Text",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "nomic-embed-text:latest",
+     "name": "Nomic Embed Text (Latest)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "nomic-embed-text:v1.5",
+     "name": "Nomic Embed Text v1.5",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "nomic-embed-text:137m-v1.5-fp16",
+     "name": "Nomic Embed Text 137M v1.5 (FP16)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "nomic-embed-text-v2-moe",
+     "name": "Nomic Embed Text v2 MoE",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "nomic-embed-text-v2-moe:latest",
+     "name": "Nomic Embed Text v2 MoE (Latest)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "qwen3-embedding",
+     "name": "Qwen3 Embedding",
+     "kind": "embedding",
+     "dimensions": 4096
+    },
+    {
+     "id": "qwen3-embedding:latest",
+     "name": "Qwen3 Embedding (Latest)",
+     "kind": "embedding",
+     "dimensions": 4096
+    },
+    {
+     "id": "qwen3-embedding:8b",
+     "name": "Qwen3 Embedding 8B",
+     "kind": "embedding",
+     "dimensions": 4096
+    },
+    {
+     "id": "qwen3-embedding:8b-q4_K_M",
+     "name": "Qwen3 Embedding 8B (Q4_K_M)",
+     "kind": "embedding",
+     "dimensions": 4096
+    },
+    {
+     "id": "qwen3-embedding:8b-q8_0",
+     "name": "Qwen3 Embedding 8B (Q8_0)",
+     "kind": "embedding",
+     "dimensions": 4096
+    },
+    {
+     "id": "qwen3-embedding:8b-fp16",
+     "name": "Qwen3 Embedding 8B (FP16)",
+     "kind": "embedding",
+     "dimensions": 4096
+    },
+    {
+     "id": "qwen3-embedding:4b",
+     "name": "Qwen3 Embedding 4B",
+     "kind": "embedding",
+     "dimensions": 2560
+    },
+    {
+     "id": "qwen3-embedding:4b-q4_K_M",
+     "name": "Qwen3 Embedding 4B (Q4_K_M)",
+     "kind": "embedding",
+     "dimensions": 2560
+    },
+    {
+     "id": "qwen3-embedding:4b-q8_0",
+     "name": "Qwen3 Embedding 4B (Q8_0)",
+     "kind": "embedding",
+     "dimensions": 2560
+    },
+    {
+     "id": "qwen3-embedding:4b-fp16",
+     "name": "Qwen3 Embedding 4B (FP16)",
+     "kind": "embedding",
+     "dimensions": 2560
+    },
+    {
+     "id": "qwen3-embedding:0.6b",
+     "name": "Qwen3 Embedding 0.6B",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "qwen3-embedding:0.6b-q8_0",
+     "name": "Qwen3 Embedding 0.6B (Q8_0)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "qwen3-embedding:0.6b-fp16",
+     "name": "Qwen3 Embedding 0.6B (FP16)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "bge-m3",
+     "name": "BGE M3",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "bge-m3:latest",
+     "name": "BGE M3 (Latest)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "bge-m3:567m",
+     "name": "BGE M3 567M",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "bge-m3:567m-fp16",
+     "name": "BGE M3 567M (FP16)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "bge-large",
+     "name": "BGE Large",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "bge-large:latest",
+     "name": "BGE Large (Latest)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "bge-large:335m",
+     "name": "BGE Large 335M",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "bge-large:335m-en-v1.5-fp16",
+     "name": "BGE Large 335M EN v1.5 (FP16)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "mxbai-embed-large",
+     "name": "mxbai Embed Large",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "mxbai-embed-large:latest",
+     "name": "mxbai Embed Large (Latest)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "mxbai-embed-large:335m",
+     "name": "mxbai Embed Large 335M",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "mxbai-embed-large:v1",
+     "name": "mxbai Embed Large v1",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "mxbai-embed-large:335m-v1-fp16",
+     "name": "mxbai Embed Large 335M v1 (FP16)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "embeddinggemma",
+     "name": "EmbeddingGemma",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma:latest",
+     "name": "EmbeddingGemma (Latest)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma:300m",
+     "name": "EmbeddingGemma 300M",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma:300m-bf16",
+     "name": "EmbeddingGemma 300M (BF16)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma:300m-qat-q4_0",
+     "name": "EmbeddingGemma 300M (QAT Q4_0)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma:300m-qat-q8_0",
+     "name": "EmbeddingGemma 300M (QAT Q8_0)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2",
+     "name": "EmbeddingGemma 2",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:latest",
+     "name": "EmbeddingGemma 2 (Latest)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:740m",
+     "name": "EmbeddingGemma 2 740M",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:740m-bf16",
+     "name": "EmbeddingGemma 2 740M (BF16)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:740m-q8_0",
+     "name": "EmbeddingGemma 2 740M (Q8_0)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:570m",
+     "name": "EmbeddingGemma 2 570M",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:570m-bf16-text-audio",
+     "name": "EmbeddingGemma 2 570M Audio (BF16)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:570m-q8_0-text-audio",
+     "name": "EmbeddingGemma 2 570M Audio (Q8_0)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:440m",
+     "name": "EmbeddingGemma 2 440M",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:440m-bf16-text-vision",
+     "name": "EmbeddingGemma 2 440M Vision (BF16)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:440m-q8_0-text-vision",
+     "name": "EmbeddingGemma 2 440M Vision (Q8_0)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:270m",
+     "name": "EmbeddingGemma 2 270M",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:270m-bf16-text",
+     "name": "EmbeddingGemma 2 270M Text (BF16)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:270m-q8_0-text",
+     "name": "EmbeddingGemma 2 270M Text (Q8_0)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "all-minilm",
+     "name": "All-MiniLM",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "all-minilm:latest",
+     "name": "All-MiniLM (Latest)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "all-minilm:33m",
+     "name": "All-MiniLM 33M (L12)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "all-minilm:22m",
+     "name": "All-MiniLM 22M (L6)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "all-minilm:l12-v2",
+     "name": "All-MiniLM L12 v2",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "all-minilm:l6-v2",
+     "name": "All-MiniLM L6 v2",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "all-minilm:33m-l12-v2-fp16",
+     "name": "All-MiniLM 33M L12 v2 (FP16)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "all-minilm:22m-l6-v2-fp16",
+     "name": "All-MiniLM 22M L6 v2 (FP16)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "snowflake-arctic-embed",
+     "name": "Snowflake Arctic Embed",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "snowflake-arctic-embed:latest",
+     "name": "Snowflake Arctic Embed (Latest)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "snowflake-arctic-embed:335m",
+     "name": "Snowflake Arctic Embed 335M (L)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "snowflake-arctic-embed:137m",
+     "name": "Snowflake Arctic Embed 137M (M-Long)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "snowflake-arctic-embed:110m",
+     "name": "Snowflake Arctic Embed 110M (M)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "snowflake-arctic-embed:33m",
+     "name": "Snowflake Arctic Embed 33M (S)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "snowflake-arctic-embed:22m",
+     "name": "Snowflake Arctic Embed 22M (XS)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "snowflake-arctic-embed:l",
+     "name": "Snowflake Arctic Embed L",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "snowflake-arctic-embed:m",
+     "name": "Snowflake Arctic Embed M",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "snowflake-arctic-embed:m-long",
+     "name": "Snowflake Arctic Embed M-Long",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "snowflake-arctic-embed:s",
+     "name": "Snowflake Arctic Embed S",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "snowflake-arctic-embed:xs",
+     "name": "Snowflake Arctic Embed XS",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "snowflake-arctic-embed:335m-l-fp16",
+     "name": "Snowflake Arctic Embed 335M L (FP16)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "snowflake-arctic-embed:137m-m-long-fp16",
+     "name": "Snowflake Arctic Embed 137M M-Long (FP16)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "snowflake-arctic-embed:110m-m-fp16",
+     "name": "Snowflake Arctic Embed 110M M (FP16)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "snowflake-arctic-embed:33m-s-fp16",
+     "name": "Snowflake Arctic Embed 33M S (FP16)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "snowflake-arctic-embed:22m-xs-fp16",
+     "name": "Snowflake Arctic Embed 22M XS (FP16)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "snowflake-arctic-embed2",
+     "name": "Snowflake Arctic Embed 2",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "snowflake-arctic-embed2:latest",
+     "name": "Snowflake Arctic Embed 2 (Latest)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "snowflake-arctic-embed2:568m",
+     "name": "Snowflake Arctic Embed 2 568M",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "snowflake-arctic-embed2:568m-l-fp16",
+     "name": "Snowflake Arctic Embed 2 568M L (FP16)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "granite-embedding",
+     "name": "Granite Embedding",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "granite-embedding:latest",
+     "name": "Granite Embedding (Latest)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "granite-embedding:278m",
+     "name": "Granite Embedding 278M (Multilingual)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "granite-embedding:30m",
+     "name": "Granite Embedding 30M (EN)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "granite-embedding:30m-en",
+     "name": "Granite Embedding 30M EN",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "granite-embedding:278m-fp16",
+     "name": "Granite Embedding 278M (FP16)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "granite-embedding:30m-en-fp16",
+     "name": "Granite Embedding 30M EN (FP16)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "paraphrase-multilingual",
+     "name": "Paraphrase Multilingual",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "paraphrase-multilingual:latest",
+     "name": "Paraphrase Multilingual (Latest)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "paraphrase-multilingual:278m",
+     "name": "Paraphrase Multilingual 278M",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "paraphrase-multilingual:278m-mpnet-base-v2-fp16",
+     "name": "Paraphrase Multilingual 278M (FP16)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "laya",
+     "name": "Laya",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "laya:latest",
+     "name": "Laya (Latest)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "laya:421m-english-bf16",
+     "name": "Laya 421M English (BF16)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "laya:322m-multilingual-bf16",
+     "name": "Laya 322M Multilingual (BF16)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "laya:421m-typed-decisions-bf16",
+     "name": "Laya 421M Decisions (BF16)",
+     "kind": "embedding",
+     "dimensions": 1024
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "phonon:latest",
+     "name": "Phonon (Latest)",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon",
+     "name": "Phonon",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:multilingual",
+     "name": "Phonon Multilingual",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:40m-multilingual",
+     "name": "Phonon 40M Multilingual",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:en",
+     "name": "Phonon English",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:31m-en",
+     "name": "Phonon 31M English",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:40m-en",
+     "name": "Phonon 40M English",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:de",
+     "name": "Phonon German",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:40m-de",
+     "name": "Phonon 40M German",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:es",
+     "name": "Phonon Spanish",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:40m-es",
+     "name": "Phonon 40M Spanish",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:fr",
+     "name": "Phonon French",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:40m-fr",
+     "name": "Phonon 40M French",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:pt",
+     "name": "Phonon Portuguese",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "phonon:40m-pt",
+     "name": "Phonon 40M Portuguese",
+     "kind": "tts",
+     "params": [
+      "voice",
+      "response_format"
+     ]
+    },
+    {
+     "id": "nomic-embed-text",
+     "name": "Nomic Embed Text",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "nomic-embed-text:latest",
+     "name": "Nomic Embed Text (Latest)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "nomic-embed-text:v1.5",
+     "name": "Nomic Embed Text v1.5",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "nomic-embed-text:137m-v1.5-fp16",
+     "name": "Nomic Embed Text 137M v1.5 (FP16)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "nomic-embed-text-v2-moe",
+     "name": "Nomic Embed Text v2 MoE",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "nomic-embed-text-v2-moe:latest",
+     "name": "Nomic Embed Text v2 MoE (Latest)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "qwen3-embedding",
+     "name": "Qwen3 Embedding",
+     "kind": "embedding",
+     "dimensions": 4096
+    },
+    {
+     "id": "qwen3-embedding:latest",
+     "name": "Qwen3 Embedding (Latest)",
+     "kind": "embedding",
+     "dimensions": 4096
+    },
+    {
+     "id": "qwen3-embedding:8b",
+     "name": "Qwen3 Embedding 8B",
+     "kind": "embedding",
+     "dimensions": 4096
+    },
+    {
+     "id": "qwen3-embedding:8b-q4_K_M",
+     "name": "Qwen3 Embedding 8B (Q4_K_M)",
+     "kind": "embedding",
+     "dimensions": 4096
+    },
+    {
+     "id": "qwen3-embedding:8b-q8_0",
+     "name": "Qwen3 Embedding 8B (Q8_0)",
+     "kind": "embedding",
+     "dimensions": 4096
+    },
+    {
+     "id": "qwen3-embedding:8b-fp16",
+     "name": "Qwen3 Embedding 8B (FP16)",
+     "kind": "embedding",
+     "dimensions": 4096
+    },
+    {
+     "id": "qwen3-embedding:4b",
+     "name": "Qwen3 Embedding 4B",
+     "kind": "embedding",
+     "dimensions": 2560
+    },
+    {
+     "id": "qwen3-embedding:4b-q4_K_M",
+     "name": "Qwen3 Embedding 4B (Q4_K_M)",
+     "kind": "embedding",
+     "dimensions": 2560
+    },
+    {
+     "id": "qwen3-embedding:4b-q8_0",
+     "name": "Qwen3 Embedding 4B (Q8_0)",
+     "kind": "embedding",
+     "dimensions": 2560
+    },
+    {
+     "id": "qwen3-embedding:4b-fp16",
+     "name": "Qwen3 Embedding 4B (FP16)",
+     "kind": "embedding",
+     "dimensions": 2560
+    },
+    {
+     "id": "qwen3-embedding:0.6b",
+     "name": "Qwen3 Embedding 0.6B",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "qwen3-embedding:0.6b-q8_0",
+     "name": "Qwen3 Embedding 0.6B (Q8_0)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "qwen3-embedding:0.6b-fp16",
+     "name": "Qwen3 Embedding 0.6B (FP16)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "bge-m3",
+     "name": "BGE M3",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "bge-m3:latest",
+     "name": "BGE M3 (Latest)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "bge-m3:567m",
+     "name": "BGE M3 567M",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "bge-m3:567m-fp16",
+     "name": "BGE M3 567M (FP16)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "bge-large",
+     "name": "BGE Large",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "bge-large:latest",
+     "name": "BGE Large (Latest)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "bge-large:335m",
+     "name": "BGE Large 335M",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "bge-large:335m-en-v1.5-fp16",
+     "name": "BGE Large 335M EN v1.5 (FP16)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "mxbai-embed-large",
+     "name": "mxbai Embed Large",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "mxbai-embed-large:latest",
+     "name": "mxbai Embed Large (Latest)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "mxbai-embed-large:335m",
+     "name": "mxbai Embed Large 335M",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "mxbai-embed-large:v1",
+     "name": "mxbai Embed Large v1",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "mxbai-embed-large:335m-v1-fp16",
+     "name": "mxbai Embed Large 335M v1 (FP16)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "embeddinggemma",
+     "name": "EmbeddingGemma",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma:latest",
+     "name": "EmbeddingGemma (Latest)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma:300m",
+     "name": "EmbeddingGemma 300M",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma:300m-bf16",
+     "name": "EmbeddingGemma 300M (BF16)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma:300m-qat-q4_0",
+     "name": "EmbeddingGemma 300M (QAT Q4_0)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma:300m-qat-q8_0",
+     "name": "EmbeddingGemma 300M (QAT Q8_0)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2",
+     "name": "EmbeddingGemma 2",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:latest",
+     "name": "EmbeddingGemma 2 (Latest)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:740m",
+     "name": "EmbeddingGemma 2 740M",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:740m-bf16",
+     "name": "EmbeddingGemma 2 740M (BF16)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:740m-q8_0",
+     "name": "EmbeddingGemma 2 740M (Q8_0)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:570m",
+     "name": "EmbeddingGemma 2 570M",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:570m-bf16-text-audio",
+     "name": "EmbeddingGemma 2 570M Audio (BF16)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:570m-q8_0-text-audio",
+     "name": "EmbeddingGemma 2 570M Audio (Q8_0)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:440m",
+     "name": "EmbeddingGemma 2 440M",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:440m-bf16-text-vision",
+     "name": "EmbeddingGemma 2 440M Vision (BF16)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:440m-q8_0-text-vision",
+     "name": "EmbeddingGemma 2 440M Vision (Q8_0)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:270m",
+     "name": "EmbeddingGemma 2 270M",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:270m-bf16-text",
+     "name": "EmbeddingGemma 2 270M Text (BF16)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "embeddinggemma-2:270m-q8_0-text",
+     "name": "EmbeddingGemma 2 270M Text (Q8_0)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "all-minilm",
+     "name": "All-MiniLM",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "all-minilm:latest",
+     "name": "All-MiniLM (Latest)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "all-minilm:33m",
+     "name": "All-MiniLM 33M (L12)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "all-minilm:22m",
+     "name": "All-MiniLM 22M (L6)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "all-minilm:l12-v2",
+     "name": "All-MiniLM L12 v2",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "all-minilm:l6-v2",
+     "name": "All-MiniLM L6 v2",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "all-minilm:33m-l12-v2-fp16",
+     "name": "All-MiniLM 33M L12 v2 (FP16)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "all-minilm:22m-l6-v2-fp16",
+     "name": "All-MiniLM 22M L6 v2 (FP16)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "snowflake-arctic-embed",
+     "name": "Snowflake Arctic Embed",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "snowflake-arctic-embed:latest",
+     "name": "Snowflake Arctic Embed (Latest)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "snowflake-arctic-embed:335m",
+     "name": "Snowflake Arctic Embed 335M (L)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "snowflake-arctic-embed:137m",
+     "name": "Snowflake Arctic Embed 137M (M-Long)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "snowflake-arctic-embed:110m",
+     "name": "Snowflake Arctic Embed 110M (M)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "snowflake-arctic-embed:33m",
+     "name": "Snowflake Arctic Embed 33M (S)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "snowflake-arctic-embed:22m",
+     "name": "Snowflake Arctic Embed 22M (XS)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "snowflake-arctic-embed:l",
+     "name": "Snowflake Arctic Embed L",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "snowflake-arctic-embed:m",
+     "name": "Snowflake Arctic Embed M",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "snowflake-arctic-embed:m-long",
+     "name": "Snowflake Arctic Embed M-Long",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "snowflake-arctic-embed:s",
+     "name": "Snowflake Arctic Embed S",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "snowflake-arctic-embed:xs",
+     "name": "Snowflake Arctic Embed XS",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "snowflake-arctic-embed:335m-l-fp16",
+     "name": "Snowflake Arctic Embed 335M L (FP16)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "snowflake-arctic-embed:137m-m-long-fp16",
+     "name": "Snowflake Arctic Embed 137M M-Long (FP16)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "snowflake-arctic-embed:110m-m-fp16",
+     "name": "Snowflake Arctic Embed 110M M (FP16)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "snowflake-arctic-embed:33m-s-fp16",
+     "name": "Snowflake Arctic Embed 33M S (FP16)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "snowflake-arctic-embed:22m-xs-fp16",
+     "name": "Snowflake Arctic Embed 22M XS (FP16)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "snowflake-arctic-embed2",
+     "name": "Snowflake Arctic Embed 2",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "snowflake-arctic-embed2:latest",
+     "name": "Snowflake Arctic Embed 2 (Latest)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "snowflake-arctic-embed2:568m",
+     "name": "Snowflake Arctic Embed 2 568M",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "snowflake-arctic-embed2:568m-l-fp16",
+     "name": "Snowflake Arctic Embed 2 568M L (FP16)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "granite-embedding",
+     "name": "Granite Embedding",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "granite-embedding:latest",
+     "name": "Granite Embedding (Latest)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "granite-embedding:278m",
+     "name": "Granite Embedding 278M (Multilingual)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "granite-embedding:30m",
+     "name": "Granite Embedding 30M (EN)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "granite-embedding:30m-en",
+     "name": "Granite Embedding 30M EN",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "granite-embedding:278m-fp16",
+     "name": "Granite Embedding 278M (FP16)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "granite-embedding:30m-en-fp16",
+     "name": "Granite Embedding 30M EN (FP16)",
+     "kind": "embedding",
+     "dimensions": 384
+    },
+    {
+     "id": "paraphrase-multilingual",
+     "name": "Paraphrase Multilingual",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "paraphrase-multilingual:latest",
+     "name": "Paraphrase Multilingual (Latest)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "paraphrase-multilingual:278m",
+     "name": "Paraphrase Multilingual 278M",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "paraphrase-multilingual:278m-mpnet-base-v2-fp16",
+     "name": "Paraphrase Multilingual 278M (FP16)",
+     "kind": "embedding",
+     "dimensions": 768
+    },
+    {
+     "id": "laya",
+     "name": "Laya",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "laya:latest",
+     "name": "Laya (Latest)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "laya:421m-english-bf16",
+     "name": "Laya 421M English (BF16)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "laya:322m-multilingual-bf16",
+     "name": "Laya 322M Multilingual (BF16)",
+     "kind": "embedding",
+     "dimensions": 1024
+    },
+    {
+     "id": "laya:421m-typed-decisions-bf16",
+     "name": "Laya 421M Decisions (BF16)",
+     "kind": "embedding",
+     "dimensions": 1024
+    }
+   ]
+  },
+  "openai": {
+   "alias": "openai",
+   "appAlias": "openai",
+   "serviceKinds": [
+    "llm",
+    "embedding",
+    "tts",
+    "stt",
+    "image",
+    "imageToText",
+    "webSearch"
+   ],
+   "noAuth": false,
+   "config": {
+    "embeddingConfig": {
+     "baseUrl": "https://api.openai.com/v1/embeddings",
+     "authType": "apikey",
+     "authHeader": "bearer"
+    },
+    "ttsConfig": {
+     "baseUrl": "https://api.openai.com/v1/audio/speech",
+     "authType": "apikey",
+     "authHeader": "bearer",
+     "format": "openai",
+     "defaultModel": "gpt-4o-mini-tts"
+    },
+    "sttConfig": {
+     "baseUrl": "https://api.openai.com/v1/audio/transcriptions",
+     "authType": "apikey",
+     "authHeader": "bearer",
+     "format": "openai"
+    },
+    "imageConfig": {
+     "baseUrl": "https://api.openai.com/v1/images/generations"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "text-embedding-3-large",
+     "name": "Text Embedding 3 Large",
+     "kind": "embedding"
+    },
+    {
+     "id": "text-embedding-3-small",
+     "name": "Text Embedding 3 Small",
+     "kind": "embedding"
+    },
+    {
+     "id": "text-embedding-ada-002",
+     "name": "Text Embedding Ada 002",
+     "kind": "embedding"
+    },
+    {
+     "id": "tts-1",
+     "name": "TTS-1",
+     "kind": "tts"
+    },
+    {
+     "id": "tts-1-hd",
+     "name": "TTS-1 HD",
+     "kind": "tts"
+    },
+    {
+     "id": "gpt-4o-mini-tts",
+     "name": "GPT-4o Mini TTS",
+     "kind": "tts"
+    },
+    {
+     "id": "whisper-1",
+     "name": "Whisper 1",
+     "params": [
+      "language",
+      "response_format",
+      "temperature",
+      "prompt"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "gpt-4o-transcribe",
+     "name": "GPT-4o Transcribe",
+     "params": [
+      "language",
+      "response_format",
+      "temperature",
+      "prompt"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "gpt-4o-mini-transcribe",
+     "name": "GPT-4o Mini Transcribe",
+     "params": [
+      "language",
+      "response_format",
+      "temperature",
+      "prompt"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "gpt-image-2.5",
+     "name": "GPT Image 2.5",
+     "params": [
+      "n",
+      "size",
+      "quality",
+      "response_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "gpt-image-2.5-flare",
+     "name": "GPT Image 2.5 Flare",
+     "params": [
+      "n",
+      "size",
+      "quality",
+      "response_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "gpt-image-2.5-sunburst",
+     "name": "GPT Image 2.5 Sunburst",
+     "params": [
+      "n",
+      "size",
+      "quality",
+      "response_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "gpt-image-1",
+     "name": "GPT Image 1",
+     "params": [
+      "n",
+      "size",
+      "quality",
+      "response_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "dall-e-3",
+     "name": "DALL-E 3",
+     "params": [
+      "size",
+      "quality",
+      "style",
+      "response_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "dall-e-2",
+     "name": "DALL-E 2",
+     "params": [
+      "n",
+      "size",
+      "response_format"
+     ],
+     "kind": "image"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "text-embedding-3-large",
+     "name": "Text Embedding 3 Large",
+     "kind": "embedding"
+    },
+    {
+     "id": "text-embedding-3-small",
+     "name": "Text Embedding 3 Small",
+     "kind": "embedding"
+    },
+    {
+     "id": "text-embedding-ada-002",
+     "name": "Text Embedding Ada 002",
+     "kind": "embedding"
+    },
+    {
+     "id": "tts-1",
+     "name": "TTS-1",
+     "kind": "tts"
+    },
+    {
+     "id": "tts-1-hd",
+     "name": "TTS-1 HD",
+     "kind": "tts"
+    },
+    {
+     "id": "gpt-4o-mini-tts",
+     "name": "GPT-4o Mini TTS",
+     "kind": "tts"
+    },
+    {
+     "id": "whisper-1",
+     "name": "Whisper 1",
+     "params": [
+      "language",
+      "response_format",
+      "temperature",
+      "prompt"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "gpt-4o-transcribe",
+     "name": "GPT-4o Transcribe",
+     "params": [
+      "language",
+      "response_format",
+      "temperature",
+      "prompt"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "gpt-4o-mini-transcribe",
+     "name": "GPT-4o Mini Transcribe",
+     "params": [
+      "language",
+      "response_format",
+      "temperature",
+      "prompt"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "gpt-image-2.5",
+     "name": "GPT Image 2.5",
+     "params": [
+      "n",
+      "size",
+      "quality",
+      "response_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "gpt-image-2.5-flare",
+     "name": "GPT Image 2.5 Flare",
+     "params": [
+      "n",
+      "size",
+      "quality",
+      "response_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "gpt-image-2.5-sunburst",
+     "name": "GPT Image 2.5 Sunburst",
+     "params": [
+      "n",
+      "size",
+      "quality",
+      "response_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "gpt-image-1",
+     "name": "GPT Image 1",
+     "params": [
+      "n",
+      "size",
+      "quality",
+      "response_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "dall-e-3",
+     "name": "DALL-E 3",
+     "params": [
+      "size",
+      "quality",
+      "style",
+      "response_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "dall-e-2",
+     "name": "DALL-E 2",
+     "params": [
+      "n",
+      "size",
+      "response_format"
+     ],
+     "kind": "image"
+    }
+   ]
+  },
+  "openrouter": {
+   "alias": "openrouter",
+   "appAlias": "openrouter",
+   "serviceKinds": [
+    "llm",
+    "embedding",
+    "tts",
+    "imageToText",
+    "video",
+    "systemone"
+   ],
+   "noAuth": false,
+   "config": {
+    "embeddingConfig": {
+     "baseUrl": "https://openrouter.ai/api/v1/embeddings",
+     "authType": "apikey",
+     "authHeader": "bearer",
+     "headers": {
+      "HTTP-Referer": "https://endpoint-proxy.local",
+      "X-Title": "Endpoint Proxy"
+     }
+    },
+    "ttsConfig": {
+     "baseUrl": "https://openrouter.ai/api/v1/audio/speech",
+     "defaultModel": "openai/gpt-4o-mini-tts",
+     "headers": {
+      "HTTP-Referer": "https://endpoint-proxy.local",
+      "X-Title": "Endpoint Proxy"
+     }
+    },
+    "imageConfig": {
+     "baseUrl": "https://openrouter.ai/api/v1/images/generations",
+     "headers": {
+      "HTTP-Referer": "https://endpoint-proxy.local",
+      "X-Title": "Endpoint Proxy"
+     }
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "openai/text-embedding-3-large",
+     "name": "OpenAI Text Embedding 3 Large",
+     "kind": "embedding"
+    },
+    {
+     "id": "openai/text-embedding-3-small",
+     "name": "OpenAI Text Embedding 3 Small",
+     "kind": "embedding"
+    },
+    {
+     "id": "openai/text-embedding-ada-002",
+     "name": "OpenAI Text Embedding Ada 002",
+     "kind": "embedding"
+    },
+    {
+     "id": "qwen/qwen3-embedding-8b",
+     "name": "Qwen3 Embedding 8B",
+     "kind": "embedding"
+    },
+    {
+     "id": "perplexity/pplx-embed-v1-4b",
+     "name": "Perplexity Embed V1 4B",
+     "kind": "embedding"
+    },
+    {
+     "id": "perplexity/pplx-embed-v1-0.6b",
+     "name": "Perplexity Embed V1 0.6B",
+     "kind": "embedding"
+    },
+    {
+     "id": "nvidia/llama-nemotron-embed-vl-1b-v2:free",
+     "name": "NVIDIA Nemotron Embed VL 1B V2 (Free)",
+     "kind": "embedding"
+    },
+    {
+     "id": "elevenlabs/eleven-v4-turbo",
+     "name": "Eleven v4 Turbo (via OpenRouter)",
+     "kind": "tts"
+    },
+    {
+     "id": "fish-audio/drama-3",
+     "name": "Fish Audio Drama 3 (via OpenRouter)",
+     "kind": "tts"
+    },
+    {
+     "id": "openai/gpt-4o-mini-tts",
+     "name": "GPT-4o Mini TTS",
+     "kind": "tts"
+    },
+    {
+     "id": "openai/tts-1-hd",
+     "name": "TTS-1 HD",
+     "kind": "tts"
+    },
+    {
+     "id": "openai/tts-1",
+     "name": "TTS-1",
+     "kind": "tts"
+    },
+    {
+     "id": "openai/dall-e-3",
+     "name": "DALL-E 3 (via OpenRouter)",
+     "params": [
+      "size",
+      "quality",
+      "style",
+      "response_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "openai/gpt-image-1",
+     "name": "GPT Image 1 (via OpenRouter)",
+     "params": [
+      "n",
+      "size",
+      "quality",
+      "response_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "google/imagen-3.0-generate-002",
+     "name": "Imagen 3 (via OpenRouter)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "black-forest-labs/FLUX.1-schnell",
+     "name": "FLUX.1 Schnell (via OpenRouter)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "openai/text-embedding-3-large",
+     "name": "OpenAI Text Embedding 3 Large",
+     "kind": "embedding"
+    },
+    {
+     "id": "openai/text-embedding-3-small",
+     "name": "OpenAI Text Embedding 3 Small",
+     "kind": "embedding"
+    },
+    {
+     "id": "openai/text-embedding-ada-002",
+     "name": "OpenAI Text Embedding Ada 002",
+     "kind": "embedding"
+    },
+    {
+     "id": "qwen/qwen3-embedding-8b",
+     "name": "Qwen3 Embedding 8B",
+     "kind": "embedding"
+    },
+    {
+     "id": "perplexity/pplx-embed-v1-4b",
+     "name": "Perplexity Embed V1 4B",
+     "kind": "embedding"
+    },
+    {
+     "id": "perplexity/pplx-embed-v1-0.6b",
+     "name": "Perplexity Embed V1 0.6B",
+     "kind": "embedding"
+    },
+    {
+     "id": "nvidia/llama-nemotron-embed-vl-1b-v2:free",
+     "name": "NVIDIA Nemotron Embed VL 1B V2 (Free)",
+     "kind": "embedding"
+    },
+    {
+     "id": "elevenlabs/eleven-v4-turbo",
+     "name": "Eleven v4 Turbo (via OpenRouter)",
+     "kind": "tts"
+    },
+    {
+     "id": "fish-audio/drama-3",
+     "name": "Fish Audio Drama 3 (via OpenRouter)",
+     "kind": "tts"
+    },
+    {
+     "id": "openai/gpt-4o-mini-tts",
+     "name": "GPT-4o Mini TTS",
+     "kind": "tts"
+    },
+    {
+     "id": "openai/tts-1-hd",
+     "name": "TTS-1 HD",
+     "kind": "tts"
+    },
+    {
+     "id": "openai/tts-1",
+     "name": "TTS-1",
+     "kind": "tts"
+    },
+    {
+     "id": "openai/dall-e-3",
+     "name": "DALL-E 3 (via OpenRouter)",
+     "params": [
+      "size",
+      "quality",
+      "style",
+      "response_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "openai/gpt-image-1",
+     "name": "GPT Image 1 (via OpenRouter)",
+     "params": [
+      "n",
+      "size",
+      "quality",
+      "response_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "google/imagen-3.0-generate-002",
+     "name": "Imagen 3 (via OpenRouter)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "black-forest-labs/FLUX.1-schnell",
+     "name": "FLUX.1 Schnell (via OpenRouter)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    }
+   ]
+  },
+  "playht": {
+   "alias": "playht",
+   "appAlias": "playht",
+   "serviceKinds": [
+    "tts"
+   ],
+   "noAuth": false,
+   "config": {
+    "ttsConfig": {
+     "baseUrl": "https://api.play.ht/api/v2/tts/stream",
+     "authType": "apikey",
+     "authHeader": "playht",
+     "format": "playht",
+     "models": [
+      {
+       "id": "PlayDialog",
+       "name": "PlayDialog"
+      },
+      {
+       "id": "Play3.0-mini",
+       "name": "Play 3.0 Mini"
+      }
+     ]
+    }
+   },
+   "modelsByAlias": [],
+   "modelsById": []
+  },
+  "recraft": {
+   "alias": "recraft",
+   "appAlias": "recraft",
+   "serviceKinds": [
+    "image"
+   ],
+   "noAuth": false,
+   "config": {
+    "imageConfig": {
+     "baseUrl": "https://external.api.recraft.ai/v1/images/generations"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "recraftv3",
+     "name": "Recraft V3",
+     "params": [
+      "n",
+      "size",
+      "style"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "recraftv2",
+     "name": "Recraft V2",
+     "params": [
+      "n",
+      "size",
+      "style"
+     ],
+     "kind": "image"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "recraftv3",
+     "name": "Recraft V3",
+     "params": [
+      "n",
+      "size",
+      "style"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "recraftv2",
+     "name": "Recraft V2",
+     "params": [
+      "n",
+      "size",
+      "style"
+     ],
+     "kind": "image"
+    }
+   ]
+  },
+  "runwayml": {
+   "alias": "runwayml",
+   "appAlias": "runway",
+   "serviceKinds": [
+    "image"
+   ],
+   "noAuth": false,
+   "config": {
+    "imageConfig": {
+     "baseUrl": "https://api.dev.runwayml.com/v1"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "gen4_image",
+     "name": "Gen-4 Image",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "gen4_image_turbo",
+     "name": "Gen-4 Image Turbo",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "gen4_image",
+     "name": "Gen-4 Image",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "gen4_image_turbo",
+     "name": "Gen-4 Image Turbo",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    }
+   ]
+  },
+  "sdwebui": {
+   "alias": "sdwebui",
+   "appAlias": "sdwebui",
+   "serviceKinds": [
+    "image"
+   ],
+   "noAuth": false,
+   "config": {
+    "imageConfig": {
+     "baseUrl": "http://localhost:7860/sdapi/v1/txt2img"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "stable-diffusion-v1-5",
+     "name": "Stable Diffusion v1.5",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "sdxl-base-1.0",
+     "name": "SDXL Base 1.0",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "stable-diffusion-v1-5",
+     "name": "Stable Diffusion v1.5",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "sdxl-base-1.0",
+     "name": "SDXL Base 1.0",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    }
+   ]
+  },
+  "selfhosted-embedding": {
+   "alias": "selfhosted-embedding",
+   "appAlias": "selfhosted-embedding",
+   "serviceKinds": [
+    "embedding"
+   ],
+   "noAuth": false,
+   "config": {
+    "embeddingConfig": {
+     "baseUrl": "http://localhost:8080/v1/embeddings",
+     "authType": "apikey",
+     "authHeader": "bearer"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "embedding",
+     "name": "Self-hosted embedding model",
+     "kind": "embedding"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "embedding",
+     "name": "Self-hosted embedding model",
+     "kind": "embedding"
+    }
+   ]
+  },
+  "selfhosted-stt": {
+   "alias": "selfhosted-stt",
+   "appAlias": "selfhosted-stt",
+   "serviceKinds": [
+    "stt"
+   ],
+   "noAuth": false,
+   "config": {
+    "sttConfig": {
+     "baseUrl": "http://localhost:8080/v1/audio/transcriptions",
+     "authType": "apikey",
+     "authHeader": "bearer",
+     "format": "openai"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "whisper-1",
+     "name": "Whisper (self-hosted)",
+     "params": [
+      "language",
+      "response_format",
+      "temperature",
+      "prompt"
+     ],
+     "kind": "stt"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "whisper-1",
+     "name": "Whisper (self-hosted)",
+     "params": [
+      "language",
+      "response_format",
+      "temperature",
+      "prompt"
+     ],
+     "kind": "stt"
+    }
+   ]
+  },
+  "selfhosted-tts": {
+   "alias": "selfhosted-tts",
+   "appAlias": "selfhosted-tts",
+   "serviceKinds": [
+    "tts"
+   ],
+   "noAuth": false,
+   "config": {
+    "ttsConfig": {
+     "baseUrl": "http://localhost:8880",
+     "defaultModel": "kokoro",
+     "authType": "apikey",
+     "format": "openai-speech"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "kokoro",
+     "name": "Kokoro (self-hosted)",
+     "params": [
+      "voice",
+      "response_format",
+      "speed"
+     ],
+     "kind": "tts"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "kokoro",
+     "name": "Kokoro (self-hosted)",
+     "params": [
+      "voice",
+      "response_format",
+      "speed"
+     ],
+     "kind": "tts"
+    }
+   ]
+  },
+  "sensenova": {
+   "alias": "sensenova",
+   "appAlias": "sensenova",
+   "serviceKinds": [
+    "llm",
+    "image",
+    "imageToText"
+   ],
+   "noAuth": false,
+   "config": {
+    "imageConfig": {
+     "baseUrl": "https://token.sensenova.cn/v1/images/generations",
+     "bodyFields": [
+      "model",
+      "prompt",
+      "n",
+      "size",
+      "output_format",
+      "response_format",
+      "watermark",
+      "prompt_extend"
+     ]
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "sensenova-u1.5-lite",
+     "name": "SenseNova U1.5 Lite",
+     "kind": "image",
+     "capabilities": [
+      "text2img",
+      "edit"
+     ],
+     "params": [
+      "n",
+      "size",
+      "output_format",
+      "response_format",
+      "watermark",
+      "prompt_extend"
+     ]
+    },
+    {
+     "id": "sensenova-u1.5-fast",
+     "name": "SenseNova U1.5 Fast",
+     "kind": "image",
+     "capabilities": [
+      "text2img"
+     ],
+     "params": [
+      "n",
+      "size",
+      "output_format",
+      "response_format",
+      "watermark",
+      "prompt_extend"
+     ]
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "sensenova-u1.5-lite",
+     "name": "SenseNova U1.5 Lite",
+     "kind": "image",
+     "capabilities": [
+      "text2img",
+      "edit"
+     ],
+     "params": [
+      "n",
+      "size",
+      "output_format",
+      "response_format",
+      "watermark",
+      "prompt_extend"
+     ]
+    },
+    {
+     "id": "sensenova-u1.5-fast",
+     "name": "SenseNova U1.5 Fast",
+     "kind": "image",
+     "capabilities": [
+      "text2img"
+     ],
+     "params": [
+      "n",
+      "size",
+      "output_format",
+      "response_format",
+      "watermark",
+      "prompt_extend"
+     ]
+    }
+   ]
+  },
+  "sensenova-intl": {
+   "alias": "sensenova-intl",
+   "appAlias": "sensenova-intl",
+   "serviceKinds": [
+    "llm",
+    "image",
+    "imageToText"
+   ],
+   "noAuth": false,
+   "config": {
+    "imageConfig": {
+     "baseUrl": "https://token.sensenova.ai/v1/images/generations",
+     "bodyFields": [
+      "model",
+      "prompt",
+      "n",
+      "size",
+      "output_format",
+      "response_format",
+      "watermark",
+      "prompt_extend"
+     ]
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "sensenova-u1.5-lite",
+     "name": "SenseNova U1.5 Lite",
+     "kind": "image",
+     "capabilities": [
+      "text2img",
+      "edit"
+     ],
+     "params": [
+      "n",
+      "size",
+      "output_format",
+      "response_format",
+      "watermark",
+      "prompt_extend"
+     ]
+    },
+    {
+     "id": "sensenova-u1-fast",
+     "name": "SenseNova U1 Fast",
+     "kind": "image",
+     "capabilities": [
+      "text2img"
+     ],
+     "params": [
+      "n",
+      "size",
+      "output_format",
+      "response_format",
+      "watermark",
+      "prompt_extend"
+     ]
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "sensenova-u1.5-lite",
+     "name": "SenseNova U1.5 Lite",
+     "kind": "image",
+     "capabilities": [
+      "text2img",
+      "edit"
+     ],
+     "params": [
+      "n",
+      "size",
+      "output_format",
+      "response_format",
+      "watermark",
+      "prompt_extend"
+     ]
+    },
+    {
+     "id": "sensenova-u1-fast",
+     "name": "SenseNova U1 Fast",
+     "kind": "image",
+     "capabilities": [
+      "text2img"
+     ],
+     "params": [
+      "n",
+      "size",
+      "output_format",
+      "response_format",
+      "watermark",
+      "prompt_extend"
+     ]
+    }
+   ]
+  },
+  "stability-ai": {
+   "alias": "stability-ai",
+   "appAlias": "stability",
+   "serviceKinds": [
+    "image"
+   ],
+   "noAuth": false,
+   "config": {
+    "imageConfig": {
+     "baseUrl": "https://api.stability.ai/v2beta/stable-image/generate"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "stable-image-ultra",
+     "name": "Stable Image Ultra",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "stable-image-core",
+     "name": "Stable Image Core",
+     "params": [
+      "size",
+      "style"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "sd3.5-large",
+     "name": "Stable Diffusion 3.5 Large",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "sd3.5-large-turbo",
+     "name": "Stable Diffusion 3.5 Large Turbo",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "sd3.5-medium",
+     "name": "Stable Diffusion 3.5 Medium",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "stable-image-ultra",
+     "name": "Stable Image Ultra",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "stable-image-core",
+     "name": "Stable Image Core",
+     "params": [
+      "size",
+      "style"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "sd3.5-large",
+     "name": "Stable Diffusion 3.5 Large",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "sd3.5-large-turbo",
+     "name": "Stable Diffusion 3.5 Large Turbo",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "sd3.5-medium",
+     "name": "Stable Diffusion 3.5 Medium",
+     "params": [
+      "size"
+     ],
+     "kind": "image"
+    }
+   ]
+  },
+  "together": {
+   "alias": "together",
+   "appAlias": "together",
+   "serviceKinds": [
+    "llm",
+    "embedding"
+   ],
+   "noAuth": false,
+   "config": {
+    "embeddingConfig": {
+     "baseUrl": "https://api.together.xyz/v1/embeddings"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "BAAI/bge-large-en-v1.5",
+     "name": "BGE Large EN v1.5",
+     "kind": "embedding"
+    },
+    {
+     "id": "togethercomputer/m2-bert-80M-8k-retrieval",
+     "name": "M2 BERT 80M 8K",
+     "kind": "embedding"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "BAAI/bge-large-en-v1.5",
+     "name": "BGE Large EN v1.5",
+     "kind": "embedding"
+    },
+    {
+     "id": "togethercomputer/m2-bert-80M-8k-retrieval",
+     "name": "M2 BERT 80M 8K",
+     "kind": "embedding"
+    }
+   ]
+  },
+  "tokenrouter": {
+   "alias": "tokenrouter",
+   "appAlias": "tokenrouter",
+   "serviceKinds": [
+    "llm",
+    "embedding",
+    "image"
+   ],
+   "noAuth": false,
+   "config": {
+    "embeddingConfig": {
+     "baseUrl": "https://api.tokenrouter.com/v1/embeddings",
+     "authType": "apikey",
+     "authHeader": "bearer"
+    },
+    "imageConfig": {
+     "baseUrl": "https://api.tokenrouter.com/v1/images/generations"
+    }
+   },
+   "modelsByAlias": [],
+   "modelsById": []
+  },
+  "topaz": {
+   "alias": "topaz",
+   "appAlias": "topaz",
+   "serviceKinds": [
+    "image"
+   ],
+   "noAuth": false,
+   "config": {},
+   "modelsByAlias": [],
+   "modelsById": []
+  },
+  "tortoise": {
+   "alias": "tortoise",
+   "appAlias": "tortoise",
+   "serviceKinds": [
+    "tts"
+   ],
+   "noAuth": true,
+   "config": {
+    "ttsConfig": {
+     "baseUrl": "http://localhost:5000/api/tts",
+     "authType": "none",
+     "authHeader": "none",
+     "format": "tortoise",
+     "models": [
+      {
+       "id": "tortoise-v2",
+       "name": "Tortoise v2"
+      }
+     ]
+    }
+   },
+   "modelsByAlias": [],
+   "modelsById": []
+  },
+  "uc-web": {
+   "alias": "uc",
+   "appAlias": "uc",
+   "serviceKinds": [
+    "image",
+    "video"
+   ],
+   "noAuth": false,
+   "config": {},
+   "modelsByAlias": [
+    {
+     "id": "seedream-v4.5",
+     "name": "Seedream v4.5 (UC)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "seedream-v5",
+     "name": "Seedream v5 (UC)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "seedream-v5-flash",
+     "name": "Seedream v5 Flash (UC)",
+     "params": [
+      "n",
+      "size",
+      "resolution"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "nano-banana-pro-ultra",
+     "name": "Nano Banana Pro Ultra (UC)",
+     "params": [
+      "n",
+      "size",
+      "resolution"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "nano-banana-pro",
+     "name": "Nano Banana Pro (UC)",
+     "params": [
+      "n",
+      "size",
+      "resolution"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "nano-banana",
+     "name": "Nano Banana (UC)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "nano-banana-2",
+     "name": "Nano Banana 2 (UC)",
+     "params": [
+      "n",
+      "size",
+      "resolution"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "gpt-image",
+     "name": "GPT Image 1.5 (UC)",
+     "params": [
+      "n",
+      "size",
+      "quality"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "gpt-image-2",
+     "name": "GPT Image 2 (UC)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "gpt-image-2.5-flare",
+     "name": "GPT Image 2.5 Flare (UC)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "gpt-image-2.5-sunburst",
+     "name": "GPT Image 2.5 Sunburst (UC)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "wan-2.6-image",
+     "name": "Wan 2.6 Image (UC)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "wan-2.7-text-to-image",
+     "name": "Wan 2.7 (UC)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "wan-2.7-text-to-image-pro",
+     "name": "Wan 2.7 Pro (UC)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "prefect-pony-xl",
+     "name": "Prefect Pony XL (UC)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "1.0",
+     "name": "Flux.1 (UC)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "1.1",
+     "name": "Flux.1.1 (UC)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "2.0",
+     "name": "Flux.2 (UC)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "flux-2-max",
+     "name": "Flux 2 Max (UC)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "SDXL",
+     "name": "SDXL Uncensored (UC)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "realism",
+     "name": "Realism (UC)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "realism-2",
+     "name": "Realism 2 (UC)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "z-image-turbo",
+     "name": "Z-Image Turbo (UC)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    }
+   ],
+   "modelsById": []
+  },
+  "venice": {
+   "alias": "venice",
+   "appAlias": "venice",
+   "serviceKinds": [
+    "llm",
+    "embedding",
+    "image"
+   ],
+   "noAuth": false,
+   "config": {
+    "embeddingConfig": {
+     "baseUrl": "https://api.venice.ai/api/v1/embeddings",
+     "authType": "apikey",
+     "authHeader": "bearer"
+    },
+    "imageConfig": {
+     "baseUrl": "https://api.venice.ai/api/v1/images/generations"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "text-embedding-3-large",
+     "name": "Text Embedding 3 Large",
+     "kind": "embedding"
+    },
+    {
+     "id": "text-embedding-bge-m3",
+     "name": "BGE-M3 Embedding",
+     "kind": "embedding"
+    },
+    {
+     "id": "text-embedding-qwen3-8b",
+     "name": "Qwen3 8B Embedding",
+     "kind": "embedding"
+    },
+    {
+     "id": "venice-sd35",
+     "name": "Venice SD3.5",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "flux-2-pro",
+     "name": "FLUX.2 Pro",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "gpt-image-2",
+     "name": "GPT Image 2 (via Venice)",
+     "params": [
+      "n",
+      "size",
+      "quality"
+     ],
+     "kind": "image"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "text-embedding-3-large",
+     "name": "Text Embedding 3 Large",
+     "kind": "embedding"
+    },
+    {
+     "id": "text-embedding-bge-m3",
+     "name": "BGE-M3 Embedding",
+     "kind": "embedding"
+    },
+    {
+     "id": "text-embedding-qwen3-8b",
+     "name": "Qwen3 8B Embedding",
+     "kind": "embedding"
+    },
+    {
+     "id": "venice-sd35",
+     "name": "Venice SD3.5",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "flux-2-pro",
+     "name": "FLUX.2 Pro",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "gpt-image-2",
+     "name": "GPT Image 2 (via Venice)",
+     "params": [
+      "n",
+      "size",
+      "quality"
+     ],
+     "kind": "image"
+    }
+   ]
+  },
+  "veoaifree-web": {
+   "alias": "veo-free",
+   "appAlias": "veo-free",
+   "serviceKinds": [
+    "image",
+    "video"
+   ],
+   "noAuth": false,
+   "config": {},
+   "modelsByAlias": [
+    {
+     "id": "nano-banana",
+     "name": "Nano Banana (Free)",
+     "params": [
+      "n",
+      "size"
+     ],
+     "kind": "image"
+    }
+   ],
+   "modelsById": []
+  },
+  "vercel-ai-gateway": {
+   "alias": "vercel-ai-gateway",
+   "appAlias": "vercel",
+   "serviceKinds": [
+    "llm",
+    "embedding",
+    "image",
+    "imageToText",
+    "webSearch"
+   ],
+   "noAuth": false,
+   "config": {
+    "embeddingConfig": {
+     "baseUrl": "https://ai-gateway.vercel.sh/v1/embeddings"
+    },
+    "imageConfig": {
+     "baseUrl": "https://ai-gateway.vercel.sh/v1/images/generations"
+    }
+   },
+   "modelsByAlias": [],
+   "modelsById": []
+  },
+  "voyage-ai": {
+   "alias": "voyage-ai",
+   "appAlias": "voyage",
+   "serviceKinds": [
+    "embedding"
+   ],
+   "noAuth": false,
+   "config": {
+    "embeddingConfig": {
+     "baseUrl": "https://api.voyageai.com/v1/embeddings"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "voyage-3-large",
+     "name": "Voyage 3 Large",
+     "kind": "embedding"
+    },
+    {
+     "id": "voyage-3.5",
+     "name": "Voyage 3.5",
+     "kind": "embedding"
+    },
+    {
+     "id": "voyage-3.5-lite",
+     "name": "Voyage 3.5 Lite",
+     "kind": "embedding"
+    },
+    {
+     "id": "voyage-code-3",
+     "name": "Voyage Code 3",
+     "kind": "embedding"
+    },
+    {
+     "id": "voyage-finance-2",
+     "name": "Voyage Finance 2",
+     "kind": "embedding"
+    },
+    {
+     "id": "voyage-law-2",
+     "name": "Voyage Law 2",
+     "kind": "embedding"
+    },
+    {
+     "id": "voyage-multilingual-2",
+     "name": "Voyage Multilingual 2",
+     "kind": "embedding"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "voyage-3-large",
+     "name": "Voyage 3 Large",
+     "kind": "embedding"
+    },
+    {
+     "id": "voyage-3.5",
+     "name": "Voyage 3.5",
+     "kind": "embedding"
+    },
+    {
+     "id": "voyage-3.5-lite",
+     "name": "Voyage 3.5 Lite",
+     "kind": "embedding"
+    },
+    {
+     "id": "voyage-code-3",
+     "name": "Voyage Code 3",
+     "kind": "embedding"
+    },
+    {
+     "id": "voyage-finance-2",
+     "name": "Voyage Finance 2",
+     "kind": "embedding"
+    },
+    {
+     "id": "voyage-law-2",
+     "name": "Voyage Law 2",
+     "kind": "embedding"
+    },
+    {
+     "id": "voyage-multilingual-2",
+     "name": "Voyage Multilingual 2",
+     "kind": "embedding"
+    }
+   ]
+  },
+  "xai": {
+   "alias": "xai",
+   "appAlias": "xai",
+   "serviceKinds": [
+    "llm",
+    "imageToText",
+    "webSearch",
+    "image",
+    "video",
+    "stt",
+    "tts"
+   ],
+   "noAuth": false,
+   "config": {
+    "ttsConfig": {
+     "baseUrl": "https://api.x.ai/v1/tts",
+     "authType": "apikey",
+     "defaultModel": "grok-tts",
+     "defaultVoice": "eve",
+     "models": [
+      {
+       "id": "grok-tts",
+       "name": "Grok Text to Speech",
+       "kind": "tts"
+      }
+     ]
+    },
+    "sttConfig": {
+     "baseUrl": "https://api.x.ai/v1/stt",
+     "authType": "apikey",
+     "authHeader": "bearer",
+     "format": "xai-stt",
+     "defaultModel": "grok-voice-transcribe-2.0"
+    },
+    "imageConfig": {
+     "baseUrl": "https://api.x.ai/v1/images/generations",
+     "bodyFields": [
+      "model",
+      "prompt",
+      "n",
+      "response_format"
+     ]
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "grok-2-image-1212",
+     "name": "Grok 2 Image",
+     "params": [
+      "n",
+      "response_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "grok-voice-transcribe-2.0",
+     "name": "Grok Voice Transcribe 2.0",
+     "kind": "stt",
+     "params": [
+      "language",
+      "response_format",
+      "timestamp_granularities",
+      "format",
+      "multichannel",
+      "channels",
+      "diarize",
+      "keyterm",
+      "filler_words",
+      "vad_threshold",
+      "redact",
+      "show_redacted_text"
+     ]
+    },
+    {
+     "id": "grok-tts",
+     "name": "Grok Text to Speech",
+     "kind": "tts"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "grok-2-image-1212",
+     "name": "Grok 2 Image",
+     "params": [
+      "n",
+      "response_format"
+     ],
+     "kind": "image"
+    },
+    {
+     "id": "grok-voice-transcribe-2.0",
+     "name": "Grok Voice Transcribe 2.0",
+     "kind": "stt",
+     "params": [
+      "language",
+      "response_format",
+      "timestamp_granularities",
+      "format",
+      "multichannel",
+      "channels",
+      "diarize",
+      "keyterm",
+      "filler_words",
+      "vad_threshold",
+      "redact",
+      "show_redacted_text"
+     ]
+    },
+    {
+     "id": "grok-tts",
+     "name": "Grok Text to Speech",
+     "kind": "tts"
+    }
+   ]
+  },
+  "xiaomi-mimo": {
+   "alias": "xiaomi-mimo",
+   "appAlias": "mimo",
+   "serviceKinds": [
+    "llm",
+    "tts"
+   ],
+   "noAuth": false,
+   "config": {
+    "ttsConfig": {
+     "baseUrl": "https://api.xiaomimimo.com/v1/chat/completions",
+     "authType": "apikey",
+     "authHeader": "bearer",
+     "format": "xiaomi-mimo-tts"
+    }
+   },
+   "modelsByAlias": [
+    {
+     "id": "mimo-v2.5-tts",
+     "name": "MiMo V2.5 TTS",
+     "kind": "tts"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "mimo-v2.5-tts",
+     "name": "MiMo V2.5 TTS",
+     "kind": "tts"
+    }
+   ]
+  },
+  "xiaomi-tokenplan": {
+   "alias": "xiaomi-tokenplan",
+   "appAlias": "xmtp",
+   "serviceKinds": [],
+   "noAuth": false,
+   "config": {},
+   "modelsByAlias": [
+    {
+     "id": "mimo-v2.5-asr",
+     "name": "MiMo V2.5 ASR",
+     "params": [
+      "language"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "mimo-v2.5-tts",
+     "name": "MiMo V2.5 TTS",
+     "kind": "tts"
+    },
+    {
+     "id": "mimo-v2.5-tts-voiceclone",
+     "name": "MiMo V2.5 TTS Voice Clone",
+     "kind": "tts"
+    },
+    {
+     "id": "mimo-v2.5-tts-voicedesign",
+     "name": "MiMo V2.5 TTS Voice Design",
+     "kind": "tts"
+    }
+   ],
+   "modelsById": [
+    {
+     "id": "mimo-v2.5-asr",
+     "name": "MiMo V2.5 ASR",
+     "params": [
+      "language"
+     ],
+     "kind": "stt"
+    },
+    {
+     "id": "mimo-v2.5-tts",
+     "name": "MiMo V2.5 TTS",
+     "kind": "tts"
+    },
+    {
+     "id": "mimo-v2.5-tts-voiceclone",
+     "name": "MiMo V2.5 TTS Voice Clone",
+     "kind": "tts"
+    },
+    {
+     "id": "mimo-v2.5-tts-voicedesign",
+     "name": "MiMo V2.5 TTS Voice Design",
+     "kind": "tts"
+    }
+   ]
+  }
+ }
+}

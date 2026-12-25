@@ -4,7 +4,7 @@ pub mod combo;
 mod error_response;
 mod handler;
 pub mod seams;
-pub use error_response::error_response;
+pub use error_response::{error_response, unavailable_response};
 pub use handler::{
     ComboPlan, HandlerError, HandlerOutcome, client_raw_request, handle_chat_with_seams,
     handle_single_model,

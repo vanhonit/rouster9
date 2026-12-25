@@ -91,6 +91,14 @@
       "switch": "RUST_ANYTHING_UNIT_NR_COUNT_TOKENS"
     },
     {
+      "name": "nr-media",
+      "routes": [
+        "POST /v1/embeddings",
+        "OPTIONS /v1/embeddings"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_NR_MEDIA"
+    },
+    {
       "name": "nr-dashboard",
       "routes": [
         "GET /api/settings",

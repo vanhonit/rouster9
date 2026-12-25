@@ -27,6 +27,7 @@ nr-chat-seams = { path = "../nr-chat-seams" }
 nr-chat-core = { path = "../nr-chat-core" }
 nr-executors = { path = "../nr-executors" }
 nr-savers = { path = "../nr-savers" }
+nr-media = { path = "../nr-media" }
 nr-xlate-shared = { path = "../nr-xlate-shared" }
 futures-util = "0.3"
 nr-jsw = { path = "../nr-jsw" }

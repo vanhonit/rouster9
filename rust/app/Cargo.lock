@@ -1575,6 +1575,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "nr-media"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "futures-core",
+ "futures-util",
+ "nr-jsw",
+ "nr-xlate-shared",
+ "serde_json",
+]
+
+[[package]]
 name = "nr-paths"
 version = "0.1.0"
 dependencies = [
@@ -1965,6 +1977,7 @@ dependencies = [
  "nr-edge",
  "nr-executors",
  "nr-jsw",
+ "nr-media",
  "nr-paths",
  "nr-savers",
  "nr-xlate-shared",

@@ -591,6 +591,40 @@ pub fn enforce_key_access(
     Ok((!allowed).then(|| key_access_denied_response(ctx, text)))
 }
 
+/// `enforceKeyAccessResolved` (src/sse/services/keyAccess.js:190-199): the gate of the endpoints
+/// that serve one provider and model (embeddings, transcription). `provider` and `model` are what
+/// `getModelInfo` answered for `requested`; a target that cannot be read is refused.
+pub fn enforce_key_access_resolved(
+    db: &mut dyn Db,
+    ctx: Option<&mut KeyAccessContext>,
+    requested: &str,
+    provider: &str,
+    model: &str,
+) -> Result<Option<Denied>, String> {
+    let Some(ctx) = ctx else {
+        return Ok(None);
+    };
+    if let Some(denied) = &ctx.denied {
+        return Ok(Some(denied.clone()));
+    }
+    if !ctx.restricted {
+        return Ok(None);
+    }
+    let label = match (requested, provider) {
+        ("", "") => String::new(),
+        ("", provider) => format!("{provider}/{model}"),
+        (requested, _) => requested.to_owned(),
+    };
+    if provider.is_empty() || model.is_empty() {
+        return Ok(Some(key_access_denied_response(ctx, &label)));
+    }
+    let sets = allow_sets(db, ctx)?;
+    let allowed = sets
+        .models
+        .contains(&canonical_model(&json!(provider), &json!(model)));
+    Ok((!allowed).then(|| key_access_denied_response(ctx, &label)))
+}
+
 /// Filter the models endpoint with the same canonical allow sets used for chat.
 /// A restricted key may see a combo independently of its constituent models.
 pub fn filter_models_list_for_key(

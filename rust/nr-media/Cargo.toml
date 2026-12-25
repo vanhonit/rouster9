@@ -1,0 +1,28 @@
+[package]
+name = "nr-media"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "Embeddings, speech, transcription and images of the 9router port, over injected network and account seams"
+
+[dependencies]
+base64 = "0.22"
+futures-core = "0.3"
+futures-util = "0.3"
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }
+nr-jsw = { path = "../nr-jsw" }
+nr-xlate-shared = { path = "../nr-xlate-shared" }
+
+# The harness probe (`examples/media_probe.rs`).
+[dev-dependencies]
+tokio = { version = "1", default-features = false, features = ["rt", "macros"] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unsafe_code = "forbid"
+unused_lifetimes = "warn"
+
+[workspace]
