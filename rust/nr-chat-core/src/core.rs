@@ -503,6 +503,7 @@ fn handle_chat_core_with_logger(
         nr_xlate_shared::concerns_thinking_unified::strip_thinking_suffix(model.clone())
             .map_err(ChatCoreError)?;
     let mut credentials_for_translate = Some(credentials.clone());
+    let has_links = !passthrough && crate::linked_images::hide(&source, &target, &mut body);
     // `chatCore.js:203` (`{ ...body, model }`: a new object over the same `messages` array) and
     // `translator/index.js:71` (`result` stays `body` until a pair translator returns a new
     // object): in both cases what later steps do to the messages (RTK, :289) is visible
@@ -537,6 +538,10 @@ fn handle_chat_core_with_logger(
         )
         .map_err(ChatCoreError)?
     };
+    if has_links {
+        crate::linked_images::show(&mut translated);
+        crate::linked_images::restore(&mut body);
+    }
     // chatCore.js:225-227.
     if !passthrough && !nr_jsw::truthy(&translated) {
         let (from, to) = (nr_jsw::to_string(&source), nr_jsw::to_string(&target));

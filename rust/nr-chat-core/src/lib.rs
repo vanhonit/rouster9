@@ -20,6 +20,7 @@ macro_rules! eprintln {
 pub mod core;
 pub mod error_result;
 pub mod forced_sse;
+mod linked_images;
 pub mod live_stream;
 pub mod non_streaming;
 pub mod recorders;

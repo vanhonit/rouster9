@@ -18,9 +18,6 @@ fn get(v: &Value, key: &str) -> Value {
 fn truth(v: &Value) -> bool {
     nr_jsw::truthy(v)
 }
-fn is_array(v: &Value) -> bool {
-    v.as_array().is_some()
-}
 fn opts_truth(opts: &Value, key: &str) -> bool {
     truth(&get(opts, key))
 }
@@ -285,8 +282,10 @@ fn system_reminder(content: &Value) -> String {
 
 // request/claude-to-openai.js:157-285
 fn convert_message(msg: &Value, opts: &Value) -> Result<Option<Value>, String> {
-    let content = get(msg, "content");
-    if content.is_object() && !is_array(&content) { /* source mutates msg; local copy is sufficient */
+    let mut content = get(msg, "content");
+    // A client may send one block without its array.
+    if content.is_object() && !nr_jsw::is_undefined(&content) {
+        content = Value::Array(vec![content]);
     }
     if get(msg, "role") == Value::String(ROLE::SYSTEM.into()) {
         let text = system_reminder(&content);

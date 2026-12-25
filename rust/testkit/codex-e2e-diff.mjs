@@ -133,6 +133,12 @@ add("claude-image", "claude", claude({ stream: true, messages: [user([{ type: "t
     const content = [{ type: "input_text", text: "see" }, { type: "input_image", image_url, detail: "low" }];
     add(`linked-responses-${image_url.includes("ok") ? "ok" : "failed"}`, "openai-responses", { input: [user(content)], stream: true }, [sse(textAnswer)]);
   }
+  // One block without its array, which some clients send.
+  const single = (id, content) => add(id, "claude", claude({ stream: true, messages: [user("hi"), { role: "assistant", content: { type: "text", text: "hello" } }, user(content)] }), [sse(textAnswer)]);
+  single("single-block-text", see);
+  single("single-block-image", { type: "image", source: { type: "base64", media_type: "image/png", data: PNG } });
+  single("single-block-tool-result", { type: "tool_result", tool_use_id: "toolu_1", content: "alpha" });
+  add("single-block-system", "claude", claude({ stream: true, messages: [user("hi"), { role: "system", content: { type: "text", text: "Be kind." } }] }), [sse(textAnswer)]);
   // Only a chat-style part inside a Responses request is downloaded; every shape above goes out as a link.
   const addRaw = (name, contents, extra) => add(`downloaded-${name}`, "openai-responses", { input: contents.map(user), stream: true }, [sse(textAnswer)], extra);
   const say = { type: "input_text", text: "see" };
@@ -308,7 +314,30 @@ if (selftest) rust[0] = rust[0].replace("hello", "jello");
 writeFileSync(path.join(dir, "node.jsonl"), node.join("\n"));
 writeFileSync(path.join(dir, "port.jsonl"), rust.join("\n"));
 
-const red = wanted.map((_, i) => i).filter((i) => node[i] !== rust[i]);
+// The original drops an image that a Claude client links to; the port sends the link (ADR-060,
+// nr-chat-core/src/linked_images.rs). Accepted only when that image is the whole difference.
+const ACCEPTED = new Set(["linked-claude", "linked-claude-failed", "linked-claude-code"]);
+function withoutLinks(line) {
+  const row = JSON.parse(line);
+  let links = 0;
+  for (const request of row.sent ?? []) {
+    if (request.ev !== "fetch") continue;
+    const body = JSON.parse(request.body);
+    for (const item of body.input ?? []) {
+      if (!Array.isArray(item.content)) continue;
+      const kept = item.content.filter((part) => !(part.type === "input_image" && part.image_url.startsWith("https://pictures.example/")));
+      links += item.content.length - kept.length;
+      item.content = kept;
+    }
+    request.body = JSON.stringify(body);
+  }
+  return links === 1 ? JSON.stringify(row) : null;
+}
+const isAccepted = (i) => ACCEPTED.has(wanted[i].id) && withoutLinks(rust[i]) === node[i];
+const different = wanted.map((_, i) => i).filter((i) => node[i] !== rust[i]);
+const accepted = different.filter(isAccepted);
+// An accepted case that is equal again means the fix is gone.
+const red = wanted.map((_, i) => i).filter((i) => (ACCEPTED.has(wanted[i].id) || different.includes(i)) && !accepted.includes(i));
 if (selftest) {
   print(red.includes(0) ? "SELFTEST PASS: a changed answer is seen" : "SELFTEST FAIL");
   process.exit(red.includes(0) ? 0 : 1);
@@ -320,5 +349,5 @@ for (const i of red) {
   const cut = (text) => text.slice(Math.max(0, at - 90), at + 130);
   print(`RED ${wanted[i].id} at ${at}\n  node: ${cut(a)}\n  rust: ${cut(b)}`);
 }
-print(`CODEX E2E ${red.length ? "FAIL" : "PASS"} ${wanted.length - red.length}/${wanted.length} (${dir})`);
+print(`CODEX E2E ${red.length ? "FAIL" : "PASS"} ${wanted.length - red.length}/${wanted.length}, ${accepted.length} of them with the accepted image link (${dir})`);
 process.exit(red.length ? 1 : 0);
