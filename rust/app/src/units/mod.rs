@@ -67,6 +67,10 @@ pub fn router() -> Router<Original> {
             "/v1/embeddings",
             post(media).options(media).fallback(original::proxy),
         )
+        .route(
+            "/v1/images/generations",
+            post(media).options(media).fallback(original::proxy),
+        )
         .route("/v1/responses", post(route_10).fallback(original::proxy))
         .route(
             "/v1/models",

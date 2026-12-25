@@ -15,6 +15,9 @@ use reqwest::Url;
 
 /// `MAX_IMAGE_BYTES` (open-sse/config/mediaConfig.js)
 const MAX_BYTES: usize = 10 * 1024 * 1024;
+/// A finished image of a provider, which the original downloads without a limit.
+const MAX_RESULT_BYTES: usize = 64 * 1024 * 1024;
+const RESULT_TIMEOUT: Duration = Duration::from_secs(60);
 /// `BLOCKED_HOSTS`; the addresses of that list are refused by `is_public`.
 const BLOCKED_NAMES: [&str; 2] = ["localhost", "metadata.google.internal"];
 
@@ -29,6 +32,23 @@ pub async fn fetch(address: &str, timeout_ms: u64) -> Option<String> {
         fetch_from(url, target).await
     };
     tokio::time::timeout(Duration::from_millis(timeout_ms), load)
+        .await
+        .ok()
+        .flatten()
+}
+
+/// `urlToBase64` (open-sse/handlers/imageProviders/_base.js): a finished image that a provider
+/// answered as a link. The original asks any address; here the same guard applies.
+pub async fn download(address: &str) -> Option<Vec<u8>> {
+    if crate::outbound::is_applied() {
+        return None;
+    }
+    let load = async {
+        let url = parse(address)?;
+        let target = resolve(&url).await?;
+        read(url, target, MAX_RESULT_BYTES).await
+    };
+    tokio::time::timeout(RESULT_TIMEOUT, load)
         .await
         .ok()
         .flatten()
@@ -80,8 +100,14 @@ fn is_public_v6(ip: Ipv6Addr) -> bool {
     }
 }
 
-/// Connects to `target` whatever the name of `url` says by now.
 async fn fetch_from(url: Url, target: SocketAddr) -> Option<String> {
+    let bytes = read(url, target, MAX_BYTES).await?;
+    let mime = image_mime(&bytes)?;
+    Some(format!("data:{mime};base64,{}", STANDARD.encode(&bytes)))
+}
+
+/// Connects to `target` whatever the name of `url` says by now.
+async fn read(url: Url, target: SocketAddr, limit: usize) -> Option<Vec<u8>> {
     let host = url.host_str()?.to_owned();
     let client = reqwest::Client::builder()
         .no_proxy()
@@ -96,13 +122,12 @@ async fn fetch_from(url: Url, target: SocketAddr) -> Option<String> {
     }
     let mut bytes = Vec::new();
     while let Some(chunk) = response.chunk().await.ok()? {
-        if bytes.len() + chunk.len() > MAX_BYTES {
+        if bytes.len() + chunk.len() > limit {
             return None;
         }
         bytes.extend_from_slice(&chunk);
     }
-    let mime = image_mime(&bytes)?;
-    Some(format!("data:{mime};base64,{}", STANDARD.encode(&bytes)))
+    Some(bytes)
 }
 
 /// `detectImageMime`: the first bytes decide, never the server's `content-type`.
@@ -279,5 +304,17 @@ mod tests {
         assert_eq!(image_mime(&[0xff, 0xd8, 0xff, 0xe0]), Some("image/jpeg"));
         assert_eq!(image_mime(b"BM"), Some("image/bmp"));
         assert_eq!(image_mime(b""), None);
+    }
+
+    /// A provider's answer may name any address; `download` must not even connect to this machine.
+    #[tokio::test]
+    async fn a_result_on_this_machine_is_never_downloaded() {
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = listener.local_addr().unwrap().port();
+        for host in ["127.0.0.1", "localhost", "[::1]", "2130706433"] {
+            assert_eq!(download(&format!("http://{host}:{port}/a.png")).await, None);
+        }
+        let wait = std::time::Duration::from_millis(100);
+        assert!(tokio::time::timeout(wait, listener.accept()).await.is_err());
     }
 }

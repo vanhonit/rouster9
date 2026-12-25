@@ -1,4 +1,5 @@
-//! The media endpoints over `nr-media` (src/sse/handlers/embeddings.js): the client's key, the
+//! The media endpoints over `nr-media` (src/sse/handlers/embeddings.js; images are in
+//! `nr_media_images`): the client's key, the
 //! model, then one account after another until a provider answers. Standalone only: in hybrid mode
 //! Node keeps answering them. Proof of the engine: rust/testkit/media-diff.mjs.
 use std::sync::Arc;
@@ -23,9 +24,14 @@ use crate::db::Database;
 use crate::original::{self, Original};
 use crate::standalone::{chat_local, remote_refusal};
 
+#[path = "nr_media_images.rs"]
+mod images;
+
 const MAX_BODY: usize = 64 * 1024 * 1024;
 /// `fetch` follows at most 20 redirects.
 const MAX_REDIRECTS: usize = 20;
+const NOT_ENTITLED: &str =
+    "No account entitled to image generation (ChatGPT Free plans are not supported)";
 const MAX_SAFE_INTEGER: f64 = 9_007_199_254_740_991.0;
 const CORS: [(&str, &str); 3] = [
     ("access-control-allow-origin", "*"),
@@ -232,6 +238,15 @@ impl Net for LiveNet {
             message: message.to_owned(),
             ..FetchError::default()
         };
+        if request.public_only {
+            let bytes = crate::remote_image::download(&request.url).await;
+            let bytes = bytes.ok_or_else(|| failed("fetch failed"))?;
+            return Ok(Reply {
+                status: 200,
+                headers: Vec::new(),
+                body: Box::pin(futures_util::stream::iter([Ok(bytes)])),
+            });
+        }
         let method = reqwest::Method::from_bytes(request.method.as_bytes())
             .map_err(|_| failed("fetch failed"))?;
         let client = if request.refuse_redirects {
@@ -239,7 +254,7 @@ impl Net for LiveNet {
         } else {
             &self.following
         };
-        let mut builder = client.request(method, &request.url);
+        let mut builder = client.request(method, upstream_address(&request.url));
         for (name, value) in request.headers {
             builder = builder.header(name, value);
         }
@@ -289,6 +304,22 @@ impl Net for LiveNet {
     }
 }
 
+/// Debug builds only, for rust/testkit/media-http-diff.mjs: ChatGPT is played by a program on this
+/// machine. The variable names its port, so a login can never be sent anywhere else.
+#[cfg(debug_assertions)]
+fn upstream_address(url: &str) -> String {
+    let port = std::env::var("NROUTER_TEST_CHATGPT_PORT").ok();
+    let port = port.and_then(|port| port.parse::<u16>().ok());
+    match (port, url.strip_prefix("https://chatgpt.com/")) {
+        (Some(port), Some(path)) => format!("http://127.0.0.1:{port}/{path}"),
+        _ => url.to_owned(),
+    }
+}
+#[cfg(not(debug_assertions))]
+fn upstream_address(url: &str) -> &str {
+    url
+}
+
 /// The body as chunks, without the `stream` feature of reqwest.
 trait BytesStream {
     fn bytes_stream_compat(self) -> nr_media::net::ByteStream;
@@ -317,9 +348,27 @@ struct LiveAccount {
     model: String,
     /// What `getProviderCredentials` answered, before any refresh.
     selected: Value,
+    api_key: Option<String>,
+    endpoint: String,
 }
 
 impl LiveAccount {
+    async fn save_usage(&self, tokens: Value) {
+        let row = json!({
+            "provider": self.provider,
+            "model": self.model,
+            "connectionId": self.selected["connectionId"],
+            "apiKey": self.api_key,
+            "endpoint": self.endpoint,
+            "tokens": tokens,
+            "status": "success",
+        });
+        self.write("saving the usage", move |db| {
+            db.call("saveRequestUsage", &[row]).map(|_| ())
+        })
+        .await;
+    }
+
     /// A failed write never changes the client's answer, as in the original.
     async fn write(
         &self,
@@ -378,6 +427,11 @@ impl Account for LiveAccount {
         })
         .await;
     }
+
+    /// `recordImageRequestUsage`; `readImageUsage` let only whole counts through.
+    async fn used(&self, tokens: &Value) {
+        self.save_usage(tokens.clone()).await;
+    }
 }
 
 /// `getProviderCredentials`, then `checkAndRefreshToken`: the account as stored, and as used.
@@ -386,9 +440,11 @@ async fn next_account(
     provider: &str,
     model: &str,
     excluded: &[Value],
+    preferred: Option<&str>,
 ) -> Result<(Value, Value), Stop> {
     let (provider, model) = (provider.to_owned(), model.to_owned());
     let excluded = Value::Array(excluded.to_vec());
+    let options = json!({"preferredConnectionId": preferred});
     let handle = Handle::current();
     on_db(&caller.database, move |db| {
         let selected = nr_chat_seams::get_provider_credentials(
@@ -396,7 +452,7 @@ async fn next_account(
             &provider,
             Some(&excluded),
             Some(&model),
-            &json!({}),
+            &options,
             now_ms(),
         )?;
         if selected.is_null() || nr_jsw::truthy(&selected["allRateLimited"]) {
@@ -444,20 +500,40 @@ fn all_limited(credentials: &Value, target: &str, last: Option<&(u16, String)>) 
     ))
 }
 
+/// What an account is asked to do.
+enum Work<'a> {
+    Embeddings,
+    Image(&'a images::ImageOptions),
+}
+
+/// A provider the original serves and this port does not yet is a gap, not a failure.
+fn thrown(Thrown { name, message }: Thrown) -> Stop {
+    match message.strip_prefix("NOT_PORTED ") {
+        Some(gap) => original::port_gap(gap).into(),
+        None => Stop::Failed(format!("{name}: {message}")),
+    }
+}
+
 /// The account loop of the media handlers: a refusal that belongs to the account tries the next
 /// one, anything else is the client's answer.
 async fn with_accounts(
     caller: &Caller,
+    work: &Work<'_>,
     body: &Value,
     provider: &str,
     model: &str,
 ) -> Result<Response, Stop> {
-    let net = LiveNet::new()?;
+    let net = Arc::new(LiveNet::new()?);
+    let preferred = match work {
+        Work::Image(options) => options.connection.as_deref(),
+        Work::Embeddings => None,
+    };
     let target = format!("{provider}/{model}");
     let mut excluded: Vec<Value> = Vec::new();
     let mut last: Option<(u16, String)> = None;
     loop {
-        let (selected, mut used) = next_account(caller, provider, model, &excluded).await?;
+        let (selected, mut used) =
+            next_account(caller, provider, model, &excluded, preferred).await?;
         if nr_jsw::truthy(&selected["allRateLimited"]) {
             return Ok(all_limited(&selected, &target, last.as_ref()));
         }
@@ -469,21 +545,42 @@ async fn with_accounts(
             return Ok(error(i64::from(status), &message));
         }
         let name = selected["connectionName"].as_str().unwrap_or("").to_owned();
+        // Left out without a lock: the account still serves chats.
+        if matches!(work, Work::Image(_)) && !nr_media::images::can_use_credentials(provider, &used)
+        {
+            console::info(
+                "IMAGE",
+                &format!("[{target}] {name}: its plan makes no images"),
+            );
+            excluded.push(selected["connectionId"].clone());
+            last.get_or_insert_with(|| (403, NOT_ENTITLED.to_owned()));
+            continue;
+        }
         console::info("AUTH", &format!("Using {provider} account: {name}"));
-        let account = LiveAccount {
+        let account = Arc::new(LiveAccount {
             database: Arc::clone(&caller.database),
             provider: provider.to_owned(),
             model: model.to_owned(),
             selected,
-        };
-        let outcome =
-            nr_media::embeddings::handle(body, provider, model, &mut used, &net, &account)
-                .await
-                .map_err(|Thrown { name, message }| Stop::Failed(format!("{name}: {message}")))?;
+            api_key: caller.api_key.clone(),
+            endpoint: caller.path.clone(),
+        });
+        let outcome = match work {
+            Work::Embeddings => {
+                nr_media::embeddings::handle(body, provider, model, &mut used, &*net, &*account)
+                    .await
+            }
+            Work::Image(options) => {
+                images::run(options, (provider, model), body, &mut used, &net, &account).await
+            }
+        }
+        .map_err(thrown)?;
         let id = account.selected["connectionId"].clone();
         let (status, message, response) = match outcome {
             Outcome::Done { response, usage } => {
-                record_embedding_usage(caller, &account, usage.as_ref()).await;
+                if let Some(tokens) = usage.as_ref().and_then(exact_embedding_usage) {
+                    account.save_usage(tokens).await;
+                }
                 return Ok(answer(response));
             }
             Outcome::Failed {
@@ -563,26 +660,6 @@ fn exact_embedding_usage(raw: &Value) -> Option<Value> {
     Some(json!({"prompt_tokens": prompt, "completion_tokens": 0, "total_tokens": prompt}))
 }
 
-async fn record_embedding_usage(caller: &Caller, account: &LiveAccount, usage: Option<&Value>) {
-    let Some(tokens) = usage.and_then(exact_embedding_usage) else {
-        return;
-    };
-    let row = json!({
-        "provider": account.provider,
-        "model": account.model,
-        "connectionId": account.selected["connectionId"],
-        "apiKey": caller.api_key,
-        "endpoint": caller.path,
-        "tokens": tokens,
-        "status": "success",
-    });
-    account
-        .write("saving the usage", move |db| {
-            db.call("saveRequestUsage", &[row]).map(|_| ())
-        })
-        .await;
-}
-
 /// `handleEmbeddings` (src/sse/handlers/embeddings.js).
 async fn embeddings(caller: &Caller, bytes: &[u8]) -> Result<Response, Stop> {
     let Ok(mut body) = serde_json::from_slice::<Value>(bytes) else {
@@ -611,7 +688,7 @@ async fn embeddings(caller: &Caller, bytes: &[u8]) -> Result<Response, Stop> {
     }
     console::info("ROUTING", &format!("Provider: {provider}, Model: {model}"));
     body["model"] = json!(format!("{provider}/{model}"));
-    with_accounts(caller, &body, &provider, &model).await
+    with_accounts(caller, &Work::Embeddings, &body, &provider, &model).await
 }
 
 fn finish(result: Result<Response, Stop>) -> Response {
@@ -648,7 +725,10 @@ pub async fn handle(req: Request) -> Response {
     let Ok(bytes) = to_bytes(req.into_body(), MAX_BODY).await else {
         return StatusCode::PAYLOAD_TOO_LARGE.into_response();
     };
-    finish(embeddings(&caller, &bytes).await)
+    finish(match caller.path.as_str() {
+        "/v1/images/generations" => images::generate(&caller, &bytes).await,
+        _ => embeddings(&caller, &bytes).await,
+    })
 }
 
 #[cfg(test)]
