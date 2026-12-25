@@ -18,7 +18,7 @@ use nr_chat_core::streaming::{StreamCompletionCtx, stream_completion};
 use nr_executors::base::{ExecuteArgs, Executor};
 use nr_executors::hooks::{Hooks as ExecHooks, OnFire};
 use nr_executors::token_refresh::refresh_provider_credentials;
-use nr_executors::transport::{BodyStream, read_body};
+use nr_executors::transport::{BodyStream, InlinedImages, read_body};
 use nr_executors::{
     CodexExecutor, ExecError, ExecFailure, Transport, UpstreamRequest, UpstreamResponse,
 };
@@ -59,7 +59,24 @@ struct FakeOpenAi {
     answers: VecDeque<Value>,
 }
 
+/// `PNG` of codex-e2e-diff.mjs, the answer for every address that ends in ok.png.
+const PNG: &str = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+
 impl Transport for FakeOpenAi {
+    fn inline_images(
+        &mut self,
+        urls: Vec<String>,
+        timeout_ms: u64,
+    ) -> Pin<Box<dyn Future<Output = InlinedImages> + Send + '_>> {
+        let mut images = Vec::new();
+        for url in urls {
+            let found = url.ends_with("ok.png");
+            images.push(found.then(|| format!("data:image/png;base64,{PNG}")));
+            self.sent
+                .push(json!({"ev": "image", "url": url, "timeoutMs": timeout_ms}));
+        }
+        Box::pin(async move { Ok(images) })
+    }
     fn supports(&self, _request: &UpstreamRequest) -> Result<(), String> {
         Ok(())
     }

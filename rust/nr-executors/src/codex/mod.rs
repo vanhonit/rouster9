@@ -54,7 +54,12 @@ impl Default for CodexExecutor {
 
 impl CodexExecutor {
     /// codex.js:352-362: the start line and the images.
-    async fn prepare(&self, body: &mut Value, hooks: &mut dyn Hooks) -> Result<(), ExecFailure> {
+    async fn prepare(
+        &self,
+        body: &mut Value,
+        hooks: &mut dyn Hooks,
+        transport: &mut dyn Transport,
+    ) -> Result<(), ExecFailure> {
         let images = request::count_images(body)?;
         let items = opt(body, "input").as_array().map_or(0, Vec::len);
         let session = match &self.base.overrides {
@@ -66,10 +71,10 @@ impl CodexExecutor {
             format!("execute start | inputItems={items} | images={images} | sessionId={session}");
         hooks.dbg("CODEX", &text);
         if images == 0 {
-            return request::prefetch_images(body).await;
+            return request::prefetch_images(body, transport).await;
         }
         let started = hooks.now_ms();
-        request::prefetch_images(body).await?;
+        request::prefetch_images(body, transport).await?;
         let took = number_to_string(hooks.now_ms() - started);
         hooks.dbg("CODEX", &format!("prefetchImages done | {took}ms"));
         Ok(())
@@ -118,7 +123,7 @@ impl Executor for CodexExecutor {
         Box::pin(async move {
             let mut args = args;
             let mut body = opt(&args.value, "body");
-            self.prepare(&mut body, hooks).await?;
+            self.prepare(&mut body, hooks, &mut *transport).await?;
             args.value["body"] = body;
             let (attempts, delay_ms) =
                 resolve_retry_entry(retry_config(&self.base.config).get("503"));

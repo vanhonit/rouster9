@@ -15,6 +15,7 @@ use super::data::{DEFAULT_INSTRUCTIONS, MODELS};
 use crate::base::{BaseExecutor, Overrides};
 use crate::error::ExecFailure;
 use crate::hooks::Hooks;
+use crate::transport::Transport;
 
 const LITE_HEADER: &str = "x-openai-internal-codex-responses-lite";
 const REVIEW_SUFFIX: &str = "-review";
@@ -72,22 +73,49 @@ pub fn count_images(body: &Value) -> Result<usize, String> {
     Ok(count)
 }
 
-/// `prefetchImages(body)` (codex.js:334-350). A remote URL needs the guarded image fetch, which is
-/// not ported: `Unsupported`, never an unguarded request.
-pub async fn prefetch_images(body: &mut Value) -> Result<(), ExecFailure> {
+/// `fetchImageAsBase64(url, { timeoutMs: 15000 })` (codex.js:352)
+const IMAGE_TIMEOUT_MS: u64 = 15_000;
+
+/// `prefetchImages(body)` (codex.js:342-359): Codex cannot download an image, so a linked one is
+/// sent along. When that fails the link itself is sent, as in the original.
+pub async fn prefetch_images(
+    body: &mut Value,
+    transport: &mut dyn Transport,
+) -> Result<(), ExecFailure> {
     let items = body.get_mut("input").and_then(Value::as_array_mut);
     for item in items.into_iter().flatten() {
-        let parts = item.get_mut("content").and_then(Value::as_array_mut);
-        for part in parts.into_iter().flatten() {
-            inline_image(part)?;
+        let Some(parts) = item.get_mut("content").and_then(Value::as_array_mut) else {
+            continue;
+        };
+        let mut linked = Vec::new();
+        for (index, part) in parts.iter_mut().enumerate() {
+            if let Some(url) = to_input_image(part)?
+                && !url.starts_with("data:")
+            {
+                linked.push((index, url));
+            }
+        }
+        if linked.is_empty() {
+            continue;
+        }
+        let urls = linked.iter().map(|(_, url)| url.clone()).collect();
+        let images = transport
+            .inline_images(urls, IMAGE_TIMEOUT_MS)
+            .await
+            .map_err(ExecFailure::Unsupported)?;
+        for ((index, _), image) in linked.into_iter().zip(images) {
+            if let Some(image) = image {
+                parts[index]["image_url"] = Value::String(image);
+            }
         }
     }
     Ok(())
 }
 
-fn inline_image(part: &mut Value) -> Result<(), ExecFailure> {
+/// Rewrites an `image_url` part as `input_image` and answers its address.
+fn to_input_image(part: &mut Value) -> Result<Option<String>, ExecFailure> {
     if opt(part, "type") != "image_url" {
-        return Ok(());
+        return Ok(None);
     }
     let image = opt(part, "image_url");
     let url = if image.is_string() {
@@ -96,21 +124,16 @@ fn inline_image(part: &mut Value) -> Result<(), ExecFailure> {
         opt(&image, "url")
     };
     if !truthy(&url) {
-        return Ok(());
+        return Ok(None);
     }
-    let Some(text) = url.as_str() else {
+    let Some(text) = url.as_str().map(str::to_owned) else {
         return Err("TypeError: url.startsWith is not a function"
             .to_owned()
             .into());
     };
-    if !text.starts_with("data:") {
-        return Err(ExecFailure::Unsupported(
-            "Codex remote image URLs need the guarded image fetch, which is not ported".to_owned(),
-        ));
-    }
     let detail = first_truthy([opt(&image, "detail"), json!("auto")]);
     *part = json!({"type": "input_image", "image_url": url, "detail": detail});
-    Ok(())
+    Ok(Some(text))
 }
 
 /// `a || b || c`: the first truthy value, else the last one.

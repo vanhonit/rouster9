@@ -17,7 +17,7 @@ use nr_executors::error::{ExecError, ExecFailure};
 use nr_executors::hooks::{Hooks as ExecHooks, OnFire};
 use nr_executors::token_refresh::refresh_provider_credentials;
 use nr_executors::transport::{
-    BodyStream, Transport, UpstreamRequest, UpstreamResponse, read_body,
+    BodyStream, InlinedImages, Transport, UpstreamRequest, UpstreamResponse, read_body,
 };
 use serde_json::{Value, json};
 use tokio::runtime::Handle;
@@ -242,6 +242,19 @@ impl ReqwestTransport {
 }
 
 impl Transport for ReqwestTransport {
+    fn inline_images(
+        &mut self,
+        urls: Vec<String>,
+        timeout_ms: u64,
+    ) -> std::pin::Pin<Box<dyn std::future::Future<Output = InlinedImages> + Send + '_>> {
+        Box::pin(async move {
+            let loads = urls
+                .iter()
+                .map(|url| crate::remote_image::fetch(url, timeout_ms));
+            Ok(futures_util::future::join_all(loads).await)
+        })
+    }
+
     fn supports(&self, request: &UpstreamRequest) -> Result<(), String> {
         let proxy = &request.proxy_options;
         if proxy.get("enabled") == Some(&Value::Bool(true))

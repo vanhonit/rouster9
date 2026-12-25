@@ -64,7 +64,21 @@ pub async fn read_body(response: &mut UpstreamResponse) -> Result<Vec<u8>, ExecE
     Ok(out)
 }
 
+/// One entry per address: the image as a `data:` address, or `None` when it was refused or failed.
+pub type InlinedImages = Result<Vec<Option<String>>, String>;
+
 pub trait Transport: Send {
+    /// `fetchImageAsBase64(url, { timeoutMs })` for each address, side by side. The addresses come
+    /// from the client: an implementation must refuse private networks. A transport without such a
+    /// guard keeps this answer, and the executor turns it into `Unsupported(reason)`.
+    fn inline_images(
+        &mut self,
+        _urls: Vec<String>,
+        _timeout_ms: u64,
+    ) -> Pin<Box<dyn Future<Output = InlinedImages> + Send + '_>> {
+        Box::pin(async { Err("this transport has no guarded image fetch".to_owned()) })
+    }
+
     /// Answered before every call: `Err(reason)` is a boundary of version 1 (a proxy option the
     /// direct transport does not serve): the executor turns it into `Unsupported(reason)`.
     fn supports(&self, request: &UpstreamRequest) -> Result<(), String>;

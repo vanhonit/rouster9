@@ -17,6 +17,7 @@ mod guard_inputs;
 mod original;
 mod outbound;
 mod peer;
+mod remote_image;
 mod standalone;
 mod startup;
 mod units;

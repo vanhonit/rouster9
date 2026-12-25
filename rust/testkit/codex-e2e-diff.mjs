@@ -110,6 +110,41 @@ add("stream-unset", "openai", chat(), [sse(textAnswer)]);
 add("claude-code", "claude", { ...shapes[1][2], stream: true, metadata: { user_id: "user_abc_account__session_0a1b2c3d-1111-2222-3333-444455556666" } }, [sse(toolAnswer)], { headers: CLAUDE_CODE });
 add("chat-image", "openai", chat({ stream: true, messages: [user([{ type: "text", text: "see" }, { type: "image_url", image_url: { url: `data:image/png;base64,${PNG}` } }])] }), [sse(textAnswer)]);
 add("claude-image", "claude", claude({ stream: true, messages: [user([{ type: "text", text: "see" }, { type: "image", source: { type: "base64", media_type: "image/png", data: PNG } }])] }), [sse(textAnswer)]);
+{
+  const web = "https://pictures.example";
+  const linked = (url, detail) => ({ type: "image_url", image_url: { url, ...(detail && { detail }) } });
+  const claudeLinked = (url) => ({ type: "image", source: { type: "url", url } });
+  const see = { type: "text", text: "see" };
+  const addLinked = (name, format, content, extra) => {
+    const make = { openai: chat, claude }[format];
+    add(`linked-${name}`, format, make({ stream: true, messages: [user(content)] }), [sse(textAnswer)], extra);
+  };
+  addLinked("chat", "openai", [see, linked(`${web}/a-ok.png`)]);
+  addLinked("chat-detail", "openai", [see, linked(`${web}/a-ok.png`, "low")]);
+  addLinked("chat-failed", "openai", [see, linked(`${web}/missing.png`, "high")]);
+  addLinked("chat-text-address", "openai", [see, { type: "image_url", image_url: `${web}/a-ok.png` }]);
+  addLinked("chat-other-scheme", "openai", [see, linked("ftp://pictures.example/a.png")]);
+  addLinked("chat-mixed", "openai", [linked(`${web}/1-ok.png`), linked(`data:image/png;base64,${PNG}`), linked(`${web}/gone.png`), see, linked(`${web}/2-ok.png`)]);
+  addLinked("claude", "claude", [see, claudeLinked(`${web}/a-ok.png`)]);
+  addLinked("claude-failed", "claude", [see, claudeLinked(`${web}/missing.png`)]);
+  addLinked("claude-code", "claude", [see, claudeLinked(`${web}/a-ok.png`)], { headers: CLAUDE_CODE });
+  add("linked-two-messages", "openai", chat({ stream: true, messages: [user([linked(`${web}/1-ok.png`)]), { role: "assistant", content: "a cat" }, user([see, linked(`${web}/2-ok.png`)])] }), [sse(textAnswer)]);
+  for (const image_url of [`${web}/a-ok.png`, `${web}/missing.png`]) {
+    const content = [{ type: "input_text", text: "see" }, { type: "input_image", image_url, detail: "low" }];
+    add(`linked-responses-${image_url.includes("ok") ? "ok" : "failed"}`, "openai-responses", { input: [user(content)], stream: true }, [sse(textAnswer)]);
+  }
+  // Only a chat-style part inside a Responses request is downloaded; every shape above goes out as a link.
+  const addRaw = (name, contents, extra) => add(`downloaded-${name}`, "openai-responses", { input: contents.map(user), stream: true }, [sse(textAnswer)], extra);
+  const say = { type: "input_text", text: "see" };
+  addRaw("one", [[say, linked(`${web}/a-ok.png`)]]);
+  addRaw("detail", [[say, linked(`${web}/a-ok.png`, "low")]]);
+  addRaw("failed", [[say, linked(`${web}/missing.png`, "high")]]);
+  addRaw("text-address", [[say, { type: "image_url", image_url: `${web}/a-ok.png` }]]);
+  addRaw("other-scheme", [[say, linked("ftp://pictures.example/a.png")]]);
+  addRaw("mixed", [[linked(`${web}/1-ok.png`), linked(`data:image/png;base64,${PNG}`), linked(`${web}/gone.png`), say, linked(`${web}/2-ok.png`)]]);
+  addRaw("two-messages", [[linked(`${web}/1-ok.png`)], [say, linked(`${web}/2-ok.png`)]]);
+  addRaw("cli", [[say, linked(`${web}/a-ok.png`)]], { headers: { "user-agent": "codex-cli/1.0" } });
+}
 add("chat-tool-choice", "openai", chat({ stream: true, tools: chatTools, tool_choice: { type: "function", function: { name: "read_file" } }, max_tokens: 50, temperature: 0.5 }), [sse(toolAnswer)]);
 add("client-session-header", "openai", chat({ stream: true }), [sse(textAnswer)], { headers: { "x-session-id": "client-session" } });
 add("split-chunks", "openai", chat({ stream: true }), [sse([{ text: textAnswer.map((c) => c.text).join("").slice(0, 333) }, { text: textAnswer.map((c) => c.text).join("").slice(333) }])]);
@@ -182,8 +217,22 @@ export const saveRequestUsage = async (row) => { globalThis.__E2E.push({ ev: "us
 export const trackPendingRequest = () => ({ finish() {}, touch() {} });`;
 const requestLogger = "export const createRequestLogger = async () => new Proxy({}, { get: (_, key) => key === 'then' ? undefined : () => {} });";
 const swaps = { "src/lib/usageDb.js": usageDb, "open-sse/utils/requestLogger.js": requestLogger };
+// Linked images: the original's guard stays out of this run (it needs DNS); app/src/remote_image.rs
+// has its own tests. An address that ends in ok.png is an image, any other one fails.
+globalThis.__IMAGE = (url, { timeoutMs } = {}) => {
+  F2.trace.push({ ev: "image", url, timeoutMs });
+  return url.endsWith("ok.png") ? { url: `data:image/png;base64,${PNG}`, mimeType: "image/png" } : null;
+};
 const hooks = `const swaps = ${JSON.stringify(swaps)};
 export async function load(url, context, next) {
+  if (url.endsWith("/open-sse/translator/concerns/image.js")) {
+    const { source } = await next(url, context);
+    const name = "export async function fetchImageAsBase64(";
+    const text = Buffer.from(source).toString("utf8");
+    if (!text.includes(name)) throw new Error("codex-e2e: fetchImageAsBase64 moved");
+    const scripted = "export const fetchImageAsBase64 = async (url, options) => globalThis.__IMAGE(url, options);";
+    return { format: "module", source: text.replace(name, "async function guardedFetch(") + scripted, shortCircuit: true };
+  }
   const key = Object.keys(swaps).find((file) => url.endsWith("/" + file));
   return key ? { format: "module", source: swaps[key], shortCircuit: true } : next(url, context);
 }`;
@@ -222,7 +271,7 @@ async function runOriginal(test) {
     onCredentialsRefreshed: (credentials) => { rows.push({ ev: "refreshed", credentials: JSON.parse(JSON.stringify(credentials)) }); },
   });
   const body = await result.response.text();
-  const sent = F2.trace.filter((row) => row.ev === "fetch").map(({ method, url, headers, body: text }) => ({ ev: "fetch", method, url, headers, body: text }));
+  const sent = F2.trace.filter((row) => row.ev === "fetch" || row.ev === "image").map((row) => (row.ev === "image" ? row : { ev: "fetch", method: row.method, url: row.url, headers: row.headers, body: row.body }));
   const answer = { ev: "answer", success: result.success !== false, status: result.response.status, type: result.response.headers.get("content-type"), error: result.error ?? null, resetsAtMs: result.resetsAtMs ?? null, body };
   return { id: test.id, sent, rows, answer, unused: F2.upstream.length };
 }

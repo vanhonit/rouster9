@@ -30,6 +30,7 @@ nr-savers = { path = "../nr-savers" }
 nr-media = { path = "../nr-media" }
 nr-xlate-shared = { path = "../nr-xlate-shared" }
 futures-util = "0.3"
+base64 = "0.22"
 nr-jsw = { path = "../nr-jsw" }
 
 [dev-dependencies]
