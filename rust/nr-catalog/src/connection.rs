@@ -30,8 +30,21 @@
 use serde_json::{Map, Value, json};
 use std::collections::{HashMap, HashSet};
 use std::fmt;
+use std::sync::LazyLock;
 
 use crate::{Catalog, CatalogError, model_kind};
+
+/// The voices of `PROVIDER_MODELS` that open-sse/config/ttsModels.js adds to the registry, by
+/// provider. Written by `rust/tools/generate-model-info.mjs`.
+static VOICES: LazyLock<Map<String, Value>> = LazyLock::new(|| {
+    // A broken artifact is a build mistake: `the_voices_parse` catches it.
+    serde_json::from_str(include_str!("../data/tts-voices.json")).unwrap_or_default()
+});
+
+fn voices_of(provider_id: &str) -> impl Iterator<Item = &'static str> {
+    let voices = VOICES.get(provider_id).and_then(Value::as_array);
+    voices.into_iter().flatten().filter_map(Value::as_str)
+}
 
 /// `LLM_KIND` (route.js 219).
 pub const LLM_KIND: &str = "llm";
@@ -355,6 +368,26 @@ fn static_fallback(
             models.push(Value::Object(entry));
         }
     }
+    // These lists come last in `PROVIDER_MODELS`; their key is the provider's id.
+    for provider_id in VOICES.keys() {
+        if !kind_filter.contains(&"tts")
+            || !catalog.provider_matches_kinds_ui(provider_id, kind_filter)
+        {
+            continue;
+        }
+        for voice in voices_of(provider_id) {
+            if is_disabled(inputs.disabled, provider_id, voice) {
+                continue;
+            }
+            let caps = catalog.get_capabilities_for_model(Some(provider_id), Some(voice), None);
+            models.push(json!({
+                "id": format!("{provider_id}/{voice}"),
+                "object": "model",
+                "owned_by": provider_id,
+                "capabilities": caps,
+            }));
+        }
+    }
     // route.js 477-492: custom models without an active connection are LLM-only by schema and
     // carry no capabilities.
     if kind_filter.contains(&LLM_KIND) {
@@ -496,6 +529,7 @@ fn connection_models(
         let static_kind_by_id: HashMap<&str, &str> = provider_models
             .iter()
             .map(|model| (model.id.as_str(), model_kind(model)))
+            .chain(voices_of(provider_id).map(|voice| (voice, "tts")))
             .collect();
 
         // route.js 540-541: live catalogs only run without explicit enabledModels. Under the
@@ -534,6 +568,7 @@ fn connection_models(
             provider_models
                 .iter()
                 .map(|model| model.id.clone())
+                .chain(voices_of(provider_id).map(str::to_owned))
                 .collect()
         };
 
@@ -951,6 +986,11 @@ mod tests {
             .iter()
             .map(|model| model["id"].as_str().expect("id").to_string())
             .collect()
+    }
+
+    #[test]
+    fn the_voices_parse() {
+        assert!(voices_of("google-tts").any(|voice| voice == "vi"));
     }
 
     #[test]

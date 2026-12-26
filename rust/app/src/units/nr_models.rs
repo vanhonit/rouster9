@@ -1,4 +1,5 @@
-//! `GET` and `OPTIONS /v1/models` (src/app/api/v1/models/route.js). The list itself is
+//! `GET` and `OPTIONS /v1/models` and `/v1/models/{kind or model id}`
+//! (src/app/api/v1/models/route.js and [...model]/route.js). The list itself is
 //! `nr_catalog::connection`; this file reads the database, fetches the catalogs Rust can fetch
 //! (OpenCode and the compatible providers) and applies the key's access list.
 use std::collections::{HashMap, HashSet};
@@ -25,6 +26,40 @@ const VARY_BODY: &str = "rsc, next-router-state-tree, next-router-prefetch, next
 const OPENCODE_MODELS: &str = "https://opencode.ai/zen/v1/models";
 const FETCH_TIMEOUT: Duration = Duration::from_secs(5);
 const MAX_CATALOG: usize = 8 * 1024 * 1024;
+
+/// What the client asked for.
+#[derive(Clone, Debug, PartialEq)]
+enum Asked {
+    /// All models of these kinds.
+    List(&'static [&'static str]),
+    One(String),
+}
+
+impl Asked {
+    /// `path` as in the request, still encoded.
+    fn read(path: &str) -> Self {
+        let rest = path.strip_prefix("/v1/models").unwrap_or_default();
+        let parts = rest.split('/').filter(|part| !part.is_empty());
+        let id = parts.map(crate::dashboard::decoded).collect::<Vec<_>>();
+        match id.join("/").as_str() {
+            "" => Self::List(&[LLM_KIND]),
+            "image" => Self::List(&["image"]),
+            "tts" => Self::List(&["tts"]),
+            "stt" => Self::List(&["stt"]),
+            "embedding" => Self::List(&["embedding"]),
+            "image-to-text" => Self::List(&["imageToText"]),
+            "web" => Self::List(&["webSearch", "webFetch"]),
+            id => Self::One(id.to_owned()),
+        }
+    }
+
+    fn kinds(&self) -> &'static [&'static str] {
+        match self {
+            Self::List(kinds) => kinds,
+            Self::One(_) => &[LLM_KIND],
+        }
+    }
+}
 
 struct ReadDb<'a>(&'a Database);
 
@@ -252,13 +287,14 @@ fn now_ms() -> i64 {
 }
 
 fn build(
+    asked: &Asked,
     database: &Database,
     rows: &Rows,
     live: &LiveCatalogs,
     live_resolvers: LiveResolverPolicy,
     headers: &Value,
     url: &str,
-) -> Result<String, String> {
+) -> Result<(StatusCode, String), String> {
     let catalog = Catalog::load().map_err(|error| error.to_string())?;
     let inputs = ModelInputs {
         connections: &rows.connections,
@@ -268,35 +304,52 @@ fn build(
         disabled: &rows.disabled,
         live_resolvers,
     };
-    let list = build_models_list_with_live(&catalog, &inputs, live, &[LLM_KIND])
+    let list = build_models_list_with_live(&catalog, &inputs, live, asked.kinds())
         .map_err(|error| error.to_string())?;
     let mut db = ReadDb(database);
     let mut access = nr_chat_seams::get_key_access_context(&mut db, headers, url, now_ms())?;
     let list = nr_chat_seams::filter_models_list_for_key(&mut db, access.as_mut(), list)?;
-    models_list_response(&list).map_err(|error| error.to_string())
+    let Asked::One(id) = asked else {
+        let body = models_list_response(&list).map_err(|error| error.to_string())?;
+        return Ok((StatusCode::OK, body));
+    };
+    if let Some(model) = list.iter().find(|model| model["id"] == id.as_str()) {
+        return Ok((StatusCode::OK, nr_jsw::stringify(model)));
+    }
+    let message = format!("The model '{id}' does not exist or you do not have access to it.");
+    let body = json!({"error": {"message": message, "type": "invalid_request_error",
+        "code": "model_not_found"}});
+    Ok((StatusCode::NOT_FOUND, nr_jsw::stringify(&body)))
 }
 
 async fn list(
+    asked: Asked,
     database: Arc<Database>,
     headers: Value,
     url: String,
     policy: LiveResolverPolicy,
     opencode_url: &str,
-) -> Result<String, String> {
+) -> Result<(StatusCode, String), String> {
     const STOPPED: &str = "the model list stopped";
     let reader = Arc::clone(&database);
     let rows = tokio::task::spawn_blocking(move || read_rows(&reader))
         .await
         .map_err(|_| STOPPED)??;
-    let (fetches, known) = plan(&rows, headers[INTERNAL_FETCH] == "1", opencode_url);
+    let (mut fetches, known) = plan(&rows, headers[INTERNAL_FETCH] == "1", opencode_url);
+    // A catalog of chat models says nothing about the other kinds.
+    if !asked.kinds().contains(&LLM_KIND) {
+        fetches.clear();
+    }
     let live = fetch_all(fetches, known).await;
-    tokio::task::spawn_blocking(move || build(&database, &rows, &live, policy, &headers, &url))
-        .await
-        .map_err(|_| STOPPED)?
+    tokio::task::spawn_blocking(move || {
+        build(&asked, &database, &rows, &live, policy, &headers, &url)
+    })
+    .await
+    .map_err(|_| STOPPED)?
 }
 
-fn answer(headers: &[(&str, &str)], body: String) -> Response {
-    let mut builder = Response::builder().status(StatusCode::OK);
+fn answer(status: StatusCode, headers: &[(&str, &str)], body: String) -> Response {
+    let mut builder = Response::builder().status(status);
     for (name, value) in headers {
         builder = builder.header(*name, *value);
     }
@@ -325,7 +378,7 @@ async fn handle_with(route: &str, req: Request, opencode_url: &str) -> Response 
             ("access-control-allow-methods", "GET, OPTIONS"),
             ("access-control-allow-headers", "*"),
         ];
-        return answer(&cors, String::new());
+        return answer(StatusCode::OK, &cors, String::new());
     }
     let database = req.extensions().get::<Option<Arc<Database>>>();
     let Some(database) = database.cloned().flatten() else {
@@ -344,14 +397,24 @@ async fn handle_with(route: &str, req: Request, opencode_url: &str) -> Response 
     } else {
         LiveResolverPolicy::Unsupported
     };
-    match list(database, Value::Object(headers), url, policy, opencode_url).await {
-        Ok(body) => {
+    let asked = Asked::read(req.uri().path());
+    match list(
+        asked,
+        database,
+        Value::Object(headers),
+        url,
+        policy,
+        opencode_url,
+    )
+    .await
+    {
+        Ok((status, body)) => {
             let headers = [
                 ("access-control-allow-origin", "*"),
                 ("content-type", "application/json"),
                 ("vary", VARY_BODY),
             ];
-            answer(&headers, body)
+            answer(status, &headers, body)
         }
         Err(reason) => defer(original, req, &reason).await,
     }

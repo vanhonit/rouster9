@@ -85,6 +85,22 @@ pub fn router() -> Router<Original> {
             get(route_12).options(route_13).fallback(original::proxy),
         )
         .route(
+            "/v1/models/info",
+            get(media_lookup)
+                .options(media_lookup)
+                .fallback(original::proxy),
+        )
+        .route(
+            "/v1/audio/voices",
+            get(media_lookup)
+                .options(media_lookup)
+                .fallback(original::proxy),
+        )
+        .route(
+            "/v1/models/{*model}",
+            get(route_12).options(route_13).fallback(original::proxy),
+        )
+        .route(
             "/api/oauth/claude/authorize",
             get(claude_oauth).fallback(original::proxy),
         )
@@ -435,6 +451,13 @@ async fn media(State(original): State<Original>, req: Request) -> Response {
         return original::proxy(State(original), req).await;
     }
     nr_media::handle(req).await
+}
+
+async fn media_lookup(State(original): State<Original>, req: Request) -> Response {
+    if sent_to_original("NR_MEDIA") {
+        return original::proxy(State(original), req).await;
+    }
+    nr_media::lookup::handle(req).await
 }
 
 async fn console_log(State(original): State<Original>, req: Request) -> Response {

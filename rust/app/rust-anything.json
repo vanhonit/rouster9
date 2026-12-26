@@ -46,7 +46,9 @@
       "name": "nr-models",
       "routes": [
         "GET /v1/models",
-        "OPTIONS /v1/models"
+        "OPTIONS /v1/models",
+        "GET /v1/models/{*model}",
+        "OPTIONS /v1/models/{*model}"
       ],
       "switch": "RUST_ANYTHING_UNIT_NR_MODELS"
     },
@@ -100,7 +102,11 @@
         "POST /v1/audio/speech",
         "OPTIONS /v1/audio/speech",
         "POST /v1/audio/transcriptions",
-        "OPTIONS /v1/audio/transcriptions"
+        "OPTIONS /v1/audio/transcriptions",
+        "GET /v1/models/info",
+        "OPTIONS /v1/models/info",
+        "GET /v1/audio/voices",
+        "OPTIONS /v1/audio/voices"
       ],
       "switch": "RUST_ANYTHING_UNIT_NR_MEDIA"
     },

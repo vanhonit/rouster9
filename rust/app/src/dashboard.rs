@@ -138,7 +138,7 @@ impl Dashboard {
 
 /// `decodeURIComponent`, or the text itself when it is not valid: browsers ask for the code of a
 /// page with a changing id as `%5Bid%5D`. The result is only looked up in the list of files.
-fn decoded(path: &str) -> String {
+pub(crate) fn decoded(path: &str) -> String {
     let mut bytes = Vec::with_capacity(path.len());
     let mut rest = path.as_bytes();
     while let Some((&byte, after)) = rest.split_first() {

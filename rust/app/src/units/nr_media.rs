@@ -28,6 +28,8 @@ use crate::standalone::{chat_local, remote_refusal};
 mod combo;
 #[path = "nr_media_images.rs"]
 mod images;
+#[path = "nr_media_lookup.rs"]
+pub(super) mod lookup;
 #[path = "nr_media_speech.rs"]
 mod speech;
 #[path = "nr_media_transcription.rs"]
@@ -324,7 +326,12 @@ impl Net for LiveNet {
 fn upstream_address(url: &str) -> String {
     let port = std::env::var("NROUTER_TEST_UPSTREAM_PORT").ok();
     let port = port.and_then(|port| port.parse::<u16>().ok());
-    let hosts = ["chatgpt.com", "www.bing.com", "translate.google.com"];
+    let hosts = [
+        "chatgpt.com",
+        "www.bing.com",
+        "speech.platform.bing.com",
+        "translate.google.com",
+    ];
     let path = hosts.iter().find_map(|host| {
         let rest = url.strip_prefix("https://")?;
         rest.strip_prefix(host)?.strip_prefix('/')

@@ -16,7 +16,7 @@ use crate::images::decode_base64_lenient;
 use crate::net::{Body, FetchError, Net, Reply, Request};
 use crate::outcome::{MediaResponse, Outcome, Payload, Thrown};
 
-const UA: &str = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36";
+pub(crate) const UA: &str = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36";
 const EDGE_REFRESH_MS: f64 = 5.0 * 60.0 * 1000.0;
 const GOOGLE_REFRESH_MS: f64 = 11.0 * 60.0 * 1000.0;
 const DEFAULT_EDGE_VOICE: &str = "vi-VN-HoaiMyNeural";
