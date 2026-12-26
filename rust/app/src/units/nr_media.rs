@@ -1,5 +1,5 @@
-//! The media endpoints over `nr-media` (src/sse/handlers/embeddings.js; images and
-//! speech are in `nr_media_images` and `nr_media_speech`): the client's key, the
+//! The media endpoints over `nr-media` (src/sse/handlers/embeddings.js; images,
+//! speech and transcription are in `nr_media_*.rs`): the client's key, the
 //! model, then one account after another until a provider answers. Standalone only: in hybrid mode
 //! Node keeps answering them. Proof of the engine: rust/testkit/media-diff.mjs.
 use std::sync::Arc;
@@ -30,6 +30,8 @@ mod combo;
 mod images;
 #[path = "nr_media_speech.rs"]
 mod speech;
+#[path = "nr_media_transcription.rs"]
+mod transcription;
 
 const MAX_BODY: usize = 64 * 1024 * 1024;
 /// `fetch` follows at most 20 redirects.
@@ -521,6 +523,8 @@ fn all_limited(credentials: &Value, target: &str, last: Option<&(u16, String)>) 
 enum Work<'a> {
     Embeddings,
     Image(&'a images::ImageOptions),
+    /// The client's form.
+    Transcription(&'a [nr_media::net::Part]),
 }
 
 /// A provider the original serves and this port does not yet is a gap, not a failure.
@@ -543,7 +547,7 @@ async fn with_accounts(
     let net = Arc::new(LiveNet::new()?);
     let preferred = match work {
         Work::Image(options) => options.connection.as_deref(),
-        Work::Embeddings => None,
+        Work::Embeddings | Work::Transcription(_) => None,
     };
     let target = format!("{provider}/{model}");
     let mut excluded: Vec<Value> = Vec::new();
@@ -587,6 +591,9 @@ async fn with_accounts(
                 nr_media::embeddings::handle(body, provider, model, &mut used, &*net, &*account)
                     .await
             }
+            Work::Transcription(form) => {
+                Ok(transcription::run(form, &mut used, &net, &account).await?)
+            }
             Work::Image(options) => {
                 images::run(options, (provider, model), body, &mut used, &net, &account).await
             }
@@ -607,6 +614,10 @@ async fn with_accounts(
                 ..
             } => (status, error, response),
         };
+        // A bad sound or too long a wait says nothing about the account.
+        if matches!(work, Work::Transcription(_)) && matches!(status, 400 | 413 | 504) {
+            return Ok(answer(response));
+        }
         let args = (id.clone(), message.clone(), json!(provider), json!(model));
         let marked = on_db(&caller.database, move |db| {
             let (id, message, provider, model) = args;
@@ -745,6 +756,7 @@ pub async fn handle(req: Request) -> Response {
     finish(match caller.path.as_str() {
         "/v1/images/generations" => images::generate(&caller, &bytes).await,
         "/v1/audio/speech" => speech::speak(&caller, &bytes).await,
+        "/v1/audio/transcriptions" => transcription::transcribe(&caller, &bytes).await,
         _ => embeddings(&caller, &bytes).await,
     })
 }

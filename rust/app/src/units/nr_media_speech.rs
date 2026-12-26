@@ -80,19 +80,19 @@ pub(super) async fn single(
 
 async fn on_this_device(text: String, voice: String) -> Result<Vec<u8>, String> {
     tokio::task::spawn_blocking(move || {
-        let folder = Folder::new().map_err(|_| "No folder for the sound could be made")?;
+        let folder = Folder::new("tts").map_err(|_| "No folder for the sound could be made")?;
         record(&folder.0, &text, &voice)
     })
     .await
     .unwrap_or_else(|_| Err("Speaking failed".to_owned()))
 }
 
-/// Removes the recording, also after a failure.
-struct Folder(PathBuf);
+/// A private folder for one sound, removed also after a failure.
+pub(super) struct Folder(pub(super) PathBuf);
 
 impl Folder {
-    fn new() -> std::io::Result<Self> {
-        let path = std::env::temp_dir().join(format!("tts-{}", uuid_v4()));
+    pub(super) fn new(kind: &str) -> std::io::Result<Self> {
+        let path = std::env::temp_dir().join(format!("{kind}-{}", uuid_v4()));
         programs::private_folder(&path)?;
         Ok(Self(path))
     }

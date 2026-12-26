@@ -8,7 +8,7 @@ use std::sync::{Arc, Mutex};
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
-use nr_media::net::{Account, Body, FetchError, Net, Reply, Request};
+use nr_media::net::{Account, Body, FetchError, Net, Part, Reply, Request};
 use nr_media::outcome::{MediaResponse, Outcome, Payload, Thrown};
 use serde_json::{Value, json};
 
@@ -49,7 +49,9 @@ impl Scripted {
         let body = match request.body {
             Body::None => Value::Null,
             Body::Text(text) => json!(text),
-            Body::Bytes(_) | Body::Multipart(_) => json!("NOT_COMPARED"),
+            // One character per byte, as `toString("latin1")` of media-diff.mjs.
+            Body::Bytes(bytes) => json!(bytes.into_iter().map(char::from).collect::<String>()),
+            Body::Multipart(_) => json!("NOT_COMPARED"),
         };
         if let Ok(mut sent) = self.sent.lock() {
             sent.push(json!({
@@ -163,6 +165,53 @@ async fn row(
     }))
 }
 
+fn part_of(part: &Value) -> Part {
+    let name = text_of(&part["name"]).unwrap_or_default();
+    match part["b64"].as_str() {
+        Some(encoded) => Part::File {
+            name,
+            file_name: text_of(&part["fileName"]).unwrap_or_default(),
+            content_type: "audio/wav".to_owned(),
+            bytes: STANDARD.decode(encoded).unwrap_or_default(),
+        },
+        None => Part::Text {
+            name,
+            value: text_of(&part["value"]).unwrap_or_default(),
+        },
+    }
+}
+
+/// The steps of the app's `nr_media_transcription.rs`, with `ffmpeg` from the PATH.
+async fn transcribe(test: &Value, net: &Scripted) -> Result<Outcome, Thrown> {
+    use nr_media::errors::create_error_result;
+    use nr_media::transcription::{check, decode_arguments, send, wav};
+    let broken = |error: std::io::Error| Thrown {
+        name: "BadCase".to_owned(),
+        message: error.to_string(),
+    };
+    let parts = test["body"]["parts"].as_array();
+    let form: Vec<Part> = parts.into_iter().flatten().map(part_of).collect();
+    let checked = match check(&form, &test["credentials"]) {
+        Ok(checked) => checked,
+        Err((status, message)) => return Ok(create_error_result(status, &message)),
+    };
+    let folder = std::env::temp_dir().join(format!("media-probe-{}", std::process::id()));
+    std::fs::create_dir_all(&folder).map_err(broken)?;
+    let (input, output) = (folder.join("input"), folder.join("output"));
+    std::fs::write(&input, checked.audio).map_err(broken)?;
+    let arguments = decode_arguments(&input, &output);
+    let done = std::process::Command::new("ffmpeg")
+        .args(arguments)
+        .output();
+    let done = done.map_err(broken)?.status.success();
+    let pcm = done.then(|| std::fs::read(&output).unwrap_or_default());
+    std::fs::remove_dir_all(&folder).map_err(broken)?;
+    Ok(match wav(pcm) {
+        Ok(wav) => send(&checked, &wav, net).await,
+        Err((status, message)) => create_error_result(status, &message),
+    })
+}
+
 async fn run(test: &Value) -> Value {
     let net = Arc::new(Scripted {
         clock: AtomicU64::new(CLOCK_START),
@@ -209,6 +258,7 @@ async fn run(test: &Value) -> Value {
             let input = &test["body"]["input"];
             nr_media::speech::handle(input, provider, model, format, &*net, &tokens).await
         }
+        Some("transcription") => transcribe(test, &net).await,
         other => Err(Thrown {
             name: "Error".to_owned(),
             message: format!("NOT_PORTED {other:?}"),

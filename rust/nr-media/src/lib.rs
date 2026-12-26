@@ -10,3 +10,4 @@ pub mod images;
 pub mod net;
 pub mod outcome;
 pub mod speech;
+pub mod transcription;

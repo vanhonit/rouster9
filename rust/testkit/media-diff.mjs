@@ -12,13 +12,14 @@ import { fileURLToPath } from "node:url";
 import { embeddingCases } from "./media-cases/embeddings.mjs";
 import { imageCases } from "./media-cases/images.mjs";
 import { speechCases } from "./media-cases/speech.mjs";
+import { formOf, transcriptionCases } from "./media-cases/transcription.mjs";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const flags = new Set(process.argv.slice(2).filter((arg) => arg.startsWith("--")));
 const only = process.argv.slice(2).find((arg) => !arg.startsWith("--"));
 const print = console.log.bind(console);
 
-const cases = [...embeddingCases(), ...imageCases(), ...speechCases()];
+const cases = [...embeddingCases(), ...imageCases(), ...speechCases(), ...transcriptionCases()];
 const ids = new Set(cases.map((test) => test.id));
 if (ids.size !== cases.length) throw new Error("two media cases share an id");
 const wanted = cases.filter((test) => !only || test.id.startsWith(only));
@@ -44,7 +45,12 @@ const { handleEmbeddingsCore } = await import("../../open-sse/handlers/embedding
 const { handleImageGenerationCore } = await import("../../open-sse/handlers/imageGenerationCore.js");
 const { handleTtsCore } = await import("../../open-sse/handlers/ttsCore.js");
 const speech = ({ body, modelInfo }) => handleTtsCore({ ...modelInfo, input: body.input, responseFormat: body.response_format });
-const CORES = { embeddings: handleEmbeddingsCore, images: handleImageGenerationCore, speech };
+const { handleSttCore } = await import("../../open-sse/handlers/sttCore.js");
+const { default: codex } = await import("../../open-sse/providers/registry/codex.js");
+const transcription = ({ body, modelInfo, credentials }) => handleSttCore({ ...modelInfo, formData: formOf(body.parts), credentials, sttConfig: codex.sttConfig });
+const CORES = { embeddings: handleEmbeddingsCore, images: handleImageGenerationCore, speech, transcription };
+// A sound is sent as bytes; one character per byte keeps every one of them in the comparison.
+const readable = (body) => (body instanceof Uint8Array ? Buffer.from(body).toString("latin1") : body?.type === "Buffer" ? Buffer.from(body.data).toString("latin1") : body);
 // The speech services keep a token for minutes: every case starts an hour after the one before it.
 let hours = 0;
 
@@ -91,7 +97,7 @@ async function runOriginal(test) {
   }
   const sent = F2.trace
     .filter((row) => row.ev === "fetch")
-    .map(({ method, url, headers, body }) => ({ method: method ?? "GET", url, headers, body: body ?? null }));
+    .map(({ method, url, headers, body }) => ({ method: method ?? "GET", url, headers, body: readable(body) ?? null }));
   return { id: test.id, sent, rows, answer, unused: F2.upstream.length };
 }
 

@@ -43,7 +43,7 @@ use crate::standalone::{chat_local, remote_refusal};
 mod nr_chat_combo;
 #[path = "nr_chat_gate.rs"]
 mod nr_chat_gate;
-pub(crate) use nr_chat_gate::{owns_logins, takes_api_key};
+pub(crate) use nr_chat_gate::{has_own_proxy, owns_logins, takes_api_key};
 pub(super) use nr_chat_live::{ReqwestTransport as DirectTransport, uuid_v4};
 #[path = "nr_chat_live.rs"]
 pub(super) mod nr_chat_live;

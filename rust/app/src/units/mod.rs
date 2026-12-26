@@ -75,6 +75,10 @@ pub fn router() -> Router<Original> {
             "/v1/audio/speech",
             post(media).options(media).fallback(original::proxy),
         )
+        .route(
+            "/v1/audio/transcriptions",
+            post(media).options(media).fallback(original::proxy),
+        )
         .route("/v1/responses", post(route_10).fallback(original::proxy))
         .route(
             "/v1/models",

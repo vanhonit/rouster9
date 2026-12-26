@@ -7,12 +7,14 @@ import { spawn } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { randomBytes } from "node:crypto";
 import http from "node:http";
+import https from "node:https";
 import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chatgpt, imageRequests, setUpImages } from "./media-cases/images-http.mjs";
 import { setUpSpeech, speechRequests, speechService } from "./media-cases/speech-http.mjs";
+import { transcriber, transcriptionRequests } from "./media-cases/transcription-http.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const scratch = mkdtempSync(path.join(os.tmpdir(), "media-http-diff-"));
@@ -26,6 +28,8 @@ const rustDir = path.join(scratch, "rust");
 mkdirSync(nodeDir, { recursive: true });
 writeFileSync(path.join(nodeDir, "machine-id"), "media-http-diff-machine", { mode: 0o600 });
 Object.assign(process.env, shared, { HOME: scratch, DATA_DIR: nodeDir });
+// A proxy of this shell would carry requests past the guards below.
+for (const name of Object.keys(process.env)) if (/_proxy$/i.test(name)) delete process.env[name];
 const realFetch = globalThis.fetch;
 const print = (text) => process.stdout.write(`${text}\n`);
 
@@ -43,9 +47,11 @@ const answers = {
   html: [200, "<html>not json</html>"],
 };
 const upstream = http.createServer(async (request, response) => {
-  let body = "";
-  for await (const chunk of request) body += chunk;
-  const service = speechService(request, body);
+  const chunks = [];
+  for await (const chunk of request) chunks.push(chunk);
+  const raw = Buffer.concat(chunks);
+  const body = raw.toString("utf8");
+  const service = transcriber(request, raw) ?? speechService(request, body);
   if (service) {
     received.push(service.seen);
     response.writeHead(service.status, service.headers);
@@ -78,6 +84,7 @@ const routes = {
   "/v1/embeddings": await load("src/app/api/v1/embeddings/route.js"),
   "/v1/images/generations": await load("src/app/api/v1/images/generations/route.js"),
   "/v1/audio/speech": await load("src/app/api/v1/audio/speech/route.js"),
+  "/v1/audio/transcriptions": await load("src/app/api/v1/audio/transcriptions/route.js"),
 };
 
 // Both sides ask this machine instead of the providers; anything else that leaves it is an error. Set after
@@ -88,6 +95,14 @@ globalThis.fetch = (url, init) => {
   return realFetch(address, init);
 };
 const guard = globalThis.fetch;
+// open-sse/handlers/codexStt.js does not use `fetch`.
+const tlsGuard = (url, options, done) => {
+  const { host, pathname } = new URL(url);
+  if (host !== "chatgpt.com") throw new TypeError(`${host} is not part of the test`);
+  return http.request(`http://127.0.0.1:${upstreamPort}${pathname}`, options, done);
+};
+https.request = tlsGuard;
+https.get = () => { throw new TypeError("https.get is not part of the test"); };
 
 // One provider per scenario, so a locked account never changes the next one.
 const scenarios = {
@@ -141,6 +156,7 @@ const requests = [
   ["key unknown", ask("ok/embed-1"), bearer("fake-unknown")],
   ...imageRequests(pictures),
   ...speechRequests(pictures),
+  ...transcriptionRequests(pictures),
 ];
 const locked = [
   ["required: none", ask("ok/embed-1")], ["required: unknown", ask("ok/embed-1"), bearer("fake-unknown")],
@@ -184,7 +200,7 @@ async function outcome(call) {
   return JSON.stringify({ status: answer.status, headers, body: times(waits(Buffer.from(await answer.arrayBuffer()).toString("latin1"))), sent: [...received] });
 }
 async function compare([name, body, extra = {}, target = "/v1/embeddings"]) {
-  if (globalThis.fetch !== guard) throw new Error("the network guard was replaced");
+  if (globalThis.fetch !== guard || https.request !== tlsGuard) throw new Error("the network guard was replaced");
   const init = { method: "POST", headers: { "content-type": "application/json", ...extra }, body };
   const node = await outcome(() => routes[target.split("?")[0]].POST(new Request(`${base}${target}`, init)));
   const rust = await outcome(() => realFetch(`${base}${target}`, init));

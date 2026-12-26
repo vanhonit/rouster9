@@ -98,7 +98,9 @@
         "POST /v1/images/generations",
         "OPTIONS /v1/images/generations",
         "POST /v1/audio/speech",
-        "OPTIONS /v1/audio/speech"
+        "OPTIONS /v1/audio/speech",
+        "POST /v1/audio/transcriptions",
+        "OPTIONS /v1/audio/transcriptions"
       ],
       "switch": "RUST_ANYTHING_UNIT_NR_MEDIA"
     },
