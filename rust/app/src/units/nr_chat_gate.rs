@@ -59,6 +59,21 @@ fn provider_setting_truthy(settings: &Value, key: &str, provider: &str) -> bool 
     truthy(&opt(&opt(settings, key), provider))
 }
 
+/// Whether an account must leave over a proxy of its own, which is not ported: going out directly
+/// would show the user's address. Takes the `providerSpecificData` as stored.
+pub(crate) fn has_own_proxy(specific: &Value) -> bool {
+    let pool = opt(specific, "proxyPoolId");
+    (truthy(&pool) && pool != "__none__")
+        || [
+            "connectionProxyEnabled",
+            "connectionProxyUrl",
+            "connectionProxyPoolId",
+            "vercelRelayUrl",
+        ]
+        .iter()
+        .any(|name| property_truthy(specific, name))
+}
+
 /// Source `open-sse/services/provider.js:28-40`: connection transport settings are unsupported.
 fn valid_connection(connection: &Value, auth_types: &[&str]) -> bool {
     let auth_type = opt(connection, "authType");
@@ -72,11 +87,8 @@ fn valid_connection(connection: &Value, auth_types: &[&str]) -> bool {
         .as_str()
         .is_some_and(super::nr_chat_live::mitm_bypass);
     !mitm_host
-        && !property_truthy(&specific, "connectionProxyEnabled")
+        && !has_own_proxy(&specific)
         && !property_truthy(&specific, "runtimeTransport")
-        && !property_truthy(&specific, "connectionProxyUrl")
-        && !property_truthy(&specific, "vercelRelayUrl")
-        && !property_truthy(&specific, "connectionProxyPoolId")
         && (opt(&specific, "apiType") == nr_jsw::undefined()
             || opt(&specific, "apiType") == json!("chat"))
 }
@@ -780,6 +792,16 @@ mod tests {
             Err("connection is not Rust-compatible".into())
         );
     }
+    /// The name a stored account uses; "__none__" is the choice of no pool.
+    #[test]
+    fn an_account_of_a_proxy_pool_never_leaves_directly() {
+        for (pool, valid) in [("pool", false), ("__none__", true), ("", true)] {
+            let account =
+                json!({"authType": "oauth", "providerSpecificData": {"proxyPoolId": pool}});
+            assert_eq!(valid_connection(&account, &["oauth"]), valid, "{pool}");
+        }
+    }
+
     #[test]
     fn connection_proxy_pool_returns_reason() {
         let (body, settings, _connections) = base();
