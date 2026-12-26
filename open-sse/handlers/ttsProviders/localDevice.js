@@ -68,7 +68,8 @@ async function synthesizeMacOrWin(text, voiceId) {
   const aiffPath = join(dir, "out.aiff");
   const mp3Path = join(dir, "out.mp3");
   try {
-    const args = voiceId ? ["-v", voiceId, "-o", aiffPath, text] : ["-o", aiffPath, text];
+    // `--` ends the options: without it, text like "-f/path/to/file" makes `say` read that file aloud.
+    const args = [...(voiceId ? ["-v", voiceId] : []), "-o", aiffPath, "--", text];
     await execFileAsync("say", args);
     await execFileAsync("ffmpeg", ["-y", "-i", aiffPath, "-codec:a", "libmp3lame", "-qscale:a", "4", mp3Path]);
     const buf = await readFile(mp3Path);
