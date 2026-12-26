@@ -1,5 +1,5 @@
-//! The media endpoints over `nr-media` (src/sse/handlers/embeddings.js; images are in
-//! `nr_media_images`): the client's key, the
+//! The media endpoints over `nr-media` (src/sse/handlers/embeddings.js; images and
+//! speech are in `nr_media_images` and `nr_media_speech`): the client's key, the
 //! model, then one account after another until a provider answers. Standalone only: in hybrid mode
 //! Node keeps answering them. Proof of the engine: rust/testkit/media-diff.mjs.
 use std::sync::Arc;
@@ -24,8 +24,12 @@ use crate::db::Database;
 use crate::original::{self, Original};
 use crate::standalone::{chat_local, remote_refusal};
 
+#[path = "nr_media_combo.rs"]
+mod combo;
 #[path = "nr_media_images.rs"]
 mod images;
+#[path = "nr_media_speech.rs"]
+mod speech;
 
 const MAX_BODY: usize = 64 * 1024 * 1024;
 /// `fetch` follows at most 20 redirects.
@@ -106,6 +110,14 @@ impl Caller {
             path,
             api_key,
         }
+    }
+
+    /// `url.searchParams.get(name)`.
+    fn query(&self, name: &str) -> Option<String> {
+        let url = reqwest::Url::parse(&self.url).ok()?;
+        let mut pairs = url.query_pairs();
+        let found = pairs.find(|(known, _)| known == name);
+        found.map(|(_, value)| value.into_owned())
     }
 
     /// `settings.requireApiKey`: a missing or unknown key ends the request.
@@ -304,13 +316,18 @@ impl Net for LiveNet {
     }
 }
 
-/// Debug builds only, for rust/testkit/media-http-diff.mjs: ChatGPT is played by a program on this
-/// machine. The variable names its port, so a login can never be sent anywhere else.
+/// Debug builds only, for rust/testkit/media-http-diff.mjs: a program on this machine plays the
+/// providers. The variable names its port, so a login can never be sent anywhere else.
 #[cfg(debug_assertions)]
 fn upstream_address(url: &str) -> String {
-    let port = std::env::var("NROUTER_TEST_CHATGPT_PORT").ok();
+    let port = std::env::var("NROUTER_TEST_UPSTREAM_PORT").ok();
     let port = port.and_then(|port| port.parse::<u16>().ok());
-    match (port, url.strip_prefix("https://chatgpt.com/")) {
+    let hosts = ["chatgpt.com", "www.bing.com", "translate.google.com"];
+    let path = hosts.iter().find_map(|host| {
+        let rest = url.strip_prefix("https://")?;
+        rest.strip_prefix(host)?.strip_prefix('/')
+    });
+    match (port, path) {
         (Some(port), Some(path)) => format!("http://127.0.0.1:{port}/{path}"),
         _ => url.to_owned(),
     }
@@ -727,6 +744,7 @@ pub async fn handle(req: Request) -> Response {
     };
     finish(match caller.path.as_str() {
         "/v1/images/generations" => images::generate(&caller, &bytes).await,
+        "/v1/audio/speech" => speech::speak(&caller, &bytes).await,
         _ => embeddings(&caller, &bytes).await,
     })
 }

@@ -96,7 +96,9 @@
         "POST /v1/embeddings",
         "OPTIONS /v1/embeddings",
         "POST /v1/images/generations",
-        "OPTIONS /v1/images/generations"
+        "OPTIONS /v1/images/generations",
+        "POST /v1/audio/speech",
+        "OPTIONS /v1/audio/speech"
       ],
       "switch": "RUST_ANYTHING_UNIT_NR_MEDIA"
     },

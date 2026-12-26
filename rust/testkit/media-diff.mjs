@@ -11,13 +11,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { embeddingCases } from "./media-cases/embeddings.mjs";
 import { imageCases } from "./media-cases/images.mjs";
+import { speechCases } from "./media-cases/speech.mjs";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const flags = new Set(process.argv.slice(2).filter((arg) => arg.startsWith("--")));
 const only = process.argv.slice(2).find((arg) => !arg.startsWith("--"));
 const print = console.log.bind(console);
 
-const cases = [...embeddingCases(), ...imageCases()];
+const cases = [...embeddingCases(), ...imageCases(), ...speechCases()];
 const ids = new Set(cases.map((test) => test.id));
 if (ids.size !== cases.length) throw new Error("two media cases share an id");
 const wanted = cases.filter((test) => !only || test.id.startsWith(only));
@@ -41,20 +42,24 @@ for (const level of ["log", "info", "warn", "error", "debug"]) console[level] = 
 
 const { handleEmbeddingsCore } = await import("../../open-sse/handlers/embeddingsCore.js");
 const { handleImageGenerationCore } = await import("../../open-sse/handlers/imageGenerationCore.js");
-const CORES = { embeddings: handleEmbeddingsCore, images: handleImageGenerationCore };
+const { handleTtsCore } = await import("../../open-sse/handlers/ttsCore.js");
+const speech = ({ body, modelInfo }) => handleTtsCore({ ...modelInfo, input: body.input, responseFormat: body.response_format });
+const CORES = { embeddings: handleEmbeddingsCore, images: handleImageGenerationCore, speech };
+// The speech services keep a token for minutes: every case starts an hour after the one before it.
+let hours = 0;
 
 // Every read moves the clock by 150 ms, on both sides: the port must read it where the original does.
 const CLOCK_START = 1_700_000_000_000;
 let clock = CLOCK_START;
 Date.now = () => (clock += 150);
 // Request ids are random; the port's probe answers a fixed one.
-const withoutIds = (line) => line.replace(/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/g, "ID");
+const withoutIds = (line) => line.replace(/_reqid=\d+/g, "_reqid=N").replace(/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/g, "ID");
 
 const plain = (value) => (value === undefined ? null : JSON.parse(JSON.stringify(value)));
 
 async function runOriginal(test) {
   const rows = [];
-  clock = CLOCK_START;
+  clock = CLOCK_START + (test.kind === "speech" ? (hours += 1) * 3_600_000 : 0);
   F2.trace.length = 0;
   F2.upstream.splice(0, Infinity, ...structuredClone(test.upstream));
   const credentials = structuredClone(test.credentials);
@@ -96,7 +101,14 @@ async function runAll() {
   return lines;
 }
 
-const node = await runAll();
+// `looseError`: both must fail with the same status, the words may differ.
+function loosen(line, test) {
+  const row = JSON.parse(line);
+  if (!test.looseError || row.answer.success !== false) return line;
+  return JSON.stringify({ ...row, answer: { ...row.answer, error: "ANY", body: "ANY" } });
+}
+
+const node = (await runAll()).map((line, index) => loosen(line, wanted[index]));
 // A case that leaves an answer unread, or asks for one more than it has, tests something else.
 const wrong = node
   .map((line) => JSON.parse(line))
@@ -112,7 +124,7 @@ writeFileSync(input, JSON.stringify(wanted));
 writeFileSync(path.join(dir, "node.jsonl"), `${node.join("\n")}\n`);
 
 if (flags.has("--selftest")) {
-  const again = await runAll();
+  const again = (await runAll()).map((line, index) => loosen(line, wanted[index]));
   const stable = again.every((line, index) => line === node[index]);
   const changed = node.map((line) => line.replace("\"method\":\"POST\"", "\"method\":\"PUT\""));
   const seen = changed.some((line, index) => line !== node[index]);
@@ -132,7 +144,7 @@ if (run.status !== 0) {
   print(`MEDIA FAIL: the Rust probe exited ${run.status}`);
   process.exit(1);
 }
-const rust = withoutIds(readFileSync(output, "utf8")).trimEnd().split("\n");
+const rust = withoutIds(readFileSync(output, "utf8")).trimEnd().split("\n").map((line, index) => loosen(line, wanted[index]));
 if (rust.length !== node.length) {
   print(`MEDIA FAIL: ${rust.length} answers for ${node.length} cases`);
   process.exit(1);

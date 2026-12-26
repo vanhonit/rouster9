@@ -870,6 +870,7 @@ dependencies = [
  "futures-util",
  "nr-jsw",
  "nr-xlate-shared",
+ "regex",
  "serde_json",
  "tokio",
 ]

@@ -75,13 +75,17 @@ impl Scripted {
                 cause_message: text_of(&step["cause"]["message"]),
             });
         }
+        // A list of pairs where a name comes twice, as `new Headers` takes it.
+        let pairs = step["headers"].as_array().into_iter().flatten();
+        let pairs = pairs.filter_map(|pair| Some((text_of(&pair[0])?, text_of(&pair[1])?)));
         let mut headers: Vec<(String, String)> = step["headers"]
             .as_object()
             .into_iter()
             .flatten()
             .map(|(name, value)| (name.to_lowercase(), value.as_str().unwrap_or("").to_owned()))
+            .chain(pairs)
             .collect();
-        headers.sort();
+        headers.sort_by(|a, b| a.0.cmp(&b.0));
         let chunks: Vec<Result<Vec<u8>, FetchError>> = match step["chunks"].as_array() {
             Some(chunks) => chunks.iter().map(chunk_bytes).collect(),
             None => vec![Ok(step["body"].as_str().unwrap_or("").as_bytes().to_vec())],
@@ -198,6 +202,12 @@ async fn run(test: &Value) -> Value {
                 binary_output: test["binaryOutput"] == true,
             };
             nr_media::images::handle(call, &mut credentials, &net, &account).await
+        }
+        Some("speech") => {
+            let format = test["body"]["response_format"].as_str().unwrap_or("mp3");
+            let tokens = nr_media::speech::SpeechTokens::default();
+            let input = &test["body"]["input"];
+            nr_media::speech::handle(input, provider, model, format, &*net, &tokens).await
         }
         other => Err(Thrown {
             name: "Error".to_owned(),

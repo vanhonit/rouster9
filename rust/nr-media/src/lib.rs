@@ -9,3 +9,4 @@ pub mod errors;
 pub mod images;
 pub mod net;
 pub mod outcome;
+pub mod speech;

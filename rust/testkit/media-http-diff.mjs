@@ -12,6 +12,7 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chatgpt, imageRequests, setUpImages } from "./media-cases/images-http.mjs";
+import { setUpSpeech, speechRequests, speechService } from "./media-cases/speech-http.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const scratch = mkdtempSync(path.join(os.tmpdir(), "media-http-diff-"));
@@ -44,6 +45,13 @@ const answers = {
 const upstream = http.createServer(async (request, response) => {
   let body = "";
   for await (const chunk of request) body += chunk;
+  const service = speechService(request, body);
+  if (service) {
+    received.push(service.seen);
+    response.writeHead(service.status, service.headers);
+    response.end(service.body);
+    return;
+  }
   if (request.url.startsWith("/backend-api/")) {
     const { seen, answer: [status, type, text] } = chatgpt(request, body);
     received.push(seen);
@@ -69,12 +77,13 @@ const store = await load("src/lib/db/index.js");
 const routes = {
   "/v1/embeddings": await load("src/app/api/v1/embeddings/route.js"),
   "/v1/images/generations": await load("src/app/api/v1/images/generations/route.js"),
+  "/v1/audio/speech": await load("src/app/api/v1/audio/speech/route.js"),
 };
 
-// Both sides ask this machine instead of ChatGPT; anything else that leaves it is an error. Set after
+// Both sides ask this machine instead of the providers; anything else that leaves it is an error. Set after
 // the modules are loaded: open-sse/utils/proxyFetch.js replaces the global `fetch` with its own.
 globalThis.fetch = (url, init) => {
-  const address = String(url).replace("https://chatgpt.com/", `http://127.0.0.1:${upstreamPort}/`);
+  const address = String(url).replace(/^https:\/\/(chatgpt\.com|www\.bing\.com|translate\.google\.com)\//, `http://127.0.0.1:${upstreamPort}/`);
   if (!address.startsWith("http://127.0.0.1:")) throw new TypeError(`fetch failed: ${new URL(address).host} is not part of the test`);
   return realFetch(address, init);
 };
@@ -114,6 +123,7 @@ const denied = await store.createApiKey("denied", machine);
 await store.updateApiKey(denied.id, { access: { restricted: true, allow: ["ok/other"] } });
 
 const pictures = await setUpImages(store, machine);
+await setUpSpeech(store);
 
 const ask = (model, extra) => JSON.stringify({ model, input: "hello", ...extra });
 const bearer = (key) => ({ authorization: `Bearer ${key}` });
@@ -130,6 +140,7 @@ const requests = [
   ["key denied", ask("ok/embed-1"), bearer(denied.key)], ["key denied by x-api-key", ask("ok/embed-1"), { "x-api-key": denied.key }],
   ["key unknown", ask("ok/embed-1"), bearer("fake-unknown")],
   ...imageRequests(pictures),
+  ...speechRequests(pictures),
 ];
 const locked = [
   ["required: none", ask("ok/embed-1")], ["required: unknown", ask("ok/embed-1"), bearer("fake-unknown")],
@@ -139,7 +150,7 @@ const locked = [
 
 let server;
 async function start() {
-  const env = { PATH: process.env.PATH, ...shared, HOME: scratch, NROUTER_RUN_MODE: "standalone", MODEL_CATALOG_SYNC: "off", NROUTER_TEST_CHATGPT_PORT: String(upstreamPort), NODE_ENV: "production", DATA_DIR: rustDir, HOST: "127.0.0.1", PORT: String(port) };
+  const env = { PATH: process.env.PATH, ...shared, HOME: scratch, NROUTER_RUN_MODE: "standalone", MODEL_CATALOG_SYNC: "off", NROUTER_TEST_UPSTREAM_PORT: String(upstreamPort), NODE_ENV: "production", DATA_DIR: rustDir, HOST: "127.0.0.1", PORT: String(port) };
   server = spawn(path.join(root, "rust/app/target/debug/record-launcher"), [], { env, stdio: "ignore" });
   for (let i = 0; i < 80; i += 1) {
     try { if ((await realFetch(`${base}/api/health`)).ok) return; } catch { /* starting */ }

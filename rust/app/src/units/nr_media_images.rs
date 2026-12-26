@@ -2,16 +2,14 @@
 //! model or the members of a combo. The accounts are the loop of `nr_media`.
 use std::sync::Arc;
 
-use axum::body::{Body, Bytes, to_bytes};
-use axum::http::header::CONTENT_TYPE;
+use axum::body::{Body, Bytes};
 use axum::response::Response;
 use futures_util::StreamExt as _;
-use nr_chat_handler::combo::{ComboRun, Observed, Step, peek_deadline};
-use serde_json::{Map, Value, json};
+use nr_chat_handler::combo::peek_deadline;
+use serde_json::Value;
 
-use super::super::nr_chat_handler::response_from_handler;
-use super::super::nr_console_log as console;
-use super::{Caller, MAX_BODY, Stop, Work, error, now_ms, on_db, refused, with_accounts};
+use super::combo::{Kind, serve};
+use super::{Caller, Stop, Work, error, with_accounts};
 use crate::original;
 
 /// `NO_AUTH_PROVIDERS`: programs that need no account. None of them is ported.
@@ -30,11 +28,7 @@ pub(super) struct ImageOptions {
 impl ImageOptions {
     fn new(caller: &Caller) -> Self {
         let header = |name: &str| caller.headers[name].as_str().unwrap_or("");
-        let format = reqwest::Url::parse(&caller.url).ok().and_then(|url| {
-            let mut pairs = url.query_pairs();
-            let found = pairs.find(|(name, _)| name == "response_format");
-            found.map(|(_, value)| value.into_owned())
-        });
+        let format = caller.query("response_format");
         let connection = header("x-connection-id");
         Self {
             stream: header("accept").contains("text/event-stream"),
@@ -63,161 +57,27 @@ pub(super) async fn generate(caller: &Caller, bytes: &[u8]) -> Result<Response, 
         return Err(Stop::Failed("the model is not text".to_owned()));
     };
     let options = ImageOptions::new(caller);
-    match allowed_combo(caller, requested).await? {
-        Some((models, settings)) => {
-            combo(caller, &body, requested, models, &settings, &options).await
-        }
-        None => single(caller, &body, requested, &options).await,
-    }
-}
-
-/// `enforceKeyAccess` for the name the client asked for, then `getComboModels`.
-async fn allowed_combo(
-    caller: &Caller,
-    requested: &str,
-) -> Result<Option<(Vec<String>, Value)>, Stop> {
-    let (headers, url) = (caller.headers.clone(), caller.url.clone());
-    let asked = requested.to_owned();
-    let found = on_db(&caller.database, move |db| {
-        let now = now_ms() as i64;
-        let mut access = nr_chat_seams::get_key_access_context(db, &headers, &url, now)?;
-        let denied = nr_chat_seams::enforce_key_access(db, access.as_mut(), &json!(asked))?;
-        if let Some(denied) = denied {
-            return Ok(Err(denied));
-        }
-        let Some(models) = nr_chat_seams::get_combo_models(db, &asked)? else {
-            return Ok(Ok(None));
-        };
-        let models = serde_json::from_value(models).map_err(|error| error.to_string())?;
-        Ok(Ok(Some((models, nr_chat_seams::get_settings(db)?))))
-    })
-    .await?;
-    found.map_err(|denied| refused(&denied).into())
+    serve(caller, &body, requested, &Kind::Image(&options)).await
 }
 
 /// `handleSingleModelImage`.
-async fn single(
+pub(super) async fn single(
     caller: &Caller,
     body: &Value,
-    requested: &str,
+    provider: &str,
+    model: &str,
     options: &ImageOptions,
 ) -> Result<Response, Stop> {
-    let asked = requested.to_owned();
-    let info = on_db(&caller.database, move |db| {
-        nr_chat_seams::get_model_info(db, &asked)
-    })
-    .await?;
-    let provider = info["provider"].as_str().unwrap_or("");
-    let model = info["model"].as_str().unwrap_or("");
-    if provider.is_empty() {
-        return Ok(error(400, "Invalid model format"));
-    }
     if NO_AUTH_PROVIDERS.contains(&provider) {
         return Ok(original::port_gap(&format!("images of {provider}")));
     }
     with_accounts(caller, &Work::Image(options), body, provider, model).await
 }
 
-/// `handleComboChat` as the image handler calls it: without a session and a smart router, so
-/// every strategy but `round-robin` tries the members in their order.
-async fn combo(
-    caller: &Caller,
-    body: &Value,
-    name: &str,
-    models: Vec<String>,
-    settings: &Value,
-    options: &ImageOptions,
-) -> Result<Response, Stop> {
-    let own = &settings["comboStrategies"][name]["fallbackStrategy"];
-    let chosen = if nr_jsw::truthy(own) {
-        own
-    } else {
-        &settings["comboStrategy"]
-    };
-    let strategy = if chosen == "round-robin" {
-        "round-robin"
-    } else {
-        "fallback"
-    };
-    let count = models.len();
-    console::info(
-        "IMAGE",
-        &format!("Combo \"{name}\" with {count} models (strategy: {strategy})"),
-    );
-    let sticky = &settings["comboStickyRoundRobinLimit"];
-    let date = nr_chat_seams::js_date_get_time;
-    let mut run =
-        ComboRun::new(body, models, name, strategy, sticky, date).map_err(Stop::Failed)?;
-    let mut answers: Vec<Option<Response>> = Vec::new();
-    loop {
-        match run.next_step(now_ms()) {
-            Step::Wait(ms) => tokio::time::sleep(std::time::Duration::from_millis(ms)).await,
-            Step::Call(model) => {
-                let turn = answers.len() + 1;
-                console::info("COMBO", &format!("Trying model {turn}/{count}: {model}"));
-                let result = single(caller, body, &model, options).await;
-                answers.push(observe(&mut run, result).await.map_err(Stop::Failed)?);
-            }
-            Step::Answer(answer) => return Ok(response_from_handler(answer)),
-            Step::Member(index) => {
-                let chosen = answers.swap_remove(index);
-                return chosen.ok_or_else(|| Stop::Failed("the member has no answer".to_owned()));
-            }
-        }
-    }
-}
-
-/// Tells the combo what a member answered and gives the answer back, unread for the client.
-async fn observe(
-    run: &mut ComboRun,
-    result: Result<Response, Stop>,
-) -> Result<Option<Response>, String> {
-    let response = match result {
-        Ok(response) => response,
-        Err(Stop::Answer(response)) => *response,
-        Err(Stop::Failed(reason)) => {
-            console::warn("COMBO", &format!("the member failed: {reason}"));
-            run.observe(&Observed::Thrown("Internal error"), now_ms())?;
-            return Ok(None);
-        }
-    };
-    let (parts, body) = response.into_parts();
-    let kind = parts.headers.get(CONTENT_TYPE);
-    let kind = kind.and_then(|kind| kind.to_str().ok()).unwrap_or("");
-    if parts.status.is_success() && kind.to_ascii_lowercase().contains("text/event-stream") {
-        let (has_content, body) = peek_image(body).await;
-        run.observe(
-            &Observed::Stream {
-                has_content,
-                finish_reason: &Value::Null,
-            },
-            now_ms(),
-        )?;
-        return Ok(Some(Response::from_parts(parts, body)));
-    }
-    let bytes = to_bytes(body, MAX_BODY)
-        .await
-        .map_err(|error| error.to_string())?;
-    let mut headers = Map::new();
-    for (name, value) in &parts.headers {
-        headers.insert(name.to_string(), json!(value.to_str().unwrap_or("")));
-    }
-    run.observe(
-        &Observed::Answer {
-            status: i64::from(parts.status.as_u16()),
-            status_text: "",
-            headers: &Value::Object(headers),
-            body: &String::from_utf8_lossy(&bytes),
-        },
-        now_ms(),
-    )?;
-    Ok(Some(Response::from_parts(parts, Body::from(bytes))))
-}
-
 /// Reads until the first image, the end or the deadline, and gives back a body that starts from the
 /// beginning. A deliberate difference from the original (ADR-061): it looks for chat text here,
 /// finds none in a finished image, and has the next member make the image again.
-async fn peek_image(body: Body) -> (bool, Body) {
+pub(super) async fn peek_image(body: Body) -> (bool, Body) {
     let mut stream = body.into_data_stream().fuse();
     let mut head: Vec<Result<Bytes, axum::Error>> = Vec::new();
     let mut text = Vec::new();
@@ -277,8 +137,11 @@ where
 
 #[cfg(test)]
 mod tests {
+    use super::super::MAX_BODY;
     use super::*;
     use crate::db::Database;
+    use axum::body::to_bytes;
+    use serde_json::json;
 
     async fn post(db: &Arc<Database>, body: Value) -> (u16, Value) {
         let path = "/v1/images/generations".to_owned();

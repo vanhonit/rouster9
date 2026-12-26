@@ -10,6 +10,7 @@ description = "Embeddings, speech, transcription and images of the 9router port,
 base64 = "0.22"
 futures-core = "0.3"
 futures-util = "0.3"
+regex = "1"
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }
 nr-jsw = { path = "../nr-jsw" }
 nr-xlate-shared = { path = "../nr-xlate-shared" }
