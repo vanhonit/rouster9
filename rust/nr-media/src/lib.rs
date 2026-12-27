@@ -13,3 +13,4 @@ pub mod outcome;
 pub mod speech;
 pub mod transcription;
 pub mod voices;
+pub mod web;

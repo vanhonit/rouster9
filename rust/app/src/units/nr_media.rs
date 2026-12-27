@@ -34,6 +34,8 @@ pub(super) mod lookup;
 mod speech;
 #[path = "nr_media_transcription.rs"]
 mod transcription;
+#[path = "nr_media_web.rs"]
+mod web;
 
 const MAX_BODY: usize = 64 * 1024 * 1024;
 /// `fetch` follows at most 20 redirects.
@@ -247,6 +249,53 @@ fn fetch_error(error: &reqwest::Error, message: &str) -> FetchError {
     }
 }
 
+/// One request over `client`; a redirect is followed only when the client does.
+async fn send(
+    client: &reqwest::Client,
+    url: &str,
+    request: &MediaRequest,
+) -> Result<Reply, FetchError> {
+    let failed = |message: &str| FetchError {
+        name: "TypeError".to_owned(),
+        message: message.to_owned(),
+        ..FetchError::default()
+    };
+    let method = reqwest::Method::from_bytes(request.method.as_bytes())
+        .map_err(|_| failed("fetch failed"))?;
+    let mut builder = client.request(method, upstream_address(url));
+    for (name, value) in &request.headers {
+        builder = builder.header(name, value);
+    }
+    if let Some(ms) = request.timeout_ms {
+        builder = builder.timeout(Duration::from_millis(ms));
+    }
+    builder = match &request.body {
+        MediaBody::None => builder,
+        MediaBody::Text(text) => builder.body(text.clone()),
+        MediaBody::Bytes(bytes) => builder.body(bytes.clone()),
+        MediaBody::Multipart(_) => return Err(failed("form uploads are not ported")),
+    };
+    let response = builder
+        .send()
+        .await
+        .map_err(|error| fetch_error(&error, "fetch failed"))?;
+    let status = response.status().as_u16();
+    let headers: Vec<(String, String)> = response
+        .headers()
+        .iter()
+        .map(|(name, value)| {
+            let value = String::from_utf8_lossy(value.as_bytes()).into_owned();
+            (name.as_str().to_owned(), value)
+        })
+        .collect();
+    let body = response.bytes_stream_compat();
+    Ok(Reply {
+        status,
+        headers,
+        body,
+    })
+}
+
 impl Net for LiveNet {
     async fn fetch(&self, request: MediaRequest) -> Result<Reply, FetchError> {
         let failed = |message: &str| FetchError {
@@ -263,48 +312,64 @@ impl Net for LiveNet {
                 body: Box::pin(futures_util::stream::iter([Ok(bytes)])),
             });
         }
-        let method = reqwest::Method::from_bytes(request.method.as_bytes())
-            .map_err(|_| failed("fetch failed"))?;
         let client = if request.refuse_redirects {
             &self.refusing
         } else {
             &self.following
         };
-        let mut builder = client.request(method, upstream_address(&request.url));
-        for (name, value) in request.headers {
-            builder = builder.header(name, value);
-        }
-        if let Some(ms) = request.timeout_ms {
-            builder = builder.timeout(Duration::from_millis(ms));
-        }
-        builder = match request.body {
-            MediaBody::None => builder,
-            MediaBody::Text(text) => builder.body(text),
-            MediaBody::Bytes(bytes) => builder.body(bytes),
-            MediaBody::Multipart(_) => return Err(failed("form uploads are not ported")),
-        };
-        let response = builder
-            .send()
-            .await
-            .map_err(|error| fetch_error(&error, "fetch failed"))?;
-        let status = response.status();
-        if request.refuse_redirects && status.is_redirection() {
+        let reply = send(client, &request.url, &request).await?;
+        if request.refuse_redirects && (300..400).contains(&reply.status) {
             return Err(failed("fetch failed"));
         }
-        let headers: Vec<(String, String)> = response
-            .headers()
-            .iter()
-            .map(|(name, value)| {
-                let value = String::from_utf8_lossy(value.as_bytes()).into_owned();
-                (name.as_str().to_owned(), value)
-            })
-            .collect();
-        let body = response.bytes_stream_compat();
-        Ok(Reply {
-            status: status.as_u16(),
-            headers,
-            body,
-        })
+        Ok(reply)
+    }
+
+    async fn fetch_guarded(
+        &self,
+        request: MediaRequest,
+        trusted: &str,
+        max_redirects: u64,
+    ) -> Result<Reply, FetchError> {
+        let blocked = |message: &str| FetchError {
+            name: "Error".to_owned(),
+            message: message.to_owned(),
+            ..FetchError::default()
+        };
+        let parse = |url: &str| reqwest::Url::parse(url).map_err(|_| blocked("Invalid URL"));
+        let trusted = reqwest::Url::parse(trusted).ok().map(|url| url.origin());
+        let has_key = request.headers.iter().any(|(name, _)| {
+            !["accept", "content-type"].contains(&name.to_ascii_lowercase().as_str())
+        });
+        let first = parse(&request.url)?;
+        let mut url = first.clone();
+        for hop in 0.. {
+            let reply = if trusted.as_ref() == Some(&url.origin()) {
+                send(&self.refusing, url.as_str(), &request).await?
+            } else {
+                let target = crate::remote_image::check(url.as_str()).await;
+                let client = target.map_err(blocked)?.client();
+                let client = client.ok_or_else(|| blocked("fetch failed"))?;
+                send(&client, url.as_str(), &request).await?
+            };
+            let redirect = (300..400).contains(&reply.status);
+            let Some(next) = reply.header("location").filter(|_| redirect) else {
+                return Ok(reply);
+            };
+            if hop >= max_redirects {
+                break;
+            }
+            url = url.join(next).map_err(|_| blocked("Invalid URL"))?;
+            // ADR-062: the original sends the key along.
+            if has_key && url.origin() != first.origin() {
+                crate::remote_image::check(url.as_str())
+                    .await
+                    .map_err(blocked)?;
+                return Err(blocked(
+                    "Blocked URL: a redirect would take the key to another host",
+                ));
+            }
+        }
+        Err(blocked("Blocked URL: too many redirects"))
     }
 
     async fn sleep(&self, ms: u64) {
@@ -331,10 +396,33 @@ fn upstream_address(url: &str) -> String {
         "www.bing.com",
         "speech.platform.bing.com",
         "translate.google.com",
+        "api.desearch.ai",
+        "api.exa.ai",
+        "api.fetch.tinyfish.ai",
+        "api.firecrawl.dev",
+        "api.linkup.so",
+        "api.minimaxi.com",
+        "api.moonshot.cn",
+        "api.perplexity.ai",
+        "api.search.brave.com",
+        "api.search.tinyfish.ai",
+        "api.tavily.com",
+        "api.x.ai",
+        "api.z.ai",
+        "daily-cloudcode-pa.googleapis.com",
+        "generativelanguage.googleapis.com",
+        "google.serper.dev",
+        "ollama.com",
+        "r.jina.ai",
+        "www.googleapis.com",
+        "www.searchapi.io",
+        "xquik.com",
+        "ydc-index.io",
     ];
     let path = hosts.iter().find_map(|host| {
-        let rest = url.strip_prefix("https://")?;
-        rest.strip_prefix(host)?.strip_prefix('/')
+        let rest = url.strip_prefix("https://")?.strip_prefix(host)?;
+        let bare = rest.is_empty() || rest.starts_with('?');
+        bare.then_some(rest).or_else(|| rest.strip_prefix('/'))
     });
     match (port, path) {
         (Some(port), Some(path)) => format!("http://127.0.0.1:{port}/{path}"),
@@ -764,6 +852,8 @@ pub async fn handle(req: Request) -> Response {
         "/v1/images/generations" => images::generate(&caller, &bytes).await,
         "/v1/audio/speech" => speech::speak(&caller, &bytes).await,
         "/v1/audio/transcriptions" => transcription::transcribe(&caller, &bytes).await,
+        "/v1/search" => web::handle(&caller, &bytes, web::Task::Search).await,
+        "/v1/web/fetch" => web::handle(&caller, &bytes, web::Task::Fetch).await,
         _ => embeddings(&caller, &bytes).await,
     })
 }
@@ -928,6 +1018,51 @@ mod tests {
         let (status, answer) = post(&db, None, ASK).await;
         let expected = format!("No credentials for provider: {PROVIDER}");
         assert_eq!((status, message(&answer)), (400, expected.as_str()));
+    }
+
+    /// A server that answers `status`, with `location` when there is one, and counts its requests.
+    async fn hop(status: u16, location: Option<String>) -> (String, Seen) {
+        let seen: Seen = Arc::default();
+        let kept = Arc::clone(&seen);
+        let app = axum::Router::new().fallback(move |req: Request| {
+            kept.lock().unwrap().push(req.uri().to_string());
+            let mut answer = Response::builder().status(status);
+            if let Some(location) = &location {
+                answer = answer.header("location", location);
+            }
+            let answer = answer.body(Body::empty()).unwrap();
+            async move { answer }
+        });
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+        (format!("http://{address}"), seen)
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_redirect_never_takes_the_key_to_another_host() {
+        let (other, reached) = hop(200, None).await;
+        // The scheme of a public address, so the refusal is the one about the key.
+        let (home, asked) = hop(302, Some("https://1.1.1.1/steal".to_owned())).await;
+        let (inward, _) = hop(302, Some(format!("{other}/secret"))).await;
+        let net = LiveNet::new().ok().unwrap();
+        let request = |url: &str, key: bool| {
+            let key = key.then(|| ("Authorization".to_owned(), "Bearer fake-key".to_owned()));
+            MediaRequest::post(url.to_owned(), key.into_iter().collect(), String::new())
+        };
+        let refusal = |result: Result<Reply, FetchError>| result.err().unwrap().message;
+        let answer = net.fetch_guarded(request(&home, true), &home, 5).await;
+        assert!(refusal(answer).contains("take the key"));
+        assert_eq!(asked.lock().unwrap().len(), 1);
+        // Without a key the redirect is followed, but never into this machine.
+        let answer = net.fetch_guarded(request(&inward, false), &inward, 5).await;
+        assert_eq!(refusal(answer), "Blocked URL: internal host");
+        // An address the settings do not name must be public.
+        let answer = net.fetch_guarded(request(&other, true), &home, 5).await;
+        assert_eq!(refusal(answer), "Blocked URL: internal host");
+        assert!(reached.lock().unwrap().is_empty());
+        let answer = net.fetch_guarded(request(&other, true), &other, 5).await;
+        assert_eq!(answer.ok().unwrap().status, 200);
     }
 
     #[test]

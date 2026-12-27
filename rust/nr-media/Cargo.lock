@@ -873,6 +873,7 @@ dependencies = [
  "regex",
  "serde_json",
  "tokio",
+ "unicode-normalization",
 ]
 
 [[package]]

@@ -160,7 +160,7 @@ fn page(url: &str, headers: Vec<(String, String)>) -> Request {
 }
 
 /// `new URLSearchParams(pairs).toString()`.
-fn form(pairs: &[(&str, &str)]) -> String {
+pub(crate) fn form(pairs: &[(&str, &str)]) -> String {
     let mut out = String::new();
     for (name, value) in pairs {
         if !out.is_empty() {
@@ -417,6 +417,14 @@ mod tests {
                 headers: Vec::new(),
                 body: Box::pin(futures_util::stream::iter([Ok(body.into_bytes())])),
             })
+        }
+        async fn fetch_guarded(
+            &self,
+            request: Request,
+            _trusted: &str,
+            _max_redirects: u64,
+        ) -> Result<Reply, FetchError> {
+            self.fetch(request).await
         }
         async fn sleep(&self, _ms: u64) {}
         fn now_ms(&self) -> f64 {

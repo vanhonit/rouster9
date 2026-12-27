@@ -380,3 +380,10 @@ Status: decided by the user 2026-12-25 ("ok" to the proposed fix), reversible: u
 Context: `handleComboChat` reads a stream until it sees chat text. The events of an image carry none, so with `accept: text/event-stream` a finished image counts as empty and the next member makes it again. The client pays for every member and gets the last image.
 Decision: for images the port looks for the events `partial_image` and `done`. A stream that ends without one still goes to the next member.
 Consequences: a deliberate difference from Node. `media-http-diff.mjs` accepts it for one named case, and only when the second request and its usage row are the whole difference. Progress events before the first image are held back until it arrives or the peek deadline passes, as in Node.
+
+## ADR-062: Web search never sends a saved key to another address
+Status: decided by the user 2026-12-26 ("commit" to the proposed protections), reversible: remove the check in `Params::base` (`nr-media/src/web/request.rs`) and the origin check in `LiveNet::fetch_guarded`
+Context: the original lets a client name the address of a search service in `provider_options.baseUrl` and sends the account's key there, as long as the address is public. It also sends the key along when a search service redirects to another host. Both were shown with a fake key.
+Decision: a request that names an address while a saved key would go with it is refused with 400. A redirect to another origin is refused when the request carries a key. An address saved on the account by the owner keeps working, and so does SearXNG, which has no key. Every address but the configured one must be public, and the connection goes to the address that was checked.
+Consequences: a deliberate difference from Node, which still has both holes. A redirect from `http` to `https` of a saved address is refused too: save the `https` address. While an outbound proxy is set, a changed address is refused, because the proxy would resolve the name again.
+Also different: an error that a fetch service sends as an object reaches the client as its text; the original says "[object Object]" and remembers "Provider error".

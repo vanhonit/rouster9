@@ -106,7 +106,11 @@
         "GET /v1/models/info",
         "OPTIONS /v1/models/info",
         "GET /v1/audio/voices",
-        "OPTIONS /v1/audio/voices"
+        "OPTIONS /v1/audio/voices",
+        "POST /v1/search",
+        "OPTIONS /v1/search",
+        "POST /v1/web/fetch",
+        "OPTIONS /v1/web/fetch"
       ],
       "switch": "RUST_ANYTHING_UNIT_NR_MEDIA"
     },

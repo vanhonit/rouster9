@@ -127,6 +127,15 @@ impl Reply {
 
 pub trait Net: Sync {
     fn fetch(&self, request: Request) -> impl Future<Output = Result<Reply, FetchError>> + Send;
+    /// `fetchPublic` (src/shared/utils/ssrfGuard.js): only the public internet, or the origin of
+    /// `trusted`, which the settings of this server name. Every redirect is checked again. A key is
+    /// never carried to another origin; the original does that (ADR-062).
+    fn fetch_guarded(
+        &self,
+        request: Request,
+        trusted: &str,
+        max_redirects: u64,
+    ) -> impl Future<Output = Result<Reply, FetchError>> + Send;
     fn sleep(&self, ms: u64) -> impl Future<Output = ()> + Send;
     /// `Date.now()`.
     fn now_ms(&self) -> f64;

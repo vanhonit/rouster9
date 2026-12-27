@@ -1628,6 +1628,7 @@ dependencies = [
  "nr-xlate-shared",
  "regex",
  "serde_json",
+ "unicode-normalization",
 ]
 
 [[package]]

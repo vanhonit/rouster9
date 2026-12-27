@@ -8,6 +8,7 @@ use serde_json::{Map, Value, json};
 use super::super::nr_chat_handler::response_from_handler;
 use super::super::nr_console_log as console;
 use super::images::{self, ImageOptions, peek_image};
+use super::web::{self, Task};
 use super::{Caller, MAX_BODY, Stop, error, now_ms, on_db, refused, speech};
 
 /// What one model is asked to make.
@@ -15,6 +16,8 @@ pub(super) enum Kind<'a> {
     Image(&'a ImageOptions),
     /// The `response_format`.
     Speech(&'a str),
+    /// The requested name is a provider, not a model.
+    Web(Task),
 }
 
 impl Kind<'_> {
@@ -22,6 +25,7 @@ impl Kind<'_> {
         match self {
             Self::Image(_) => "IMAGE",
             Self::Speech(_) => "TTS",
+            Self::Web(task) => task.label(),
         }
     }
 
@@ -32,6 +36,9 @@ impl Kind<'_> {
         body: &Value,
         requested: &str,
     ) -> Result<Response, Stop> {
+        if let Self::Web(task) = self {
+            return web::single(caller, body, requested, *task).await;
+        }
         let asked = requested.to_owned();
         let info = on_db(&caller.database, move |db| {
             nr_chat_seams::get_model_info(db, &asked)
@@ -45,6 +52,7 @@ impl Kind<'_> {
         match self {
             Self::Image(options) => images::single(caller, body, provider, model, options).await,
             Self::Speech(format) => speech::single(body, provider, model, format).await,
+            Self::Web(task) => web::single(caller, body, requested, *task).await,
         }
     }
 }
@@ -56,27 +64,36 @@ pub(super) async fn serve(
     requested: &str,
     kind: &Kind<'_>,
 ) -> Result<Response, Stop> {
-    match allowed_combo(caller, requested).await? {
+    let by_provider = matches!(kind, Kind::Web(_));
+    match allowed_combo(caller, requested, by_provider).await? {
         Some((models, settings)) => combo(caller, body, requested, models, &settings, kind).await,
         None => kind.single(caller, body, requested).await,
     }
 }
 
-/// `enforceKeyAccess` for the name the client asked for, then `getComboModels`.
+/// `enforceKeyAccess` or `enforceKeyAccessProvider` for the name the client asked for, then
+/// `getComboModels`.
 async fn allowed_combo(
     caller: &Caller,
     requested: &str,
+    by_provider: bool,
 ) -> Result<Option<(Vec<String>, Value)>, Stop> {
     let (headers, url) = (caller.headers.clone(), caller.url.clone());
     let asked = requested.to_owned();
     let found = on_db(&caller.database, move |db| {
         let now = now_ms() as i64;
         let mut access = nr_chat_seams::get_key_access_context(db, &headers, &url, now)?;
-        let denied = nr_chat_seams::enforce_key_access(db, access.as_mut(), &json!(asked))?;
+        let models = nr_chat_seams::get_combo_models(db, &asked)?;
+        let denied = if by_provider {
+            let combo = models.is_some();
+            nr_chat_seams::enforce_key_access_provider(db, access.as_mut(), &asked, combo)?
+        } else {
+            nr_chat_seams::enforce_key_access(db, access.as_mut(), &json!(asked))?
+        };
         if let Some(denied) = denied {
             return Ok(Err(denied));
         }
-        let Some(models) = nr_chat_seams::get_combo_models(db, &asked)? else {
+        let Some(models) = models else {
             return Ok(Ok(None));
         };
         let models = serde_json::from_value(models).map_err(|error| error.to_string())?;

@@ -73,6 +73,63 @@ async fn resolve(url: &Url) -> Option<SocketAddr> {
     if public { found.first().copied() } else { None }
 }
 
+/// The refusal of a text that is no address.
+pub const INVALID: &str = "Invalid URL";
+const INTERNAL: &str = "Blocked URL: internal host";
+const RESOLVES_INTERNAL: &str = "Blocked URL: hostname resolves to an internal host";
+
+/// An address on the public internet, and where its name leads.
+pub struct Checked {
+    url: Url,
+    target: Option<SocketAddr>,
+}
+
+impl Checked {
+    /// A client that connects to the checked address, whatever the name says by then. `None` when
+    /// the name leads nowhere, or when an outbound proxy would resolve it again by itself.
+    pub fn client(&self) -> Option<reqwest::Client> {
+        if crate::outbound::is_applied() {
+            return None;
+        }
+        reqwest::Client::builder()
+            .no_proxy()
+            .redirect(reqwest::redirect::Policy::none())
+            .resolve(self.url.host_str()?, self.target?)
+            .build()
+            .ok()
+    }
+}
+
+/// `assertPublicUrlResolved` (src/shared/utils/ssrfGuard.js). A name that cannot be resolved passes,
+/// as in the original: whoever asks for it fails by itself.
+pub async fn check(address: &str) -> Result<Checked, &'static str> {
+    let url = Url::parse(address).map_err(|_| INVALID)?;
+    let host = url.host_str().unwrap_or_default().to_lowercase();
+    let host = host.trim_end_matches('.');
+    let names = ["localhost", "ip6-localhost", "ip6-loopback"];
+    let ends = [".internal", ".local", ".localhost"];
+    if names.contains(&host) || ends.iter().any(|end| host.ends_with(end)) {
+        return Err(INTERNAL);
+    }
+    let port = url.port_or_known_default().unwrap_or(443);
+    let literal = host.trim_start_matches('[').trim_end_matches(']');
+    if let Ok(ip) = literal.parse::<IpAddr>() {
+        let target = Some(SocketAddr::new(ip, port));
+        return if is_public(ip) {
+            Ok(Checked { url, target })
+        } else {
+            Err(INTERNAL)
+        };
+    }
+    let found = tokio::net::lookup_host((host, port)).await;
+    let found: Vec<SocketAddr> = found.map(Iterator::collect).unwrap_or_default();
+    if !found.iter().all(|address| is_public(address.ip())) {
+        return Err(RESOLVES_INTERNAL);
+    }
+    let target = found.first().copied();
+    Ok(Checked { url, target })
+}
+
 fn is_public(ip: IpAddr) -> bool {
     match ip {
         IpAddr::V4(ip) => is_public_v4(ip),
@@ -203,6 +260,27 @@ mod tests {
         ] {
             assert!(is_public(ip.parse().unwrap()), "{ip}");
         }
+    }
+
+    #[tokio::test]
+    async fn only_public_pages_pass_the_check() {
+        for address in [
+            "http://127.0.0.1/x",
+            "http://2130706433/",
+            "http://0x7f.1/",
+            "http://localhost./",
+            "http://metadata.google.internal/",
+            "http://printer.local/",
+            "http://[::1]/",
+            "http://[::ffff:127.0.0.1]/",
+            "http://169.254.169.254/latest",
+            "http://user@10.0.0.1/",
+        ] {
+            assert_eq!(check(address).await.err(), Some(INTERNAL), "{address}");
+        }
+        assert_eq!(check("not a url").await.err(), Some(INVALID));
+        let public = check("https://1.1.1.1/x").await.ok().unwrap();
+        assert_eq!(public.target, Some("1.1.1.1:443".parse().unwrap()));
     }
 
     #[tokio::test]

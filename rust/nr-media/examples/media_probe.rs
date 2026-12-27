@@ -104,6 +104,14 @@ impl Net for Scripted {
     async fn fetch(&self, request: Request) -> Result<Reply, FetchError> {
         self.answer(request)
     }
+    async fn fetch_guarded(
+        &self,
+        request: Request,
+        _trusted: &str,
+        _max_redirects: u64,
+    ) -> Result<Reply, FetchError> {
+        self.fetch(request).await
+    }
     async fn sleep(&self, _ms: u64) {}
     fn now_ms(&self) -> f64 {
         (self.clock.fetch_add(TICK_MS, Ordering::Relaxed) + TICK_MS) as f64

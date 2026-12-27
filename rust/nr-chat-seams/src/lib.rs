@@ -625,6 +625,33 @@ pub fn enforce_key_access_resolved(
     Ok((!allowed).then(|| key_access_denied_response(ctx, &label)))
 }
 
+/// `enforceKeyAccessProvider` (src/sse/services/keyAccess.js:198-208): the gate of web search and
+/// web fetch, where the provider is the model.
+pub fn enforce_key_access_provider(
+    db: &mut dyn Db,
+    ctx: Option<&mut KeyAccessContext>,
+    requested: &str,
+    is_combo: bool,
+) -> Result<Option<Denied>, String> {
+    let Some(ctx) = ctx else {
+        return Ok(None);
+    };
+    if let Some(denied) = &ctx.denied {
+        return Ok(Some(denied.clone()));
+    }
+    if !ctx.restricted {
+        return Ok(None);
+    }
+    let sets = allow_sets(db, ctx)?;
+    let allowed = if is_combo {
+        sets.combos.contains(&requested.to_lowercase())
+    } else {
+        let provider = resolve_provider_id(requested).to_lowercase();
+        sets.providers.contains(&provider)
+    };
+    Ok((!allowed).then(|| key_access_denied_response(ctx, requested)))
+}
+
 /// Filter the models endpoint with the same canonical allow sets used for chat.
 /// A restricted key may see a combo independently of its constituent models.
 pub fn filter_models_list_for_key(

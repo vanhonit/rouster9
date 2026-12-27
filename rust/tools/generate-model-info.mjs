@@ -33,6 +33,16 @@ for (const [id, provider] of Object.entries(AI_PROVIDERS)) {
 const write = (file, data) => writeFileSync(new URL(file, import.meta.url), `${JSON.stringify(data)}\n`);
 write("../nr-media/data/model-info.json", { aliases: ALIAS_TO_ID, web, models });
 
+// `/v1/search` and `/v1/web/fetch` (rust/nr-media/src/web.rs). Every provider is named, so an unknown
+// one can be told from one that cannot search.
+const { ANTIGRAVITY_IDE_USER_AGENT } = await import("../../open-sse/providers/shared.js");
+const WEB = ["noAuth", "credentialFallback", "searchConfig", "fetchConfig", "searchViaChat"];
+const providers = Object.fromEntries(Object.entries(AI_PROVIDERS).map(([id, provider]) => [id, pick(provider, WEB)]));
+for (const [id, { searchConfig, searchViaChat }] of Object.entries(providers)) {
+  if (searchConfig && searchViaChat) throw new Error(`${id}: the port has no failover from a search service to a chat`);
+}
+write("../nr-media/data/web.json", { antigravityUserAgent: ANTIGRAVITY_IDE_USER_AGENT, providers });
+
 // open-sse/config/ttsModels.js adds lists that the provider registry, and so the catalog, lacks.
 const catalog = JSON.parse(readFileSync(new URL("../nr-catalog/data/provider_registry.normalized.json", import.meta.url), "utf8"));
 const listed = new Set(catalog.providers.filter(({ models: list }) => list.length).map(({ id }) => id));

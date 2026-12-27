@@ -34,6 +34,14 @@ impl Net for FakeNet {
         })
     }
 
+    async fn fetch_guarded(
+        &self,
+        request: Request,
+        _trusted: &str,
+        _max_redirects: u64,
+    ) -> Result<Reply, FetchError> {
+        self.fetch(request).await
+    }
     async fn sleep(&self, _ms: u64) {}
 
     fn now_ms(&self) -> f64 {
