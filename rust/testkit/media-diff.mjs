@@ -11,6 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { embeddingCases } from "./media-cases/embeddings.mjs";
 import { imageCases } from "./media-cases/images.mjs";
+import { routerCases } from "./media-cases/router.mjs";
 import { speechCases } from "./media-cases/speech.mjs";
 import { formOf, transcriptionCases } from "./media-cases/transcription.mjs";
 
@@ -19,7 +20,7 @@ const flags = new Set(process.argv.slice(2).filter((arg) => arg.startsWith("--")
 const only = process.argv.slice(2).find((arg) => !arg.startsWith("--"));
 const print = console.log.bind(console);
 
-const cases = [...embeddingCases(), ...imageCases(), ...speechCases(), ...transcriptionCases()];
+const cases = [...embeddingCases(), ...imageCases(), ...speechCases(), ...transcriptionCases(), ...routerCases()];
 const ids = new Set(cases.map((test) => test.id));
 if (ids.size !== cases.length) throw new Error("two media cases share an id");
 const wanted = cases.filter((test) => !only || test.id.startsWith(only));
@@ -48,7 +49,23 @@ const speech = ({ body, modelInfo }) => handleTtsCore({ ...modelInfo, input: bod
 const { handleSttCore } = await import("../../open-sse/handlers/sttCore.js");
 const { default: codex } = await import("../../open-sse/providers/registry/codex.js");
 const transcription = ({ body, modelInfo, credentials }) => handleSttCore({ ...modelInfo, formData: formOf(body.parts), credentials, sttConfig: codex.sttConfig });
-const CORES = { embeddings: handleEmbeddingsCore, images: handleImageGenerationCore, speech, transcription };
+const { handleSystemoneCore } = await import("../../open-sse/handlers/systemoneCore.js");
+const { buildChoiceCriteria, extractPromptState, parseSystemOneRouteAnswer } = await import("../../open-sse/services/systemoneRouter.js");
+// `resolveSmartChoice` without the account and the timer (src/sse/services/systemoneRouter.js).
+async function router({ body, modelInfo, credentials, models }) {
+  let route = null;
+  const state = extractPromptState(body);
+  if (models.length > 1 && state) {
+    const instructions = "Which of these configured models is the most appropriate for this request?";
+    const questions = { route: { type: "choice", instructions, criteria: buildChoiceCriteria(models) } };
+    try {
+      const result = await handleSystemoneCore({ body: { model: modelInfo.model, state, questions }, modelInfo, credentials });
+      if (result.success) route = parseSystemOneRouteAnswer(await result.response.json());
+    } catch { /* no decision */ }
+  }
+  return { success: true, response: new Response(Buffer.from(JSON.stringify(route))) };
+}
+const CORES = { embeddings: handleEmbeddingsCore, images: handleImageGenerationCore, speech, transcription, router };
 // A sound is sent as bytes; one character per byte keeps every one of them in the comparison.
 const readable = (body) => (body instanceof Uint8Array ? Buffer.from(body).toString("latin1") : body?.type === "Buffer" ? Buffer.from(body.data).toString("latin1") : body);
 // The speech services keep a token for minutes: every case starts an hour after the one before it.
@@ -59,7 +76,9 @@ const CLOCK_START = 1_700_000_000_000;
 let clock = CLOCK_START;
 Date.now = () => (clock += 150);
 // Request ids are random; the port's probe answers a fixed one.
-const withoutIds = (line) => line.replace(/_reqid=\d+/g, "_reqid=N").replace(/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/g, "ID");
+const withoutIds = (line) => line.replace(/_reqid=\d+/g, "_reqid=N").replace(/(ses_[0-9a-f]{12})[0-9A-Za-z]{14}/g, "$1R")
+  // Half of an emoji at a cut: Rust text cannot hold it.
+  .replace(/\\\\ud[89ab][0-9a-f]{2}(?!\\\\ud[c-f])/g, "\ufffd").replace(/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/g, "ID");
 
 const plain = (value) => (value === undefined ? null : JSON.parse(JSON.stringify(value)));
 
@@ -75,6 +94,7 @@ async function runOriginal(test) {
       body: revive(structuredClone(test.body)),
       modelInfo: { provider: test.provider, model: test.model },
       credentials,
+      models: test.models,
       onCredentialsRefreshed: async (value) => { rows.push({ ev: "refreshed", credentials: plain(value) }); },
       onRequestSuccess: async () => { rows.push({ ev: "success" }); },
       ...(test.kind === "images" && {

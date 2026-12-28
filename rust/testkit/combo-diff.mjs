@@ -130,16 +130,57 @@ for (const models of [three, three.slice(0, 2), three]) add(`rotate-resized-${ru
 add("rotate-no-name", [ok], { name: "", strategy: "round-robin" });
 add("unknown-strategy", [ok], { strategy: "other" });
 
+// ---- smart: the router's scripted answers, over conversations of several requests
+const pick = (choice, confidence = 0.9, probabilities = null) => ({ choice, confidence, probabilities });
+const HOUR = 3600000;
+let talks = 0;
+function talk(id, own, turns) {
+  talks += 1;
+  turns.forEach(([choice, answers = [ok], extra = {}], turn) => add(`smart-${id}-${turn}`, answers, { name: `smart-${id}`, strategy: "smart", own, session: `talk-${talks}`, choice, ...extra }));
+}
+const [a, b, c] = three;
+const policies = [undefined, "", "smart", "SMART", "strict", "per-turn", "smart-switch", "smart-switch-70", "smart-switch-90", "smart-switch-x", "custom", "other", 5];
+for (const smartPolicy of policies) {
+  talk(`policy-${JSON.stringify(smartPolicy)}`, { smartPolicy }, [[pick(b)], [pick(c, 0.75)], [pick(c, 0.85)], [pick(a, 0.95)], [pick(a, null)], [null], [pick("x/y")]]);
+  for (const confidenceThreshold of [0.5, 0, -1, "0.5", 2]) talk(`limit-${JSON.stringify(smartPolicy)}-${confidenceThreshold}`, { smartPolicy, confidenceThreshold }, [[pick(b, 0.6)], [pick(c, 0.4)], [pick(c, 0.6)]]);
+}
+talk("not-sticky", { sessionSticky: false }, [[pick(b)], [pick(c, 0.5)], [null]]);
+talk("sticky-null", { sessionSticky: null }, [[pick(b)], [null]]);
+talk("no-session", {}, [[pick(b), [ok], { session: null }], [null, [ok], { session: null }]]);
+talk("no-settings", null, [[pick(b)], [null]]);
+talk("unsure-first", {}, [[pick(b, 0.5)], [pick(b, null)], [null]]);
+talk("ranked", {}, [[pick(b, 0.9, { [a]: 0.1, [c]: 0.3 }), [fail(500), fail(500), ok]], [pick(b, 0.9, { [c]: 0.3 }), [fail(500), fail(500), ok]], [pick(a, 0.9, {}), [fail(500), fail(500), ok]]]);
+for (const [id, answer] of Object.entries({ 500: fail(500), 400: fail(400, "bad field"), 401: fail(401), thrown: { throw: "gone" }, zero, empty: sse([chat({}, "stop")]) })) {
+  talk(`fails-${id}`, { smartPolicy: "strict" }, [[pick(b)], [null, [answer, ok]], [pick(c)], [null]]);
+  talk(`other-fails-${id}`, { smartPolicy: "strict" }, [[pick(b)], [null, [fail(500), answer, ok]], [null]]);
+}
+talk("filtered", { smartPolicy: "strict" }, [[pick(b)], [null, [sse([chat({}, "content_filter")])]], [null]]);
+talk("first-fails", { smartPolicy: "strict" }, [[pick(b), [fail(500), ok]], [pick(c)], [null]]);
+talk("expires", { smartPolicy: "strict" }, [[pick(b)], [null, [ok], { later: 1.5 * HOUR }], [null, [ok], { later: 3.4 * HOUR }], [pick(c), [ok], { later: 5.5 * HOUR }]]);
+talk("member-gone", { smartPolicy: "strict" }, [[pick(b)], [pick(c), [ok], { models: [a, c] }], [null]]);
+talk("twice", { smartPolicy: "strict" }, [[pick(b), [ok], { models: [a, b, b] }], [null, [fail(500), ok], { models: [a, b, b] }]]);
+talk("needs-image", {}, [[pick(blind[0]), [ok], { body: image, models: blind }], [null, [ok], { models: blind }]]);
+
 // ---------------------------------------------------------------- the original
 const { handleComboChat } = await import("../../open-sse/services/combo.js");
 console.log = () => {};
-Date.now = () => NOW;
+let later = 0;
+Date.now = () => NOW + later;
 const realTimeout = globalThis.setTimeout;
 const quiet = { info() {}, warn() {}, debug() {}, error() {} };
 
 async function original(run) {
   const calls = [];
   const waits = [];
+  let asked = 0;
+  later = run.later ?? 0;
+  const own = run.own || {};
+  // As src/sse/handlers/chat.js passes them.
+  const smart = run.strategy === "smart" && {
+    sessionId: run.session, smartPolicy: own.smartPolicy || "smart", sessionSticky: own.sessionSticky !== false,
+    confidenceThreshold: typeof own.confidenceThreshold === "number" ? own.confidenceThreshold : 0.8,
+    resolveSmartChoice: async () => { asked += 1; return structuredClone(run.choice); },
+  };
   globalThis.setTimeout = (fn, ms, ...args) => {
     if (ms === DEADLINE) return realTimeout(fn, run.answers.some((a) => a.stall) ? 20 : 60000, ...args);
     waits.push(ms);
@@ -156,17 +197,17 @@ async function original(run) {
       : a.body;
     return new Response(body, { status: a.status, statusText: a.statusText ?? "", headers: { ...a.headers, "x-member": String(index) } });
   };
-  const response = await handleComboChat({ body: structuredClone(run.body), models: run.models, handleSingleModel, log: quiet, comboName: run.name, comboStrategy: run.strategy, comboStickyLimit: run.sticky });
+  const response = await handleComboChat({ body: structuredClone(run.body), models: run.models, handleSingleModel, log: quiet, comboName: run.name, comboStrategy: run.strategy, comboStickyLimit: run.sticky, ...smart });
   globalThis.setTimeout = realTimeout;
   const member = response.headers.get("x-member");
-  if (member === null) return { calls, waits, result: { status: response.status, headers: [...response.headers], body: JSON.parse(await response.text()) } };
+  if (member === null) return { calls, waits, asked, result: { status: response.status, headers: [...response.headers], body: JSON.parse(await response.text()) } };
   // A member's own answer must come through complete, also after the peek.
   const a = run.answers[member];
   if (!a.stall) {
     const expected = a.sse ? Buffer.concat(a.sse.map((chunk) => Buffer.from(chunk))) : Buffer.from(a.body);
     if (!expected.equals(Buffer.from(await response.arrayBuffer()))) throw new Error(`${run.id}: the original changed a member's answer`);
   }
-  return { calls, waits, result: { member: Number(member) } };
+  return { calls, waits, asked, result: { member: Number(member) } };
 }
 
 const expected = [];

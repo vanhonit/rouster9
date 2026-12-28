@@ -4,6 +4,8 @@ use crate::seams::HandlerSeams;
 use serde_json::{Value, json};
 use std::collections::BTreeSet;
 
+use nr_xlate_shared::utils_session_manager::conversation_session;
+
 /// JavaScript `value || fallback`: a missing or falsy value (`""`, `0`, `false`, `null`) gives
 /// the fallback.
 fn js_or(value: Option<&Value>, fallback: Value) -> Value {
@@ -27,7 +29,7 @@ pub enum HandlerOutcome {
     Response(Value),
     /// Several models may serve the request: the caller drives [`crate::combo::ComboRun`] and
     /// sends each member through [`handle_single_model`].
-    Combo(ComboPlan),
+    Combo(Box<ComboPlan>),
 }
 
 /// The arguments of `handleComboChat` (chat.js:134-184).
@@ -41,6 +43,8 @@ pub struct ComboPlan {
     pub adapters: Vec<String>,
     /// `settings.comboStrategies[name]`; `null` for a single model.
     pub own: Value,
+    /// The conversation, when the client names it or it can be told by its text; smart only.
+    pub session: Option<String>,
     pub api_key: Option<String>,
 }
 
@@ -68,6 +72,7 @@ impl ComboPlan {
 
 /// chat.js:105-184: the models that may serve the request, when there is more than one way.
 fn combo_plan(
+    headers: &Value,
     body: &Value,
     name: &str,
     settings: &Value,
@@ -125,6 +130,10 @@ fn combo_plan(
     if is_combo && strategy == "fusion" {
         (models, adapters) = (members, Vec::new());
     }
+    // The original makes up an id where there is none; nothing can find that one again.
+    let session = (strategy == "smart")
+        .then(|| conversation_session(headers, body, &Value::Null, ""))
+        .flatten();
     Ok(Some(ComboPlan {
         name: name.to_owned(),
         models,
@@ -132,6 +141,7 @@ fn combo_plan(
         sticky_limit,
         adapters,
         own,
+        session,
         api_key: api_key.map(str::to_owned),
     }))
 }
@@ -252,6 +262,7 @@ pub fn handle_chat_with_seams(
         }
     }
     let plan = combo_plan(
+        &raw["headers"],
         &body,
         model_str,
         &settings,
@@ -261,7 +272,7 @@ pub fn handle_chat_with_seams(
     )
     .map_err(HandlerError::Unsupported)?;
     if let Some(plan) = plan {
-        return Ok(HandlerOutcome::Combo(plan));
+        return Ok(HandlerOutcome::Combo(Box::new(plan)));
     }
     handle_single_model(request, &raw, &body, model_str, api_key.as_deref(), seams)
 }

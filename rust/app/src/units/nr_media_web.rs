@@ -141,9 +141,10 @@ async fn with_accounts(
     loop {
         let mut owner = provider;
         let (mut selected, mut used) =
-            next_account(caller, provider, &lock, &excluded, None).await?;
+            next_account(&caller.database, provider, &lock, &excluded, None).await?;
         if let Some(other) = fallback.filter(|_| selected.is_null()) {
-            (selected, used) = next_account(caller, other, &lock, &excluded, None).await?;
+            (selected, used) =
+                next_account(&caller.database, other, &lock, &excluded, None).await?;
             owner = other;
         }
         if nr_jsw::truthy(&selected["allRateLimited"]) {

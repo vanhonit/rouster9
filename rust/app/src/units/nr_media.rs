@@ -30,6 +30,8 @@ mod combo;
 mod images;
 #[path = "nr_media_lookup.rs"]
 pub(super) mod lookup;
+#[path = "nr_media_router.rs"]
+pub(super) mod router;
 #[path = "nr_media_speech.rs"]
 mod speech;
 #[path = "nr_media_transcription.rs"]
@@ -413,6 +415,8 @@ fn upstream_address(url: &str) -> String {
         "generativelanguage.googleapis.com",
         "google.serper.dev",
         "ollama.com",
+        "opencode.ai",
+        "openrouter.ai",
         "r.jina.ai",
         "www.googleapis.com",
         "www.searchapi.io",
@@ -550,7 +554,7 @@ impl Account for LiveAccount {
 
 /// `getProviderCredentials`, then `checkAndRefreshToken`: the account as stored, and as used.
 async fn next_account(
-    caller: &Caller,
+    database: &Arc<Database>,
     provider: &str,
     model: &str,
     excluded: &[Value],
@@ -560,7 +564,7 @@ async fn next_account(
     let excluded = Value::Array(excluded.to_vec());
     let options = json!({"preferredConnectionId": preferred});
     let handle = Handle::current();
-    on_db(&caller.database, move |db| {
+    on_db(database, move |db| {
         let selected = nr_chat_seams::get_provider_credentials(
             db,
             &provider,
@@ -649,7 +653,7 @@ async fn with_accounts(
     let mut last: Option<(u16, String)> = None;
     loop {
         let (selected, mut used) =
-            next_account(caller, provider, model, &excluded, preferred).await?;
+            next_account(&caller.database, provider, model, &excluded, preferred).await?;
         if nr_jsw::truthy(&selected["allRateLimited"]) {
             return Ok(all_limited(&selected, &target, last.as_ref()));
         }

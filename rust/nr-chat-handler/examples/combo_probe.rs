@@ -1,5 +1,6 @@
 //! Runs the scenarios of rust/testkit/combo-diff.mjs through `ComboRun`.
 use nr_chat_handler::combo::{ComboRun, Observed, PeekState, Step};
+use nr_chat_handler::smart::Smart;
 use serde_json::{Value, json};
 
 const NOW: f64 = 1_700_000_000_000.0;
@@ -45,14 +46,29 @@ fn observe(run: &mut ComboRun, answer: &Value) -> Result<(), String> {
 
 fn run_one(request: &Value) -> Result<Value, String> {
     let models = serde_json::from_value(request["models"].clone()).map_err(|e| e.to_string())?;
-    let mut run = ComboRun::new(
-        &request["body"],
-        models,
-        text(&request["name"]),
-        text(&request["strategy"]),
-        &request["sticky"],
-        nr_chat_seams::js_date_get_time,
-    )?;
+    let (body, name) = (&request["body"], text(&request["name"]));
+    let date = nr_chat_seams::js_date_get_time;
+    let mut asked = 0;
+    let mut run = if request["strategy"] == "smart" {
+        let now = NOW + request["later"].as_f64().unwrap_or(0.0);
+        let smart = Smart::new(
+            name,
+            models,
+            request["session"].as_str(),
+            &request["own"],
+            now,
+        );
+        let choice = if smart.asks_router() {
+            asked += 1;
+            request["choice"].clone()
+        } else {
+            Value::Null
+        };
+        ComboRun::in_order(body, smart.order(&choice, now)?, date)?
+    } else {
+        let strategy = text(&request["strategy"]);
+        ComboRun::new(body, models, name, strategy, &request["sticky"], date)?
+    };
     let (mut calls, mut waits) = (Vec::new(), Vec::new());
     let made = loop {
         match run.next_step(NOW) {
@@ -66,7 +82,7 @@ fn run_one(request: &Value) -> Result<Value, String> {
             Step::Answer(answer) => break answer,
         }
     };
-    Ok(json!({"calls": calls, "waits": waits, "result": made}))
+    Ok(json!({"calls": calls, "waits": waits, "asked": asked, "result": made}))
 }
 
 fn main() {

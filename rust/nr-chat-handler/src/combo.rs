@@ -1,6 +1,6 @@
 //! The fallback loop of `handleComboChat` (open-sse/services/combo.js) as a state machine: it
-//! decides, the caller sends the requests, reads the streams and waits. Strategies `fallback` and
-//! `round-robin`. Proof: rust/testkit/combo-diff.mjs.
+//! decides, the caller sends the requests, reads the streams and waits. The order of a `smart` combo
+//! comes from [`crate::smart`]. Proof: rust/testkit/combo-diff.mjs.
 use std::collections::HashMap;
 use std::sync::{LazyLock, Mutex, PoisonError};
 
@@ -15,6 +15,7 @@ use nr_xlate_shared::utils_claude_cloaking::classify_claude_error_at;
 use serde_json::{Value, json};
 
 use crate::error_response::unavailable_response;
+use crate::smart::{self, Held, Ordered};
 
 /// `EMPTY_PEEK_DEADLINE_MS` (runtimeConfig.js:64): how long a stream may show no content.
 pub fn peek_deadline() -> std::time::Duration {
@@ -56,12 +57,14 @@ pub fn rotate(mut models: Vec<String>, name: &str, strategy: &str, sticky: &Valu
 pub fn reset_rotation(name: &str) {
     let mut table = ROTATION.lock().unwrap_or_else(PoisonError::into_inner);
     table.remove(name);
+    smart::forget_combo(name);
 }
 
 /// `resetComboRotation()`, after a strategy setting changed.
 pub fn reset_rotations() {
     let mut table = ROTATION.lock().unwrap_or_else(PoisonError::into_inner);
     table.clear();
+    smart::forget_all();
 }
 
 /// What a combo member gave back.
@@ -101,11 +104,13 @@ pub struct ComboRun {
     last_status: Option<i64>,
     retry_after: Value,
     request_scoped: Option<usize>,
+    /// The model a smart combo keeps this conversation on.
+    held: Option<Held>,
     /// `new Date(value).getTime()`; `None` is an invalid date.
     date_ms: fn(&Value) -> Option<f64>,
 }
 
-/// The strategies this module runs.
+/// The strategies whose order [`ComboRun::new`] knows by itself.
 pub fn supports(strategy: &str) -> bool {
     !["smart", "fusion"].contains(&strategy)
 }
@@ -122,9 +127,26 @@ impl ComboRun {
         if !supports(strategy) {
             return Err(format!("combo strategy {strategy} is not ported"));
         }
+        let models = rotate(models, name, strategy, sticky);
+        Self::in_order(
+            body,
+            Ordered {
+                models,
+                held: None,
+                why: String::new(),
+            },
+            date_ms,
+        )
+    }
+
+    /// The members in the order a strategy gave them; the ones that can serve the request first.
+    pub fn in_order(
+        body: &Value,
+        order: Ordered,
+        date_ms: fn(&Value) -> Option<f64>,
+    ) -> Result<Self, String> {
         let required = detect_required_capabilities(body.clone())?;
-        let rotated = rotate(models, name, strategy, sticky);
-        let ordered = reorder_by_capabilities(json!(rotated), required)?;
+        let ordered = reorder_by_capabilities(json!(order.models), required)?;
         let models = serde_json::from_value(ordered).map_err(|error| error.to_string())?;
         Ok(Self {
             models,
@@ -135,6 +157,7 @@ impl ComboRun {
             last_status: None,
             retry_after: Value::Null,
             request_scoped: None,
+            held: order.held,
             date_ms,
         })
     }
@@ -234,6 +257,7 @@ impl ComboRun {
         if rule["requestScoped"] == true {
             self.request_scoped.get_or_insert(self.index);
         } else if !is_claude && rule["shouldFallback"] != true {
+            self.release();
             self.serve();
             return Ok(());
         } else if let Some(cooldown) = rule["cooldownMs"].as_f64()
@@ -261,7 +285,15 @@ impl ComboRun {
         self.done = Some(Step::Member(self.index));
     }
 
+    /// The current member failed: its conversation is no longer bound to it.
+    fn release(&self) {
+        if let Some(held) = &self.held {
+            held.release_if(&self.models[self.index]);
+        }
+    }
+
     fn advance(&mut self, error: &str, status: i64) {
+        self.release();
         self.last_error = Some(error.to_owned());
         self.last_status.get_or_insert(status);
         self.index += 1;
@@ -456,7 +488,7 @@ mod tests {
     }
 
     #[test]
-    fn smart_and_fusion_are_refused() {
+    fn smart_and_fusion_need_their_own_order() {
         for strategy in ["smart", "fusion"] {
             let models = vec!["a/1".to_owned(), "b/2".to_owned()];
             let run = ComboRun::new(&json!({}), models, "x", strategy, &json!(1), |_| None);

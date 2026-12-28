@@ -220,6 +220,26 @@ async fn transcribe(test: &Value, net: &Scripted) -> Result<Outcome, Thrown> {
     })
 }
 
+/// `resolveSmartChoice` without the account: the decision, or `null`.
+async fn route(test: &Value, provider: &str, model: &str, net: &Scripted) -> Outcome {
+    use nr_media::systemone::{decide, question};
+    let models: Vec<String> = serde_json::from_value(test["models"].clone()).unwrap_or_default();
+    let route = match question(&test["body"], &models) {
+        Ok(Some(question)) => decide(&question, provider, model, &test["credentials"], net)
+            .await
+            .unwrap_or(Value::Null),
+        _ => Value::Null,
+    };
+    Outcome::Done {
+        response: MediaResponse {
+            status: 200,
+            headers: Vec::new(),
+            body: Payload::Bytes(nr_jsw::stringify(&route).into_bytes()),
+        },
+        usage: None,
+    }
+}
+
 async fn run(test: &Value) -> Value {
     let net = Arc::new(Scripted {
         clock: AtomicU64::new(CLOCK_START),
@@ -267,6 +287,7 @@ async fn run(test: &Value) -> Value {
             nr_media::speech::handle(input, provider, model, format, &*net, &tokens).await
         }
         Some("transcription") => transcribe(test, &net).await,
+        Some("router") => Ok(route(test, provider, model, &net).await),
         other => Err(Thrown {
             name: "Error".to_owned(),
             message: format!("NOT_PORTED {other:?}"),

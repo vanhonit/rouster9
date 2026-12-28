@@ -11,7 +11,7 @@ starts here, then reads `MAP.md`, `DECISIONS.md`, `RULES.md` and `GLOSSARY.md`, 
 - **2026-12-22, combos and image requests are open, uncommitted.** `nr-chat-handler/src/combo.rs` is
   `handleComboChat` as a state machine (`fallback`, `round-robin`); `app/src/units/nr_chat_combo.rs` sends the
   members, peeks the streams and waits. Every member passes the gate BEFORE the first request: one that
-  Rust cannot serve sends the whole combo to Node (standalone: 501). `smart` and `fusion` are refused. The
+  Rust cannot serve sends the whole combo to Node (standalone: 501). `smart` and `fusion` came later: `smart.rs`, `fusion.rs`, proof `combo-http-diff.mjs`. The
   rotation is one table for the process; the ported `get_rotated_models` keeps it per thread, so do not
   call that one from the server. The capacity adapter runs through the same loop, but its default model
   is an `oc/` one, which the gate refuses. Proof: `combo-diff.mjs` 176/176, 4 app tests over HTTP, F3 37/37 (3 new image

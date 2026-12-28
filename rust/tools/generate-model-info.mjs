@@ -43,6 +43,23 @@ for (const [id, { searchConfig, searchViaChat }] of Object.entries(providers)) {
 }
 write("../nr-media/data/web.json", { antigravityUserAgent: ANTIGRAVITY_IDE_USER_AGENT, providers });
 
+// The routers of smart combos (rust/nr-media/src/systemone.rs). A model is named only when it differs
+// from its own id or cannot choose.
+const { PROVIDER_MEDIA } = await import("../../open-sse/providers/index.js");
+const { getModelMeta, getModelUpstreamId } = await import("../../open-sse/config/providerModels.js");
+const { DEFAULT_SYSTEMONE_ROUTER_MODEL } = await import("../../open-sse/services/systemoneRouter.js");
+const routers = {};
+for (const [id, { systemoneConfig }] of Object.entries(PROVIDER_MEDIA)) {
+  if (!systemoneConfig) continue;
+  const known = {};
+  for (const { id: model } of PROVIDER_MODELS[id] ?? []) {
+    const [upstreamModelId, payloadShape] = [getModelUpstreamId(id, model), getModelMeta(id, model)?.payloadShape];
+    if (upstreamModelId !== model || payloadShape) known[model] = { upstreamModelId, payloadShape };
+  }
+  routers[id] = { ...pick(systemoneConfig, ["baseUrl", "path", "headers"]), models: known };
+}
+write("../nr-media/data/systemone.json", { defaultRouter: DEFAULT_SYSTEMONE_ROUTER_MODEL, providers: routers });
+
 // open-sse/config/ttsModels.js adds lists that the provider registry, and so the catalog, lacks.
 const catalog = JSON.parse(readFileSync(new URL("../nr-catalog/data/provider_registry.normalized.json", import.meta.url), "utf8"));
 const listed = new Set(catalog.providers.filter(({ models: list }) => list.length).map(({ id }) => id));
@@ -53,4 +70,4 @@ for (const [key, list] of Object.entries(models)) {
   voices[key] = list.map(({ id }) => id);
 }
 write("../nr-catalog/data/tts-voices.json", voices);
-console.log(`${Object.keys(models).length} lists, ${Object.keys(web).length} web providers, voices of ${Object.keys(voices).join(", ")}`);
+console.log(`${Object.keys(models).length} lists, ${Object.keys(web).length} web providers, ${Object.keys(routers).length} routers, voices of ${Object.keys(voices).join(", ")}`);

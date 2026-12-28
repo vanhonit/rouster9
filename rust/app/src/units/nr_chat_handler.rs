@@ -858,7 +858,7 @@ enum RunOutcome {
     /// retained upstream body (`pipeWithDisconnect`, streamHandler.js:195-259).
     Stream(Value, Box<PumpJob>),
     /// Rust answers through the combo loop of `nr_chat_combo`; nothing is sent yet.
-    Combo(nr_chat_handler::ComboPlan),
+    Combo(Box<nr_chat_handler::ComboPlan>),
 }
 
 /// One member of an admitted combo: `handleSingleModelChat(body, model, ...)`.
@@ -949,9 +949,9 @@ fn run_handler(
     if member.is_none()
         && let Ok(nr_chat_handler::HandlerOutcome::Combo(plan)) = outcome
     {
-        return match nr_chat_combo::admit(&shared, plan, alone) {
+        return match nr_chat_combo::admit(&shared, *plan, alone) {
             _ if shared.borrow().failed => RunOutcome::Original(READ_FAILED.to_owned()),
-            Ok(plan) => RunOutcome::Combo(plan),
+            Ok(plan) => RunOutcome::Combo(Box::new(plan)),
             Err(reason) => {
                 std::eprintln!("[RUST-CHAT] deferred to Node: {reason}");
                 RunOutcome::Original(reason)
@@ -1728,7 +1728,7 @@ async fn handle_switched(
                 url,
                 input,
                 gate: gate_env,
-                plan,
+                plan: *plan,
             })
             .await
         }
@@ -2852,14 +2852,10 @@ mod tests {
         assert_eq!((answer.0, answer.1.as_str()), PROXIED);
         // A judge Rust cannot serve is refused before the panel is paid for.
         let own = json!({"team": {"judgeModel": "claude/claude-sonnet-4-5"}});
-        for settings in [
-            json!({"comboStrategy": "smart"}),
-            json!({"comboStrategy": "fusion", "comboStrategies": own}),
-        ] {
-            call("updateSettings", settings.clone());
-            let answer = post_live(&db, true, combo_body(false)).await;
-            assert_eq!((answer.0, answer.1.as_str()), PROXIED, "{settings}");
-        }
+        let settings = json!({"comboStrategy": "fusion", "comboStrategies": own});
+        call("updateSettings", settings);
+        let answer = post_live(&db, true, combo_body(false)).await;
+        assert_eq!((answer.0, answer.1.as_str()), PROXIED);
         assert!(seen.lock().unwrap().is_empty());
         nr_db::runtime::reset();
     }
@@ -2944,6 +2940,65 @@ mod tests {
         );
         tokio::time::sleep(std::time::Duration::from_millis(1200)).await;
         assert_eq!(usage_rows(&db), 5);
+        nr_db::runtime::reset();
+    }
+
+    /// The router picks the member, a conversation keeps it, and without a router the normal order
+    /// serves.
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_smart_combo_follows_its_router() {
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let (one, one_seen) = slow_upstream("words of one", 1).await;
+        let (two, two_seen) = slow_upstream("words of two", 1).await;
+        let route = json!({"answers": {"route": {"choice": "two/gpt-test", "confidence": 0.9}}});
+        let (router, router_seen) = fake_upstream(200, &route.to_string()).await;
+        let db = combo_database(&temp, [&one, &two], "smart");
+        let call = |name: &str, value: Value| db.call(name, &[value]).unwrap().unwrap();
+        let ways = |extra: Value| {
+            let mut own = json!({"routerModel": "nace/drex"});
+            for (name, value) in extra.as_object().unwrap() {
+                own[name] = value.clone();
+            }
+            call("updateSettings", json!({"comboStrategies": {"team": own}}));
+        };
+        let count = |seen: &Arrivals| seen.lock().unwrap().len();
+        let mut body = combo_body(false);
+        body["metadata"] = json!({"user_id": "smart-test-conversation"});
+
+        // No account for the router yet: the normal order.
+        ways(json!({"smartPolicy": "strict"}));
+        let (status, answer) = post_live(&db, true, body.clone()).await;
+        assert_eq!(status, 200, "{answer}");
+        assert!(answer.contains("words of one"), "{answer}");
+
+        call(
+            "createProviderConnection",
+            json!({"provider": "nace", "authType": "apikey", "name": "router",
+                "apiKey": FAKE_KEY, "isActive": true, "providerSpecificData": {"baseUrl": router}}),
+        );
+        for _ in 0..2 {
+            let (status, answer) = post_live(&db, true, body.clone()).await;
+            assert_eq!(status, 200, "{answer}");
+            assert!(answer.contains("words of two"), "{answer}");
+        }
+        // Strict: the second request of the conversation did not ask again.
+        assert_eq!(router_seen.lock().unwrap().len(), 1);
+        assert_eq!((count(&one_seen), count(&two_seen)), (1, 2));
+
+        // Without a conversation to tell apart, every request asks.
+        for _ in 0..2 {
+            post_live(&db, true, combo_body(false)).await;
+        }
+        assert_eq!(router_seen.lock().unwrap().len(), 3);
+        // Not sure enough: the normal order.
+        ways(json!({"smartPolicy": "custom", "confidenceThreshold": 0.95}));
+        let (_, answer) = post_live(&db, true, combo_body(false)).await;
+        assert!(answer.contains("words of one"), "{answer}");
         nr_db::runtime::reset();
     }
 

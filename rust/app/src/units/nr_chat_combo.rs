@@ -12,9 +12,11 @@ use nr_chat_handler::combo::{ComboRun, Observed, PeekState, Step, peek_deadline,
 use nr_chat_handler::fusion::{
     Fusion, Next, Quorum, Settled, chosen_judge, panel_body, panel_text,
 };
+use nr_chat_handler::smart::{Ordered, Smart};
 use serde_json::{Map, Value};
 
 use super::super::nr_console_log as console;
+use super::super::nr_media::router;
 use super::nr_chat_gate::NO_CONNECTIONS;
 use super::{
     Database, GateEnv, Member, PumpJob, READ_FAILED, RunOutcome, SendLogger, Shared, StdoutLogger,
@@ -23,6 +25,7 @@ use super::{
 };
 
 const FUSION: &str = "fusion";
+const SMART: &str = "smart";
 /// The largest answer of a panel member that is read.
 const MAX_ANSWER: usize = 64 * 1024 * 1024;
 
@@ -45,7 +48,7 @@ pub(super) fn admit(
     alone: bool,
 ) -> Result<ComboPlan, String> {
     let fusion = plan.strategy == FUSION;
-    if !fusion && !supports(&plan.strategy) {
+    if !fusion && plan.strategy != SMART && !supports(&plan.strategy) {
         return Err(format!("combo strategy {} is not ported", plan.strategy));
     }
     with_db(shared, Err(READ_FAILED.to_owned()), |db, live| {
@@ -117,14 +120,6 @@ pub(super) async fn serve(job: ComboJob) -> Response {
 
 async fn drive(job: ComboJob) -> Result<Response, String> {
     let plan = &job.plan;
-    let mut run = ComboRun::new(
-        &job.input["body"],
-        plan.models.clone(),
-        &plan.name,
-        &plan.strategy,
-        &plan.sticky_limit,
-        nr_chat_seams::js_date_get_time,
-    )?;
     job.gate.committed.store(true, Ordering::SeqCst);
     std::eprintln!("[RUST-CHAT] answered by Rust: combo {}", plan.name);
     console::info(
@@ -137,6 +132,20 @@ async fn drive(job: ComboJob) -> Result<Response, String> {
             nr_jsw::js_to_string(&plan.sticky_limit),
         ),
     );
+    let (body, date) = (&job.input["body"], nr_chat_seams::js_date_get_time);
+    let mut run = if plan.strategy == SMART {
+        ComboRun::in_order(body, route(&job).await?, date)?
+    } else {
+        let (strategy, sticky) = (&plan.strategy, &plan.sticky_limit);
+        ComboRun::new(
+            body,
+            plan.models.clone(),
+            &plan.name,
+            strategy,
+            sticky,
+            date,
+        )?
+    };
     let mut answers = Vec::new();
     loop {
         match run.next_step(now_ms()) {
@@ -158,6 +167,22 @@ async fn drive(job: ComboJob) -> Result<Response, String> {
             }
         }
     }
+}
+
+/// combo.js:373-450: the order the router model gives, or the one the conversation already has.
+async fn route(job: &ComboJob) -> Result<Ordered, String> {
+    let plan = &job.plan;
+    let (models, session) = (plan.models.clone(), plan.session.as_deref());
+    let smart = Smart::new(&plan.name, models, session, &plan.own, now_ms());
+    let choice = if smart.asks_router() {
+        let router = &plan.own["routerModel"];
+        router::choose(&job.database, &job.input["body"], &plan.models, router).await
+    } else {
+        Value::Null
+    };
+    let ordered = smart.order(&choice, now_ms())?;
+    console::info("COMBO", &format!("smart-router: {}", ordered.why));
+    Ok(ordered)
 }
 
 /// `handleFusionChat`: everyone at once, then the judge.

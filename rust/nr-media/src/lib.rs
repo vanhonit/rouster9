@@ -11,6 +11,7 @@ pub mod model_info;
 pub mod net;
 pub mod outcome;
 pub mod speech;
+pub mod systemone;
 pub mod transcription;
 pub mod voices;
 pub mod web;

@@ -5,6 +5,7 @@ mod error_response;
 pub mod fusion;
 mod handler;
 pub mod seams;
+pub mod smart;
 pub use error_response::{error_response, unavailable_response};
 pub use handler::{
     ComboPlan, HandlerError, HandlerOutcome, client_raw_request, handle_chat_with_seams,
