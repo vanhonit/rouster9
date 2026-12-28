@@ -8,12 +8,13 @@ use std::time::{Duration, Instant};
 
 use nr_catalog::Catalog;
 use nr_catalog::overlay::{self, Declared, Overlay};
-use nr_catalog::sync::{URL, VERSION, build, slim};
+use nr_catalog::sync::{URL, VERSION, build, slim, thinking};
 use nr_db::js;
 use serde_json::{Map, Value, json};
 use tokio::runtime::Handle;
 
 use super::super::nr_manage::js_now;
+use super::super::nr_probe::nr_model_discovery;
 use super::fetch_raw;
 use crate::db::Database;
 
@@ -165,6 +166,7 @@ fn download(handle: &Handle, data_dir: &str, known: Option<String>) -> Result<Va
     file.insert("etag".into(), json!(etag));
     file.insert("syncedAt".into(), json!(js_now()));
     file.extend(built);
+    file.insert("thinking".into(), thinking(&upstream, &tables));
     let text = Value::Object(file).to_string();
     write_atomic(&catalog_file(data_dir), &text)?;
     let raw = Path::new(data_dir).join("model-catalog-raw.json");
@@ -195,7 +197,13 @@ fn restore(data_dir: &str) {
     };
     let mut state = state();
     state.etag = or(&parsed["etag"], Value::Null);
-    state.file_version = or(&parsed["v"], json!(1));
+    // A file from before the thinking rules is downloaded again, unchanged upstream or not.
+    let version = or(&parsed["v"], json!(1));
+    state.file_version = if parsed["thinking"].is_object() {
+        version
+    } else {
+        json!(0)
+    };
     state.last_sync = json!(written.map(|time| time.as_millis() as u64));
 }
 
@@ -255,12 +263,21 @@ pub(crate) fn start(database: &Arc<Database>) {
         return;
     }
     restore(&data_dir);
+    let database = Arc::clone(database);
     tokio::spawn(async move {
         let mut delay = STARTUP_DELAY;
         loop {
             tokio::time::sleep(delay).await;
             let (handle, data_dir) = (handle.clone(), data_dir.clone());
-            let done = tokio::task::spawn_blocking(move || sync(&handle, &data_dir)).await;
+            let database = Arc::clone(&database);
+            let round = move || {
+                let done = sync(&handle, &data_dir)?;
+                if let Err(error) = nr_model_discovery::run(&database, &handle, &data_dir) {
+                    eprintln!("[newModels] {error}");
+                }
+                Some(done)
+            };
+            let done = tokio::task::spawn_blocking(round).await;
             delay = match done {
                 Ok(Some(_)) => INTERVAL,
                 _ => RETRY_DELAY,

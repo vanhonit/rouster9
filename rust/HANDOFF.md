@@ -6,6 +6,12 @@ starts here, then reads `MAP.md`, `DECISIONS.md`, `RULES.md` and `GLOSSARY.md`, 
 
 ## Where the port stands
 
+- **2026-12-28, new models without a release (not in the original).** After the daily models.dev sync,
+  `nr_catalog::sync::thinking` keeps the efforts of models no table lists, and `nr_model_discovery.rs` asks each
+  active account for its models and saves later arrivals as custom models. The first list is only remembered
+  (`model-discovery.json` in the data folder). Skipped: OpenRouter, and providers without a list address.
+  The Claude and Codex requests of the server itself have not run against real accounts yet.
+
 - **2026-12-28, model data of v0.6.5 taken into Node and Rust, without its features.** Capabilities, prices,
   thinking levels and 43 provider lists (Opus 5.6, Sonnet 5.6, GPT-6.x, GLM-5.4, Muse Ember). Left out: saved
   thinking, live CodeBuddy catalog, Antigravity PKCE login, OpenRouter quota, capacity-adapter history trimming.

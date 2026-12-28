@@ -28,6 +28,9 @@ use super::nr_quota::renewed;
 use crate::db::Database;
 use crate::original::Original;
 
+#[path = "nr_model_discovery.rs"]
+pub(super) mod nr_model_discovery;
+
 const KEY: &str = "KEYPLACEHOLDER";
 const TEST_TIMEOUT: Duration = Duration::from_secs(15);
 const NODE_TIMEOUT: Duration = Duration::from_secs(10);

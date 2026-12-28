@@ -14,6 +14,10 @@ pub const VERSION: u64 = 3;
 /// Gateways round: 200000 against 202752 is not a difference.
 const LIMIT_TOLERANCE: f64 = 0.1;
 
+const LEVELS: [&str; 8] = [
+    "none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra",
+];
+
 /// The provider id here, and the id of the same gateway on models.dev.
 const ALIASES: [(&str, &str); 13] = [
     ("github", "github-copilot"),
@@ -218,6 +222,63 @@ pub fn build(upstream: &Map<String, Value>, tables: &Catalog) -> Value {
     json!({"models": models, "providers": providers, "prices": prices})
 }
 
+/// The efforts one model accepts, and whether its thinking can be turned off. A model that names no
+/// efforts says nothing here.
+fn thinking_of(model: &Value) -> Option<Value> {
+    let options = model["reasoning_options"].as_array()?;
+    let kind = |name: &str| options.iter().find(|option| option["type"] == name);
+    let efforts = kind("effort")?["values"].as_array()?.iter();
+    let mut levels: Vec<&str> = efforts
+        .filter_map(Value::as_str)
+        .filter(|level| LEVELS.contains(level))
+        .collect();
+    if levels.iter().all(|level| *level == "none") {
+        return None;
+    }
+    let named = levels.contains(&"none");
+    let can_disable = named || kind("toggle").is_some() || kind("budget_tokens").is_some();
+    if can_disable && !named {
+        levels.insert(0, "none");
+    }
+    Some(json!({"levels": levels, "canDisable": can_disable}))
+}
+
+/// Not in the original: `{"provider:model": {levels, canDisable}}` for the models that neither the
+/// registry nor the capability table lists. What is written by hand always wins, so a new model
+/// works before anyone adds it and a known one never changes.
+pub fn thinking(upstream: &Map<String, Value>, tables: &Catalog) -> Value {
+    let by_hand: HashSet<String> = tables
+        .capabilities
+        .models
+        .keys()
+        .map(|id| base_id(id))
+        .collect();
+    let mut all = Map::new();
+    for provider in tables.providers() {
+        let id = provider.id.as_str();
+        let source = [Some(id), upstream_alias(id)].into_iter().flatten();
+        let source = source.filter_map(|name| upstream.get(name)).next();
+        let Some(source) = source.filter(|_| !provider.models.is_empty()) else {
+            continue;
+        };
+        let listed: HashSet<String> = provider
+            .models
+            .iter()
+            .map(|model| base_id(&model.id))
+            .collect();
+        for (model_id, model) in models_of(source) {
+            let base = base_id(model_id);
+            if listed.contains(&base) || by_hand.contains(&base) {
+                continue;
+            }
+            if let Some(rule) = thinking_of(model) {
+                all.entry(format!("{id}:{base}")).or_insert(rule);
+            }
+        }
+    }
+    Value::Object(all)
+}
+
 /// The trimmed copy: inputs other than text, the limits, and whether the model reasons.
 pub fn slim(upstream: &Map<String, Value>) -> Value {
     let row = |model: &Value| {
@@ -241,4 +302,47 @@ pub fn slim(upstream: &Map<String, Value>) -> Value {
         (id.clone(), Value::Object(models.collect()))
     });
     Value::Object(providers.collect())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn thinking_is_kept_only_for_models_nobody_listed() {
+        let efforts = |values: Value| json!({"type": "effort", "values": values});
+        let model = |options: Value| json!({"reasoning_options": options});
+        let upstream = json!({"anthropic": {"models": {
+            "claude-opus-5-6": model(json!([efforts(json!(["low"]))])),
+            "claude-opus-9": model(json!([efforts(json!(["low", "high", "odd", null]))])),
+            "claude-haiku-9": model(json!([{"type": "toggle"}, efforts(json!(["low", "max"]))])),
+            "claude-named-9": model(json!([efforts(json!(["none", "high"]))])),
+            "claude-silent-9": model(json!([{"type": "toggle"}])),
+            "claude-old-9": {},
+        }}});
+        let tables = Catalog::load().unwrap();
+        let rules = thinking(upstream.as_object().unwrap(), &tables);
+        let names: Vec<&String> = rules.as_object().unwrap().keys().collect();
+        assert!(
+            !names.iter().any(|name| name.ends_with("opus-5-6")),
+            "{names:?}"
+        );
+        assert!(
+            !names
+                .iter()
+                .any(|name| name.ends_with("silent-9") || name.ends_with("old-9"))
+        );
+        assert_eq!(
+            rules["claude:claude-opus-9"],
+            json!({"levels": ["low", "high"], "canDisable": false})
+        );
+        assert_eq!(
+            rules["claude:claude-haiku-9"],
+            json!({"levels": ["none", "low", "max"], "canDisable": true})
+        );
+        assert_eq!(
+            rules["claude:claude-named-9"],
+            json!({"levels": ["none", "high"], "canDisable": true})
+        );
+    }
 }

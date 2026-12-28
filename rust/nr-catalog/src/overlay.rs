@@ -139,6 +139,12 @@ impl Overlay {
                     result.insert(name.into(), Value::Bool(true));
                 }
             }
+            // Written by `sync::thinking` for models the tables do not list.
+            let rule = &catalog["thinking"][format!("{id}:{base}")];
+            if rule["levels"].is_array() && result.get("reasoning") == Some(&Value::Bool(true)) {
+                result.insert("thinkingLevels".into(), rule["levels"].clone());
+                result.insert("thinkingCanDisable".into(), rule["canDisable"].clone());
+            }
             let limits = &catalog["providers"][id];
             let own = [&limits[model], &limits[base.as_str()]];
             if let Some(limits) = own.into_iter().find(|limits| limits.is_object()) {
@@ -189,5 +195,37 @@ pub fn apply(
     let installed = installed.clone();
     if let Some(overlay) = installed {
         overlay.apply(result, catalog_provider, model, provider);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn a_synced_rule_decides_the_thinking_of_a_new_model() {
+        let file = std::env::temp_dir().join(format!("thinking-{}.json", std::process::id()));
+        let rule = json!({"levels": ["low", "high"], "canDisable": false});
+        let text = json!({"thinking": {"claude:claude-opus-9-9": rule}}).to_string();
+        std::fs::write(&file, text).unwrap();
+        let tables = crate::Catalog::load().unwrap();
+        let ask = || {
+            let (provider, model) = (Some("claude"), Some("claude-opus-9-9"));
+            let caps = tables.get_capabilities_for_model(provider, model, None);
+            let levels = tables.thinking_levels_for(provider, model);
+            (caps["thinkingCanDisable"].clone(), levels)
+        };
+        let before = ask();
+        install(Some(Arc::new(Overlay::new(
+            file.clone(),
+            Box::new(Arc::default),
+        ))));
+        let after = ask();
+        install(None);
+        std::fs::remove_file(file).unwrap();
+        assert_eq!(before.0, json!(true));
+        assert_eq!(after.0, json!(false));
+        assert_eq!(after.1, Some(vec!["low".to_owned(), "high".to_owned()]));
     }
 }
