@@ -8,9 +8,10 @@ set -euo pipefail
 port="${1:-20441}"
 data="${2:-$HOME/9router-rust-test}"
 rust="$(cd "$(dirname "$0")/.." && pwd)"
-server="$rust/app/target/debug/record-launcher"
+# server.sh names its installed copy.
+server="${NROUTER_SERVER_FILE:-$rust/app/target/debug/record-launcher}"
 # The dashboard pages, made by rust/tools/build-dashboard.sh; without them only the API works.
-pages="$rust/app/target/dashboard"
+pages="${NROUTER_PAGES:-$rust/app/target/dashboard}"
 [ -x "$server" ] || { echo "Build it first: cargo build --manifest-path rust/app/Cargo.toml" >&2; exit 1; }
 if curl -s -o /dev/null "http://127.0.0.1:$port/"; then
   echo "Port $port is in use. Stop the old server first (Ctrl+C in its terminal)." >&2
