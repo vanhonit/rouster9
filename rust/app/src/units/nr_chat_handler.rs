@@ -3142,6 +3142,55 @@ mod tests {
         (format!("http://{address}"), seen)
     }
 
+    /// Claude is asked for compressed answers and sends them; `fetch` of the original unpacks them.
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_compressed_answer_is_unpacked() {
+        use base64::Engine as _;
+        let _turn = crate::db::take_turn();
+        for (encoding, packed) in [
+            (
+                "gzip",
+                "H4sIAAAAAAAAEz2OUQrCMBBEryLzHUVQEHIVkRKTtY1td0N3i0LJ3aVC+zkP5s0syAkeEQ7yfFO0NXTBTlHGMpBlYTiMkmiAR1vsaKQGh9hJjqTw9wWZE33hzw4jqYaW4BdMMhA8gmpWC/zvCBvxOjFzCbGndPjIlBTV4ZU5a9dMFFQYHmpSUB8O8yYsk4zFGpOeWOEvq2/7uNOrg4mFYQe3Wn+OjXVl5AAAAA==",
+            ),
+            (
+                "deflate",
+                "eJw9jlEKwjAQRK8i8x1FUBByFZESk7WNbXdDd4tCyd2lQvs5D+bNLMgJHhEO8nxTtDV0wU5RxjKQZWE4jJJogEdb7GikBofYSY6k8PcFmRN94c8OI6mGluAXTDIQPIJqVgv87wgb8Toxcwmxp3T4yJQU1eGVOWvXTBRUGB5qUlAfDvMmLJOMxRqTnljhL6tv+7jTq4OJhWEHt1p/b3tPAQ==",
+            ),
+            (
+                "br",
+                "G+MAYIzDdKM9f4RybDYZD7+8aX/zKUXZBklCGHC5b7rUYel7ehooFyQB1Vpbi/pON7ngBb7bIS8WkizM39C5VdeGVaAxtnOJixBMhD84cjSxl5A9HYwV0qSNcFKZFPDfpWbjfx6rIthyMqYye/pGiTd7Sn7FNX/vnWPu/KHQBZLT0JNDnNHhAQ==",
+            ),
+            (
+                "zstd",
+                "KLUv/SDk9QQAYoshHWBJ2wZAWr+bSaRr2m+z7GQ2RVEAs+pOTCYRAMDxrRGk0tu/AQE8ax7bRC+1bCE/g/a1zcfrcklGGIwUIfza+bBVMJw8TFmKaLau+b21NCPmcnymZU/wWRTmVL8A/EIeRU8K8JwGrWF+b84+9CqOT3lW/a6LOtNSawC6GG0y4WB/N8cf9CQHADQL55Q4PQFThEUqqHhmiBiCuQQ=",
+            ),
+        ] {
+            let packed = base64::engine::general_purpose::STANDARD
+                .decode(packed)
+                .unwrap();
+            let app = axum::Router::new().fallback(move || async move {
+                let headers = [
+                    ("content-type", "application/json"),
+                    ("content-encoding", encoding),
+                ];
+                (headers, packed)
+            });
+            let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+            let base = format!("http://{}", listener.local_addr().unwrap());
+            tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+            let temp = tempfile::tempdir().unwrap();
+            let db = combo_database(&temp, [&base, &base], "fallback");
+            let (status, body) = post_live(&db, true, combo_body(false)).await;
+            assert_eq!(status, 200, "{encoding}: {body}");
+            assert!(body.contains("unpacked words"), "{encoding}: {body}");
+            nr_db::runtime::reset();
+        }
+    }
+
     /// A listener that drops every connection without answering.
     async fn closing_upstream() -> String {
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();

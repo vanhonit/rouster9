@@ -326,7 +326,12 @@ fn free_port() -> u16 {
 }
 
 fn http_client() -> reqwest::Client {
+    // What Node answers goes to the client byte for byte, packed or not.
     reqwest::Client::builder()
+        .no_gzip()
+        .no_brotli()
+        .no_deflate()
+        .no_zstd()
         .no_proxy()
         .connect_timeout(Duration::from_secs(10))
         .read_timeout(Duration::from_secs(60))

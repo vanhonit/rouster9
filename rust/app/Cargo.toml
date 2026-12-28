@@ -12,7 +12,7 @@ path = "src/main.rs"
 [dependencies]
 axum = "0.8"
 multer = "3"
-reqwest = { version = "0.13.5", default-features = false, features = ["rustls"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "gzip", "brotli", "deflate", "zstd"] }
 nr-catalog = { path = "../nr-catalog" }
 tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
 nr-edge = { path = "../nr-edge" }

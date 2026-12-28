@@ -9,14 +9,14 @@
 #   status    shows what runs
 #   copy-node copies combos, API keys, models and settings from the Node server's database, which is
 #             only read. Account logins such as Claude and Codex stay as they are here.
-# Settings: NROUTER_APP_PORT (20441), NROUTER_APP_DATA (~/9router-rust-test, where the accounts
+# Settings: NROUTER_APP_PORT (20128, the port of the Node server), NROUTER_APP_DATA (~/9router-rust-test, where the accounts
 # are), NROUTER_APP_HOME (~/9router-rust), NROUTER_NODE_DATA (~/.9router).
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
 home="${NROUTER_APP_HOME:-$HOME/9router-rust}"
 data="${NROUTER_APP_DATA:-$HOME/9router-rust-test}"
-port="${NROUTER_APP_PORT:-20441}"
+port="${NROUTER_APP_PORT:-20128}"
 node_data="${NROUTER_NODE_DATA:-$HOME/.9router}"
 log="$home/server.log"
 pid_file="$home/server.pid"
@@ -24,7 +24,9 @@ keep=5
 
 fail() { echo "$1" >&2; exit 1; }
 version_of() { basename "$(readlink "$home/$1" 2>/dev/null || echo none)"; }
-healthy() { curl -fs -m 2 -o /dev/null "http://127.0.0.1:$port/api/health"; }
+# Our own process must hold the port: a Node server there answers the health check too.
+ours() { [ -n "$(running)" ] && lsof -nP -a -p "$(running)" -iTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1; }
+healthy() { ours && curl -fs -m 2 -o /dev/null "http://127.0.0.1:$port/api/health"; }
 # All names in a folder but the newest ones; every name starts with its date.
 oldest_of() { ls "$1" | sort -r | awk -v keep="$keep" 'NR > keep'; }
 
@@ -72,7 +74,6 @@ copy_node() {
   [ -f "$from" ] || fail "No Node database at $from"
   [ -f "$to" ] || fail "Start the Rust server once first, so that its database exists."
   [ -z "$(running)" ] || fail "Stop the server first: bash rust/tools/server.sh stop"
-  check_port
   mkdir -p "$home"
   chmod 700 "$home"
   folder="$(mktemp -d "$home/copy.XXXXXX")"
@@ -125,12 +126,13 @@ start_server() {
   (
     cd "$home"
     umask 077
+    # A password set in the terminal for something else would quietly replace 123456.
     NROUTER_SERVER_FILE="$folder/server" NROUTER_PAGES="$folder/dashboard" \
-      nohup bash "$folder/run.sh" "$port" "$data" >"$log" 2>&1 </dev/null &
+      nohup env -u INITIAL_PASSWORD bash "$folder/run.sh" "$port" "$data" >"$log" 2>&1 </dev/null &
     echo $! >"$pid_file"
   )
   for _ in $(seq 1 60); do
-    if healthy && [ -n "$(running)" ]; then
+    if healthy; then
       echo "Running $(version_of current)"
       echo "Dashboard: http://127.0.0.1:$port/dashboard   API: http://127.0.0.1:$port/v1"
       return
@@ -141,10 +143,10 @@ start_server() {
   fail "It did not start. Reason: $log. Go back with: bash rust/tools/server.sh back"
 }
 
-# Another program on the port would answer the health check in our place.
+# Asked before anything is stopped.
 check_port() {
-  [ -z "$(running)" ] || return 0
-  ! curl -s -m 2 -o /dev/null "http://127.0.0.1:$port/" || fail "Port $port is in use by another server. Stop that one first."
+  ours || [ -z "$(lsof -nP -iTCP:"$port" -sTCP:LISTEN -t 2>/dev/null)" ] ||
+    fail "Port $port is in use by another server, such as Node in Docker. Stop that one first. Nothing was changed."
 }
 
 case "${1:-}" in
@@ -176,7 +178,13 @@ case "${1:-}" in
   stop) stop_server; echo "Stopped." ;;
   copy-node) copy_node ;;
   status)
-    if [ -n "$(running)" ] && healthy; then echo "Running on port $port"; else echo "Not running"; fi
+    if healthy; then
+      echo "Running on port $port"
+    elif [ -n "$(running)" ]; then
+      echo "Running, but not on port $port"
+    else
+      echo "Not running"
+    fi
     echo "Version: $(version_of current), before: $(version_of previous), newest installed: $(version_of newest)"
     echo "Log: $log"
     ;;
