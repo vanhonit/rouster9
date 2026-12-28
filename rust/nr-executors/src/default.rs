@@ -487,6 +487,20 @@ impl Transformed {
             Transformed::Copy { value, .. } => value,
         }
     }
+
+    /// `if (transformed === body) transformed = { ...transformed }`, then the copy.
+    fn owned(&mut self, caller: &Value) -> &mut Value {
+        if matches!(self, Transformed::Alias) {
+            *self = Transformed::Copy {
+                value: caller.clone(),
+                shares_messages: true,
+            };
+        }
+        match self {
+            Transformed::Copy { value, .. } => value,
+            Transformed::Alias => unreachable!("copied above"),
+        }
+    }
 }
 
 /// default.js:141-166 `transformRequest`, including the source's in-place effects on the
@@ -579,13 +593,31 @@ pub(crate) fn default_transform_request(
                 delete_key(value, "stream_options");
             }
         }
-        // default.js:152-154: a delete on `transformed` (the caller itself while aliased).
+        // Both quirks copy before they write: the caller's body stays as it was.
         let quirks = nr_jsw::props::opt(&base.config, "quirks");
-        if nr_jsw::props::opt(&quirks, "dropClientMetadata") == json!(true) {
-            match &mut transformed {
-                Transformed::Alias => delete_key(caller, "client_metadata"),
-                Transformed::Copy { value, .. } => delete_key(value, "client_metadata"),
-            }
+        let metadata = nr_jsw::props::opt(transformed.current(caller), "client_metadata");
+        if nr_jsw::truthy(&nr_jsw::props::opt(&quirks, "dropClientMetadata"))
+            && !nr_jsw::is_undefined(&metadata)
+        {
+            delete_key(transformed.owned(caller), "client_metadata");
+        }
+        let own_model = nr_jsw::props::opt(transformed.current(caller), "model");
+        let target = if nr_jsw::truthy(&own_model) {
+            &own_model
+        } else {
+            &model
+        };
+        if nr_jsw::props::opt(&quirks, "forceNonEmptyContentModels")
+            .as_array()
+            .is_some_and(|models| models.contains(target))
+        {
+            let value = transformed.owned(caller);
+            let mut kwargs = match value.get("chat_template_kwargs") {
+                Some(Value::Object(own)) => own.clone(),
+                _ => serde_json::Map::new(),
+            };
+            kwargs.insert("force_nonempty_content".into(), json!(true));
+            value["chat_template_kwargs"] = Value::Object(kwargs);
         }
         // default.js:155 stripUnsupportedParams edits `transformed` in place; its message-level
         // edits reach the caller while the messages array is still shared.

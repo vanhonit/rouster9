@@ -47,6 +47,7 @@
 //!   `comboModels.map is not a function`) and a truthy non-object `resolveCaps` override (its
 //!   spread); both are typed away by this API.
 
+use crate::overlay::codebuddy_provider;
 use serde_json::{Map, Value};
 
 use crate::Catalog;
@@ -177,8 +178,6 @@ enum TableHit<'a> {
     Entry(&'a Map<String, Value>),
     /// Truthy but spreads to nothing: an `Object.prototype` member, a function, a number.
     Opaque,
-    /// A truthy string: the spread copies its characters as `0..n` index properties.
-    Text(&'a str),
     /// `undefined` or another falsy value: the `||` / `if (x)` chain moves on.
     Miss,
 }
@@ -199,47 +198,13 @@ fn object_table_get<'a>(table: Option<&'a Map<String, Value>>, key: &str) -> Tab
     }
 }
 
-/// `PROVIDER_CAPABILITIES[provider][key]` when the provider names an `Object.prototype`
-/// member: the first read yields a function (`constructor` is the `Object` function) or, for
-/// `__proto__`, `Object.prototype` itself; the second read then hits ITS members.
-/// `caller` / `arguments` of a built-in function throw in the original (unmodelled: a Miss).
-fn opaque_provider_member<'a>(provider: &'a str, key: &str) -> TableHit<'a> {
-    if is_prototype_key(key) {
-        return TableHit::Opaque;
-    }
-    let is_object_function = provider == "constructor";
-    let is_prototype = provider == "__proto__";
-    match key {
-        "name" if !is_prototype => TableHit::Text(if is_object_function {
-            "Object"
-        } else {
-            provider
-        }),
-        "length" if is_object_function => TableHit::Opaque,
-        "prototype" if is_object_function => TableHit::Opaque,
-        "call" | "apply" | "bind" if !is_prototype => TableHit::Opaque,
-        _ => TableHit::Miss,
-    }
-}
-
 /// `{...DEFAULT_CAPABILITIES, ...hit}`: DEFAULT keeps its key order and a delta overwrites in
-/// place while appending its own new keys in its order. A spread of a string puts the index
-/// properties first (JS orders integer-like keys ascending), then DEFAULT's keys. An
+/// place while appending its own new keys in its order. An
 /// `Object.prototype` member spreads to nothing; a miss is never passed here.
 fn merge_hit(default: &Map<String, Value>, hit: TableHit<'_>) -> Map<String, Value> {
     match hit {
         TableHit::Entry(entry) => merge_over_default(default, Some(entry)),
         TableHit::Opaque => default.clone(),
-        TableHit::Text(text) => {
-            let mut result = Map::new();
-            for (index, unit) in text.chars().enumerate() {
-                result.insert(index.to_string(), Value::String(unit.to_string()));
-            }
-            for (key, value) in default {
-                result.insert(key.clone(), value.clone());
-            }
-            result
-        }
         TableHit::Miss => default.clone(),
     }
 }
@@ -260,10 +225,16 @@ impl Catalog {
         model: Option<&str>,
         catalog_provider: Option<&str>,
     ) -> Map<String, Value> {
-        let catalog_provider = catalog_provider.or(provider);
-        self.resolve(provider, model, &|result, model| {
+        let catalog_provider = codebuddy_id(catalog_provider.or(provider));
+        let is_codebuddy = provider.and_then(codebuddy_provider).is_some();
+        let provider = codebuddy_id(provider);
+        let mut result = self.resolve(provider, model, &|result, model| {
             crate::overlay::apply(result, catalog_provider, model, provider);
-        })
+        });
+        if let Some(model) = model.filter(|model| is_codebuddy && !model.is_empty()) {
+            crate::overlay::apply_declared(&mut result, model, provider);
+        }
+        result
     }
 
     /// The answer of the tables alone, which a catalog sync compares with (sync.js:211-222).
@@ -272,7 +243,7 @@ impl Catalog {
         provider: Option<&str>,
         model: Option<&str>,
     ) -> Map<String, Value> {
-        self.resolve(provider, model, &|_, _| {})
+        self.resolve(codebuddy_id(provider), model, &|_, _| {})
     }
 
     fn resolve(
@@ -316,9 +287,10 @@ impl Catalog {
         // 1. Provider-specific override (skipped for falsy providers, "" included).
         if let Some(provider_id) = provider.filter(|provider| !provider.is_empty()) {
             let own_table = caps.providers.get(provider_id).and_then(Value::as_object);
+            // A provider named after an `Object.prototype` member has no table either: the
+            // alias lookup of the original turns that name into a function first.
             let lookup = |key: &str| match own_table {
                 Some(table) => object_table_get(Some(table), key),
-                None if is_prototype_key(provider_id) => opaque_provider_member(provider_id, key),
                 None => TableHit::Miss,
             };
             for key in [model, base_model] {
@@ -348,9 +320,12 @@ impl Catalog {
         }
 
         // 3. Pattern match, first match wins.
+        let pattern_model = dashed(&normalized_model);
         for entry in &caps.patterns {
             if match_pattern(&entry.pattern, &normalized_model)
                 || match_pattern(&entry.pattern, model)
+                || (pattern_model != normalized_model
+                    && match_pattern(&entry.pattern, &pattern_model))
             {
                 return self.refine(Some(&entry.caps), model, overlay);
             }
@@ -641,6 +616,27 @@ fn is_commandcode_text_only(model: Option<&str>, denylist: &[String]) -> bool {
     })
 }
 
+/// The provider id the tables use: only CodeBuddy's short aliases change.
+fn codebuddy_id(provider: Option<&str>) -> Option<&str> {
+    provider.map(|provider| codebuddy_provider(provider).unwrap_or(provider))
+}
+
+/// `normalizedModel.replace(/[\s_]+/g, "-")`.
+pub fn dashed(model: &str) -> String {
+    let mut out = String::with_capacity(model.len());
+    let mut in_gap = false;
+    for unit in model.chars() {
+        let gap = unit == '_' || is_js_whitespace(unit);
+        if !gap {
+            out.push(unit);
+        } else if !in_gap {
+            out.push('-');
+        }
+        in_gap = gap;
+    }
+    out
+}
+
 /// `baseModel.replace(/^glm-(\d+)-(\d+)(?=-|$)/i, "glm-$1.$2")` — see the module docs for the
 /// greedy-run argument that makes the hand-rolled scan exact.
 fn normalize_glm_model(base_model: &str) -> String {
@@ -899,18 +895,20 @@ pub fn looks_like_vision_model(model: Option<&str>) -> bool {
         )
 }
 
-/// `isGemini4Model`: `/(?:^|\/)gemini-4(?:$|[-.])/i`.
+/// `isGemini4Model`: `/(?:^|\/)gemini-(?:4|helium)(?:$|[-.(])/i`.
 pub fn is_gemini_4_model(model: Option<&str>) -> bool {
-    let model = model.unwrap_or("");
-    let bytes = model.as_bytes();
-    let needle: &[u8] = b"gemini-4";
+    let bytes = model.unwrap_or("").as_bytes();
+    has_family(bytes, b"gemini-4") || has_family(bytes, b"gemini-helium")
+}
+
+fn has_family(bytes: &[u8], needle: &[u8]) -> bool {
     (0..bytes.len()).any(|start| {
         (start == 0 || bytes[start - 1] == b'/')
             && bytes[start..].len() >= needle.len()
             && ci_prefix_eq(&bytes[start..start + needle.len()], needle)
             && {
                 let end = start + needle.len();
-                end == bytes.len() || bytes[end] == b'-' || bytes[end] == b'.'
+                end == bytes.len() || matches!(bytes[end], b'-' | b'.' | b'(')
             }
     })
 }
@@ -1138,6 +1136,8 @@ mod tests {
         assert!(is_gemini_4_model(Some("GEMINI-4-hydrogen")));
         assert!(is_gemini_4_model(Some("gemini-4.")));
         assert!(is_gemini_4_model(Some("a/gemini-4")));
+        assert!(is_gemini_4_model(Some("gemini-helium(high)")));
+        assert!(!is_gemini_4_model(Some("gemini-heliums")));
         assert!(!is_gemini_4_model(Some("gemini-40")));
         assert!(!is_gemini_4_model(Some("xgemini-4")));
         assert!(!is_gemini_4_model(Some("gemini-4x")));
@@ -1337,33 +1337,11 @@ mod tests {
         // An own provider table shadows nothing here: the member is still found.
         let own = catalog.get_capabilities_for_model(Some("codex"), Some("constructor"), None);
         assert_eq!(json(&own), default_json);
-        // A provider that names a member: the function's members spread nothing ...
-        for (provider, model) in [
-            ("constructor", "length"),
-            ("constructor", "prototype"),
-            ("toString", "call"),
-            ("__proto__", "__proto__"),
-        ] {
-            let hit = catalog.get_capabilities_for_model(Some(provider), Some(model), None);
-            assert_eq!(json(&hit), default_json, "{provider}/{model}");
+        // A provider that names a member is an unknown provider: the model decides alone.
+        for provider in ["constructor", "toString", "__proto__"] {
+            let hit = catalog.get_capabilities_for_model(Some(provider), Some("kimi/other"), None);
+            assert_eq!(json(&hit), json(&pattern), "{provider}");
         }
-        // ... `name` is a string, whose spread copies index properties first ...
-        let named = catalog.get_capabilities_for_model(Some("toString"), Some("name"), None);
-        let keys: Vec<String> = named.keys().cloned().collect();
-        assert_eq!(keys[..8], ["0", "1", "2", "3", "4", "5", "6", "7"]);
-        assert_eq!(named.get("0"), Some(&Value::from("t")));
-        assert_eq!(
-            keys[8..],
-            catalog
-                .capabilities
-                .default
-                .keys()
-                .cloned()
-                .collect::<Vec<_>>()
-        );
-        // ... and the falsy `length` of a method is no hit: the lookup moves on to the floor.
-        let zero = catalog.get_capabilities_for_model(Some("toString"), Some("length"), None);
-        assert_eq!(json(&zero), default_json);
     }
 
     #[test]

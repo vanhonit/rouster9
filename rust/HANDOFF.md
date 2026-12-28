@@ -6,6 +6,14 @@ starts here, then reads `MAP.md`, `DECISIONS.md`, `RULES.md` and `GLOSSARY.md`, 
 
 ## Where the port stands
 
+- **2026-12-28, model data of v0.6.5 taken into Node and Rust, without its features.** Capabilities, prices,
+  thinking levels and 43 provider lists (Opus 5.6, Sonnet 5.6, GPT-6.x, GLM-5.4, Muse Ember). Left out: saved
+  thinking, live CodeBuddy catalog, Antigravity PKCE login, OpenRouter quota, capacity-adapter history trimming.
+  Proof: `d1-capabilities-diff.mjs` 39,077 equal, `model-rules-diff.mjs` 97,740/97,740 (new), F3 61/61,
+  F4 16/16, F2 38/39 (`gemini-apikey` was refused on purpose before too). Gemini `nonStreamingHopTokens` and
+  the GitHub `gpt-6` rule are in Node only: Rust serves neither provider. The bridged crates' recordings that name
+  the changed files are stale and were not recorded again.
+
 - Standard Claude OAuth refresh library implemented, uncommitted. Shares the existing per-provider/token single-flight and recent-result cache with Codex. Offline differential `codex-refresh-diff.mjs` 41/41 (11 Claude, 30 Codex), executor tests 38/38 and clippy clean. Claude chat remains gated off; browser authorization and live subscription compatibility are not verified. No client impersonation changes or real-account calls in this slice.
 
 - **2026-12-22, combos and image requests are open, uncommitted.** `nr-chat-handler/src/combo.rs` is

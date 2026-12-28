@@ -165,7 +165,7 @@ pub fn should_use_mid_conversation_system(body: Value, model: Value) -> Result<V
     let has_user_before =
         first.is_some_and(|i| i > 0 && messages[..i].iter().any(|m| role(m) == Some("user")));
     let model = model.as_str().unwrap_or("");
-    let model_ok = ["opus", "fable", "sonnet-5-5", "haiku-5-5"]
+    let model_ok = ["opus", "fable", "sonnet-5-5", "sonnet-5-6", "haiku-5-5"]
         .iter()
         .any(|x| model.starts_with(&format!("claude-{x}")));
     Ok(Value::Bool(
@@ -662,19 +662,22 @@ pub fn prepare_claude_request(
         .and_then(|v| v.get("dropOutputConfig"))
         .and_then(Value::as_bool)
         == Some(true);
-    // formats/claude.js:560-562 (7bf4dac6): older MiniMax models reject output_config, while
-    // M4 accepts output_config.effort — strict `!==` on the model string.
-    if drop_output && body.get("model").and_then(Value::as_str) != Some("MiniMax-M4") {
-        delete_prop(body, "output_config");
-    }
-    if !is_anthropic {
-        delete_prop(body, "context_management");
-    }
     let model_caps = nr_xlate_shared::providers_capabilities::get_capabilities_for_model(
         provider.clone(),
         prop(body, "model").cloned().unwrap_or(Value::Null),
         None,
     )?;
+    // Older MiniMax models reject output_config, while M4 accepts output_config.effort.
+    if drop_output
+        && !model_caps
+            .get("thinkingEffortSupported")
+            .is_some_and(nr_js_truthy)
+    {
+        delete_prop(body, "output_config");
+    }
+    if !is_anthropic {
+        delete_prop(body, "context_management");
+    }
     if model_caps
         .get("thinkingOffType")
         .and_then(Value::as_str)

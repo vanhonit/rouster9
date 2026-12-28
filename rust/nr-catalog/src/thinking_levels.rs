@@ -1,4 +1,5 @@
 //! Port of `open-sse/providers/thinkingLevels.js`.
+use crate::overlay::codebuddy_provider;
 use serde::Deserialize;
 use serde_json::Value;
 
@@ -14,6 +15,9 @@ pub struct ThinkingResolver {
     pub pattern_thinking: Vec<PatternThinking>,
     #[serde(rename = "cxRegistryModels", default)]
     pub cx_registry_models: Vec<CxModel>,
+    /// CodeBuddy model id or alias, then the efforts its own catalog publishes.
+    #[serde(rename = "codebuddyLevels", default)]
+    pub codebuddy_levels: std::collections::HashMap<String, Vec<String>>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -54,10 +58,10 @@ impl ThinkingResolver {
         model: Option<&str>,
     ) -> Option<Vec<String>> {
         let model = model?;
-        let provider = if provider == Some("ag") {
-            Some("antigravity")
-        } else {
-            provider
+        let codebuddy = provider.and_then(codebuddy_provider);
+        let provider = match provider {
+            Some("ag") => Some("antigravity"),
+            _ => codebuddy.or(provider),
         };
         if provider == Some("kiro") && !Self::kiro_supported(model) {
             return None;
@@ -76,10 +80,22 @@ impl ThinkingResolver {
             None
         };
         let hit = self.pattern_thinking.iter().find(|entry| {
-            (entry.provider.is_none() || entry.provider.as_deref() == provider)
+            // The two CodeBuddy providers share one catalog.
+            let same = |own: &str| {
+                Some(own) == provider || (codebuddy.is_some() && codebuddy_provider(own).is_some())
+            };
+            entry.provider.as_deref().is_none_or(same)
                 && crate::capabilities::match_pattern(&entry.pattern, model)
         });
+        let codebuddy_levels = codebuddy.and_then(|_| {
+            let name = base_id.rsplit('/').next().unwrap_or(&base_id);
+            let name = strip_suffix(name);
+            let name = name.trim_matches(crate::capabilities::is_js_whitespace);
+            self.codebuddy_levels.get(name).cloned()
+        });
         let levels = model_levels
+            .or(codebuddy_levels)
+            .or_else(|| caps.get("thinkingLevels").and_then(strings))
             .or_else(|| hit.map(|entry| entry.levels.clone()))
             .or_else(|| {
                 if provider.is_some_and(|p| p.starts_with("openai-compatible-"))
@@ -94,13 +110,7 @@ impl ThinkingResolver {
                 caps.get("thinkingFormat")
                     .and_then(Value::as_str)
                     .and_then(|key| self.format_levels.get(key))
-                    .and_then(Value::as_array)
-                    .map(|a| {
-                        a.iter()
-                            .filter_map(Value::as_str)
-                            .map(str::to_owned)
-                            .collect()
-                    })
+                    .and_then(strings)
             })
             .unwrap_or_else(|| self.base_levels.clone());
         if caps.get("thinkingCanDisable") == Some(&Value::Bool(false)) {
@@ -108,6 +118,11 @@ impl ThinkingResolver {
         }
         Some(levels)
     }
+}
+
+fn strings(value: &Value) -> Option<Vec<String>> {
+    let items = value.as_array()?.iter();
+    Some(items.filter_map(Value::as_str).map(str::to_owned).collect())
 }
 
 fn strip_suffix(model: &str) -> String {

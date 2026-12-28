@@ -1,0 +1,42 @@
+{
+  "name": "nvidia-nonempty-content",
+  "exec": "registry",
+  "provider": "nvidia",
+  "args": {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "body": {
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "stream": true,
+      "client_metadata": {
+        "a": "b"
+      },
+      "chat_template_kwargs": {
+        "force_nonempty_content": false,
+        "thinking": true
+      }
+    },
+    "stream": true,
+    "credentials": {
+      "apiKey": "sk-test-key"
+    },
+    "proxyOptions": null
+  },
+  "log": true,
+  "clockStart": 1700000000000,
+  "seed": 20261222,
+  "upstream": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream"
+      },
+      "body": "data: [DONE]\n\n"
+    }
+  ]
+}

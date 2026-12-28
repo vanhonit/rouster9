@@ -180,11 +180,13 @@ pub fn opencode_family_formats(model_id: Value) -> Result<Value, String> {
     let lower = ascii_lower(&base);
     if lower.starts_with("grok")
         || lower.starts_with("gpt")
-        || lower.starts_with("muse-spark")
-        || lower.starts_with("muse_spark")
+        || lower.strip_prefix("muse").is_some_and(|rest| {
+            let rest = rest.strip_prefix(['-', '_']).unwrap_or(rest);
+            rest.starts_with("spark") || rest.starts_with("ember")
+        })
     {
         return Ok(family(
-            "/^(grok|gpt|muse[-_]?spark)/i",
+            "/^(grok|gpt|muse[-_]?(spark|ember))/i",
             &[OPENAI_RESPONSES],
             Some(OPENAI_RESPONSES),
         ));

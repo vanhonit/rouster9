@@ -500,11 +500,26 @@ fn apply_format(
     let none = opt(cfg, "mode") == json!("none");
     let can_disable = caps.get("thinkingCanDisable") != Some(&Value::Bool(false));
     // Model cannot disable thinking: "none" is clamped to a minimal level.
-    let eff: Value = if none && !can_disable {
+    let mut eff: Value = if none && !can_disable {
         json!({"mode": "level", "level": "minimal"})
     } else {
         cfg.clone()
     };
+    // Some endpoints expose only a subset of the standard effort levels.
+    if let Some(last) = levels.as_ref().and_then(|levels| levels.last())
+        && caps.get("thinkingLevels").is_some_and(truthy)
+        && opt(&eff, "mode") != json!("none")
+    {
+        let level = to_level(&eff)?;
+        if !levels_include(levels, &level) {
+            let fallback = match level.as_str() {
+                Some("minimal") => "low",
+                Some("xhigh" | "max" | "ultra") => last.as_str(),
+                _ => "high",
+            };
+            eff = json!({"mode": "level", "level": fallback});
+        }
+    }
     let range = caps.get("thinkingRange");
 
     match fmt {

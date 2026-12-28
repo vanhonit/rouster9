@@ -26,11 +26,15 @@ import {
 } from "../../open-sse/providers/capabilities.js";
 import { matchPattern } from "../../open-sse/providers/pricing.js";
 import { getThinkingLevels, } from "../../open-sse/providers/thinkingLevels.js";
+import {
+  CODEBUDDY_STATIC_CAPABILITIES,
+  getStaticCodeBuddyThinkingLevels,
+} from "../../open-sse/providers/codebuddyCatalog.js";
 import { getProviderModels } from "../../open-sse/config/providerModels.js";
 import { AI_PROVIDERS } from "@/shared/constants/providers.js";
 
 const GENERATOR_VERSION = "4";
-const FROZEN_COMMIT = "a905fa0e";
+const FROZEN_COMMIT = "e35a330e";
 const DEFAULT_OUTPUT = new URL("../nr-catalog/data/provider_registry.normalized.json", import.meta.url);
 const SOURCE_FILES = [
   "open-sse/providers/registry/index.js",
@@ -38,6 +42,9 @@ const SOURCE_FILES = [
   "open-sse/providers/models/schema.js",
   "open-sse/providers/capabilities.js",
   "open-sse/providers/thinkingLevels.js",
+  "open-sse/providers/codebuddyCatalog.js",
+  "open-sse/providers/codebuddyModelData.js",
+  "open-sse/config/models.js",
   "open-sse/config/kiroConstants.js",
   "open-sse/config/providerModels.js",
   "open-sse/providers/registry/codex.js",
@@ -45,6 +52,8 @@ const SOURCE_FILES = [
 ];
 const FORBIDDEN =
   /token|password|secret|apikey|clientid|clientsecret|accesstoken|refreshtoken|url|endpoint|transport|oauth(?!th)/i;
+// A count of tokens, not a credential.
+const isTokenLimit = (key, value) => key === "nonStreamingHopTokens" && Number.isInteger(value);
 const execFileAsync = promisify(execFile);
 
 function outputPath() {
@@ -342,6 +351,12 @@ function thinkingLevelsSection(privateConstants) {
       levels: [...entry.levels],
     })),
     cxRegistryModels,
+    codebuddyLevels: Object.fromEntries(
+      Object.keys(CODEBUDDY_STATIC_CAPABILITIES)
+        .map((id) => [id, getStaticCodeBuddyThinkingLevels("codebuddy-cn", id)])
+        .filter(([, levels]) => levels)
+        .map(([id, levels]) => [id, [...levels]]),
+    ),
   };
 }
 
@@ -352,6 +367,7 @@ function validateThinkingLevelsSection(section) {
     "codexGpt56Levels",
     "patternThinking",
     "cxRegistryModels",
+    "codebuddyLevels",
   ];
   if (Object.keys(section).some((key) => !expected.includes(key))) {
     throw new Error("unexpected thinkingLevelsResolver key");
@@ -365,6 +381,9 @@ function validateThinkingLevelsSection(section) {
     strings(levels, `formatLevels.${key}`);
   }
   strings(section.baseLevels, "baseLevels");
+  for (const [id, levels] of Object.entries(section.codebuddyLevels)) {
+    strings(levels, `codebuddyLevels.${id}`);
+  }
   strings(section.codexGpt56Levels, "codexGpt56Levels");
   if (!Array.isArray(section.patternThinking)) throw new Error("patternThinking must be an array");
   for (const [index, entry] of section.patternThinking.entries()) {
@@ -480,7 +499,7 @@ function validate(value) {
       // thinkingLevels keys are registry provider ids; ids like "tokenrouter" are legitimate
       // identifiers covered by the same exemption as $.aliases keys.
       const idKey = path === "$.thinkingLevels";
-      if (!aliasKey && !idKey && key !== "noAuth" && key !== "transports" && FORBIDDEN.test(key)) {
+      if (!aliasKey && !idKey && key !== "noAuth" && key !== "transports" && FORBIDDEN.test(key) && !isTokenLimit(key, child)) {
         throw new Error(`forbidden key at ${path}.${key}`);
       }
       walk(child, `${path}.${key}`);

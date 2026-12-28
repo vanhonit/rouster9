@@ -87,8 +87,17 @@ pub fn get_capabilities_for_model(
     let Some(model_string) = model.as_str().map(str::to_owned) else {
         return Err("TypeError: model.includes is not a function".into());
     };
-    let provider_string = js_string(&provider);
-    let named = |value: &Value| nr_jsw::truthy(value).then(|| js_string(value));
+    // CodeBuddy's short aliases stand for the ids the tables are keyed by.
+    let known = |name: String| match nr_xlate_shared::catalog::overlay::codebuddy_provider(&name) {
+        Some(id) => id.to_owned(),
+        None => name,
+    };
+    let is_codebuddy = provider
+        .as_str()
+        .and_then(nr_xlate_shared::catalog::overlay::codebuddy_provider)
+        .is_some();
+    let provider_string = known(js_string(&provider));
+    let named = |value: &Value| nr_jsw::truthy(value).then(|| known(js_string(value)));
     let source_provider = named(&provider);
     let source_catalog = match &catalog_provider {
         Some(value) => named(value),
@@ -149,9 +158,17 @@ pub fn get_capabilities_for_model(
     if let Some(value) = table_get(&providers, &[&provider_string, &model_string])
         .or_else(|| table_get(&providers, &[&provider_string, base]))
     {
-        return Ok(merged(Some(&value)));
+        let mut result = merged(Some(&value));
+        if let (true, Value::Object(object)) = (is_codebuddy, &mut result) {
+            nr_xlate_shared::catalog::overlay::apply_declared(
+                object,
+                &model_string,
+                source_provider,
+            );
+        }
+        return Ok(result);
     }
-    let normalized = regex::Regex::new(r"^glm-(\d+)-(\d+)(.*)$")
+    let normalized = regex::Regex::new(r"(?is)^glm-([0-9]+)-([0-9]+)(-.*)?$")
         .map_err(|error| format!("SyntaxError: {error}"))?
         .replace(base, "glm-$1.$2$3")
         .to_string();
@@ -162,6 +179,7 @@ pub fn get_capabilities_for_model(
     {
         return refine(Some(&value), &model_string, source_catalog, source_provider);
     }
+    let dashed = nr_xlate_shared::catalog::capabilities::dashed(&normalized);
     if let Some(patterns) = table("PATTERN_CAPABILITIES").as_array() {
         for item in patterns {
             let pattern = item.get("pattern").and_then(Value::as_str).unwrap_or("");
@@ -172,7 +190,12 @@ pub fn get_capabilities_for_model(
                 || nr_xlate_shared::providers_pricing::match_pattern(
                     Value::String(pattern.into()),
                     Value::String(model_string.clone()),
-                )? == Value::Bool(true);
+                )? == Value::Bool(true)
+                || (dashed != normalized
+                    && nr_xlate_shared::providers_pricing::match_pattern(
+                        Value::String(pattern.into()),
+                        Value::String(dashed.clone()),
+                    )? == Value::Bool(true));
             if matches {
                 return refine(
                     item.get("caps"),
@@ -189,7 +212,7 @@ pub fn get_capabilities_for_model(
 /// Source lines 990-992.
 pub fn is_gemini4_model(model: Value) -> Result<Value, String> {
     let value = js_string(&model).to_ascii_lowercase();
-    let pattern = regex::Regex::new(r"(?:^|/)gemini-4(?:$|[-.])")
+    let pattern = regex::Regex::new(r"(?:^|/)gemini-(?:4|helium)(?:$|[-.(])")
         .map_err(|error| format!("SyntaxError: {error}"))?;
     Ok(Value::Bool(pattern.is_match(&value)))
 }

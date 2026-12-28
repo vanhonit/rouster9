@@ -13,6 +13,15 @@ use serde_json::{Map, Value};
 
 const MODALITIES: [&str; 4] = ["vision", "pdf", "audioInput", "videoInput"];
 
+/// `normalizeCodeBuddyProvider` (codebuddyCatalog.js): the provider id of a CodeBuddy id or alias.
+pub fn codebuddy_provider(provider: &str) -> Option<&'static str> {
+    match provider {
+        "codebuddy-cn" | "cbcn" => Some("codebuddy-cn"),
+        "codebuddy-intl" | "cbai" => Some("codebuddy-intl"),
+        _ => None,
+    }
+}
+
 /// `"zai-org/GLM-4.6V:free"` is `"glm-4.6v"`.
 pub fn base_id(model: &str) -> String {
     let name = model.rsplit('/').next().unwrap_or(model).to_lowercase();
@@ -66,8 +75,12 @@ impl Declared {
             let ticked = caps.filter(|(_, value)| **value == Value::Bool(true));
             let ticked: Vec<String> = ticked.map(|(name, _)| name.clone()).collect();
             if !ticked.is_empty() {
-                let models = providers.entry(provider.to_owned()).or_default();
-                models.insert(model.to_owned(), ticked);
+                // The picker saves CodeBuddy's short alias, lookups use the provider id.
+                let id = codebuddy_provider(provider).filter(|id| *id != provider);
+                for key in std::iter::once(provider).chain(id) {
+                    let models = providers.entry(key.to_owned()).or_default();
+                    models.insert(model.to_owned(), ticked.clone());
+                }
             }
         }
         let mut all: HashMap<_, _> = providers
@@ -136,6 +149,10 @@ impl Overlay {
                 }
             }
         }
+        self.apply_declared(result, model, provider);
+    }
+
+    fn apply_declared(&self, result: &mut Map<String, Value>, model: &str, provider: Option<&str>) {
         if let Some(id) = provider.filter(|id| !id.is_empty()) {
             for name in (self.declared)().get(id, model).into_iter().flatten() {
                 if let Some(value) = result.get_mut(name).filter(|value| value.is_boolean()) {
@@ -150,6 +167,15 @@ static INSTALLED: RwLock<Option<Arc<Overlay>>> = RwLock::new(None);
 
 pub fn install(overlay: Option<Arc<Overlay>>) {
     *INSTALLED.write().unwrap_or_else(PoisonError::into_inner) = overlay;
+}
+
+/// `applyDeclaredCaps` (capabilities.js): what the user ticked wins over a provider's own row.
+pub fn apply_declared(result: &mut Map<String, Value>, model: &str, provider: Option<&str>) {
+    let installed = INSTALLED.read().unwrap_or_else(PoisonError::into_inner);
+    let installed = installed.clone();
+    if let Some(overlay) = installed {
+        overlay.apply_declared(result, model, provider);
+    }
 }
 
 /// Lays the installed sources over `result`; does nothing when none is installed.

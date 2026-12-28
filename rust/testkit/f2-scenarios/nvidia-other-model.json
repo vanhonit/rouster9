@@ -1,0 +1,38 @@
+{
+  "name": "nvidia-other-model",
+  "exec": "registry",
+  "provider": "nvidia",
+  "args": {
+    "model": "deepseek-ai/deepseek-v4-pro",
+    "body": {
+      "model": "deepseek-ai/deepseek-v4-pro",
+      "messages": [
+        {
+          "role": "user",
+          "content": "hi"
+        }
+      ],
+      "stream": true,
+      "client_metadata": {
+        "a": "b"
+      }
+    },
+    "stream": true,
+    "credentials": {
+      "apiKey": "sk-test-key"
+    },
+    "proxyOptions": null
+  },
+  "log": true,
+  "clockStart": 1700000000000,
+  "seed": 20261222,
+  "upstream": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream"
+      },
+      "body": "data: [DONE]\n\n"
+    }
+  ]
+}
