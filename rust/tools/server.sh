@@ -7,6 +7,7 @@
 #   back      goes back to the version before and restarts
 #   stop      stops it
 #   status    shows what runs
+#   set-key PROVIDER  saves an API key by hand; asks for the key, which is never shown
 #   copy-node copies combos, API keys, models and settings from the Node server's database, which is
 #             only read. Account logins such as Claude and Codex stay as they are here.
 # Settings: NROUTER_APP_PORT (20128, the port of the Node server), NROUTER_APP_DATA (~/9router-rust-test, where the accounts
@@ -109,6 +110,30 @@ EOF
   echo "The dashboard password is now the one of your Node server. Start: bash rust/tools/server.sh start"
 }
 
+# Saves an API key without the dashboard. The key is read here and never shown or kept.
+set_key() {
+  local provider="$1" id count
+  [ $# -ge 1 ] && [ -n "$provider" ] || fail "Name the provider, for example: bash rust/tools/server.sh set-key openrouter"
+  [ -z "$(running)" ] || fail "Stop the server first: bash rust/tools/server.sh stop"
+  backup
+  count="$(sqlite3 "$data/db/data.sqlite" "SELECT count(*) FROM providerConnections WHERE provider = '$provider' AND authType = 'apikey'")"
+  [ "$count" = 1 ] || fail "$count API-key accounts of $provider: use the dashboard when there is more than one."
+  id="$(sqlite3 "$data/db/data.sqlite" "SELECT id FROM providerConnections WHERE provider = '$provider' AND authType = 'apikey'")"
+  read -r -s -p "API key of $provider (hidden): " key
+  echo >&2
+  # Pasted keys often end in a line break.
+  key="${key//$'\r'/}"
+  key="${key#"${key%%[![:space:]]*}"}"
+  key="${key%"${key##*[![:space:]]}"}"
+  # `graph` of bash matches letters with marks too; a key is plain ASCII without a space.
+  case "$(LC_ALL=C printf '%s' "$key" | LC_ALL=C grep -c '[^!-~]')" in 0) ;; *) unset key; fail "That is not a key: it has a space, a line break inside or nothing." ;; esac
+  sqlite3 -bail "$data/db/data.sqlite" "UPDATE providerConnections
+    SET data = json_set(json_remove(data, '\$.testStatus', '\$.lastError', '\$.lastErrorAt', '\$.errorCode'), '\$.apiKey', '$key', '\$.testStatus', 'active')
+    WHERE id = '$id';"
+  unset key
+  echo "Saved. Start: bash rust/tools/server.sh start"
+}
+
 stop_server() {
   local pid
   pid="$(running)"
@@ -177,6 +202,7 @@ case "${1:-}" in
     ;;
   stop) stop_server; echo "Stopped." ;;
   copy-node) copy_node ;;
+  set-key) shift; set_key "${1:-}" "${2:-}" ;;
   status)
     if healthy; then
       echo "Running on port $port"
@@ -188,5 +214,5 @@ case "${1:-}" in
     echo "Version: $(version_of current), before: $(version_of previous), newest installed: $(version_of newest)"
     echo "Log: $log"
     ;;
-  *) sed -n '4,13p' "$0" | cut -c3- >&2; exit 2 ;;
+  *) sed -n '4,14p' "$0" | cut -c3- >&2; exit 2 ;;
 esac

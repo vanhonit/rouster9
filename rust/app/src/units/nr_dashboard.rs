@@ -446,7 +446,8 @@ fn put_provider(database: &Database, id: &str, body: &[u8]) -> Answer {
         }
     }
     if js::truthy(&body["apiKey"]) && existing["authType"] == "apikey" {
-        let key = body["apiKey"].as_str().unwrap_or_default();
+        // Pasted keys end in a line break: `trim()`, as the original does (route.js:87).
+        let key = body["apiKey"].as_str().unwrap_or_default().trim();
         if key.is_empty() || !key.bytes().all(|byte| byte.is_ascii_graphic()) {
             return Err(bad(
                 "API Key has a space or a character that no key contains",
