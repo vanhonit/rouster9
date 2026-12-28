@@ -314,6 +314,33 @@ pub fn filter_usage_for_format(usage: &Value, target_format: &Value) -> Value {
     Value::Object(filtered)
 }
 
+/// The usage of the last chunk of a translated stream (stream.js:457-460), with the cached tokens
+/// of Claude under the OpenAI names. The original drops them for an OpenAI client (ADR-063).
+/// `prompt_tokens` already includes them (claude-to-openai.js:38,144).
+pub fn client_usage(usage: &Value, client_format: &Value) -> Value {
+    let mut shown = filter_usage_for_format(&add_buffer_to_usage(usage), client_format);
+    let counted = ["cached_tokens", "prompt_tokens_details"]
+        .iter()
+        .any(|key| nr_jsw::truthy(&get(&shown, key)));
+    if counted || nr_jsw::is_undefined(&get(&shown, "prompt_tokens")) {
+        return shown;
+    }
+    let mut details = Map::new();
+    for (name, claude_name) in [
+        ("cached_tokens", "cache_read_input_tokens"),
+        ("cache_creation_tokens", "cache_creation_input_tokens"),
+    ] {
+        let count = get(usage, claude_name);
+        if count.as_f64().is_some_and(|count| count > 0.0) {
+            details.insert(name.to_owned(), count);
+        }
+    }
+    if !details.is_empty() {
+        shown["prompt_tokens_details"] = Value::Object(details);
+    }
+    shown
+}
+
 /// `normalizeUsage` (usageTracking.js:117-146).
 pub fn normalize_usage(usage: &Value) -> Value {
     // usageTracking.js:118.
@@ -831,6 +858,39 @@ mod tests {
             nr_jsw::stringify(&filter_usage_for_format(&usage, &json!("antigravity"))),
             r#"{"estimated":true}"#
         );
+    }
+
+    #[test]
+    fn an_openai_client_sees_the_cached_tokens_of_claude() {
+        let usage = json!({
+            "prompt_tokens":90525,"completion_tokens":6,"total_tokens":90531,
+            "input_tokens":90525,"output_tokens":6,
+            "cache_read_input_tokens":90000,"cache_creation_input_tokens":500
+        });
+        assert_eq!(
+            nr_jsw::stringify(&client_usage(&usage, &json!("openai"))),
+            r#"{"prompt_tokens":92525,"completion_tokens":6,"total_tokens":92531,"prompt_tokens_details":{"cached_tokens":90000,"cache_creation_tokens":500}}"#
+        );
+    }
+
+    #[test]
+    fn client_usage_adds_nothing_without_a_cache_or_for_other_formats() {
+        let details = |usage: Value, format: &str| {
+            client_usage(&usage, &json!(format))
+                .get("prompt_tokens_details")
+                .cloned()
+        };
+        let plain = json!({"prompt_tokens":5,"completion_tokens":1});
+        assert_eq!(details(plain, "openai"), None);
+        let zero = json!({"prompt_tokens":5,"cache_read_input_tokens":0});
+        assert_eq!(details(zero, "openai"), None);
+        let claude = json!({"input_tokens":5,"cache_read_input_tokens":4});
+        assert_eq!(details(claude, "claude"), None);
+        let own = json!({
+            "prompt_tokens":5,"cache_read_input_tokens":4,
+            "prompt_tokens_details":{"cached_tokens":3}
+        });
+        assert_eq!(details(own, "openai"), Some(json!({"cached_tokens":3})));
     }
 
     #[test]

@@ -157,10 +157,13 @@ fn claude_message_to_openai(
     let created = (now_ms() / 1000.0).floor();
     let mut result = json!({"id":id,"object":"chat.completion","created":created,"model":model,"choices":[{"index":0,"message":message,"finish_reason":finish}]});
     if let Some(usage) = response_body.get("usage").filter(|u| nr_jsw::truthy(u)) {
-        let input = prop(usage, "input_tokens").as_i64().unwrap_or(0);
-        let output = prop(usage, "output_tokens").as_i64().unwrap_or(0);
-        result["usage"] =
-            json!({"prompt_tokens":input,"completion_tokens":output,"total_tokens":input+output});
+        // The original counts `input_tokens` only, so the cached part of the prompt is missing
+        // (ADR-063). This is the count its own stream translator makes.
+        if let Ok(counted) =
+            nr_xlate_shared::concerns_usage::to_open_ai_usage(usage.clone(), json!("claude"))
+        {
+            result["usage"] = counted;
+        }
     }
     Some(result)
 }
@@ -313,6 +316,27 @@ mod tests {
         assert_eq!(out["object"], "chat.completion");
         assert_eq!(out["choices"][0]["message"]["content"], "x");
         assert_eq!(out["choices"][0]["finish_reason"], "stop");
+    }
+
+    #[test]
+    fn claude_usage_counts_the_cached_tokens() {
+        let answer = json!({"id":"m","content":[{"type":"text","text":"x"}],"stop_reason":"end_turn","usage":{
+            "input_tokens":25,"output_tokens":6,"cache_read_input_tokens":90000,"cache_creation_input_tokens":500
+        }});
+        let out = translate_non_streaming_response(
+            &answer,
+            "claude",
+            "openai",
+            &Value::Null,
+            &Value::Null,
+            &mut || 0.0,
+        )
+        .unwrap()
+        .unwrap();
+        assert_eq!(
+            nr_jsw::stringify(&out["usage"]),
+            r#"{"prompt_tokens":90525,"completion_tokens":6,"total_tokens":90531,"prompt_tokens_details":{"cached_tokens":90000,"cache_creation_tokens":500}}"#
+        );
     }
 
     #[test]

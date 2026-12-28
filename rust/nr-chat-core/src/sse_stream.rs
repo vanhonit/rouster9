@@ -11,8 +11,8 @@
 //! (`open-sse/utils/debugLog.js`) goes to `dbg`, and `onStreamComplete` to `on_stream_complete`.
 use crate::seams::{Hooks, RequestTrace, UsageStore};
 use crate::usage_tracking::{
-    add_buffer_to_usage, estimate_usage, extract_usage, filter_usage_for_format, has_valid_usage,
-    log_usage, merge_usage,
+    add_buffer_to_usage, client_usage, estimate_usage, extract_usage, filter_usage_for_format,
+    has_valid_usage, log_usage, merge_usage,
 };
 use nr_xlate_shared::{
     concerns_reasoning, providers_registry, translator_index, utils_opencode_fingerprint,
@@ -973,12 +973,8 @@ impl SseStream {
             );
             nr_jsw::set(&mut self.state, "usage", estimated);
         } else if finish_reason && is_finish_chunk && nr_jsw::truthy(&get(&self.state, "usage")) {
-            let buffered = add_buffer_to_usage(&get(&self.state, "usage"));
-            nr_jsw::set(
-                &mut item,
-                "usage",
-                filter_usage_for_format(&buffered, source),
-            );
+            let usage = client_usage(&get(&self.state, "usage"), source);
+            nr_jsw::set(&mut item, "usage", usage);
         }
         // stream.js:459-463, computed on the same item before `format_sse` consumes it; the
         // callback still fires after the enqueue below, matching the source order.

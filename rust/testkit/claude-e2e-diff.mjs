@@ -109,6 +109,14 @@ for (const [name, openaiBody, claudeBody, events, plain, stop] of [
 }
 add("claude-code-tools", "claude", { ...claude({ system: "Be short.", messages: claudeHistory, tools: claudeTools }), stream: true, metadata: { user_id: "user_abc_account__session_0a1b2c3d-1111-2222-3333-444455556666" } }, [sse(toolAnswer)], { headers: CLAUDE_CODE });
 add("stream-unset", "openai", chat(), [sse(textAnswer)]);
+// Answers served from Anthropic's prompt cache (ADR-063).
+const cachedUsage = { input_tokens: 25, cache_read_input_tokens: 90000, cache_creation_input_tokens: 500 };
+const cachedStart = { ...start, message: { ...start.message, usage: { ...cachedUsage, output_tokens: 1 } } };
+const cachedAnswer = [cachedStart, ...textAnswer.slice(1)];
+for (const [format, make] of [["openai", chat], ["claude", claude]]) {
+  add(`cached-stream-${format}`, format, make({ stream: true }), [sse(cachedAnswer)]);
+  add(`cached-json-${format}`, format, make({ stream: false }), [jsonAnswer([textBlock], "end_turn", { ...cachedUsage, output_tokens: 6 })]);
+}
 {
   const whole = sse(textAnswer).chunks.map((chunk) => chunk.text).join("");
   add("split-chunks", "openai", chat({ stream: true }), [{ ...sse(textAnswer), chunks: [{ text: whole.slice(0, 400) }, { text: whole.slice(400) }] }]);
@@ -278,6 +286,22 @@ const ACCEPTED = {
   "login-refused-openai": "The original's refreshWithRetry(…, 3) re-POSTs a REFUSED refresh token three times (chatCore.js:470). The port's shared refresh coordinator makes one network call and hands the retries its answer: a second POST with a consumed rotating token is the invalid_grant hazard chatCore.js:466-469 itself works around. Same 401 to the client.",
   "login-refused-claude": "The original's refreshWithRetry(…, 3) re-POSTs a REFUSED refresh token three times (chatCore.js:470). The port's shared refresh coordinator makes one network call and hands the retries its answer: a second POST with a consumed rotating token is the invalid_grant hazard chatCore.js:466-469 itself works around. Same 401 to the client.",
 };
+// The original hides the cached tokens from an OpenAI client (ADR-063). Undoing that one change in the
+// port's row must give the original's row: nothing else may differ, and the change must be there.
+const details = String.raw`,\"prompt_tokens_details\":{\"cached_tokens\":90000,\"cache_creation_tokens\":500}`;
+const counts = (prompt) => String.raw`\"prompt_tokens\":${prompt},\"completion_tokens\":6,\"total_tokens\":${prompt + 6}`;
+const CACHE_SHOWN = {
+  "cached-stream-openai": [counts(92525) + details, counts(92525)],
+  "cached-json-openai": [counts(92525) + details, counts(2025)],
+};
+let shown = 0;
+wanted.forEach(({ id }, i) => {
+  if (!(id in CACHE_SHOWN)) return;
+  const [port, original] = CACHE_SHOWN[id];
+  if (rust[i].split(port).length !== 2) { rust[i] = `NO CACHED TOKENS ${rust[i]}`; return; }
+  rust[i] = rust[i].replace(port, original);
+  if (rust[i] === node[i]) shown += 1;
+});
 const red = wanted.map((_, i) => i).filter((i) => node[i] !== rust[i]);
 // An accepted case that no longer differs means the port drifted back or the original changed.
 const stale = red.filter((i) => wanted[i].id in ACCEPTED).filter((i) => node[i] === rust[i]);
@@ -296,6 +320,7 @@ for (const i of failed) {
 }
 for (const i of accepted) print(`ACCEPTED ${wanted[i].id}: ${ACCEPTED[wanted[i].id]}`);
 for (const i of stale) print(`STALE ACCEPTED ${wanted[i].id}: it no longer differs, remove its entry`);
+print(`cached tokens shown to an OpenAI client in ${shown} cases (ADR-063)`);
 print(`cch verified on ${cchCases} signed bodies`);
 print(`CLAUDE E2E ${failed.length || stale.length ? "FAIL" : "PASS"} passed ${wanted.length - red.length}/${wanted.length}, failed ${failed.length}, accepted ${accepted.length}, stale ${stale.length} (${dir})`);
 process.exit(failed.length || stale.length ? 1 : 0);
