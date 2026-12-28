@@ -36,7 +36,7 @@ async function start(name, pages) {
   await new Promise((done) => probe.once("listening", done));
   const { port } = probe.address();
   await new Promise((done) => probe.close(done));
-  const child = spawn(path.join(root, "rust/app/target/debug/record-launcher"), [], {
+  const child = spawn(path.join(root, "rust/app/target/debug/rouster9"), [], {
     stdio: "ignore",
     env: { PATH: process.env.PATH, HOME: scratch, DATA_DIR: data, NROUTER_RUN_MODE: "standalone", MODEL_CATALOG_SYNC: "off",
       NODE_ENV: "production", HOST: "127.0.0.1", PORT: String(port), NROUTER_DASHBOARD_DIR: pages, ...secrets },

@@ -162,7 +162,7 @@ pub async fn handle(req: Request) -> Response {
     if !chat_local(&req) {
         return fail(
             StatusCode::FORBIDDEN,
-            "Sign in on the computer running 9router",
+            "Sign in on the computer running Rouster9",
         );
     }
     let Some(database) = req

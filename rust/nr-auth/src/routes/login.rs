@@ -10,8 +10,7 @@ use crate::guard::is_local_request;
 use crate::login_limiter::{LoginLimiter, select_client_ip};
 use serde_json::{Value, json};
 
-const RESET_HINT: &str =
-    "Forgot password? Reset to default via 9Router CLI → Settings → Reset Password to Default.";
+const RESET_HINT: &str = "Forgot password? The README explains how to reset it.";
 const DEFAULT_PASSWORD: &str = "123456";
 
 fn error500(message: &str) -> RouteResponse {

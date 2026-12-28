@@ -79,7 +79,7 @@ const clean = (text) => text.replaceAll(nodeHome, "HOME").replaceAll(rustHome, "
 
 let server;
 try {
-  server = spawn(path.join(root, "rust/app/target/debug/record-launcher"), [], {
+  server = spawn(path.join(root, "rust/app/target/debug/rouster9"), [], {
     stdio: "ignore",
     env: { PATH, ...shared, HOME: rustHome, DATA_DIR: path.join(rustHome, "data"), NROUTER_RUN_MODE: "standalone", MODEL_CATALOG_SYNC: "off", NODE_ENV: "production", HOST: "127.0.0.1", PORT: String(port) },
   });
@@ -97,7 +97,12 @@ try {
     const text = body === undefined || typeof body === "string" ? body : JSON.stringify(body);
     const request = new Request(`http://localhost/api/cli-tools/${url}`, { method, body: text });
     const answer = await routes[url.split("?")[0]][method](request);
-    const node = `${answer.status} ${await answer.text()}`;
+    // ADR-064: this server is Rouster9; its removed-successfully message says so where the
+    // original's says 9Router. Rename exactly that one text, nothing else.
+    const node = `${answer.status} ${(await answer.text()).replace(
+      "9Router settings removed successfully",
+      "Rouster9 settings removed successfully",
+    )}`;
     const name = `${method} ${url} ${text ?? ""}`.slice(0, 200);
     check(name, clean(node), clean(await askRust(method, url, text)));
     check(`files after ${name}`, clean(files(nodeHome)), clean(files(rustHome)));

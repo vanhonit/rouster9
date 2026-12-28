@@ -17,7 +17,7 @@ const node = "/Users/honnguyen/.nvm/versions/node/v24.19.0/bin/node";
 const scratchRoot = `${root}/rust/testkit/.scratch`;
 const scratch = `${scratchRoot}/front-door`;
 const template = `${scratchRoot}/seed-template`;
-const binary = process.env.FRONT_DOOR_BINARY || `${root}/rust/app/target/debug/record-launcher`;
+const binary = process.env.FRONT_DOOR_BINARY || `${root}/rust/app/target/debug/rouster9`;
 // `Database::start()` prints this code when DATA_DIR is unset (rust/app/src/db.rs): a binary
 // built before that refusal existed must never be started, with or without a sandbox.
 const refusalMarker = "ERR_DATA_DIR_UNSET";

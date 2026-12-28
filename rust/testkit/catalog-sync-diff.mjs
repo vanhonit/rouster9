@@ -136,7 +136,7 @@ try {
   await new Promise((done) => probe.close(done));
   const base = `http://127.0.0.1:${port}`;
   const env = { PATH: process.env.PATH, ...shared, HOME: scratch, NROUTER_RUN_MODE: "standalone", MODEL_CATALOG_SYNC: "off", NODE_ENV: "production", DATA_DIR: rustDir, HOST: "127.0.0.1", PORT: String(port) };
-  server = spawn(path.join(root, "rust/app/target/debug/record-launcher"), [], { env, stdio: "ignore" });
+  server = spawn(path.join(root, "rust/app/target/debug/rouster9"), [], { env, stdio: "ignore" });
   const up = () => realFetch(`${base}/api/health`).then((answer) => answer.ok, () => false);
   for (let i = 0; i < 80 && !(await up()); i += 1) await new Promise((done) => setTimeout(done, 250));
   const json = { "content-type": "application/json" };

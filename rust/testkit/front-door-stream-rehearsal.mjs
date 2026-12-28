@@ -761,7 +761,7 @@ async function main() {
   }
 
   // Orphan hygiene report (HANDOFF rule: after every front-door run check for leftovers).
-  const orphans = spawnSync("pgrep", ["-fl", "record-launcher|next-server|mock-upstream|front-door-launcher"], {
+  const orphans = spawnSync("pgrep", ["-fl", "record-launcher|rouster9|next-server|mock-upstream|front-door-launcher"], {
     encoding: "utf8",
   });
   summary.orphansAfter = (orphans.stdout || "")

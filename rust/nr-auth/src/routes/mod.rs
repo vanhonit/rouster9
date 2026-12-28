@@ -409,7 +409,13 @@ mod tests {
     }
 
     fn check(name: &str, response: &RouteResponse, problems: &mut Vec<String>) {
-        let expected = recorded(name);
+        let mut expected = recorded(name);
+        // ADR-064: the recorded case holds the original's reset hint; this server's hint is
+        // "Forgot password? The README explains how to reset it." Rename exactly that text.
+        expected.body = expected.body.replace(
+            "Forgot password? Reset to default via 9Router CLI → Settings → Reset Password to Default.",
+            "Forgot password? The README explains how to reset it.",
+        );
         if response.status != expected.status {
             problems.push(format!(
                 "{name}: status {} != {}",

@@ -18,9 +18,9 @@ sign_in() {
   case "$status" in
     200) return ;;
     401) ;;
-    *) echo "No Rust 9router answers on $base ($status)." >&2; exit 1 ;;
+    *) echo "No Rouster9 answers on $base ($status)." >&2; exit 1 ;;
   esac
-  read -r -s -p "9router dashboard password: " password
+  read -r -s -p "Rouster9 dashboard password: " password
   echo >&2
   password="${password//\\/\\\\}"
   password="${password//\"/\\\"}"

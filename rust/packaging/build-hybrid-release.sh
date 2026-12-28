@@ -11,9 +11,9 @@
 #      scripts/, custom-server.js) with NO .env files, NO data directory, NO git, and the
 #      build run under `env -i` (a fresh HOME, a minimal PATH, no inherited variables), so
 #      no operator credential or local secret can be embedded into the build.
-#   2. A Rust release front-door binary (rust/app -> record-launcher) from the CURRENT
+#   2. A Rust release front-door binary (rust/app -> rouster9) from the CURRENT
 #      working tree (existing dirty Rust work included, untouched) via heavy.sh caps.
-#   3. dist/: next-standalone/ + bin/record-launcher + launch docs + MANIFEST.json +
+#   3. dist/: next-standalone/ + bin/rouster9 + launch docs + MANIFEST.json +
 #      SHA256SUMS, with Dockerfile-parity runtime deps (open-sse, src/mitm, node-forge,
 #      sql.js, node-machine-id, next, undici, playwright-core) repaired into the standalone
 #      tree when Next file tracing omitted them.
@@ -194,9 +194,9 @@ build_next() {
 build_rust() {
   say "== [2/4] Rust release front-door binary (current working tree, dirty work included)"
   run_heavy hybrid-cargo-release "$MINUTES_RUST" "$REPO/rust/app" cargo build --release --locked
-  [ -x "$REPO/rust/target/release/record-launcher" ] \
+  [ -x "$REPO/rust/target/release/rouster9" ] \
     || die "release binary missing after cargo build --release"
-  say "== release binary: rust/target/release/record-launcher"
+  say "== release binary: rust/target/release/rouster9"
 }
 
 # ---- step 3: assemble dist/ -----------------------------------------------
@@ -232,16 +232,16 @@ assemble() {
   [ -d "$DIST/next-standalone/node_modules/wreq-js" ] || { [ -d "$REPO/node_modules/wreq-js" ] && \
       cp -R "$REPO/node_modules/wreq-js" "$DIST/next-standalone/node_modules/wreq-js"; } || true
 
-  cp "$REPO/rust/target/release/record-launcher" "$DIST/bin/record-launcher"
-  chmod 0755 "$DIST/bin/record-launcher"
+  cp "$REPO/rust/target/release/rouster9" "$DIST/bin/rouster9"
+  chmod 0755 "$DIST/bin/rouster9"
   cp "$REPO/LICENSE" "$DIST/LICENSE" 2>/dev/null || true
 
   write_launch_docs "$lazy_note"
 
   local head binary_sha binary_bytes
   head="$(git -C "$REPO" rev-parse HEAD)"
-  binary_sha="$(shasum -a 256 "$DIST/bin/record-launcher" | awk '{print $1}')"
-  binary_bytes="$(stat -f %z "$DIST/bin/record-launcher" 2>/dev/null || stat -c %s "$DIST/bin/record-launcher")"
+  binary_sha="$(shasum -a 256 "$DIST/bin/rouster9" | awk '{print $1}')"
+  binary_bytes="$(stat -f %z "$DIST/bin/rouster9" 2>/dev/null || stat -c %s "$DIST/bin/rouster9")"
   MANIFEST_LAZY_NOTE="$lazy_note" MANIFEST_HEAD="$head" MANIFEST_VERSION="$VERSION" \
   MANIFEST_DIST="$DIST" MANIFEST_BINARY_SHA="$binary_sha" MANIFEST_BINARY_BYTES="$binary_bytes" \
     node <<'NODE'
@@ -254,7 +254,7 @@ const manifest = {
   components: {
     nextStandalone: "next-standalone/ (Next standalone server.js + custom-server.js + .next/static + public)",
     frontDoorBinary: {
-      path: "bin/record-launcher",
+      path: "bin/rouster9",
       sha256: process.env.MANIFEST_BINARY_SHA,
       bytes: Number(process.env.MANIFEST_BINARY_BYTES),
     },
@@ -281,12 +281,12 @@ write_launch_docs() {
   cat > "$DIST/launch/README.md" <<EOF
 # 9Router hybrid release $VERSION — portable launch configuration
 
-One Rust front-door binary (\`bin/record-launcher\`) owns the public socket, the database and
+One Rust front-door binary (\`bin/rouster9\`) owns the public socket, the database and
 the process lifecycle; the Next standalone server (\`next-standalone/custom-server.js\`) runs
 as its private loopback child and answers everything the front door has not ported yet.
 
 ## Layout
-- \`bin/record-launcher\` — front door (release build; carries the DATA_DIR-unset refusal).
+- \`bin/rouster9\` — front door (release build; carries the DATA_DIR-unset refusal).
 - \`next-standalone/\` — the Next standalone distribution (server.js, custom-server.js,
   .next/static, public, node_modules subset, open-sse, src/mitm).
 - \`MANIFEST.json\`, \`SHA256SUMS\` — provenance and hashes.
@@ -320,7 +320,7 @@ export API_KEY_SECRET="\$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \\n')"
 export MACHINE_ID_SALT="\$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \\n')"
 export INITIAL_PASSWORD="\$(head -c 18 /dev/urandom | base64)"
 export HOST=127.0.0.1 PORT=20231
-./bin/record-launcher
+./bin/rouster9
 \`\`\`
 Generate real secrets with a proper secret manager; the example is illustrative only.
 \`launch/environment.example\` lists the variables as documentation — this package ships no
@@ -382,7 +382,7 @@ run_gates() {
   for f in $required; do
     [ -e "$standalone/$f" ] || die "gate: packaged standalone misses $f"
   done
-  [ -x "$DIST/bin/record-launcher" ] || die "gate: front-door binary missing"
+  [ -x "$DIST/bin/rouster9" ] || die "gate: front-door binary missing"
   [ -d "$DIST/launch" ] || die "gate: launch docs missing"
 
   local standalone_version
@@ -453,10 +453,10 @@ run_gates() {
 run_smokes() {
   say "== [smoke] production-startup-smoke + production-lifecycle-smoke on the packaged artifact"
   local rc=0
-  NROUTER_SMOKE_BINARY="$DIST/bin/record-launcher" \
+  NROUTER_SMOKE_BINARY="$DIST/bin/rouster9" \
   NROUTER_SMOKE_STANDALONE_DIR="$DIST/next-standalone" \
     node "$REPO/rust/testkit/production-startup-smoke.mjs" || rc=1
-  NROUTER_SMOKE_BINARY="$DIST/bin/record-launcher" \
+  NROUTER_SMOKE_BINARY="$DIST/bin/rouster9" \
   NROUTER_SMOKE_STANDALONE_DIR="$DIST/next-standalone" \
     node "$REPO/rust/testkit/production-lifecycle-smoke.mjs" || rc=1
   [ "$rc" -eq 0 ] || die "smoke: at least one smoke failed against the packaged artifact"
@@ -475,7 +475,7 @@ say ""
 say "PACKAGING OK: version $VERSION"
 say "  artifact: $DIST"
 say "  next-standalone: $DIST/next-standalone"
-say "  front-door binary: $DIST/bin/record-launcher"
+say "  front-door binary: $DIST/bin/rouster9"
 say "  manifest/hashes: $DIST/MANIFEST.json, $DIST/SHA256SUMS"
 say "  launch docs: $DIST/launch/README.md"
 [ "$SMOKE" -eq 1 ] || say "  note: --smoke not given; run the two smokes with NROUTER_SMOKE_BINARY/NROUTER_SMOKE_STANDALONE_DIR before acceptance"

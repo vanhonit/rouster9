@@ -52,7 +52,7 @@ Node for every command: `export PATH=/Users/honnguyen/.nvm/versions/node/v24.19.
   difference. Anything else: copy the snapshot back and stop.
 - `export NPM_REGISTRY_URL=http://127.0.0.1:20240/npm` (the Rust front door reads it directly;
   without it the `version` case fails on `hasUpdate`), then `rust-anything app replay .` and
-  `rust-anything app replay . --build rust/app/target/debug/record-launcher`: both `N/N cases
+  `rust-anything app replay . --build rust/app/target/debug/rouster9`: both `N/N cases
   passed`. `replay-report.md` is rewritten by every replay and is not part of the diff.
 - `node rust/testkit/scan-secrets.mjs --selftest` and
   `node rust/testkit/scan-secrets.mjs rust/testkit rust/app-cases rust/bench`: `secret scan clean`.

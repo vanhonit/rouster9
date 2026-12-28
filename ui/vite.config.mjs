@@ -6,10 +6,12 @@ import { mkdirSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { build, defineConfig, transformWithOxc } from "vite";
+import { brandPlugin, renameI18nFiles, writeBrandIcons } from "./brand.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
 const output = path.resolve(process.env.UI_OUT || path.join(root, "rust/app/target/dashboard.new"));
+const srcRoot = path.join(root, "src");
 const next = (name) => path.join(here, "src/next", name);
 const PAGE = "pages/index.html";
 
@@ -20,7 +22,7 @@ const alias = [
   { find: /^next\/dynamic$/, replacement: next("dynamic.jsx") },
   // Next.js gives browser code this stand-in; provider headers read it while the module loads.
   { find: /^(node:)?os$/, replacement: next("os.js") },
-  { find: /^@\//, replacement: `${path.join(root, "src")}/` },
+  { find: /^@\//, replacement: `${srcRoot}/` },
   { find: /^open-sse\//, replacement: `${path.join(root, "open-sse")}/` },
 ];
 
@@ -30,7 +32,7 @@ const jsxInJs = {
   enforce: "pre",
   transform(code, id) {
     const file = id.split("?")[0];
-    if (!file.startsWith(path.join(root, "src")) || !file.endsWith(".js")) return null;
+    if (!file.startsWith(srcRoot) || !file.endsWith(".js")) return null;
     return transformWithOxc(code, file, { lang: "jsx", jsx: { runtime: "automatic" } });
   },
 };
@@ -42,6 +44,7 @@ async function addresses() {
     root: here,
     logLevel: "error",
     publicDir: false,
+    plugins: [brandPlugin(srcRoot)],
     resolve: { alias },
     ssr: { noExternal: true },
     build: { ssr: "src/addresses.js", write: false, minify: false },
@@ -84,7 +87,10 @@ const forRustServer = {
       templates: prefixes.map((prefix) => ({ prefix, ...page })),
       notFound: PAGE,
     }));
-    console.log(`Dashboard saved in ${output}: ${pages.length} pages, ${prefixes.length} templates`);
+    // The copies of public/ get the new name and logo; public/ itself stays as upstream has it.
+    const renamedLiterals = renameI18nFiles(path.join(output, "assets"));
+    writeBrandIcons(path.join(output, "assets"), path.join(here, "brand/favicon.svg"));
+    console.log(`Dashboard saved in ${output}: ${pages.length} pages, ${prefixes.length} templates, ${renamedLiterals} i18n files renamed`);
   },
 };
 
@@ -93,7 +99,7 @@ const text = (value) => (value === undefined ? "undefined" : JSON.stringify(valu
 export default defineConfig({
   root: here,
   publicDir: path.join(root, "public"),
-  plugins: [jsxInJs, forRustServer],
+  plugins: [brandPlugin(srcRoot), jsxInJs, forRustServer],
   resolve: { alias },
   css: { postcss: root },
   define: {

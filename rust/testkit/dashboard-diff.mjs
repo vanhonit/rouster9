@@ -114,7 +114,7 @@ try {
 
   const env = { PATH: process.env.PATH, ...shared, HOME: scratch, NROUTER_RUN_MODE: "standalone", MODEL_CATALOG_SYNC: "off", NODE_ENV: "production", DATA_DIR: rustDir, HOST: "127.0.0.1", PORT: String(port) };
   if (process.env.TZ) env.TZ = process.env.TZ;
-  server = spawn(path.join(root, "rust/app/target/debug/record-launcher"), [], { env, stdio: "ignore" });
+  server = spawn(path.join(root, "rust/app/target/debug/rouster9"), [], { env, stdio: "ignore" });
   for (let i = 0; i < 80; i += 1) {
     if (await realFetch(`${base}/api/health`).then((answer) => answer.ok, () => false)) break;
     await new Promise((done) => setTimeout(done, 250));

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Starts the standalone Rust server for a trial, on its own data folder. Stop it with Ctrl+C.
+# Starts the standalone Rouster9 server for a trial, on its own data folder. Stop it with Ctrl+C.
 # Usage: bash rust/tools/start-test.sh [PORT] [DATA_FOLDER]   (20441, ~/9router-rust-test)
 # The dashboard password is 123456, as in 9router, until you set your own in Settings. It only opens
 # from this machine. Accounts, API keys, combos and the login sessions stay in the folder.
@@ -9,7 +9,7 @@ port="${1:-20441}"
 data="${2:-$HOME/9router-rust-test}"
 rust="$(cd "$(dirname "$0")/.." && pwd)"
 # server.sh names its installed copy.
-server="${NROUTER_SERVER_FILE:-$rust/app/target/debug/record-launcher}"
+server="${NROUTER_SERVER_FILE:-$rust/app/target/debug/rouster9}"
 # The dashboard pages, made by rust/tools/build-dashboard.sh; without them only the API works.
 pages="${NROUTER_PAGES:-$rust/app/target/dashboard}"
 [ -x "$server" ] || { echo "Build it first: cargo build --manifest-path rust/app/Cargo.toml" >&2; exit 1; }

@@ -37,7 +37,7 @@ const root = "/Users/honnguyen/Workspace/9router";
 const launcher = `${root}/rust/testkit/front-door-launcher.mjs`;
 // heavy.sh builds with CARGO_TARGET_DIR=rust/target; the launcher's own default
 // (rust/app/target/debug/record-launcher) is a stale pre-guard binary.
-const binary = process.env.FRONT_DOOR_BINARY || `${root}/rust/target/debug/record-launcher`;
+const binary = process.env.FRONT_DOOR_BINARY || `${root}/rust/target/debug/rouster9`;
 const port = 20234;
 const mockPort = 20245;
 const base = `http://127.0.0.1:${port}`;
@@ -451,7 +451,7 @@ async function main() {
   await new Promise(resolve => launcherChild?.once("exit", resolve));
 
   // Orphan hygiene (HANDOFF rule: after every front-door run check for leftovers).
-  const orphans = spawnSync("pgrep", ["-fl", "record-launcher|next-server|front-door-launcher"], { encoding: "utf8" });
+  const orphans = spawnSync("pgrep", ["-fl", "record-launcher|rouster9|next-server|front-door-launcher"], { encoding: "utf8" });
   const leftovers = (orphans.stdout || "").trim();
   if (leftovers) console.log(`ORPHANS: ${leftovers.split("\n").join(" | ")}`);
 

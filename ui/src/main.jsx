@@ -104,7 +104,9 @@ window.addEventListener("vite:preloadError", () => {
   window.location.reload();
 });
 
-if (window.location.pathname === "/") window.history.replaceState(null, "", "/dashboard");
+// The root address and the advertising landing of the original project both open the dashboard;
+// /landing stays in routes.js so the address check above still passes.
+if (["/", "/landing"].includes(window.location.pathname)) window.history.replaceState(null, "", "/dashboard");
 createRoot(document.getElementById("root")).render(
   <LocationProvider>
     <ThemeProvider>

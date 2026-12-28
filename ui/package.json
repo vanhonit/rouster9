@@ -1,5 +1,5 @@
 {
-  "name": "9router-ui",
+  "name": "rouster9-ui",
   "private": true,
   "type": "module",
   "description": "Builds the dashboard in ../src for the Rust server, without Next.js. React and the UI libraries come from the root package.",

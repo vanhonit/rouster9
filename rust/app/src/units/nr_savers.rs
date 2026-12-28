@@ -314,7 +314,7 @@ fn headroom_status(database: &Database, handle: &Handle) -> Answer {
 fn start_headroom(database: &Database, handle: &Handle, again: bool) -> Answer {
     let headroom = Headroom::new(database)?;
     if !headroom.is_local() {
-        let error = "External Headroom proxies must be started outside 9Router";
+        let error = "External Headroom proxies must be started outside Rouster9";
         return Ok(failure(400, error, Some("EXTERNAL_PROXY")));
     }
     if again {

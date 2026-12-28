@@ -16,7 +16,7 @@ const port = 20449;
 const base = `http://127.0.0.1:${port}`;
 const secret = () => randomBytes(24).toString("hex");
 const password = secret();
-const server = spawn(path.join(root, "rust/app/target/debug/record-launcher"), [], {
+const server = spawn(path.join(root, "rust/app/target/debug/rouster9"), [], {
   stdio: "ignore",
   env: { PATH: process.env.PATH, HOME: scratch, DATA_DIR: scratch, NROUTER_RUN_MODE: "standalone", MODEL_CATALOG_SYNC: "off", NODE_ENV: "production", HOST: "127.0.0.1", PORT: String(port),
     NROUTER_DASHBOARD_DIR: pages, INITIAL_PASSWORD: password, JWT_SECRET: secret(), API_KEY_SECRET: secret(), MACHINE_ID_SALT: secret() },

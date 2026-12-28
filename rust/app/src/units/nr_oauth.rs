@@ -122,7 +122,7 @@ impl SignIn {
             tokio::time::sleep(Duration::from_millis(100)).await;
         }
         Err(format!(
-            "port {} is in use; close the program that uses it, for example another Codex or 9router sign-in",
+            "port {} is in use; close the program that uses it, for example another Codex or Rouster9 sign-in",
             self.port
         ))
     }
@@ -430,7 +430,7 @@ async fn serve(route: &str, sign_in: &Arc<SignIn>, req: Request) -> Response {
     if !chat_local(&req) {
         return refuse(
             StatusCode::FORBIDDEN,
-            "Sign in on the computer that runs 9router",
+            "Sign in on the computer that runs Rouster9",
         );
     }
     match route {

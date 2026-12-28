@@ -27,7 +27,7 @@
 //
 // Usage: node rust/testkit/production-lifecycle-smoke.mjs
 //   NROUTER_SMOKE_BINARY          the front-door binary (default: newest build of
-//                                 rust/target/debug or rust/app/target/debug record-launcher)
+//                                 rust/target/debug or rust/app/target/debug rouster9)
 //   NROUTER_SMOKE_STANDALONE_DIR  the Next standalone distribution (default <repo>/.next/standalone)
 import { spawn, execFile } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -85,10 +85,10 @@ function findBinary() {
   const override = process.env.NROUTER_SMOKE_BINARY;
   if (override) return override;
   for (const candidate of [
-    join(root, "rust/target/debug/record-launcher"),
-    join(root, "rust/app/target/debug/record-launcher"),
-    join(root, "rust/target/release/record-launcher"),
-    join(root, "rust/app/target/release/record-launcher"),
+    join(root, "rust/target/debug/rouster9"),
+    join(root, "rust/app/target/debug/rouster9"),
+    join(root, "rust/target/release/rouster9"),
+    join(root, "rust/app/target/release/rouster9"),
   ]) {
     try {
       statSync(candidate);
@@ -732,7 +732,7 @@ async function main() {
   }
   const binary = findBinary();
   if (!binary || !existsSync(binary)) {
-    fail("binary", "no record-launcher build found: (cd rust/app && bash ../testkit/heavy.sh cargo build)");
+    fail("binary", "no rouster9 build found: (cd rust/app && bash ../testkit/heavy.sh cargo build)");
     return;
   }
   pass("setup", `binary ${binary}, standalone ${standalone}`);

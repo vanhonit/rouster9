@@ -2,7 +2,7 @@
 // (rust/PRODUCTION.md P2 "shared DB concurrent writes, migration and rollback on
 // throwaway copies" — the remaining P2 database-safety item).
 //
-// Runs the ACTUAL packaged production artifact (release record-launcher front door +
+// Runs the ACTUAL packaged production artifact (release rouster9 front door +
 // the Next standalone distribution it spawns) in explicit production mode against a
 // fresh disposable DATA_DIR, then proves the database safety story end to end:
 //
@@ -32,7 +32,7 @@
 // - bounded shutdowns with orphan/group checks after every phase (success or failure).
 //
 // Artifact selection: NROUTER_SMOKE_BINARY / NROUTER_SMOKE_STANDALONE_DIR override the
-// defaults, which are the packaged hybrid release dist (bin/record-launcher +
+// defaults, which are the packaged hybrid release dist (bin/rouster9 +
 // next-standalone/). SQLite access is read-only through the sqlite3 CLI (counts,
 // integrity_check) plus the .backup online-backup command; this script never writes the
 // database behind the running servers.
@@ -231,7 +231,7 @@ async function pgidOf(pid) {
 function resolveArtifact() {
   const binary =
     process.env.NROUTER_SMOKE_BINARY ||
-    join(packagedDist, "bin/record-launcher");
+    join(packagedDist, "bin/rouster9");
   const standalone = resolve(
     process.env.NROUTER_SMOKE_STANDALONE_DIR ||
       join(packagedDist, "next-standalone"),

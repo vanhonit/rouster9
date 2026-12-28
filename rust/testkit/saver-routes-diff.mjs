@@ -209,7 +209,7 @@ try {
   for (const name of ["headroom", "python3"]) renameSync(path.join(bin, name), path.join(scratch, `${name}.old`));
   const env = { PATH: process.env.PATH, ...shared, HOME: scratch, NROUTER_RUN_MODE: "standalone", MODEL_CATALOG_SYNC: "off", NODE_ENV: "production", DATA_DIR: rustDir, HOST: "127.0.0.1", PORT: String(port) };
   if (process.env.TZ) env.TZ = process.env.TZ;
-  server = spawn(path.join(root, "rust/app/target/debug/record-launcher"), [], { env, stdio: "ignore" });
+  server = spawn(path.join(root, "rust/app/target/debug/rouster9"), [], { env, stdio: "ignore" });
   for (let i = 0; i < 80 && !(await realFetch(`${base}/api/health`).then((answer) => answer.ok, () => false)); i += 1) await pause(250);
   const json = { "content-type": "application/json" };
   const login = await realFetch(`${base}/api/auth/login`, { method: "POST", headers: json, body: JSON.stringify({ password }) });

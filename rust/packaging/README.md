@@ -1,7 +1,7 @@
 # Hybrid release packaging (rust/PRODUCTION.md P3)
 
 `build-hybrid-release.sh` is the EXPLICIT OPT-IN packager for the hybrid release artifact:
-one Rust front-door binary (`rust/app` → `record-launcher`, release build) in front of a
+one Rust front-door binary (`rust/app` → `rouster9`, release build) in front of a
 freshly built Next.js standalone distribution (`custom-server.js` child). It does not touch
 the normal Node deployment paths — `Dockerfile`, `docker-compose.yml`, `cli/`, and the npm
 scripts are unchanged and remain the supported ways to run Node-only deployments.
@@ -55,7 +55,7 @@ bash rust/packaging/build-hybrid-release.sh \
    `rust/testkit/heavy.sh` caps (8 GB RAM, default time caps; exit 95/97/98/99 ⇒ the script
    reports and stops, never retries with a higher cap).
 4. **Assembly with Dockerfile-parity repairs.** `dist/next-standalone/` (with postbuild's
-   static/public/custom-server.js), `dist/bin/record-launcher`, Dockerfile-parity runtime
+   static/public/custom-server.js), `dist/bin/rouster9`, Dockerfile-parity runtime
    deps repaired in when tracing omits them (`open-sse`, `src/mitm`, `node-forge`,
    `sql.js`, `node-machine-id`, `next`, `undici`, `playwright-core`),
    `dist/launch/README.md` + `environment.example`, `MANIFEST.json`, `SHA256SUMS`.

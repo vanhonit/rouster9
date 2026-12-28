@@ -537,7 +537,7 @@ fn codex_reset(database: &Database) -> Answer {
     }
     Ok((
         200,
-        json!({"success": true, "message": "9Router settings removed successfully"}),
+        json!({"success": true, "message": "Rouster9 settings removed successfully"}),
     ))
 }
 

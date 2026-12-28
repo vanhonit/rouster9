@@ -1,5 +1,5 @@
 // Supplemental payload checks; HTTP route dispatch is wired through rust-anything.
-// Run Rust unit tests with: cargo test -p record-launcher nr_providers_client::tests
+// Run Rust unit tests with: cargo test -p rouster9 nr_providers_client::tests
 import assert from "node:assert/strict";
 const safeFields = ["id", "provider", "authType", "name", "priority", "isActive"];
 const row = { id: "local", provider: "deepseek", authType: "apikey", name: "A".repeat(40), priority: 1, isActive: true, apiKey: "secret" };

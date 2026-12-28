@@ -16,8 +16,8 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(fileURLToPath(import.meta.url), "../../..");
-const binary = process.env.NROUTER_SMOKE_BINARY ?? join(root, "rust/target/debug/record-launcher");
-const fallbackBinary = join(root, "rust/app/target/debug/record-launcher");
+const binary = process.env.NROUTER_SMOKE_BINARY ?? join(root, "rust/target/debug/rouster9");
+const fallbackBinary = join(root, "rust/app/target/debug/rouster9");
 const nodeDir = process.env.NROUTER_SMOKE_STANDALONE_DIR
   ?? join(homedir(), ".hermes/cache/scratch/run-p3-5/dist/next-standalone");
 const run = join(root, "rust/testkit/.scratch/standalone-guard-diff", `run-${process.pid}-${Date.now()}`);

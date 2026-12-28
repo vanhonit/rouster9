@@ -63,7 +63,7 @@ async function start(state) {
   const dir = path.join(scratch, state);
   cpSync(nodeDir, dir, { recursive: true });
   const env = { PATH: process.env.PATH, ...shared, HOME: scratch, NROUTER_RUN_MODE: "standalone", MODEL_CATALOG_SYNC: "off", NROUTER_TEST_UPSTREAM_PORT: String(upstreamPort), NODE_ENV: "production", DATA_DIR: dir, HOST: "127.0.0.1", PORT: String(port) };
-  server = spawn(path.join(root, "rust/app/target/debug/record-launcher"), [], { env, stdio: "ignore" });
+  server = spawn(path.join(root, "rust/app/target/debug/rouster9"), [], { env, stdio: "ignore" });
   for (let i = 0; i < 80; i += 1) {
     try { if ((await realFetch(`${base}/api/health`)).ok) return; } catch { /* starting */ }
     await new Promise((done) => setTimeout(done, 250));

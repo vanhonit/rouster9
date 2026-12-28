@@ -38,7 +38,7 @@ const env = { PATH: process.env.PATH, HOME: scratch, DATA_DIR: path.join(scratch
 let server;
 let cookie;
 const start = async () => {
-  server = spawn(path.join(root, "rust/app/target/debug/record-launcher"), [], { env, stdio: "ignore" });
+  server = spawn(path.join(root, "rust/app/target/debug/rouster9"), [], { env, stdio: "ignore" });
   for (let i = 0; i < 80; i += 1) { if (await fetch(`${base}/api/health`).then((a) => a.ok, () => false)) break; await new Promise((done) => setTimeout(done, 250)); }
   const answer = await fetch(`${base}/api/auth/login`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password }) });
   cookie = answer.headers.get("set-cookie").split(";")[0];

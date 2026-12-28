@@ -102,7 +102,7 @@ try {
   const base = `http://127.0.0.1:${port}`;
   const env = { PATH: process.env.PATH, ...shared, HOME: scratch, NROUTER_RUN_MODE: "standalone", MODEL_CATALOG_SYNC: "off", NODE_ENV: "production", DATA_DIR: rustDir, HOST: "127.0.0.1", PORT: String(port) };
   if (process.env.TZ) env.TZ = process.env.TZ;
-  server = spawn(path.join(root, "rust/app/target/debug/record-launcher"), [], { env, stdio: "ignore" });
+  server = spawn(path.join(root, "rust/app/target/debug/rouster9"), [], { env, stdio: "ignore" });
   const up = () => realFetch(`${base}/api/health`).then((answer) => answer.ok, () => false);
   for (let i = 0; i < 80 && !(await up()); i += 1) await pause(250);
   const json = { "content-type": "application/json" };

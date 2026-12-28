@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs and runs the Rust server: an installed copy, so building and testing in this repo never
+# Installs and runs Rouster9: an installed copy, so building and testing in this repo never
 # touches the server you work with. It keeps running when the terminal closes, not after a reboot.
 # Usage: bash rust/tools/server.sh COMMAND
 #   install   builds the code of this repo and installs it; the running server is not touched
@@ -25,6 +25,17 @@ keep=5
 
 fail() { echo "$1" >&2; exit 1; }
 version_of() { basename "$(readlink "$home/$1" 2>/dev/null || echo none)"; }
+# The program file of an installed version: a new install is rouster9, an older one server.
+program_of() {
+  local name
+  for name in rouster9 server; do
+    if [ -x "$1/$name" ]; then
+      echo "$1/$name"
+      return
+    fi
+  done
+  echo "$1/server"
+}
 # Our own process must hold the port: a Node server there answers the health check too.
 ours() { [ -n "$(running)" ] && lsof -nP -a -p "$(running)" -iTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1; }
 healthy() { ours && curl -fs -m 2 -o /dev/null "http://127.0.0.1:$port/api/health"; }
@@ -36,7 +47,9 @@ running() {
   local pid
   pid="$(cat "$pid_file" 2>/dev/null || true)"
   [ -n "$pid" ] || return 0
-  case "$(ps -o command= -p "$pid" 2>/dev/null || true)" in "$home/versions/"*/server*) echo "$pid" ;; esac
+  case "$(ps -o command= -p "$pid" 2>/dev/null || true)" in
+    "$home/versions/"*/server* | "$home/versions/"*/rouster9*) echo "$pid" ;;
+  esac
 }
 
 install_version() {
@@ -51,7 +64,7 @@ install_version() {
   new="$home/versions/$name"
   mkdir -p "$new"
   chmod 700 "$home"
-  cp "$built/release/record-launcher" "$new/server"
+  cp "$built/release/rouster9" "$new/rouster9"
   cp -R "$pages" "$new/dashboard"
   cp "$repo/rust/tools/start-test.sh" "$new/run.sh"
   ln -sfn "$new" "$home/newest"
@@ -73,7 +86,7 @@ backup() {
 copy_node() {
   local from="$node_data/db/data.sqlite" to="$data/db/data.sqlite" folder tables
   [ -f "$from" ] || fail "No Node database at $from"
-  [ -f "$to" ] || fail "Start the Rust server once first, so that its database exists."
+  [ -f "$to" ] || fail "Start Rouster9 once first, so that its database exists."
   [ -z "$(running)" ] || fail "Stop the server first: bash rust/tools/server.sh stop"
   mkdir -p "$home"
   chmod 700 "$home"
@@ -152,7 +165,7 @@ start_server() {
     cd "$home"
     umask 077
     # A password set in the terminal for something else would quietly replace 123456.
-    NROUTER_SERVER_FILE="$folder/server" NROUTER_PAGES="$folder/dashboard" \
+    NROUTER_SERVER_FILE="$(program_of "$folder")" NROUTER_PAGES="$folder/dashboard" \
       nohup env -u INITIAL_PASSWORD bash "$folder/run.sh" "$port" "$data" >"$log" 2>&1 </dev/null &
     echo $! >"$pid_file"
   )
@@ -177,7 +190,7 @@ check_port() {
 case "${1:-}" in
   install) install_version ;;
   start)
-    [ -x "$home/newest/server" ] || fail "Install it first: bash rust/tools/server.sh install"
+    [ -x "$(program_of "$home/newest")" ] || fail "Install it first: bash rust/tools/server.sh install"
     check_port
     backup
     stop_server
@@ -192,7 +205,7 @@ case "${1:-}" in
     done
     ;;
   back)
-    [ -x "$home/previous/server" ] || fail "There is no version before this one."
+    [ -x "$(program_of "$home/previous")" ] || fail "There is no version before this one."
     check_port
     stop_server
     bad="$(readlink "$home/current")"

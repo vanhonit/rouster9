@@ -42,12 +42,12 @@ async function fetchText(url, options = {}) {
 function secret(bytes = 32) { return randomBytes(bytes).toString("hex"); }
 function binaryPath() {
   const override = process.env.NROUTER_SMOKE_BINARY;
-  const candidates = override ? [override] : [join(root, "rust/app/target/debug/record-launcher"), join(root, "rust/target/debug/record-launcher")];
+  const candidates = override ? [override] : [join(root, "rust/app/target/debug/rouster9"), join(root, "rust/target/debug/rouster9")];
   return candidates.find(path => { try { statSync(path); return true; } catch { return false; } });
 }
 async function main() {
   const binary = binaryPath();
-  if (!binary || !existsSync(binary)) { fail("binary", "record-launcher build not found"); return; }
+  if (!binary || !existsSync(binary)) { fail("binary", "rouster9 build not found"); return; }
   await mkdir(home, { recursive: true });
   await mkdir(data, { recursive: true });
   const port = await freePort();
