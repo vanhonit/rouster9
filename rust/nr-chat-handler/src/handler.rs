@@ -39,6 +39,8 @@ pub struct ComboPlan {
     pub sticky_limit: Value,
     /// The models the capacity adapter added: their request keeps less history.
     pub adapters: Vec<String>,
+    /// `settings.comboStrategies[name]`; `null` for a single model.
+    pub own: Value,
     pub api_key: Option<String>,
 }
 
@@ -110,14 +112,26 @@ fn combo_plan(
         (js_or(Some(own), global), sticky)
     } else {
         let strategy = adapter::get_active_adapter_strategy(required, settings.clone())?;
-        (strategy, json!(1))
+        // chat.js:204-212 gives a single model neither a panel nor a router: only the order stays.
+        let plain = strategy == "smart" || strategy == "fusion";
+        (if plain { json!("fallback") } else { strategy }, json!(1))
     };
+    let own = if is_combo {
+        settings["comboStrategies"][name].clone()
+    } else {
+        Value::Null
+    };
+    // chat.js:147: a panel is asked without the models of the capacity adapter.
+    if is_combo && strategy == "fusion" {
+        (models, adapters) = (members, Vec::new());
+    }
     Ok(Some(ComboPlan {
         name: name.to_owned(),
         models,
         strategy: strategy.as_str().unwrap_or("fallback").to_owned(),
         sticky_limit,
         adapters,
+        own,
         api_key: api_key.map(str::to_owned),
     }))
 }

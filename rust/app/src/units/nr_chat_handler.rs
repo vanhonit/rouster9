@@ -865,7 +865,17 @@ enum RunOutcome {
 struct Member {
     body: Value,
     model: String,
+    /// One of a fusion panel: the logged request has no tools either (chat.js:151-156).
+    panel: bool,
     api_key: Option<String>,
+}
+
+fn raw_request(input: &Value, panel: bool) -> Value {
+    let mut raw = nr_chat_handler::client_raw_request(input);
+    if panel {
+        raw["body"] = nr_chat_handler::fusion::without_tools(&raw["body"]);
+    }
+    raw
 }
 
 /// The handler's answer. Before the commit point any failure proxies to Node; after it the
@@ -929,7 +939,7 @@ fn run_handler(
         None => nr_chat_handler::handle_chat_with_seams(input, None, &mut seams),
         Some(member) => nr_chat_handler::handle_single_model(
             input,
-            &nr_chat_handler::client_raw_request(input),
+            &raw_request(input, member.panel),
             &member.body,
             &member.model,
             member.api_key.as_deref(),
@@ -2840,12 +2850,142 @@ mod tests {
         mixed["model"] = json!("mixed");
         let answer = post_live(&db, true, mixed).await;
         assert_eq!((answer.0, answer.1.as_str()), PROXIED);
-        for strategy in ["smart", "fusion"] {
-            call("updateSettings", json!({"comboStrategy": strategy}));
+        // A judge Rust cannot serve is refused before the panel is paid for.
+        let own = json!({"team": {"judgeModel": "claude/claude-sonnet-4-5"}});
+        for settings in [
+            json!({"comboStrategy": "smart"}),
+            json!({"comboStrategy": "fusion", "comboStrategies": own}),
+        ] {
+            call("updateSettings", settings.clone());
             let answer = post_live(&db, true, combo_body(false)).await;
-            assert_eq!((answer.0, answer.1.as_str()), PROXIED, "{strategy}");
+            assert_eq!((answer.0, answer.1.as_str()), PROXIED, "{settings}");
         }
         assert!(seen.lock().unwrap().is_empty());
+        nr_db::runtime::reset();
+    }
+
+    type Arrivals = Arc<Mutex<Vec<(std::time::Instant, Value)>>>;
+
+    /// A provider that answers with `words` after `ms`, and remembers when it was asked what.
+    async fn slow_upstream(words: &str, ms: u64) -> (String, Arrivals) {
+        let answer = completion().replace("hello from upstream", words);
+        let seen = Arrivals::default();
+        let kept = Arc::clone(&seen);
+        let app = axum::Router::new().fallback(move |body: Bytes| {
+            let (kept, answer) = (Arc::clone(&kept), answer.clone());
+            async move {
+                let asked = serde_json::from_slice(&body).unwrap();
+                kept.lock()
+                    .unwrap()
+                    .push((std::time::Instant::now(), asked));
+                tokio::time::sleep(std::time::Duration::from_millis(ms)).await;
+                ([("content-type", "application/json")], answer)
+            }
+        });
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+        (format!("http://{address}"), seen)
+    }
+
+    /// The panel is asked at the same time and without tools; the judge gets both answers, the
+    /// client's tools and the last word.
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+    async fn a_fusion_combo_asks_everyone_and_then_the_judge() {
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let (one, one_seen) = slow_upstream("words of one", 700).await;
+        let (two, two_seen) = slow_upstream("words of two", 700).await;
+        let db = combo_database(&temp, [&one, &two], "fusion");
+        let mut body = combo_body(false);
+        let tool = json!({"type": "function", "function": {"name": "look", "parameters": {}}});
+        body["tools"] = json!([tool]);
+        let (status, answer) = post_live(&db, true, body).await;
+        assert_eq!(status, 200, "{answer}");
+        assert!(answer.contains("words of one"), "{answer}");
+        let (one, two) = (
+            one_seen.lock().unwrap().clone(),
+            two_seen.lock().unwrap().clone(),
+        );
+        assert_eq!((one.len(), two.len()), (2, 1));
+        // Each was asked before the other had answered.
+        let apart = two[0].0.max(one[0].0) - two[0].0.min(one[0].0);
+        assert!(apart.as_millis() < 700, "asked {apart:?} apart");
+        let (one, two) = (
+            one.into_iter().map(|(_, body)| body).collect::<Vec<_>>(),
+            two.into_iter().map(|(_, body)| body).collect::<Vec<_>>(),
+        );
+        eprintln!("panel asked {apart:?} apart");
+        for sent in [&one[0], &two[0]] {
+            assert!(sent.get("tools").is_none(), "{sent}");
+            assert_eq!(sent["messages"].as_array().map(Vec::len), Some(1));
+        }
+        assert_eq!(one[1]["tools"][0]["function"]["name"], "look");
+        let asked = one[1]["messages"][1]["content"].as_str().unwrap();
+        for words in ["You are the JUDGE", "words of one", "words of two"] {
+            assert!(asked.contains(words), "{asked}");
+        }
+        assert_eq!(usage_rows(&db), 3);
+
+        // One member is late: its answer is left out, and still paid for.
+        let own = json!({"team": {"judgeModel": "two/gpt-test", "fusionTuning":
+            {"panelHardTimeoutMs": 100}}});
+        let settings = json!({"comboStrategies": own});
+        db.call("updateSettings", &[settings]).unwrap().unwrap();
+        let (status, answer) = post_live(&db, true, combo_body(false)).await;
+        assert_eq!(status, 503, "{answer}");
+        assert!(
+            answer.contains("All fusion panel models failed"),
+            "{answer}"
+        );
+        tokio::time::sleep(std::time::Duration::from_millis(1200)).await;
+        assert_eq!(usage_rows(&db), 5);
+        nr_db::runtime::reset();
+    }
+
+    /// The judge's answer streams to the client as it is written.
+    #[expect(
+        clippy::await_holding_lock,
+        reason = "nr_db runtime state is process-wide"
+    )]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+    async fn the_judge_of_a_fusion_combo_can_stream() {
+        let _turn = crate::db::take_turn();
+        let temp = tempfile::tempdir().unwrap();
+        let (one, _) = slow_upstream("words of one", 1).await;
+        let (two, _) = slow_upstream("words of two", 1).await;
+        let db = combo_database(&temp, [&one, &two], "fusion");
+        let chunk = |delta: Value, finish: Value| {
+            let choice = json!({"index": 0, "delta": delta, "finish_reason": finish});
+            let value = json!({"id": "c", "object": "chat.completion.chunk", "choices": [choice]});
+            format!("data: {value}\n\n")
+        };
+        let end = chunk(json!({"content": "end"}), json!("stop")) + "data: [DONE]\n\n";
+        let judge = sse_upstream(chunk(json!({"content": "start "}), Value::Null), end, 50).await;
+        let id = "openai-compatible-judge";
+        let base = format!("{judge}/v1");
+        let call = |name: &str, value: Value| db.call(name, &[value]).unwrap().unwrap();
+        call(
+            "createProviderConnection",
+            json!({"provider": id, "authType": "apikey", "name": id, "apiKey": FAKE_KEY,
+                "isActive": true, "providerSpecificData": {"baseUrl": base}}),
+        );
+        call(
+            "createProviderNode",
+            json!({"id": id, "type": "openai-compatible", "name": id, "apiType": "chat",
+                "prefix": "judge", "baseUrl": base}),
+        );
+        let own = json!({"team": {"judgeModel": "judge/gpt-test"}});
+        call("updateSettings", json!({"comboStrategies": own}));
+        let (status, body) = post_live(&db, true, combo_body(true)).await;
+        assert_eq!(status, 200, "{body}");
+        assert!(body.contains("start ") && body.contains("end"), "{body}");
+        assert!(!body.contains("words of"), "{body}");
+        assert!(body.trim_end().ends_with("data: [DONE]"), "{body}");
         nr_db::runtime::reset();
     }
 

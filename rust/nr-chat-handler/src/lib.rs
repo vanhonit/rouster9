@@ -2,6 +2,7 @@
 
 pub mod combo;
 mod error_response;
+pub mod fusion;
 mod handler;
 pub mod seams;
 pub use error_response::{error_response, unavailable_response};
