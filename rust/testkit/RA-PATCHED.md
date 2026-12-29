@@ -1,10 +1,19 @@
-# rust-anything with the import-walk fix (ADR-036)
+# Local rust-anything patches (ADR-036 and ADR-065)
 
-The port runs a local build of rust-anything 5.2.0 with one fix, in `rust/target/ra-patched/`
+The port runs a local build of rust-anything 5.2.0 with two patches, in `rust/target/ra-patched/`
 (git-ignored; rebuild it with `bash rust/testkit/build-ra-patched.sh`). The installed
 `~/.cargo/bin/rust-anything` is not modified. The scripts use the local build when
 `RUST_ANYTHING_BINDIR=/Users/honnguyen/Workspace/9router/rust/target/ra-patched` is exported
 (`rust/testkit/heavy.sh` puts that directory first on PATH).
+
+## ADR-065 shared `js.rs` patch
+
+`rust/testkit/patches/rust-anything-5.2.0-shared-js.diff` changes only the `refresh` writer in
+`src/bridge.rs`: if the existing `src/js.rs` holds `pub use nr_bridge_js::*;`, refresh does not
+replace it; otherwise generation is unchanged. The gate does not write `js.rs`. This keeps the
+member's `crate::js` re-export stable while the shared implementation lives in `rust/nr-bridge-js`.
+A new crate still gets the full text from `bridge`: replace it with the re-export and add the
+dependency by hand. `refresh` still drops hand edits of `index.cjs` and `src/lib.rs`.
 
 ## Symptom (2026-12-12 and 2026-12-13)
 

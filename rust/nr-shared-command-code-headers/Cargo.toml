@@ -13,6 +13,7 @@ crate-type = ["cdylib", "rlib"]
 hex = "0.4"
 napi = "3"
 napi-derive = "3"
+nr-bridge-js = { path = "../nr-bridge-js" }
 nr-jsw = { path = "../nr-jsw" }
 regex = "1"
 serde = "1"

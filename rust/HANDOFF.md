@@ -12,6 +12,16 @@ starts here, then reads `MAP.md`, `DECISIONS.md`, `RULES.md` and `GLOSSARY.md`, 
   (`model-discovery.json` in the data folder). Skipped: OpenRouter, and providers without a list address.
   The Claude and Codex requests of the server itself have not run against real accounts yet.
 
+- **2026-12-29, one `js.rs` and a split chat file, uncommitted.** ADR-065: the 114 copies of the generated `js.rs`
+  re-export `rust/nr-bridge-js`. `units/nr_chat_handler.rs` keeps the request entry; its parts are `nr_chat_state`,
+  `nr_chat_adapters`, `nr_chat_core_call`, `nr_chat_run` and `nr_chat_pump`, its tests `nr_chat_tests*.rs`. A pure
+  move: the token comparison with the old file shows only the test module wrapper. Proof: chat tests 106/106, shared
+  crate 342 tests, gates before and after compared per crate. Older entries that name `nr_chat_handler.rs` may mean a part.
+  Open, found on the way and older than this change: 42 crates failed only `recording` before it (stale since v0.6.5,
+  record them again), and new held-out draws differ in `nr-services-account-fallback` (`applyErrorState` spreads an emoji
+  by character, not by UTF-16 unit; seed 861906866) and `nr-utils-claude-cloaking` (`selectClaudeBeta`; seed 19391544).
+  Both seeds fail with the old `js.rs` too.
+
 - **2026-12-28, model data of v0.6.5 taken into Node and Rust, without its features.** Capabilities, prices,
   thinking levels and 43 provider lists (Opus 5.6, Sonnet 5.6, GPT-6.x, GLM-5.4, Muse Ember). Left out: saved
   thinking, live CodeBuddy catalog, Antigravity PKCE login, OpenRouter quota, capacity-adapter history trimming.

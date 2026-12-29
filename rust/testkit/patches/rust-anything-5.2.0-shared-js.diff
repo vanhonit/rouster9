@@ -1,0 +1,14 @@
+--- a/src/bridge.rs
++++ b/src/bridge.rs
+@@ -2144,7 +2144,10 @@
+         ("src/lib.rs".into(), js_lib_rs(&manifest, &fns, &modules)?),
+         loader_file(&manifest, &fns),
+     ];
+-    if modules.js {
++    // ADR-065: a crate whose `js.rs` re-exports the shared `nr_bridge_js` keeps it.
++    let shared_js = std::fs::read_to_string(crate_dir.join("src/js.rs"))
++        .is_ok_and(|text| text.contains("pub use nr_bridge_js::*;"));
++    if modules.js && !shared_js {
+         files.push(("src/js.rs".into(), codegen::JS_RS.to_string()));
+     }
+     if crate::codegen_tswire::uses_wire(&manifest, &fns) {

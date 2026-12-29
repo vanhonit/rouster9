@@ -247,12 +247,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2bf50223579dc7cdcfb3bfcacf7069ff68243f8c363f62ffa99cf000a6b9c451"
 
 [[package]]
+name = "nr-bridge-js"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nr-rtk-filters-dedup-log"
 version = "0.1.0"
 dependencies = [
  "napi",
  "napi-build",
  "napi-derive",
+ "nr-bridge-js",
  "serde",
  "serde_json",
 ]

@@ -10,6 +10,7 @@ description = "Rust port of `open-sse/translator/response/kiro-to-claude.js`, ge
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+nr-bridge-js = { path = "../nr-bridge-js" }
 nr-jsw = { path = "../nr-jsw" }
 napi = "3"
 napi-derive = "3"

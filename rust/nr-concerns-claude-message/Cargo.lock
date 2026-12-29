@@ -987,10 +987,21 @@ dependencies = [
  "base64 0.22.1",
  "bcrypt",
  "getrandom 0.3.4",
+ "hmac",
  "jsonwebtoken",
+ "nr-jsw",
  "serde",
  "serde_json",
+ "sha2",
  "url",
+]
+
+[[package]]
+name = "nr-bridge-js"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -1008,6 +1019,7 @@ dependencies = [
  "napi",
  "napi-build",
  "napi-derive",
+ "nr-bridge-js",
  "nr-jsw",
  "nr-xlate-consts",
  "nr-xlate-shared",
@@ -1036,6 +1048,7 @@ dependencies = [
  "hostname",
  "jsonschema",
  "nr-auth",
+ "nr-bridge-js",
  "nr-catalog",
  "nr-jsw",
  "nr-xlate-consts",

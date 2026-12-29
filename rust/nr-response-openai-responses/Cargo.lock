@@ -997,6 +997,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "nr-bridge-js"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nr-catalog"
 version = "0.1.0"
 dependencies = [
@@ -1018,6 +1026,7 @@ dependencies = [
  "napi",
  "napi-build",
  "napi-derive",
+ "nr-bridge-js",
  "nr-jsw",
  "nr-xlate-consts",
  "nr-xlate-shared",
@@ -1039,6 +1048,7 @@ dependencies = [
  "hostname",
  "jsonschema",
  "nr-auth",
+ "nr-bridge-js",
  "nr-catalog",
  "nr-jsw",
  "nr-xlate-consts",

@@ -12,6 +12,7 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 napi = { version = "3", features = ["async"] }
 napi-derive = "3"
+nr-bridge-js = { path = "../nr-bridge-js" }
 nr-jsw = { path = "../nr-jsw" }
 nr-xlate-shared = { path = "../nr-xlate-shared" }
 futures = "0.3"

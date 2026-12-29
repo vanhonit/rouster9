@@ -7,6 +7,7 @@ publish = false
 description = "Shared port modules of the open-sse engine, assembled from the gated per-file crates by rust/testkit/sync-shared-ports.sh (ADR-032)"
 
 [dependencies]
+nr-bridge-js = { path = "../nr-bridge-js" }
 serde = "1"
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }
 regex = "1"

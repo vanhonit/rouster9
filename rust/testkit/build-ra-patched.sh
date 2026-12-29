@@ -20,6 +20,7 @@ mkdir -p "$WORK" "$OUT"
 cp -R "$SRC" "$WORK/src"
 chmod -R u+w "$WORK/src"
 patch --forward "$WORK/src/src/gate.rs" "$REPO/rust/testkit/patches/rust-anything-5.2.0-import-walk.diff"
+patch --forward "$WORK/src/src/bridge.rs" "$REPO/rust/testkit/patches/rust-anything-5.2.0-shared-js.diff"
 cargo build --offline --quiet --manifest-path "$WORK/src/Cargo.toml" --bin rust-anything
 cp "$CARGO_TARGET_DIR/debug/rust-anything" "$OUT/rust-anything"
 echo "built $OUT/rust-anything"

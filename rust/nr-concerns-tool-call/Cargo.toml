@@ -12,6 +12,7 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 napi = "3"
 napi-derive = "3"
+nr-bridge-js = { path = "../nr-bridge-js" }
 nr-jsw = { path = "../nr-jsw" }
 nr-xlate-consts = { path = "../nr-xlate-consts" }
 serde = "1"
