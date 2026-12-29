@@ -106,6 +106,17 @@ export function buildLoadingState(connections) {
   return nextLoadingState;
 }
 
+/**
+ * Loading state for a refresh that may skip some accounts. Only fetched accounts are marked:
+ * nothing would clear the mark of a skipped one. A skipped account keeps its own state.
+ */
+export function buildRefreshLoadingState(previous, visibleConnections, fetchedConnections) {
+  return {
+    ...filterQuotaStateByConnections(previous, visibleConnections),
+    ...buildLoadingState(fetchedConnections),
+  };
+}
+
 export function filterQuotaStateByConnections(state, connections) {
   const visibleIds = new Set(connections.map((connection) => connection.id));
   return Object.fromEntries(

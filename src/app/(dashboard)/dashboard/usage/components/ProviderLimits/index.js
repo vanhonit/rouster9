@@ -18,6 +18,7 @@ import {
   getQuotaAvailability,
   sortVisibleConnections,
   buildLoadingState,
+  buildRefreshLoadingState,
   filterQuotaStateByConnections,
   getConnectionsEmptyMessage,
   getPageSizeLabel,
@@ -578,8 +579,11 @@ export default function ProviderLimits() {
 
     try {
       const visibleConnections = await fetchConnections(page);
+      const fetchedConnections = visibleConnections.filter(shouldFetch);
 
-      setLoading(buildLoadingState(visibleConnections));
+      setLoading((prev) =>
+        buildRefreshLoadingState(prev, visibleConnections, fetchedConnections),
+      );
       setErrors((prev) =>
         filterQuotaStateByConnections(prev, visibleConnections),
       );
@@ -588,9 +592,7 @@ export default function ProviderLimits() {
       );
 
       await Promise.all(
-        visibleConnections
-          .filter(shouldFetch)
-          .map((conn) => fetchQuota(conn.id, conn.provider)),
+        fetchedConnections.map((conn) => fetchQuota(conn.id, conn.provider)),
       );
 
       setLastUpdated(new Date());
